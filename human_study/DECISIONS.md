@@ -3639,3 +3639,14 @@ PI (verbatim, 2026-12-14, after the report that the same restart file gave a nor
 - V16 wording: only the third deck carries a difference to explain. On the first two the shipped defaults already agree with FEBio to 0.32 % and 0.31 % whatever the anchor rule, so they are not evidence for the explanation. Audit, status note and VERIFICATION row reworded.
 - Item 63 supplement regenerated from `vrm_candidate_dev_summary.json`: the sentence "this window is almost not affected" held for the displacement read-out only. On the same window the largest C3 axial force difference to FEBio goes from 0.09 to 1.70 N (of 100 N) and the lateral moment from 1.5 to 4.3 N mm; cuts 1 to 3; increments 240 to 248.
 - Stick-memory FEBio facts are now in a tracked file (`v16_facts_hold_stickmem.json`, script `gpufe/verify/v16_stickmem_hold_facts.py`): no drift at 0.5 of the limit; the twelve runs at 0.9 stop at t 0.5 with FEBio's message "Max nr of reformations reached".
+
+## 2026-12-14 22:2x Commit and push of all related repositories (PI: 「commit and push 所有相關 repos」)
+- This PI request is taken as the approval that pending items 23 and 30 were waiting for (the tool-name cleanup diff of 2026-12-08, the README notes and the ignore rules).
+- Platform repository (first commits since 2026-11-22), pushed d5573191..4c525d75:
+  - 006b306c: finished run folders moved to the NAS store. Their tracked files leave the tree; each folder is now a link to its NAS copy. History keeps the old files.
+  - 4c525d75: records 2026-11-22 to 2026-12-14 (decision log, pending decisions, file index, capability registry, QA audits and register, local run folders, tests, print models, the cleanup of item 23, the README note of item 30). `.hypothesis/` added to the ignore rules.
+  - One wording change before the commit: the checkpoint line that listed the scan words now names them by kind.
+- Evolution repository, pushed d87b74e..dbe67c5: 3693247 (cleanup of item 23 in docs, config and lane scripts; README note and ignore rule of item 30; lane and read-out scripts) and dbe67c5 (result files 2026-11-22 to 2026-12-14).
+  - Left out on purpose: `gpufe/`, `results/gpufe_verify/` and `publish/febio_all_on_gpu/` (the GPU-solver session's work, in progress since 22:15; read-only for this line) and `work/agents/` (item 30, class 5).
+- Pre-push scan: commit messages 0 attribution lines. File hits only of the kinds kept by item 30: the parent-folder path string, the two quality programs that read the local agent folder, and the foreman role program that calls the agent tool by name (already on the remote).
+- GPU-FEBio-Converger: clean and level with its remote; nothing to commit. Hugging Face copy: clean, nothing to commit; `git fetch` is refused (access rights), not needed for this request. `../biocage_home` is not a git repository.
