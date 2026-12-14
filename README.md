@@ -2,6 +2,11 @@
 
 **English** | [繁體中文](README.zh-TW.md)
 
+> **Links**
+> - **Interactive 3D page: C3-C4 cage contour fit** (print STL files, fit check, validation figures):
+>   <https://astcgt.github.io/biocage-stimulation-test-1/>
+> - **Hugging Face: training tables and surrogate-model validation:** <https://huggingface.co/ast-atp/biocage_evo>
+
 Finite-element (FE) studies of the **BIOCAGE**: a bioresorbable PLCL (poly(L-lactide-co-ε-caprolactone)) cage for the human
 cervical spine (C3-C4) that gives **temporary support and fixation while a tissue-engineered intervertebral disc
 (biodisc) matures in the body**. It is neither a fusion cage nor a permanent motion-preserving disc.
