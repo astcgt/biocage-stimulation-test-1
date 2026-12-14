@@ -551,3 +551,11 @@ gpufe items 51 52 54 58: decided as recommended, carried out by the gpufe sessio
 - Done: MUROOT (root cause, audit passed), SLIPVEC (void), SLIPVEC2 (不通過), slip profile in the slip-out sheet; item 64 supplement (甲'), evo pushed 6bd4eaa, platform pushed.
 - NEXT: F11 MU03_DT_STEP lane ended 23:01 (summary 通過, max 0.0118 mm, n 5): conclusion audit, then small-step windows into fric_compare, verdict chain, labels. Then REL56 when lane B ends; batch the auditor re-check (D-45, slipout_sheet.py slip profile, cyc8dtr_read.py, REL56).
 - Waiter re-armed (bn8e92ea0 in the old session; re-arm on resume).
+
+## 2026-12-15 01:3x
+- F11 done (evo ea54dd3, pushed): small-step slots in verdicts, downstream chain rerun, QA audit 2026-12-15 + re-check: only D-20261215-13 (stale capability labels) left 不符, by choice until the G56 switch-over.
+- G56 stage 1 running: tmux biocage_g56_A (GPU 6: p077 p105 p062, arm G) and biocage_g56_B (GPU 6: same, arm Gd); log al_v2/pilot_g56_lanes.log; done markers al_v2/pilot_g56_lane_gpu6_*.done. In ../biocage-evo/ops/resume_all.sh.
+  - The two lanes run the OLD runwin text (before 32f42c1): after stage 1 check every pilot_g56Gr / pilot_g56Gdr window for started_at; a never-started full-Newton window is run by hand (never ran, not a rerun) and the check goes into the G56 audit.
+- Next: `python3 ops/g56_read.py gate0` (queued behind wait_quota 8), then `stage1` after both lanes are done; gate 1 passes -> build P1/P2/P3 decks (`ops/g56_build.py G ...`) and add three stage-2 lanes (GPU 3/5/6) to resume_all.sh.
+- Still running elsewhere: TIEDCOV2 A/B, NUMSTAB c1/c2, CYC8DTR (readers: tiedcov2_read.py 3, numstab.py read, cyc8dtr_read.py).
+- A rule broken at 01:2x: the evo push carried 18 new absolute-server-path lines (rel56_e04 "case" fields, committed 12-14 in 1bbc6b3). Same class as the 3266 result files already on the remote; not rewritten.
