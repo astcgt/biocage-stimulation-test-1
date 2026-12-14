@@ -1,0 +1,97 @@
+{
+ "agent_prompts": {
+  "total_gb": 0.0,
+  "run_output_gb": 0.0,
+  "n_run_files": 0
+ },
+ "al": {
+  "total_gb": 105.02,
+  "run_output_gb": 100.69,
+  "n_run_files": 151
+ },
+ "cage_test": {
+  "total_gb": 2.61,
+  "run_output_gb": 0.0,
+  "n_run_files": 0
+ },
+ "eqlaw": {
+  "total_gb": 0.32,
+  "run_output_gb": 0.23,
+  "n_run_files": 10
+ },
+ "evo": {
+  "total_gb": 0.01,
+  "run_output_gb": 0.0,
+  "n_run_files": 24
+ },
+ "figures": {
+  "total_gb": 0.02,
+  "run_output_gb": 0.0,
+  "n_run_files": 0
+ },
+ "fsu": {
+  "total_gb": 2.5,
+  "run_output_gb": 2.25,
+  "n_run_files": 32
+ },
+ "gaplib": {
+  "total_gb": 0.21,
+  "run_output_gb": 0.0,
+  "n_run_files": 0
+ },
+ "gaplib_diag": {
+  "total_gb": 2.01,
+  "run_output_gb": 1.91,
+  "n_run_files": 6
+ },
+ "gaplib_noann": {
+  "total_gb": 3.55,
+  "run_output_gb": 3.34,
+  "n_run_files": 11
+ },
+ "meshconv": {
+  "total_gb": 21.92,
+  "run_output_gb": 20.58,
+  "n_run_files": 26
+ },
+ "proc_val": {
+  "total_gb": 37.77,
+  "run_output_gb": 37.04,
+  "n_run_files": 18
+ },
+ "qa": {
+  "total_gb": 0.0,
+  "run_output_gb": 0.0,
+  "n_run_files": 0
+ },
+ "queue": {
+  "total_gb": 0.01,
+  "run_output_gb": 0.0,
+  "n_run_files": 0
+ },
+ "remesh": {
+  "total_gb": 0.01,
+  "run_output_gb": 0.0,
+  "n_run_files": 0
+ },
+ "validation": {
+  "total_gb": 1.46,
+  "run_output_gb": 1.32,
+  "n_run_files": 6
+ },
+ "verify_patch": {
+  "total_gb": 1.04,
+  "run_output_gb": 0.95,
+  "n_run_files": 8
+ },
+ "verify_patch3": {
+  "total_gb": 0.09,
+  "run_output_gb": 0.08,
+  "n_run_files": 1
+ },
+ "verify_patch_20261105": {
+  "total_gb": 2.72,
+  "run_output_gb": 2.58,
+  "n_run_files": 22
+ }
+}

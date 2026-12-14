@@ -1,0 +1,26 @@
+{
+ "design": "accept_p062_split",
+ "source": "acceptance of h63 build-tied --stage tied_split --prerun physio_v3: rebuild of physio_rot_split2/p062 with amplitudes from its prerun; deck and six window decks must equal the launched ones",
+ "geometry": {
+  "kind": "family",
+  "family": "axial_mix"
+ },
+ "genes": {
+  "E_hard": 649.53,
+  "E_soft": 8.194,
+  "theta": 0.219
+ },
+ "case_ids": {
+  "0.5": "p062"
+ },
+ "heights_mm": [
+  0.5
+ ],
+ "heights_reason": "acceptance test of the tied stage: reproduction of the first-round tied runs of p062 at their own height; not a round-2 run",
+ "reproduce": {
+  "0.5": {
+   "params": "human_study/al_v2/physio_rot_split2/p062_params.json",
+   "run_dir": "human_study/al_v2/physio_rot_split2/p062"
+  }
+ }
+}

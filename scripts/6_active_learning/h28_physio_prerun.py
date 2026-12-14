@@ -25,13 +25,14 @@ INTACT = dict(flexion=0.1009, extension=0.1286, LB_right=0.0713, LB_left=0.0717,
 RATIO_MED = dict(flexion=0.38, extension=0.28, LB_right=0.30, LB_left=0.30, AR_left=0.33, AR_right=0.33)  # cage / intact, physio_v3
 
 
-def rot_targets(name):
+def rot_targets(name, v3=None):
     """physio_rot (2026-10-28): per-window rotation amplitude for this design. Driving to the intact ROM overshot 1.5 N m
     ~3x (cage ROM = 0.25-0.71 x intact) and inverted cage elements (p001). Use 1.15 x the rotation this design reached at
-    the moment-control peak (physio_v3 C3pot.txt, absolute rotation), else 1.4 x the median cage / intact ratio x intact."""
+    the moment-control peak (physio_v3 C3pot.txt, absolute rotation), else 1.4 x the median cage / intact ratio x intact.
+    v3: the prerun set directory (default al_v2/physio_v3; 2026-12-12: the round-2 prerun set, PI pending item 43 U4)."""
     ax = dict(flexion=5, extension=5, LB_right=4, LB_left=4, AR_left=6, AR_right=6)   # id, x, y, z, thx, thy, thz
     out = {k: 1.4 * RATIO_MED[k] * INTACT[k] for k in INTACT}
-    v3 = os.path.join(P, 'human_study/al_v2/physio_v3')
+    v3 = v3 or os.path.join(P, 'human_study/al_v2/physio_v3')
     for d in sorted(glob.glob(os.path.join(v3, name)) + glob.glob(os.path.join(v3, name + '_gpu*'))):
         f, sf = os.path.join(d, 'C3pot.txt'), os.path.join(d, 'physio_schedule.json')
         if not (os.path.exists(f) and os.path.exists(sf)): continue

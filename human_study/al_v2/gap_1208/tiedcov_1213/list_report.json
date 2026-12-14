@@ -1,0 +1,726 @@
+[
+ {
+  "design": "p000",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p005",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p006",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p007",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p008",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p009",
+  "tied_class": "DESIGN/compression-sustained-lowerbound",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p010",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p011",
+  "tied_class": "DESIGN/compression-sustained-lowerbound",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p012",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p016",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p017",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p018",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p019",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p020",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p021",
+  "tied_class": "DESIGN/compression-sustained-lowerbound",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p022",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p023",
+  "tied_class": "[多元]/computability",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p025",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p030",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p031",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p032",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p033",
+  "tied_class": "DESIGN/compression-sustained-lowerbound",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p034",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p035",
+  "tied_class": "DESIGN/compression-sustained-lowerbound",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p037",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p039",
+  "tied_class": "[數值]/cycles-not-computable",
+  "refused": null,
+  "windows_on_fallback": [
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p040",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p042",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p043",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p044",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p045",
+  "tied_class": "DESIGN/compression-sustained-lowerbound",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p046",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p047",
+  "tied_class": "DESIGN/compression-sustained-lowerbound",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p049",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p053",
+  "tied_class": "[多元]/computability",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p055",
+  "tied_class": "DESIGN/compression-sustained-lowerbound",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p056",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p057",
+  "tied_class": "DESIGN/compression-sustained-lowerbound",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p058",
+  "tied_class": "DESIGN/compression-sustained-lowerbound",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p080",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p087",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p089",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p090",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p091",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p096",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p098",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p099",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p103",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p106",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p108",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p118",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p119",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p121",
+  "tied_class": "[數值]/cycles-not-computable",
+  "refused": null,
+  "windows_on_fallback": [
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p126",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p131",
+  "tied_class": "[數值]/cycles-not-computable",
+  "refused": null,
+  "windows_on_fallback": []
+ },
+ {
+  "design": "p136",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p137",
+  "tied_class": "DESIGN/compression-peak-lowerbound",
+  "refused": null,
+  "windows_on_fallback": [
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ },
+ {
+  "design": "p141",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ]
+ }
+]

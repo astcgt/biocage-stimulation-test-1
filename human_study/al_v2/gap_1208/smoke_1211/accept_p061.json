@@ -1,0 +1,7 @@
+{"design": "accept_p061",
+ "source": "acceptance test of the new-design runner: rebuild of the existing process-G mu 0.3 design p061 (pilot_mu03G); the rebuilt deck must equal the launched one",
+ "geometry": {"kind": "family", "family": "radial_interleave"},
+ "genes": {"E_hard": 328.15, "E_soft": 11.864, "theta": 0.383},
+ "case_ids": {"0.8": "p061"},
+ "heights_mm": [0.8], "heights_reason": "acceptance test: reproduction of one recorded launch at its own height; not a round-2 run",
+ "reproduce": {"0.8": {"params": "human_study/al_v2/pilot_mu03G/p061_params.json", "run_dir": "human_study/al_v2/pilot_mu03G/p061_gpu4"}}}

@@ -1,0 +1,20 @@
+{
+ "R24": {
+  "type": "bounded",
+  "configs": [
+   "TIED"
+  ],
+  "covers": [
+   "NUM-07"
+  ],
+  "refs": [
+   "../biocage-evo/results/method/numconv/num0708_fresh_read.json（../biocage-evo/ops/num0708_fresh_read.py；兩邊都用現行程式重讀）",
+   "DECISIONS 2026-12-08 12:5x；PI 2026-12-08 授權，可撤回",
+   "PI_PENDING_DECISIONS 第 40 題",
+   "稽核 QA_AUDIT_2026-12-09（D-20261209-1）：上界與相對差的數字更正（原寫 ≤ 0.0006、0.3 % 到 0.6 %；結果檔是 0.000623、0.46 % 到 0.69 %）"
+  ],
+  "text": "「獨立窗口」對「連續運算」的六向比對（p062），兩邊都用現行讀值程式重讀（2026-12-08）：所需摩擦係數（mu_squeeze）的差最大 0.00062（絕對值）；相對差在前屈、側彎、旋轉 5 個窗口是 0.5 % 到 0.7 %，在後伸是 2.7 %（該窗口的值只有 0.014，接近零，絕對差 0.0004）；滑移上限的差最大 0.08 %。門檻是 1 %，所以後伸窗口照字面沒有過。使用限制：兩種算法的 mu_squeeze 視為相差 ≤ 0.0007（方向不定：6 個窗口 5 負 1 正）；這個差是判定灰帶半寬 0.005 的八分之一，不會改變任何設計的類別。接近零的值要不要改用絕對門檻由 PI 決定（待決第 40 題）。"
+ },
+ "removed": "2026-12-14T10:58",
+ "reason": "NUM-07 TIED passes under the threshold decided in pending item 40 (PI 2026-12-14「全部依照建議，全部你需要的授權，不用停下來問我，做到完成結束」); the restriction no longer covers anything."
+}

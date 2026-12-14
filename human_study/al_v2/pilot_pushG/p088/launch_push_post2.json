@@ -16,7 +16,7 @@
   "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/febio_cudss/febio_cudss.xml"
  ],
  "env": {
-  "CUDA_VISIBLE_DEVICES": "2",
+  "CUDA_VISIBLE_DEVICES": "0",
   "OMP_NUM_THREADS": "4",
   "OMP_STACKSIZE": "1G",
   "BIOCAGE_STICK_MEMORY": "1"

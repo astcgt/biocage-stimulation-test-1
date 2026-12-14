@@ -60,7 +60,8 @@ def run(cd, gpu, ncores, window='extension'):
            '-silent', '-output_negative_jacobians=50', '-cnf', CNF]
     t0 = time.time(); open(os.path.join(cd, 'started_at' + sfx), 'w').write(str(t0))
     json.dump(dict(cmd=cmd, env={k: env[k] for k in env if k.startswith(('BIOCAGE_', 'CUDA_', 'OMP_'))}, febio=FEBIO_FRIC,
-                   febio_sha256=h24_preflight.sha(FEBIO_FRIC), lib_sha256=h24_preflight.sha(os.path.join(P, 'third_party/FEBio/cbuild_fric/lib/libfebiomech.so')), window=window),
+                   febio_sha256=h24_preflight.sha(FEBIO_FRIC), lib_sha256=h24_preflight.sha(os.path.join(P, 'third_party/FEBio/cbuild_fric/lib/libfebiomech.so')), window=window,
+                   solver_plugin=h24_preflight.solver_plugin(CNF)),   # 2026-12-09 (PI): the cuDSS plugin is recorded too
               open(os.path.join(cd, 'launch' + sfx + '.json'), 'w'), indent=1)   # lib_sha256: the patched code lives in libfebiomech.so, the binary hash does not change between rebuilds
     p = subprocess.Popen(cmd, cwd=wd, env=env, stdout=subprocess.DEVNULL, stderr=open(os.path.join(cd, 'stderr' + sfx + '.log'), 'w'))   # per window (2026-11-09): profile_drops below must read this window's stderr
     print(f'started {os.path.relpath(cd, P)} on GPU {gpu}, cores {cores[0]}..{cores[-1]}, env {prm.get("restart_env")}', flush=True)

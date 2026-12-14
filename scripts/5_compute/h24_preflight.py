@@ -36,6 +36,23 @@ def sha(path):
     _SHA[key] = _sha(path); return _SHA[key]
 
 
+CUDSS_CNF = os.path.join(P, 'febio_cudss/febio_cudss.xml')
+
+
+def solver_plugin(cnf=None):
+    """Fingerprint of what a FEBio launch loads through '-cnf' (PI 2026-12-09: every launch record names the linear-solver plugin).
+    Returns the config path and hash, each <import> plugin with its hash (None when the file is missing), and the default linear solver.
+    A config that cannot be read gives 'error' instead of raising: the launch record must still be written."""
+    cnf = cnf or CUDSS_CNF
+    out = dict(cnf=cnf, cnf_sha256=sha(cnf) if os.path.isfile(cnf) else None, plugins=[], default_linear_solver=None)
+    try: root = ET.parse(cnf).getroot()
+    except (OSError, ET.ParseError) as e: out['error'] = f'{type(e).__name__}: {e}'; return out
+    for im in root.iter('import'):
+        f = (im.text or '').strip(); out['plugins'].append(dict(path=f, sha256=sha(f) if os.path.isfile(f) else None))
+    d = root.find('default_linear_solver'); out['default_linear_solver'] = d.get('type') if d is not None else None
+    return out
+
+
 def _sha(path):
     h = hashlib.sha256()
     with open(path, 'rb') as f:
@@ -89,7 +106,7 @@ def mesh_current(npz, prm):
     args = [prm['fsu'], prm['frame'], info['design'], f"{info['d_mm']:.3f}", info['gradient'], info['fabrication']]
     with tempfile.TemporaryDirectory() as td:
         out = os.path.join(td, 'm.npz')
-        extra = [str(info.get('H_mm', 0.2)), str(info.get('HZ_mm', info.get('H_mm', 0.2)))] + ([info['gaplib']] if info.get('gaplib') else [])
+        extra = [str(info.get('H_mm', 0.2)), str(info.get('HZ_mm', info.get('H_mm', 0.2)))] + ([info['gaplib']] if info.get('gaplib') else []) + ([f"--layer-div={info['layer_div']}"] if info.get('layer_div') else [])   # 2026-12-08: h12 option, NUM-16
         r = subprocess.run(['python', H12] + args + [out] + extra, cwd=P, capture_output=True)
         if r.returncode: return False
         n = np.load(out)
@@ -140,7 +157,13 @@ def check(cd):
     r = subprocess.run([sys.executable, os.path.join(P, 'scripts/8_audit/h37_qa_check.py'), 'launch', cd], cwd=P, capture_output=True, text=True)
     if r.returncode: err.append('h37 QA launch gate: ' + ' | '.join(l for l in r.stdout.splitlines() if l.startswith('FAIL'))[-400:])
     # 3. structure
-    root = ET.parse(os.path.join(cd, 'case.feb')).getroot(); geo = root.find('Geometry')
+    try: root = ET.parse(os.path.join(cd, 'case.feb')).getroot(); geo = root.find('Geometry'); bad = None if geo is not None else 'no Geometry block'
+    except (ET.ParseError, OSError) as _ex: bad = str(_ex)[:200]
+    if bad:                                 # 2026-12-08: a truncated or unreadable case.feb is a failed check with a preflight.json, not an exception in the caller
+        err.append(f'case.feb cannot be read as a FEBio model ({bad})')
+        res = dict(ok=False, errors=err, warnings=warn, checked=time.strftime('%Y-%m-%d %H:%M:%S'), fp=fingerprint(cd))
+        json.dump(res, open(os.path.join(cd, 'preflight.json'), 'w'), indent=1)
+        return res
     nodeset = {ns.get('name'): [int(n.get('id')) for n in ns] for ns in geo.findall('NodeSet')}
     bio = set()
     for eb in geo.findall('Elements'):

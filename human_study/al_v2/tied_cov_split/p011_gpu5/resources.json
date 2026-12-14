@@ -1,0 +1,9 @@
+{
+ "exit": 1,
+ "normal": false,
+ "wall_s": 1505.4,
+ "gpu": 5,
+ "cores": 4,
+ "core_h": 1.673,
+ "gpu_h": 0.418
+}

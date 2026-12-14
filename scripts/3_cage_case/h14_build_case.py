@@ -374,7 +374,12 @@ if CONTACT_MODE == 'global':
     else:
         lc('pen_ramp', [(0, 0), (1, 0), (1.001, 1e-3), (1.3, 1e-2), (1.6, 1e-1), (2, 1), (1e3, 1)])
     MU_RAMP = prm.get('mu_ramp', 0.3)               # friction switched on smoothly over the first part of release
-    lc('mu_on', [(0, 0), (2, 0), (2 + MU_RAMP, 1), (1e3, 1)])
+    # 2026-12-13 pilot (h14 key mu_tail [[t, factor], ...], friction ramp test MURAMP): the friction-coefficient factor after the release, e.g. [[3.9, 1.0], [4.9, 0.1]]
+    # lowers mu linearly to 0.1 x mu while a hold window keeps the posture. The curve must be in the insertion deck: a restart file cannot redefine a load curve in this
+    # FEBio build (DECISIONS 2026-11-11 01:36). Without the key the curve is unchanged (deck byte-identical).
+    MU_TAIL = [(float(t), float(v)) for t, v in (prm.get('mu_tail') or [])]
+    assert all(t >= 3.5 for t, v in MU_TAIL) and all(a[0] < b[0] for a, b in zip(MU_TAIL, MU_TAIL[1:])), 'mu_tail: times must increase and start at or after t 3.5 (the insertion is not changed)'
+    lc('mu_on', [(0, 0), (2, 0), (2 + MU_RAMP, 1)] + (MU_TAIL + [(1e3, MU_TAIL[-1][1])] if MU_TAIL else [(1e3, 1)]))
     if CONTACT_TYPE == 'tied':
         # screening option (2026-10-21): frictionless global contact carries the normal (compressive) load; the cage-endplate
         # interface is bonded tangentially from the start of release by per-step tied-elastic contacts (friction demand is

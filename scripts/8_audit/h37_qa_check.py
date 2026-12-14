@@ -22,7 +22,7 @@ H14 = os.path.join(P, 'scripts/3_cage_case/h14_build_case.py')
 GOLDEN = dict(params='human_study/al_v2/physio_fric3/p062_params.json', md5='4f3208b5e014c353f0f0e3683c1679ed',
               note='production p062 physio_fric3 case.feb, DECISIONS 2026-11-03 14:30 / 22:30')
 # pilot-only options: never in a production class or case (DECISIONS 2026-11-03 22:30: all default off, production byte-identical)
-PILOT_KEYS = ('dynamic_from_release', 'c3_release_ramp', 'sliding_off_after_tie', 'tied_init_converged', 'test_dynamic', 'only_distract', 'physio_hold', 'cage_laugon', 'cage_stick_memory', 'min_residual', 'window_static', 'window_dt', 'release_all_dofs', 'physio_static_until_windows', 'all_dynamic', 'follower_in_release', 'physio_dt0', 'window_dt0', 'window_null', 'window_drive', 'window_joint', 'window_lc_redefine', 'window_drive_mode', 'window_cycles', 'window_max_ups')   # QA audit 2026-11-10 不符 #6: the two fix-3 keys are pilot keys; the one production class that carries them (physio_fric3p, 11-03 fix 3, 12/12 failed) is allow-listed below
+PILOT_KEYS = ('dynamic_from_release', 'c3_release_ramp', 'sliding_off_after_tie', 'tied_init_converged', 'test_dynamic', 'only_distract', 'physio_hold', 'cage_laugon', 'cage_stick_memory', 'min_residual', 'window_static', 'window_dt', 'release_all_dofs', 'physio_static_until_windows', 'all_dynamic', 'follower_in_release', 'physio_dt0', 'window_dt0', 'window_null', 'window_drive', 'window_joint', 'window_lc_redefine', 'window_drive_mode', 'window_cycles', 'window_max_ups', 'mu_tail')   # QA audit 2026-11-10 不符 #6: the two fix-3 keys are pilot keys; the one production class that carries them (physio_fric3p, 11-03 fix 3, 12/12 failed) is allow-listed below
 # 2026-11-09 (PI decision 1): restart_env + window_min_residual left the pilot list - they ARE the production friction law of physio_fric5 (R15 pins their values)
 FRIC5 = dict(cls='human_study/al_v2/physio_fric5/', restart_env={'BIOCAGE_STICK_MEMORY': '1'}, window_min_residual=1e-4,
              lib_sha256='be7b357f71f155e462e1c3e3ca60d60b7bd9308d35d79b5cef5805ca149b2f89')   # patch 8 (FEBioXML rigid_moment load_type) lives in libfebioxml.so sha256 eb4b36e4b0610e092a05... (not in launch records; README item 8)   # validated cbuild_fric libfebiomech.so (patch 6 + 7 + 7b evidence line, built 2026-11-09 06:13)   # 'test' is the protocol name, not an option
@@ -170,7 +170,7 @@ def r7_pilot_keys(case_dirs=None):
     S = json.load(open(SETTINGS)); bad = []
     for cls, v in S['classes'].items():
         if 'pilot' not in cls and pilot_keys_in(v, PRODUCTION_OPTIONS.get(cls, ())): bad.append(f'class {cls}: {pilot_keys_in(v, PRODUCTION_OPTIONS.get(cls, ()))}')
-    if any(S['common'].get(k) for k in PILOT_KEYS): bad.append('common: ' + str(pilot_keys_in(S['common'])))
+    if pilot_keys_in(S['common']): bad.append('common: ' + str(pilot_keys_in(S['common'])))   # 2026-12-08: same 'set' test as for the classes (a falsy value such as 0 counts; found by tests/property)
     src = open(H14).read()
     for k in PILOT_KEYS:
         if k not in src: continue
@@ -349,8 +349,10 @@ def r10_register():
             if os.path.exists(path) and os.path.getmtime(path) > t_last: stale_files.append(f)
     # PI decision entries newer than the last audit
     txt = open(os.path.join(P, 'human_study/DECISIONS.md'), errors='ignore').read()
-    heads = re.findall(r'^## (\d{4}-\d{2}-\d{2}(?: \d{2}:\d{2})?)[^\n]*(?:PI DECISION|PI decisions|decision|PI |PI 指示|PI 決定|verbatim)[^\n]*$', txt, flags=re.M | re.I)
-    new_dec = [h for h in heads if not last or h > last[:len(h)]]
+    # 2026-12-08: a heading time written to the ten minutes ('03:2x') counts as its latest minute ('03:29'); before, the time was not
+    # captured, the date alone compared lower than the audit stamp of the same day, and a same-day PI decision was missed.
+    heads = re.findall(r'^## (\d{4}-\d{2}-\d{2}(?: \d{2}:\d[\dx])?)[^\n]*(?:PI DECISION|PI decisions|decision|PI[ :：]|PI 指示|PI 決定|verbatim)[^\n]*$', txt, flags=re.M | re.I)
+    new_dec = [h for h in heads if not last or h.replace('x', '9') > last[:len(h)]]
     hook = '--hook' in sys.argv            # 2026-11-05 pre-commit mode: register findings need a human (LLM audit); the hook enforces R1-R9, R11, R12
     rep('R10-register', not (unmapped or mismatch) or hook, f'{len(items)} register items; unmapped {unmapped}; 不符 {mismatch}' + (' (hook mode: reported, not blocking)' if hook and (unmapped or mismatch) else ''), warn=hook)
     due = (not last) or stale_files or new_dec
@@ -420,7 +422,9 @@ ROUTE_E = {'human_study/al_v2/physio_fric5r/': dict(base='human_study/al_v2/phys
            'human_study/al_v2/pilot_mu03Gr/': dict(base='human_study/al_v2/physio_relG/', src_set='pilot_mu03G', src_params='human_study/al_v2/pilot_mu03G', extra=('window_drive_mode', 'restart_source'), plus=dict(mu=0.3)),
            # 2026-11-22 (PI pending item 12): full Newton is the official window solver setting - same mu 0.3 checkpoints, window Control max_ups 0
            'human_study/al_v2/pilot_mu03rN/': dict(base='human_study/al_v2/physio_fric5/', src_set='pilot_mu03', src_params='human_study/al_v2/pilot_mu03', extra=('restart_env', 'window_min_residual', 'window_drive_mode', 'restart_source', 'window_max_ups'), plus=dict(mu=0.3, window_max_ups=0)),
-           'human_study/al_v2/pilot_mu03GrN/': dict(base='human_study/al_v2/physio_relG/', src_set='pilot_mu03G', src_params='human_study/al_v2/pilot_mu03G', extra=('window_drive_mode', 'restart_source', 'window_max_ups'), plus=dict(mu=0.3, window_max_ups=0))}
+           'human_study/al_v2/pilot_mu03GrN/': dict(base='human_study/al_v2/physio_relG/', src_set='pilot_mu03G', src_params='human_study/al_v2/pilot_mu03G', extra=('window_drive_mode', 'restart_source', 'window_max_ups'), plus=dict(mu=0.3, window_max_ups=0)),
+           # 2026-12-11 (PI pending item 43 U1): the round-2 window set = a copy of pilot_mu03GrN, insertion set pilot_mu03_r2G (copy of pilot_mu03G)
+           'human_study/al_v2/pilot_mu03_r2GrN/': dict(base='human_study/al_v2/physio_relG/', src_set='pilot_mu03_r2G', src_params='human_study/al_v2/pilot_mu03_r2G', extra=('window_drive_mode', 'restart_source', 'window_max_ups'), plus=dict(mu=0.3, window_max_ups=0))}
 def r19_route_e():
     """Route E (PI 2026-11-11 decision 1a): physio_fric5r / physio_relGr = the stick-law windows restarted from the SAME checkpoints (physio_fric3
     insertion run dirs / physio_relG run dirs) with the window drive as a RELATIVE prescribed rotation of the C3 pot (h30 window_drive_mode
@@ -465,13 +469,17 @@ def r19_route_e():
 def r20_replicate_agreement():
     """PI 2026-11-11 decision 4 (platform layer): designs built from the identical deck must give the same read-out under one window set. Reads
     ../biocage-evo/results/method/fric/replicate_agreement.json (ops/replicate_agreement.py over the route-E sets physio_fric5r / physio_relGr):
-    WARN while any deck group's replicates disagree by more than 0.005 mm (or sit at different evaluation points) - a [數值] open item, not drift;
+    WARN while any deck group's replicates disagree by more than the tolerance written in the file (tolerance_mm = the expanded uncertainty U of the read-out,
+    0.031 mm since 2026-12-07, pending item 19; 0.005 mm before) or sit at different evaluation points - a [數值] open item, not drift;
     PASS when every group with two or more computed replicates agrees; skipped (PASS, noted) while the file is missing or older than verdicts.json."""
     f = os.path.join(EV, 'results/method/fric/replicate_agreement.json'); vj = os.path.join(EV, 'results/method/fric/verdicts.json')
     if not os.path.exists(f): rep('R20-replicate-agreement', True, 'replicate_agreement.json not generated yet (run ops/replicate_agreement.py after the route-E re-run)'); return
     j = json.load(open(f)); sm = j.get('summary', {}); stale = os.path.exists(vj) and os.path.getmtime(f) < os.path.getmtime(vj)
-    bad = sm.get('windows_disagreeing_over_0p005_or_mixed_eval_point', 0)
-    rep('R20-replicate-agreement', not (bad or stale), f"sets {j.get('sets')}: {sm.get('groups')} deck groups, {sm.get('windows_with_two_or_more')} windows with >= 2 computed replicates, {bad} disagree (> 0.005 mm or mixed evaluation point), worst spread {sm.get('worst_spread_u_h_mm')} mm" + ('; file older than verdicts.json - rerun ops/replicate_agreement.py' if stale else ''), warn=True)
+    tol = sm.get('tolerance_mm', 0.005); bad = sm.get('windows_disagreeing_or_mixed_eval_point', sm.get('windows_disagreeing_over_0p005_or_mixed_eval_point', 0))
+    # audit 2026-12-08: the tolerance is the expanded uncertainty U of results/method/fric/precision_budget.json (rounded to 0.001 mm), not a number the checked file may choose
+    pb = os.path.join(EV, 'results/method/fric/precision_budget.json'); U = json.load(open(pb)).get('expanded_uncertainty_U95_mm') if os.path.exists(pb) else None
+    off_u = U is not None and 'tolerance_mm' in sm and abs(tol - U) > 0.0006
+    rep('R20-replicate-agreement', not (bad or stale or off_u), f"sets {j.get('sets')}: {sm.get('groups')} deck groups, {sm.get('windows_with_two_or_more')} windows with >= 2 computed replicates, {bad} disagree (> {tol} mm or mixed evaluation point), worst spread {sm.get('worst_spread_u_h_mm')} mm" + ('; file older than verdicts.json - rerun ops/replicate_agreement.py' if stale else '') + (f'; tolerance {tol} mm differs from the expanded uncertainty U {U:.4f} mm of precision_budget.json' if off_u else ''), warn=True)
 FALLBACK_CLASSES_SETS = tuple(c.rstrip('/').split('/')[-1] for c in FALLBACK_CLASSES)   # 'physio_relG_pl'
 
 
@@ -506,11 +514,69 @@ def r23_surrogate_validation():
     rep('R23-estimator-validation', grouped and not stale, f'{os.path.basename(f)}: grouped {grouped} (nominal {o.get("nominal_coverage")}, {o.get("n_groups_all")} groups); input tables newer than the report: {stale}', warn=True)
 
 
+# ---------------------------------------------------------------- R25 linear-solver plugin (PI 2026-12-09: record the cuDSS plugin in every launch record)
+# Validated plugin build of 2026-10-20 (febio_cudss/libfebio_cudss.so, source in the GPU-FEBio-Converger repository). Launch records written
+# from SINCE on must carry 'solver_plugin' (h24_preflight.solver_plugin, written by h18 and h47); older records cannot have it.
+CUDSS = dict(plugin_sha256='820de7ad1c9bf4a1eff43259d7577f0275c988e0c19854b3e36ab64cf35092a3', default_linear_solver='cudss',
+             since=time.mktime(time.strptime('2026-12-09 23:30', '%Y-%m-%d %H:%M')))
+
+
+def plugin_record_problems(rec, mtime, validated=None):
+    """Problems of one launch record (a dict) written at mtime: missing field (only from 'since' on), unreadable config, wrong default
+    solver, no plugin, or a plugin whose hash is not the validated one (a missing plugin file has hash None and is a problem too)."""
+    v = validated or CUDSS; sp = rec.get('solver_plugin')
+    if sp is None: return ['no solver_plugin field'] if mtime >= v['since'] else []
+    p = [f"config unreadable: {sp['error']}"] if sp.get('error') else []
+    if sp.get('default_linear_solver') != v['default_linear_solver']: p.append(f"default linear solver {sp.get('default_linear_solver')!r}")
+    pl = sp.get('plugins') or []
+    if not pl: p.append('no plugin imported')
+    p += [f"plugin {os.path.basename(x.get('path') or '?')} sha {str(x.get('sha256'))[:8]} != validated {v['plugin_sha256'][:8]}" for x in pl if x.get('sha256') != v['plugin_sha256']]
+    return p
+
+
+def r25_solver_plugin():
+    """The plugin on disk now, and every launch record of the sets still on /raid (archived sets are links to the NAS and older than the field)."""
+    sys.path.insert(0, os.path.join(P, 'scripts/5_compute'))
+    import h24_preflight
+    bad = [f'live config: {m}' for m in plugin_record_problems(dict(solver_plugin=h24_preflight.solver_plugin(os.path.join(P, 'febio_cudss/febio_cudss.xml'))), time.time())]
+    n = n_with = 0
+    for s in sorted(glob.glob(os.path.join(P, 'human_study/al_v2', '*'))):
+        if os.path.islink(s) or not os.path.isdir(s): continue
+        for f in glob.glob(os.path.join(s, '*', 'launch*.json')):
+            try: rec = json.load(open(f))
+            except (OSError, ValueError) as e: bad.append(f'{os.path.relpath(f, P)}: unreadable ({e})'); continue
+            n += 1; n_with += 'solver_plugin' in rec
+            bad += [f'{os.path.relpath(f, P)}: {m}' for m in plugin_record_problems(rec, os.path.getmtime(f))]
+    rep('R25-solver-plugin', not bad, f'live plugin + {n} launch records on /raid ({n_with} with the plugin field; required from '
+        f"{time.strftime('%Y-%m-%d %H:%M', time.localtime(CUDSS['since']))}); problems: {bad[:8]}")
+
+
 def r18_agent_prompts():
     sys.path.insert(0, os.path.join(P, 'scripts/8_audit'))
     import h52_agent_prompts
     bad = h52_agent_prompts.check()
-    rep('R18-agent-prompts', not bad, f'.claude/agents vs human_study/agent_prompts: ' + ('in sync' if not bad else f'{bad} (agent file hand-edited or not regenerated; edit the sources and rerun h52)'))
+    rep('R18-agent-prompts', not bad, f'agent files vs human_study/agent_prompts: ' + ('in sync' if not bad else f'{bad} (agent file hand-edited or not regenerated; edit the sources and rerun h52)'))
+
+
+def r24_property_tests():
+    """PI 2026-12-07: every error that was found and fixed is kept as a property test (tests/property, ledger human_study/qa/FIXED_ERRORS.json).
+    Full mode only (not the launch gate, not the commit hook). FAIL: a test fails, a test file does not import, or nothing was collected
+    (an empty run must never read as a pass). WARN: tests marked as known open findings (strict xfail) exist."""
+    run = os.path.join(P, 'tests/property/run.py'); out = os.path.join(QA, 'property_tests.json')
+    if not os.path.exists(run): rep('R24-property-tests', False, 'tests/property/run.py is missing'); return
+    t0 = time.time()
+    try: r = subprocess.run([sys.executable, run], cwd=P, capture_output=True, text=True, timeout=1800)
+    except subprocess.TimeoutExpired: rep('R24-property-tests', False, 'property tests did not finish in 1800 s'); return
+    try: o = json.load(open(out))
+    except (OSError, ValueError): rep('R24-property-tests', False, f'no summary file after the run (exit {r.returncode}): {(r.stdout + r.stderr)[-300:]}'); return
+    fresh = os.path.getmtime(out) >= t0 - 1
+    counted = sum(o.get(k) or 0 for k in ('passed', 'failed', 'skipped', 'xfailed', 'xpassed', 'error'))
+    # audit 2026-12-08: an all-skipped run is no pass, and every collected test must land in exactly one column (a skip inside a test body included)
+    ok = fresh and r.returncode == 0 and o.get('collected', 0) > 0 and (o.get('passed') or 0) > 0 and counted >= o.get('collected', 0) and not o.get('failed') and not o.get('error') and not o.get('xpassed')
+    msg = (f"{o.get('collected')} tests: passed {o.get('passed')}, failed {o.get('failed')}, errors {o.get('error')}, skipped {o.get('skipped')}, "
+           f"known open findings (xfail) {o.get('xfailed')}; {time.time() - t0:.0f} s; not passing: {o.get('not_passing', [])[:8]}" + ('' if fresh else '; summary file is stale'))
+    if ok and o.get('xfailed'): rep('R24-property-tests', False, msg, warn=True)
+    else: rep('R24-property-tests', ok, msg)
 
 
 if __name__ == '__main__':
@@ -527,8 +593,8 @@ if __name__ == '__main__':
         sys.exit(1 if any(s == 'FAIL' for _, s, _ in R) else 0)
     quick = '--quick' in sys.argv
     r1_case_dirs(); r2_no_pass_by_absence(); r3_faces(quick); counts = r5_counts(); r6_retracted(); r7_pilot_keys()
-    if not quick: r8_golden()
-    r9_blocks(production_samples()); r11_constants(); r12_file_index(); r14_patch7_logs(); r15_fric5(); r17_relG_fallback(); r19_route_e(); r20_replicate_agreement(); r21_surrogate_separation(); r23_surrogate_validation(); r18_agent_prompts()
+    if not quick: r8_golden(); r24_property_tests()
+    r9_blocks(production_samples()); r11_constants(); r12_file_index(); r14_patch7_logs(); r15_fric5(); r17_relG_fallback(); r19_route_e(); r20_replicate_agreement(); r21_surrogate_separation(); r25_solver_plugin(); r23_surrogate_validation(); r18_agent_prompts()
     reg = r10_register()
     worst = write_status(dict(counts=counts, register=reg, mode='quick' if quick else 'full'))
     for c, s, m in R: print(f'{s:4s} {c}: {m[:300]}')

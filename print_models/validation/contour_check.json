@@ -1,0 +1,318 @@
+{
+ "simple": {
+  "label": "Simple cage (ellipse ring, d 0)",
+  "d_mm": 0.0,
+  "watertight": true,
+  "volume_mm3": 127.92,
+  "top_vs_C3": {
+   "face_area_mm2": 32.8,
+   "vertical": {
+    "n": 20000,
+    "mean_mm": -0.0008,
+    "mean_abs_mm": 0.0042,
+    "p95_abs_mm": 0.0123,
+    "max_gap_mm": 0.0257,
+    "max_penetration_mm": 0.0325,
+    "frac_within_0p05": 1.0,
+    "frac_within_0p1": 1.0
+   },
+   "normal": {
+    "n": 20000,
+    "mean_mm": -0.0007,
+    "mean_abs_mm": 0.0041,
+    "p95_abs_mm": 0.012,
+    "max_gap_mm": 0.0256,
+    "max_penetration_mm": 0.0318,
+    "frac_within_0p05": 1.0,
+    "frac_within_0p1": 1.0
+   },
+   "rays_without_hit": 0
+  },
+  "bottom_vs_C4": {
+   "face_area_mm2": 33.95,
+   "vertical": {
+    "n": 20000,
+    "mean_mm": 0.0005,
+    "mean_abs_mm": 0.0032,
+    "p95_abs_mm": 0.0102,
+    "max_gap_mm": 0.0172,
+    "max_penetration_mm": 0.0241,
+    "frac_within_0p05": 1.0,
+    "frac_within_0p1": 1.0
+   },
+   "normal": {
+    "n": 20000,
+    "mean_mm": 0.0004,
+    "mean_abs_mm": 0.003,
+    "p95_abs_mm": 0.0095,
+    "max_gap_mm": 0.0152,
+    "max_penetration_mm": 0.0231,
+    "frac_within_0p05": 1.0,
+    "frac_within_0p1": 1.0
+   },
+   "rays_without_hit": 0
+  },
+  "overlap_volume_mm3": {
+   "C3": 0.07941629966415677,
+   "C4": 0.045281846095538265
+  },
+  "fits_contour": true
+ },
+ "classic": {
+  "label": "Classic cage (Family A ring, d 0.5 mm)",
+  "d_mm": 0.5,
+  "watertight": true,
+  "volume_mm3": 163.51,
+  "top_vs_C3": {
+   "face_area_mm2": 38.49,
+   "vertical": {
+    "n": 20000,
+    "mean_mm": -0.0058,
+    "mean_abs_mm": 0.0086,
+    "p95_abs_mm": 0.0269,
+    "max_gap_mm": 0.027,
+    "max_penetration_mm": 0.0438,
+    "frac_within_0p05": 1.0,
+    "frac_within_0p1": 1.0
+   },
+   "normal": {
+    "n": 20000,
+    "mean_mm": -0.0055,
+    "mean_abs_mm": 0.0082,
+    "p95_abs_mm": 0.0251,
+    "max_gap_mm": 0.027,
+    "max_penetration_mm": 0.0395,
+    "frac_within_0p05": 1.0,
+    "frac_within_0p1": 1.0
+   },
+   "rays_without_hit": 0
+  },
+  "bottom_vs_C4": {
+   "face_area_mm2": 40.65,
+   "vertical": {
+    "n": 20000,
+    "mean_mm": 0.0004,
+    "mean_abs_mm": 0.0072,
+    "p95_abs_mm": 0.0214,
+    "max_gap_mm": 0.0433,
+    "max_penetration_mm": 0.0341,
+    "frac_within_0p05": 1.0,
+    "frac_within_0p1": 1.0
+   },
+   "normal": {
+    "n": 20000,
+    "mean_mm": -0.0001,
+    "mean_abs_mm": 0.0065,
+    "p95_abs_mm": 0.0188,
+    "max_gap_mm": 0.034,
+    "max_penetration_mm": 0.0332,
+    "frac_within_0p05": 1.0,
+    "frac_within_0p1": 1.0
+   },
+   "rays_without_hit": 0
+  },
+  "overlap_volume_mm3": {
+   "C3": 0.2615717435575346,
+   "C4": 0.13275331144133418
+  },
+  "fits_contour": true
+ },
+ "classic_pores": {
+  "label": "Classic cage with 8 side-wall pores (d 0.5 mm)",
+  "d_mm": 0.5,
+  "watertight": true,
+  "volume_mm3": 144.54,
+  "top_vs_C3": {
+   "face_area_mm2": 38.49,
+   "vertical": {
+    "n": 20000,
+    "mean_mm": -0.0058,
+    "mean_abs_mm": 0.0084,
+    "p95_abs_mm": 0.0265,
+    "max_gap_mm": 0.027,
+    "max_penetration_mm": 0.0441,
+    "frac_within_0p05": 1.0,
+    "frac_within_0p1": 1.0
+   },
+   "normal": {
+    "n": 20000,
+    "mean_mm": -0.0054,
+    "mean_abs_mm": 0.008,
+    "p95_abs_mm": 0.025,
+    "max_gap_mm": 0.027,
+    "max_penetration_mm": 0.0404,
+    "frac_within_0p05": 1.0,
+    "frac_within_0p1": 1.0
+   },
+   "rays_without_hit": 0
+  },
+  "bottom_vs_C4": {
+   "face_area_mm2": 40.65,
+   "vertical": {
+    "n": 20000,
+    "mean_mm": 0.0006,
+    "mean_abs_mm": 0.0072,
+    "p95_abs_mm": 0.0219,
+    "max_gap_mm": 0.0436,
+    "max_penetration_mm": 0.0342,
+    "frac_within_0p05": 1.0,
+    "frac_within_0p1": 1.0
+   },
+   "normal": {
+    "n": 20000,
+    "mean_mm": 0.0,
+    "mean_abs_mm": 0.0065,
+    "p95_abs_mm": 0.0188,
+    "max_gap_mm": 0.0342,
+    "max_penetration_mm": 0.0337,
+    "frac_within_0p05": 1.0,
+    "frac_within_0p1": 1.0
+   },
+   "rays_without_hit": 0
+  },
+  "overlap_volume_mm3": {
+   "C3": 0.26157174355780277,
+   "C4": 0.13275331144106836
+  },
+  "fits_contour": true
+ },
+ "reference": {
+  "label": "Reference ring Ring_With_Pores_Final.stl (flat faces, as printed)",
+  "d_mm": 4.817,
+  "watertight": true,
+  "volume_mm3": 388.11,
+  "top_vs_C3": {
+   "face_area_mm2": 105.55,
+   "vertical": {
+    "n": 20000,
+    "mean_mm": 2.3804,
+    "mean_abs_mm": 2.3804,
+    "p95_abs_mm": 7.0179,
+    "max_gap_mm": 7.0179,
+    "max_penetration_mm": 0.0069,
+    "frac_within_0p05": 0.0083,
+    "frac_within_0p1": 0.0203
+   },
+   "normal": {
+    "n": 20000,
+    "mean_mm": 1.4572,
+    "mean_abs_mm": 1.4572,
+    "p95_abs_mm": 2.5873,
+    "max_gap_mm": 3.1443,
+    "max_penetration_mm": 0.0069,
+    "frac_within_0p05": 0.0083,
+    "frac_within_0p1": 0.0206
+   },
+   "rays_without_hit": 0
+  },
+  "bottom_vs_C4": {
+   "face_area_mm2": 105.55,
+   "vertical": {
+    "n": 20000,
+    "mean_mm": 2.8884,
+    "mean_abs_mm": 2.8884,
+    "p95_abs_mm": 4.6298,
+    "max_gap_mm": 5.5708,
+    "max_penetration_mm": 0.0098,
+    "frac_within_0p05": 0.0066,
+    "frac_within_0p1": 0.0101
+   },
+   "normal": {
+    "n": 20000,
+    "mean_mm": 2.5119,
+    "mean_abs_mm": 2.5119,
+    "p95_abs_mm": 4.4387,
+    "max_gap_mm": 4.6741,
+    "max_penetration_mm": 0.0098,
+    "frac_within_0p05": 0.0067,
+    "frac_within_0p1": 0.0107
+   },
+   "rays_without_hit": 0
+  },
+  "overlap_volume_mm3": {
+   "C3": 9.047994954205676e-05,
+   "C4": 0.0006733950945131661
+  },
+  "placement": {
+   "source": "Ring_With_Pores_Final.stl",
+   "size_mm": [
+    12.35,
+    18.63,
+    4.0
+   ],
+   "orientation": "long axis left-right, notched side posterior, centred on the disc outline",
+   "outline_area_mm2": 188.4,
+   "disc_outline_area_mm2": 131.0,
+   "outline_outside_disc_frac": 0.338,
+   "bottom_face_z_mm": 8.163,
+   "c3_lift_needed_mm": 4.817
+  },
+  "fits_contour": false
+ },
+ "flat_control": {
+  "label": "Negative control: classic outline, flat faces (not exported)",
+  "d_mm": 0.5,
+  "watertight": true,
+  "volume_mm3": 105.02,
+  "top_vs_C3": {
+   "face_area_mm2": 37.79,
+   "vertical": {
+    "n": 20000,
+    "mean_mm": 0.4529,
+    "mean_abs_mm": 0.4529,
+    "p95_abs_mm": 0.9056,
+    "max_gap_mm": 1.1194,
+    "max_penetration_mm": 0.0047,
+    "frac_within_0p05": 0.0266,
+    "frac_within_0p1": 0.065
+   },
+   "normal": {
+    "n": 20000,
+    "mean_mm": 0.4362,
+    "mean_abs_mm": 0.4362,
+    "p95_abs_mm": 0.843,
+    "max_gap_mm": 0.959,
+    "max_penetration_mm": 0.0046,
+    "frac_within_0p05": 0.0269,
+    "frac_within_0p1": 0.0663
+   },
+   "rays_without_hit": 0
+  },
+  "bottom_vs_C4": {
+   "face_area_mm2": 37.5,
+   "vertical": {
+    "n": 20000,
+    "mean_mm": 1.1123,
+    "mean_abs_mm": 1.1124,
+    "p95_abs_mm": 1.8916,
+    "max_gap_mm": 1.9797,
+    "max_penetration_mm": 0.0393,
+    "frac_within_0p05": 0.012,
+    "frac_within_0p1": 0.0218
+   },
+   "normal": {
+    "n": 20000,
+    "mean_mm": 1.0591,
+    "mean_abs_mm": 1.0592,
+    "p95_abs_mm": 1.8716,
+    "max_gap_mm": 1.9572,
+    "max_penetration_mm": 0.0296,
+    "frac_within_0p05": 0.0152,
+    "frac_within_0p1": 0.0286
+   },
+   "rays_without_hit": 0
+  },
+  "overlap_volume_mm3": {
+   "C3": 0.00010428608767552398,
+   "C4": 0.002376353008221092
+  },
+  "fits_contour": false
+ },
+ "_yardstick": {
+  "print_layer_mm": 0.2,
+  "line_width_mm": 0.4,
+  "pass_rule": "|gap| p95 <= 0.1 mm (half a layer) and penetration <= 0.1 mm on both faces; overlap volume ~0",
+  "sampling": "20000 area-weighted points per face, seed 0",
+  "bones": "exported C3/C4 block STLs, C3 lifted by d"
+ }
+}

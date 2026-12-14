@@ -149,7 +149,7 @@ cd "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026"
 tmux ls; tail -20 human_study/scheduler.log; ls human_study/queue/*.job | wc -l; df -h /raid
 cd /raid/jupyter-alz.ee09/projects/claude-work/biocage-evo && python ops/collect_split.py 4 && python paper/figures/make_figs.py
 ```
-Rules that still apply: h24 preflight before any FEBio run (h28 does it); commits authored by austonliuyi only, no Claude
+Rules that still apply: h24 preflight before any FEBio run (h28 does it); commits authored by austonliuyi only, no tool
 trailer; reply to the PI in Traditional Chinese; do not homogenise the cage interior; validation of the simulation environment
 before production batches; ask the PI before assuming an undecided parameter.
 

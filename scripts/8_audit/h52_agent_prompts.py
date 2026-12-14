@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""h52: build the Claude Code subagent files from one core + per-tier patches.
+"""h52: build the subagent files from one core + per-tier patches.
 
 Source:  human_study/agent_prompts/<agent>/{meta.json, core.md, patch-*.md}
-Output:  .claude/agents/<variant name>.md  (frontmatter + generated note + parts joined)
+Output:  the local agent folder (OUT below), <variant name>.md  (frontmatter + generated note + parts joined)
 
 Usage:   python scripts/8_audit/h52_agent_prompts.py           # write the agent files
          python scripts/8_audit/h52_agent_prompts.py --check   # compare only; exit 1 on drift

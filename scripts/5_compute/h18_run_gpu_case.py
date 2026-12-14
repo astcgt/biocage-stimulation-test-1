@@ -41,7 +41,8 @@ if not resumed: record_launch(dst, feb)
 import hashlib
 _sha = lambda f: hashlib.sha256(open(f, 'rb').read()).hexdigest() if os.path.exists(f) else None
 json.dump(dict(febio=FEBIO, febio_sha256=_sha(FEBIO), lib_sha256=_sha(os.path.join(os.path.dirname(os.path.dirname(FEBIO)), 'lib', 'libfebiomech.so')),
-               env={k: v for k, v in os.environ.items() if k.startswith('BIOCAGE_')}, gpu=gpu, cores=ncores, resumed=resumed),
+               env={k: v for k, v in os.environ.items() if k.startswith('BIOCAGE_')}, gpu=gpu, cores=ncores, resumed=resumed,
+               solver_plugin=h24_preflight.solver_plugin(os.path.join(P, 'febio_cudss/febio_cudss.xml'))),   # 2026-12-09 (PI): the cuDSS plugin is recorded too
           open(os.path.join(dst, 'launch.json'), 'w'), indent=1)
 cmd = ['prlimit', '--stack=unlimited', 'taskset', '-c', ','.join(map(str, cores)), FEBIO] + fargs + \
       ['-cnf', os.path.join(P, 'febio_cudss/febio_cudss.xml')]

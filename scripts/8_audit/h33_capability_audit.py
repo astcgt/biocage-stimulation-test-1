@@ -25,6 +25,9 @@ P = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 REG = os.path.join(P, 'human_study/platform_capabilities.json')
 OUT = os.path.join(P, 'human_study/CAPABILITY_SCORECARD.md')
 ORDER = ['合格', '有條件合格', '未評', '不合格']
+RESULT_EXT = ('.json', '.csv', '.npz', '.txt')       # evidence files whose rewrite makes a pass / partial label stale (item 27(g))
+LIVING = {os.path.normpath(x) for x in ('human_study/qa/weak_spots.json', 'human_study/qa/QA_SPEC.json', 'human_study/qa/QA_STATUS.json',
+          'human_study/platform_capabilities.json', 'human_study/disk_usage.json', 'human_study/gpu_samples.csv')}   # registers rewritten by their own tools
 STATE_ZH = {'pass': '通過', 'fail': '不通過', 'partial': '部分', 'not_run': '未做', 'deferred': '暫緩', 'stale': '過期'}
 
 
@@ -86,9 +89,22 @@ class Check:
         st = self.status.get(cfg, {'state': 'not_run'})
         t = max([x for x in (parse_date(st.get('date')), parse_date(st.get('reconfirmed', {}).get('date'))) if x] or [0]) or None
         newer = [c for c in self.depends if t and reg.components[c].mtime() and reg.components[c].mtime() > t]
+        newer += self.evidence_newer(t) if t else []
         state = st['state']
-        if newer and state in ('pass', 'partial'): state = 'stale'
+        if newer and state in ('pass', 'partial'): state = 'stale'   # a fail label stays fail (it never looks better because it is old)
         return state, newer
+
+    def evidence_newer(self, t):
+        """Result files listed as evidence that were rewritten after the label date (PI 2026-12-08, pending item 27(g); gap of
+        QA_AUDIT_2026-11-17 item 5). Counted: files with a result extension. Not counted: run directories (their mtime moves with every
+        marker or archive link; FE-704 checks them), documents and logs (.md, .log: they grow all the time), code (.py: covered by the
+        components) and the living registers in LIVING."""
+        out = []
+        for e in self.raw.get('evidence', []):
+            if os.path.normpath(e) in LIVING: continue
+            a = os.path.normpath(os.path.join(P, e))
+            if os.path.splitext(a)[1] in RESULT_EXT and os.path.isfile(a) and os.path.getmtime(a) > t: out.append(e)
+        return out
 
     def verdict(self, cfg, reg):
         r = self.result(cfg, reg)
@@ -124,7 +140,10 @@ class Capability:
     def verdict(self, cfg, reg):
         if not any(cfg in c.configs for f in self.facets.values() for c in f.checks): return 'n/a'
         if self.priority == 'secondary': return '暫緩'
-        return worst([f.verdict(cfg, reg) for f in self.facets.values()])
+        w = worst([f.verdict(cfg, reg) for f in self.facets.values()])
+        # 2026-12-08: a configuration stopped by a PI decision (configs.<cfg>.suspended) is shown as 暫停 with its last verdict kept;
+        # it is neither n/a nor passing, and its check rows stay in sections 2 and 5 (history).
+        return f'暫停（停用前：{w}）' if reg.configs[cfg].get('suspended') else w
 
 
 class Registry:
@@ -193,6 +212,7 @@ def render(reg):
          '|---|' + '---|' * len(cfgs)]
     for cap in reg.caps.values():
         L.append(f"| **{cap.label}** {cap.name} | " + ' | '.join(cap.verdict(g, reg) for g in cfgs) + ' |')
+    L += [f"- 配置 {g} 已暫停：{reg.configs[g]['suspended']['text']}" for g in cfgs if reg.configs[g].get('suspended')]
     L += ['', '面向層級（必要檢查的最差者）：', '', '| 能力.面向 | ' + ' | '.join(cfgs) + ' |', '|---|' + '---|' * len(cfgs)]
     for cap in reg.caps.values():
         if cap.priority != 'primary': continue
@@ -206,8 +226,8 @@ def render(reg):
             if v in ('未評', '不合格', '有條件合格'):
                 L.append(f"| {ck.id} {ck.name} | {reg.caps[ck.cap].label} | {g} | {v} | {cell(ck, g, reg)} | {', '.join(ck.raw.get('refs', []))} |")
     stale = [(ck, g, r[1]) for ck in reg.checks.values() for g in ck.configs if (r := ck.result(g, reg)) and r[1]]
-    L += ['', '## 3. 證據過期（元件在證據日期之後被修改：重跑，或確認改動無關後更新日期並註記）', '']
-    L += [f"- {ck.id} {ck.name} [{g}]：{', '.join(f'{c}（{reg.components[c].name}）' for c in cs)}" for ck, g, cs in stale] or ['- 無']
+    L += ['', '## 3. 證據過期（元件或證據結果檔在標籤日期之後被修改：重跑，或核對數字後更新日期並註記）', '']
+    L += [f"- {ck.id} {ck.name} [{g}]：{', '.join((f'{c}（{reg.components[c].name}）' if c in reg.components else f'證據檔 {c}') for c in cs)}" for ck, g, cs in stale] or ['- 無']
     L += ['', '## 4. 使用限制', '', '| 編號 | 類型 | 配置 | 涵蓋檢查 | 內容 |', '|---|---|---|---|---|']
     tz = {'bounded': '界定（可升為有條件合格）', 'exclusion': '禁用', 'scope': '範圍聲明'}
     L += [f"| {r.id} | {tz[r.type]} | {','.join(r.configs)} | {','.join(r.covers)} | {r.text} |" for r in reg.restrictions.values()]

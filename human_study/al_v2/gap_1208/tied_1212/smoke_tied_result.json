@@ -1,0 +1,265 @@
+{
+ "note": "tied-stage smoke run of smoke_A, 2026-12-12 (criterion SMOKE_TIED_CRITERION.md, written before the 13:18 launch). ops/collect_split.py run in a scratch copy of the evo repo with smoke_tiedS added to SETS; the production verdict files are unchanged. Platform check, not a design conclusion.",
+ "scratch_check": "the scratch copy without the extra set reproduced the four production merged files exactly; with smoke_tiedS added, the 149 first-round designs are unchanged",
+ "prerun": {
+  "p901": "smoke_tiedP/p901_gpu3: FEBio error termination at t 4.70 (negative Jacobian, max retries), after the flexion peak t 4.0; first round: 10 of 106 physio_v3 runs ended NORMAL",
+  "p902": "smoke_tiedP/p902_gpu6: same, t 4.70"
+ },
+ "split_amplitudes": {
+  "p901": {
+   "flexion": 0.048311164903225,
+   "extension": 0.050411199999999996,
+   "LB_right": 0.029946,
+   "LB_left": 0.030114,
+   "AR_left": 0.041810999999999994,
+   "AR_right": 0.0419034
+  },
+  "p902": {
+   "flexion": 0.06007984188331499,
+   "extension": 0.050411199999999996,
+   "LB_right": 0.029946,
+   "LB_left": 0.030114,
+   "AR_left": 0.041810999999999994,
+   "AR_right": 0.0419034
+  }
+ },
+ "windows_on_fallback": [
+  "extension",
+  "LB_right",
+  "LB_left",
+  "AR_left",
+  "AR_right"
+ ],
+ "split_runs": {
+  "p901": "NORMAL, 2516 s, GPU 3, 4 cores",
+  "p902": "NORMAL, 2587 s, GPU 6, 4 cores"
+ },
+ "classes": {
+  "p901": {
+   "sustained": 0.1909970509389967,
+   "windows": {
+    "AR_left": {
+     "peak": 0.2976848796188449,
+     "reached": false,
+     "t_eval": 4.0,
+     "window_check": {
+      "n_rows": 19,
+      "n_invalid": 1,
+      "n_dyn": 1,
+      "dt_min": 0.007807600000000026,
+      "monotonic": true,
+      "rb_res_max": 19.625307007495092,
+      "rb_fres_max": 1.3373879529749637,
+      "t_last": 4.0,
+      "complete": true
+     },
+     "source": "smoke_tiedS/p901_gpu3/w_AR_left"
+    },
+    "AR_right": {
+     "peak": 0.2849578289751648,
+     "reached": false,
+     "t_eval": 3.94131436,
+     "window_check": {
+      "n_rows": 17,
+      "n_invalid": 8,
+      "n_dyn": 8,
+      "dt_min": 0.022879409999999822,
+      "monotonic": true,
+      "rb_res_max": 19.547383865123095,
+      "rb_fres_max": 1.9438663127038982,
+      "t_last": 3.94131436,
+      "complete": false
+     },
+     "source": "smoke_tiedS/p901_gpu3/w_AR_right"
+    },
+    "LB_left": {
+     "peak": 0.3287298649877495,
+     "reached": false,
+     "t_eval": 4.0,
+     "window_check": {
+      "n_rows": 10,
+      "n_invalid": 0,
+      "n_dyn": 0,
+      "dt_min": 0.04999999999999982,
+      "monotonic": true,
+      "rb_res_max": 28.15453676280411,
+      "rb_fres_max": 3.387725868965253,
+      "t_last": 4.0,
+      "complete": true
+     },
+     "source": "smoke_tiedS/p901_gpu3/w_LB_left"
+    },
+    "LB_right": {
+     "peak": 0.32913631425511825,
+     "reached": false,
+     "t_eval": 4.0,
+     "window_check": {
+      "n_rows": 10,
+      "n_invalid": 0,
+      "n_dyn": 0,
+      "dt_min": 0.04999999999999982,
+      "monotonic": true,
+      "rb_res_max": 29.734150357463005,
+      "rb_fres_max": 3.6439215661165196,
+      "t_last": 4.0,
+      "complete": true
+     },
+     "source": "smoke_tiedS/p901_gpu3/w_LB_right"
+    },
+    "extension": {
+     "peak": 0.30941680482263006,
+     "reached": false,
+     "t_eval": 4.0,
+     "window_check": {
+      "n_rows": 11,
+      "n_invalid": 0,
+      "n_dyn": 0,
+      "dt_min": 0.008116709999999916,
+      "monotonic": true,
+      "rb_res_max": 19.42615639397746,
+      "rb_fres_max": 7.7148203033701135,
+      "t_last": 4.0,
+      "complete": true
+     },
+     "source": "smoke_tiedS/p901_gpu3/w_extension"
+    },
+    "flexion": {
+     "peak": 0.36583574477193,
+     "reached": true,
+     "t_eval": 3.9315223723844004,
+     "window_check": {
+      "n_rows": 11,
+      "n_invalid": 1,
+      "n_dyn": 1,
+      "dt_min": 0.009140949999999926,
+      "monotonic": true,
+      "rb_res_max": 12.877418853913484,
+      "rb_fres_max": 2.837846883006394,
+      "t_last": 4.0,
+      "complete": true
+     },
+     "source": "smoke_tiedS/p901_gpu3/w_flexion"
+    }
+   },
+   "verdict": "fail",
+   "class": "DESIGN/compression-sustained",
+   "reason": "sustained 0.191 > 0.15 peak > 0.25 in ['AR_left', 'LB_left', 'LB_right', 'extension', 'flexion'] (lower bound: window(s) ['AR_left', 'LB_left', 'LB_right', 'extension'] did not reach the target)"
+  },
+  "p902": {
+   "sustained": 0.17301422388925075,
+   "windows": {
+    "AR_left": {
+     "peak": 0.2996929585198312,
+     "reached": false,
+     "t_eval": 3.97776673,
+     "window_check": {
+      "n_rows": 18,
+      "n_invalid": 8,
+      "n_dyn": 8,
+      "dt_min": 0.015835470000000296,
+      "monotonic": true,
+      "rb_res_max": 15.415048115883396,
+      "rb_fres_max": 0.6353765337667256,
+      "t_last": 3.97776673,
+      "complete": false
+     },
+     "source": "smoke_tiedS/p902_gpu6/w_AR_left"
+    },
+    "AR_right": {
+     "peak": 0.3087211997144263,
+     "reached": false,
+     "t_eval": 4.0,
+     "window_check": {
+      "n_rows": 19,
+      "n_invalid": 5,
+      "n_dyn": 5,
+      "dt_min": 0.00927838999999997,
+      "monotonic": true,
+      "rb_res_max": 29.81855921656123,
+      "rb_fres_max": 2.058752282461726,
+      "t_last": 4.0,
+      "complete": true
+     },
+     "source": "smoke_tiedS/p902_gpu6/w_AR_right"
+    },
+    "LB_left": {
+     "peak": 0.32390632338182074,
+     "reached": false,
+     "t_eval": 4.0,
+     "window_check": {
+      "n_rows": 11,
+      "n_invalid": 1,
+      "n_dyn": 1,
+      "dt_min": 0.02281974000000009,
+      "monotonic": true,
+      "rb_res_max": 5.27896485656421,
+      "rb_fres_max": 0.8111647139328426,
+      "t_last": 4.0,
+      "complete": true
+     },
+     "source": "smoke_tiedS/p902_gpu6/w_LB_left"
+    },
+    "LB_right": {
+     "peak": 0.32322094252847205,
+     "reached": false,
+     "t_eval": 4.0,
+     "window_check": {
+      "n_rows": 11,
+      "n_invalid": 0,
+      "n_dyn": 0,
+      "dt_min": 0.004545450000000173,
+      "monotonic": true,
+      "rb_res_max": 18.6599861662063,
+      "rb_fres_max": 0.6001922194106392,
+      "t_last": 4.0,
+      "complete": true
+     },
+     "source": "smoke_tiedS/p902_gpu6/w_LB_right"
+    },
+    "extension": {
+     "peak": 0.3113766849235868,
+     "reached": false,
+     "t_eval": 4.0,
+     "window_check": {
+      "n_rows": 10,
+      "n_invalid": 2,
+      "n_dyn": 2,
+      "dt_min": 0.04999999999999982,
+      "monotonic": true,
+      "rb_res_max": 14.300435854622396,
+      "rb_fres_max": 3.169034429345446,
+      "t_last": 4.0,
+      "complete": true
+     },
+     "source": "smoke_tiedS/p902_gpu6/w_extension"
+    },
+    "flexion": {
+     "peak": 0.3792537273472543,
+     "reached": true,
+     "t_eval": 3.9329394202539443,
+     "window_check": {
+      "n_rows": 11,
+      "n_invalid": 1,
+      "n_dyn": 1,
+      "dt_min": 0.03840088000000019,
+      "monotonic": true,
+      "rb_res_max": 28.73403514557565,
+      "rb_fres_max": 7.1917550224052995,
+      "t_last": 4.0,
+      "complete": true
+     },
+     "source": "smoke_tiedS/p902_gpu6/w_flexion"
+    }
+   },
+   "verdict": "fail",
+   "class": "DESIGN/compression-sustained",
+   "reason": "sustained 0.173 > 0.15 peak > 0.25 in ['AR_right', 'LB_left', 'LB_right', 'extension', 'flexion'] (lower bound: window(s) ['AR_right', 'LB_left', 'LB_right', 'extension'] did not reach the target)"
+  }
+ },
+ "criterion": {
+  "a_prerun_left_C3pot_and_schedule": true,
+  "b_split_built_R17_h24_pass_with_prerun_amplitudes": true,
+  "c_split_ended_and_read_to_a_class": true
+ },
+ "known_issue": "the two lanes built one height each and wrote the same report name; p902's split build report was overwritten (its key lines are in lane_p902.log). Fixed 2026-12-12: the report name carries the case ids."
+}

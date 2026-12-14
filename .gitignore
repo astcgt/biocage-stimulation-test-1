@@ -23,3 +23,5 @@ human_study/al/cases/
 human_study/al/meshes/
 human_study/al_init.out
 febio_cudss/febio_cudss.xml
+# local evidence copies of the 2026-12-08 gap closure (large, not for the repository)
+human_study/al_v2/gap_1208/evidence_local/

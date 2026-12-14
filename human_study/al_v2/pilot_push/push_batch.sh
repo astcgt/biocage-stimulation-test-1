@@ -6,7 +6,7 @@
 # usage: push_batch.sh <gpu> <lane index> <n lanes>
 cd /raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026
 G=$1; L=$2; N=$3; A=human_study/al_v2
-python - <<'P' | awk -v L=$L -v N=$N 'NR % N == L' > /tmp/claude-1024/push_lane_$L.txt
+python - <<'P' | awk -v L=$L -v N=$N 'NR % N == L' > ${TMPDIR:-/tmp}/push_lane_$L.txt
 import json
 E='/raid/jupyter-alz.ee09/projects/claude-work/biocage-evo/'
 cls=json.load(open(E+'results/method/split/verdict_classes_merged.json'))['classes']; fr=json.load(open(E+'results/method/fric/verdicts.json'))
@@ -25,5 +25,5 @@ while read p set cd dst; do
     sleep 300
   done
   echo "$(date +%H:%M) $p push_post $(python -c "import json;print(json.load(open('$d/resources_push_post.json')).get('normal'))" 2>/dev/null)"
-done < /tmp/claude-1024/push_lane_$L.txt
+done < ${TMPDIR:-/tmp}/push_lane_$L.txt
 echo "PUSH LANE $L DONE"

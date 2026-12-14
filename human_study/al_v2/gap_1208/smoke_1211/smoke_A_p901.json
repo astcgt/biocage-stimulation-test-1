@@ -1,0 +1,20 @@
+{
+ "design": "smoke_A",
+ "source": "platform smoke test 2026-12-11: one NEW design (genes not among p000-p149) through the round-2 recipe, end to end; not a round-2 run, not a verdict source",
+ "geometry": {
+  "kind": "family",
+  "family": "axial_mix"
+ },
+ "genes": {
+  "E_hard": 600.0,
+  "E_soft": 6.0,
+  "theta": 0.3
+ },
+ "case_ids": {
+  "0.8": "p901"
+ },
+ "heights_mm": [
+  0.8
+ ],
+ "heights_reason": "tied-stage smoke run: one height per lane (both recipe heights are run, one lane each)"
+}

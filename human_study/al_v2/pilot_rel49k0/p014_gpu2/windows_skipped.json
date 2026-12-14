@@ -1,0 +1,13 @@
+{
+ "skipped": "restart_env declared but not in this process",
+ "restart_env": {
+  "BIOCAGE_STICK_MEMORY": "0",
+  "BIOCAGE_RIGID_STATIC_REST": "0"
+ },
+ "febio": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/third_party/FEBio_rk9/bin/febio4",
+ "env": {
+  "BIOCAGE_STICK_MEMORY": "0",
+  "BIOCAGE_RIGID_STATIC_REST": "0"
+ },
+ "next": "h51 generic mode or h47 run from this checkpoint"
+}
