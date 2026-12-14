@@ -1,0 +1,4562 @@
+{
+ "note": "Study-wide model settings every case must match before it may run (checked by scripts/5_compute/h24_preflight.py). Edit together with DECISIONS.md; every queued case is re-checked when this file changes. | 2026-11-04 QA: physio_fric3 class now locks nonsym / physio_dynamic / physio_split / physio_rot_rad (were only in the h28 EXTRA argument); pilot classes carry their distinguishing keys so h24 can tell pilot from production.",
+ "common": {
+  "frame": "human_study/frame_c3c4.json",
+  "contact_type": "tied",
+  "contact_mode": "global",
+  "cage_mat": "gent",
+  "penalty": 10.0,
+  "nu_soft": 0.45,
+  "mu": 0.35,
+  "mu_ramp": 0.3,
+  "iso_max_level": 3.0,
+  "iso_cycles": 1,
+  "compress_mm": 3.0,
+  "sig_hard": 15.0,
+  "sig_soft": 3.0
+ },
+ "classes": {
+  "human_study/al/cases/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "overlap"
+  },
+  "human_study/al/mf_pilot/": {
+   "fsu": "human_study/meshconv/C34_fsu_ep1.0.feb",
+   "insert_mode": "overlap"
+  },
+  "human_study/al/expand_test/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false
+  },
+  "human_study/al/gap_test/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "distract_dt": 0.025,
+   "cage_gaplib": "human_study/gaplib/gaplib.npz"
+  },
+  "human_study/al/v2_test/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false
+  },
+  "human_study/al_v2/cases/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01
+  },
+  "human_study/al_v2/physio_test/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01
+  },
+  "human_study/al_v2/physio_fix/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01
+  },
+  "human_study/al_v2/physio_v3/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01
+  },
+  "human_study/al_v2/physio_rot/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01
+  },
+  "human_study/al_v2/physio_rot_r2/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01
+  },
+  "human_study/al_v2/physio_rot_facet0/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01
+  },
+  "human_study/al_v2/physio_rot_facet3/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01
+  },
+  "human_study/al_v2/physio_rot_dyn/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01
+  },
+  "human_study/al_v2/physio_rot_dyn2/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01
+  },
+  "human_study/proc_val/iso_ns/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "iso_cycles": 3,
+   "iso_max_level": 1.0
+  },
+  "human_study/proc_val/iso_nsdyn/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "iso_cycles": 3,
+   "iso_max_level": 1.0
+  },
+  "human_study/proc_val/fric_push_ant/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic"
+  },
+  "human_study/proc_val/fric_push_post/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic"
+  },
+  "human_study/proc_val/fric_push_post_static/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic"
+  },
+  "human_study/proc_val/fric_physrot_p062/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic"
+  },
+  "human_study/proc_val/fric_physrot_p002/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic"
+  },
+  "human_study/al_v2/physio_rot_split_test/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01
+  },
+  "human_study/al_v2/physio_rot_split/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01
+  },
+  "human_study/al_v2/physio_rot_split2/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01
+  },
+  "human_study/al_v2/physio_rot_split3/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01
+  },
+  "human_study/al_v2/physio_fric/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic"
+  },
+  "human_study/al_v2/physio_rot_split4/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01
+  },
+  "human_study/al_v2/physio_degr050/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01
+  },
+  "human_study/al_v2/physio_degr020/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01
+  },
+  "human_study/al_v2/physio_degr010/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01
+  },
+  "human_study/al_v2/physio_fric2/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic"
+  },
+  "human_study/al_v2/numconv_dt/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "physio_dt": 0.025
+  },
+  "human_study/al_v2/numconv_pen05/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "penalty": 5.0
+  },
+  "human_study/al_v2/numconv_pen20/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "penalty": 20.0
+  },
+  "human_study/al_v2/numconv_hz01/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "penalty": 5.0
+  },
+  "human_study/al_v2/pilot_tie/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "tied_init_converged": 1,
+   "sliding_off_after_tie": 1,
+   "aggressiveness": 1,
+   "dtmax_windows": [
+    [
+     1.95,
+     2.05,
+     0.005
+    ],
+    [
+     3.0,
+     3.1,
+     0.005
+    ]
+   ]
+  },
+  "human_study/al_v2/pilot_tie3/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "tied_init_converged": 1,
+   "sliding_off_after_tie": 1,
+   "aggressiveness": 1,
+   "dtmax_windows": [
+    [
+     1.95,
+     2.05,
+     0.005
+    ],
+    [
+     3.0,
+     3.1,
+     0.005
+    ]
+   ],
+   "follower_in_release": 1,
+   "physio_dt0": 0.005
+  },
+  "human_study/al_v2/physio_fric3/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   }
+  },
+  "human_study/al_v2/physio_fric5/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001
+  },
+  "human_study/al_v2/pilot_relE/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "release_all_dofs": true,
+   "physio_static_until_windows": true
+  },
+  "human_study/al_v2/physio_fric3p/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "follower_in_release": 1,
+   "physio_dt0": 0.005,
+   "aggressiveness": 1,
+   "dtmax_windows": [
+    [
+     1.95,
+     2.05,
+     0.005
+    ],
+    [
+     3.0,
+     3.1,
+     0.005
+    ]
+   ]
+  },
+  "human_study/al_v2/physio_fric3uS/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ]
+  },
+  "human_study/al_v2/physio_fric3uH/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ]
+  },
+  "human_study/al_v2/pilot_dynrel/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "dynamic_from_release": true,
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   }
+  },
+  "human_study/al_v2/pilot_static/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": null
+  },
+  "human_study/al_v2/pilot_rho9/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-09,
+    "rhoi": 0.0
+   }
+  },
+  "human_study/al_v2/pilot_c3ramp/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   }
+  },
+  "human_study/al_v2/pilot_c3ramp2/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   }
+  },
+  "human_study/al_v2/pilot_c3rampS/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": null
+  },
+  "human_study/al_v2/pilot_c3rampR9/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-09,
+    "rhoi": 0.0
+   }
+  },
+  "human_study/al_v2/physio_fric4/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-09,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "c3_release_ramp": null
+  },
+  "human_study/al_v2/physio_fric4dt/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-09,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "c3_release_ramp": null,
+   "physio_dt": 0.025
+  },
+  "human_study/al_v2/pilot_holdA/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "physio_hold": {
+    "ramp": 0.4,
+    "frac": 0.8,
+    "T": 0.5
+   },
+   "dtmax_windows": [
+    [
+     3.9,
+     4.4,
+     0.05
+    ]
+   ]
+  },
+  "human_study/al_v2/pilot_holdB/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "physio_hold": {
+    "ramp": 0.4,
+    "frac": 0.8,
+    "T": 0.5
+   },
+   "dtmax_windows": [
+    [
+     3.9,
+     4.4,
+     0.0125
+    ]
+   ]
+  },
+  "human_study/al_v2/pilot_holdC/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "physio_hold": {
+    "ramp": 0.4,
+    "frac": 0.8,
+    "T": 0.5
+   },
+   "dtmax_windows": [
+    [
+     3.9,
+     4.4,
+     0.002
+    ]
+   ]
+  },
+  "human_study/al_v2/pilot_holdD/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "physio_hold": {
+    "ramp": 0.4,
+    "frac": 0.8,
+    "T": 0.5
+   },
+   "dtmax_windows": [
+    [
+     3.9,
+     4.4,
+     0.05
+    ]
+   ],
+   "rtol": 0.001
+  },
+  "human_study/al_v2/pilot_holdE/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "physio_hold": {
+    "ramp": 0.4,
+    "frac": 0.8,
+    "T": 0.5
+   },
+   "dtmax_windows": [
+    [
+     3.9,
+     3.91,
+     0.05
+    ],
+    [
+     4.4,
+     4.5,
+     0.002
+    ]
+   ]
+  },
+  "human_study/al_v2/pilot_holdF/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "physio_hold": {
+    "ramp": 0.4,
+    "frac": 0.8,
+    "T": 0.5
+   },
+   "dtmax_windows": [
+    [
+     3.9,
+     3.91,
+     0.05
+    ],
+    [
+     4.4,
+     4.5,
+     0.002
+    ]
+   ],
+   "cage_laugon": {
+    "tolerance": 0.01,
+    "minaug": 1,
+    "maxaug": 20
+   }
+  },
+  "human_study/al_v2/pilot_holdG/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "physio_hold": {
+    "ramp": 0.4,
+    "frac": 0.8,
+    "T": 0.5
+   },
+   "dtmax_windows": [
+    [
+     3.9,
+     3.91,
+     0.05
+    ],
+    [
+     4.4,
+     4.5,
+     0.002
+    ]
+   ],
+   "cage_stick_memory": 1,
+   "min_residual": 1e-06
+  },
+  "human_study/al_v2/pilot_holdH/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "physio_hold": {
+    "ramp": 0.4,
+    "frac": 0.8,
+    "T": 0.5
+   },
+   "dtmax_windows": [
+    [
+     3.9,
+     4.4,
+     0.05
+    ]
+   ]
+  },
+  "human_study/al_v2/pilot_holdHf/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "physio_hold": {
+    "ramp": 0.4,
+    "frac": 0.8,
+    "T": 0.5
+   },
+   "dtmax_windows": [
+    [
+     3.9,
+     3.91,
+     0.05
+    ],
+    [
+     4.4,
+     4.5,
+     0.002
+    ]
+   ]
+  },
+  "human_study/al_v2/pilot_holdR/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "physio_hold": {
+    "ramp": 0.4,
+    "frac": 0.8,
+    "T": 0.5
+   },
+   "dtmax_windows": [
+    [
+     3.9,
+     4.4,
+     0.05
+    ]
+   ],
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "window_drive_mode": "rigid_relative"
+  },
+  "human_study/al_v2/pilot_holdRh/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "physio_hold": {
+    "ramp": 0.4,
+    "frac": 0.8,
+    "T": 0.5
+   },
+   "dtmax_windows": [
+    [
+     3.9,
+     4.4,
+     0.05
+    ]
+   ],
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "window_drive_mode": "rigid_relative",
+   "window_dt": 0.025
+  },
+  "human_study/al_v2/pilot_holdQ/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "physio_hold": {
+    "ramp": 0.4,
+    "frac": 0.8,
+    "T": 0.5
+   },
+   "dtmax_windows": [
+    [
+     3.9,
+     3.91,
+     0.05
+    ],
+    [
+     4.4,
+     4.5,
+     0.025
+    ]
+   ]
+  },
+  "human_study/al_v2/pilot_holdQR/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "physio_hold": {
+    "ramp": 0.4,
+    "frac": 0.8,
+    "T": 0.5
+   },
+   "dtmax_windows": [
+    [
+     3.9,
+     3.91,
+     0.05
+    ],
+    [
+     4.4,
+     4.5,
+     0.025
+    ]
+   ],
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "window_drive_mode": "rigid_relative"
+  },
+  "human_study/al_v2/pilot_fric5ctl/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "0"
+   },
+   "window_min_residual": 0.0001
+  },
+  "human_study/al_v2/pilot_relF/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "release_all_dofs": true,
+   "physio_static_until_windows": true,
+   "follower_in_release": [
+    2.0,
+    2.5
+   ]
+  },
+  "human_study/al_v2/pilot_relE2/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "release_all_dofs": true,
+   "physio_static_until_windows": true,
+   "min_residual": 0.0001
+  },
+  "human_study/al_v2/pilot_relE3/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "release_all_dofs": true,
+   "min_residual": 0.0001
+  },
+  "human_study/al_v2/pilot_relF2/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "release_all_dofs": true,
+   "min_residual": 0.0001,
+   "follower_in_release": [
+    2.0,
+    2.5
+   ]
+  },
+  "human_study/al_v2/pilot_relG/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "release_all_dofs": true,
+   "min_residual": 0.0001,
+   "follower_in_release": [
+    2.0,
+    2.5
+   ],
+   "all_dynamic": true
+  },
+  "human_study/al_v2/pilot_relGctl/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "0"
+   },
+   "window_min_residual": 0.0001,
+   "release_all_dofs": true,
+   "min_residual": 0.0001,
+   "follower_in_release": [
+    2.0,
+    2.5
+   ],
+   "all_dynamic": true
+  },
+  "human_study/al_v2/physio_relG/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "release_all_dofs": true,
+   "min_residual": 0.0001,
+   "follower_in_release": [
+    2.0,
+    2.5
+   ],
+   "all_dynamic": true
+  },
+  "human_study/al_v2/physio_relG_pl/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "0"
+   },
+   "window_min_residual": 0.0001,
+   "release_all_dofs": true,
+   "min_residual": 0.0001,
+   "follower_in_release": [
+    2.0,
+    2.5
+   ],
+   "all_dynamic": true
+  },
+  "human_study/al_v2/pilot_relGdt0/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "release_all_dofs": true,
+   "min_residual": 0.0001,
+   "follower_in_release": [
+    2.0,
+    2.5
+   ],
+   "all_dynamic": true,
+   "window_dt0": 0.005
+  },
+  "human_study/al_v2/pilot_relGnull/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "release_all_dofs": true,
+   "min_residual": 0.0001,
+   "follower_in_release": [
+    2.0,
+    2.5
+   ],
+   "all_dynamic": true,
+   "window_null": true
+  },
+  "human_study/al_v2/pilot_relGnull2/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "release_all_dofs": true,
+   "min_residual": 0.0001,
+   "follower_in_release": [
+    2.0,
+    2.5
+   ],
+   "all_dynamic": true,
+   "window_null": "nojoint"
+  },
+  "human_study/al_v2/pilot_relGdrv/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "release_all_dofs": true,
+   "min_residual": 0.0001,
+   "follower_in_release": [
+    2.0,
+    2.5
+   ],
+   "all_dynamic": true,
+   "window_drive": "from_state"
+  },
+  "human_study/al_v2/pilot_relGpen/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "release_all_dofs": true,
+   "min_residual": 0.0001,
+   "follower_in_release": [
+    2.0,
+    2.5
+   ],
+   "all_dynamic": true,
+   "window_joint": {
+    "laugon": 0,
+    "penalty": 1000000.0
+   }
+  },
+  "human_study/al_v2/pilot_relGfix/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "release_all_dofs": true,
+   "min_residual": 0.0001,
+   "follower_in_release": [
+    2.0,
+    2.5
+   ],
+   "all_dynamic": true,
+   "window_joint": {
+    "laugon": 0,
+    "penalty": 1000000.0
+   },
+   "window_drive": "from_state"
+  },
+  "human_study/al_v2/pilot_relGfixA/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "release_all_dofs": true,
+   "min_residual": 0.0001,
+   "follower_in_release": [
+    2.0,
+    2.5
+   ],
+   "all_dynamic": true,
+   "window_joint": {
+    "laugon": 1,
+    "penalty": 1000000.0,
+    "tolerance": 0.01
+   },
+   "window_drive": "from_state"
+  },
+  "human_study/al_v2/pilot_relGlc/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "release_all_dofs": true,
+   "min_residual": 0.0001,
+   "follower_in_release": [
+    2.0,
+    2.5
+   ],
+   "all_dynamic": true,
+   "window_null": "nojoint",
+   "window_lc_redefine": {
+    "21": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      10.0,
+      0.0
+     ]
+    ]
+   }
+  },
+  "human_study/al_v2/pilot_relGrel/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "release_all_dofs": true,
+   "min_residual": 0.0001,
+   "follower_in_release": [
+    2.0,
+    2.5
+   ],
+   "all_dynamic": true,
+   "window_drive_mode": "rigid_relative"
+  },
+  "human_study/al_v2/pilot_fric5rel/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "window_drive_mode": "rigid_relative"
+  },
+  "human_study/al_v2/physio_fric5r/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "window_drive_mode": "rigid_relative"
+  },
+  "human_study/al_v2/pilot_rep3/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "window_drive_mode": "rigid_relative"
+  },
+  "human_study/al_v2/physio_relGr/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "release_all_dofs": true,
+   "min_residual": 0.0001,
+   "follower_in_release": [
+    2.0,
+    2.5
+   ],
+   "all_dynamic": true,
+   "window_drive_mode": "rigid_relative"
+  },
+  "human_study/al_v2/pilot_rep3G/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "release_all_dofs": true,
+   "min_residual": 0.0001,
+   "follower_in_release": [
+    2.0,
+    2.5
+   ],
+   "all_dynamic": true,
+   "window_drive_mode": "rigid_relative"
+  },
+  "human_study/al_v2/pilot_push/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "window_drive_mode": "rigid_relative"
+  },
+  "human_study/al_v2/pilot_cyc3/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "window_drive_mode": "rigid_relative",
+   "window_cycles": {
+    "n": 3
+   }
+  },
+  "human_study/al_v2/pilot_fl250/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "window_drive_mode": "rigid_relative",
+   "physio_follower_N": 250.0
+  },
+  "human_study/al_v2/pilot_lbar/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "LB_right",
+    "LB_left",
+    "AR_left",
+    "AR_right"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161,
+    "LB_right": 0.0891,
+    "LB_left": 0.0896,
+    "AR_left": 0.1131,
+    "AR_right": 0.1134
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "window_drive_mode": "rigid_relative"
+  },
+  "human_study/al_v2/pilot_mu03/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "mu": 0.3
+  },
+  "human_study/al_v2/pilot_mu03r/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "window_drive_mode": "rigid_relative",
+   "mu": 0.3
+  },
+  "human_study/al_v2/pilot_cyc3r/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "window_drive_mode": "rigid_relative",
+   "window_cycles": {
+    "n": 3
+   }
+  },
+  "human_study/al_v2/pilot_fl250r/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "window_drive_mode": "rigid_relative",
+   "physio_follower_N": 250.0
+  },
+  "human_study/al_v2/pilot_lbarr/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "LB_right",
+    "LB_left",
+    "AR_left",
+    "AR_right"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161,
+    "LB_right": 0.0891,
+    "LB_left": 0.0896,
+    "AR_left": 0.1131,
+    "AR_right": 0.1134
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "window_drive_mode": "rigid_relative"
+  },
+  "human_study/al_v2/pilot_pushG/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "release_all_dofs": true,
+   "min_residual": 0.0001,
+   "follower_in_release": [
+    2.0,
+    2.5
+   ],
+   "all_dynamic": true,
+   "window_drive_mode": "rigid_relative"
+  },
+  "human_study/al_v2/pilot_cyc3v/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "window_drive_mode": "rigid_relative",
+   "window_cycles": {
+    "n": 3,
+    "scale": 0.8
+   }
+  },
+  "human_study/al_v2/pilot_cyc3vG/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "release_all_dofs": true,
+   "min_residual": 0.0001,
+   "follower_in_release": [
+    2.0,
+    2.5
+   ],
+   "all_dynamic": true,
+   "window_drive_mode": "rigid_relative",
+   "window_cycles": {
+    "n": 3,
+    "scale": 0.8
+   }
+  },
+  "human_study/al_v2/pilot_cyc3vr/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "window_drive_mode": "rigid_relative",
+   "window_cycles": {
+    "n": 3,
+    "scale": 0.8
+   }
+  },
+  "human_study/al_v2/pilot_mu03G/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "release_all_dofs": true,
+   "min_residual": 0.0001,
+   "follower_in_release": [
+    2.0,
+    2.5
+   ],
+   "all_dynamic": true,
+   "mu": 0.3
+  },
+  "human_study/al_v2/pilot_mu03Gr/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "release_all_dofs": true,
+   "min_residual": 0.0001,
+   "follower_in_release": [
+    2.0,
+    2.5
+   ],
+   "all_dynamic": true,
+   "window_drive_mode": "rigid_relative",
+   "mu": 0.3
+  },
+  "human_study/al_v2/pilot_mu06/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "mu": 0.6
+  },
+  "human_study/al_v2/pilot_mu06r/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "window_drive_mode": "rigid_relative",
+   "mu": 0.6
+  },
+  "human_study/al_v2/pilot_cyc3vdt/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "window_drive_mode": "rigid_relative",
+   "window_cycles": {
+    "n": 3,
+    "scale": 0.8
+   },
+   "window_dt": 0.001
+  },
+  "human_study/al_v2/pilot_cyc3vpen/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "window_drive_mode": "rigid_relative",
+   "window_cycles": {
+    "n": 3,
+    "scale": 0.8
+   },
+   "window_lc_redefine": {
+    "16": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1.001,
+      1
+     ],
+     [
+      3.5,
+      1
+     ],
+     [
+      3.6,
+      2
+     ],
+     [
+      1000,
+      2
+     ]
+    ]
+   }
+  },
+  "human_study/al_v2/pilot_mu03rN/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "window_drive_mode": "rigid_relative",
+   "mu": 0.3,
+   "window_max_ups": 0
+  },
+  "human_study/al_v2/pilot_mu03GrN/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "release_all_dofs": true,
+   "min_residual": 0.0001,
+   "follower_in_release": [
+    2.0,
+    2.5
+   ],
+   "all_dynamic": true,
+   "window_drive_mode": "rigid_relative",
+   "mu": 0.3,
+   "window_max_ups": 0
+  },
+  "human_study/al_v2/pilot_staticR/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "window_drive_mode": "rigid_relative",
+   "window_static": true
+  },
+  "human_study/al_v2/pilot_cyc3vrN/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "window_drive_mode": "rigid_relative",
+   "window_cycles": {
+    "n": 3,
+    "scale": 0.8
+   },
+   "window_max_ups": 0
+  },
+  "human_study/al_v2/pilot_cyc3vGN/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "release_all_dofs": true,
+   "min_residual": 0.0001,
+   "follower_in_release": [
+    2.0,
+    2.5
+   ],
+   "all_dynamic": true,
+   "window_drive_mode": "rigid_relative",
+   "window_cycles": {
+    "n": 3,
+    "scale": 0.8
+   },
+   "window_max_ups": 0
+  },
+  "human_study/al_v2/pilot_cyc8v/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "window_drive_mode": "rigid_relative",
+   "window_cycles": {
+    "n": 8,
+    "scale": 0.8
+   }
+  },
+  "human_study/al_v2/pilot_cyc8vrN/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "window_drive_mode": "rigid_relative",
+   "window_cycles": {
+    "n": 8,
+    "scale": 0.8
+   },
+   "window_max_ups": 0
+  },
+  "human_study/al_v2/pilot_cyc8vGN/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "release_all_dofs": true,
+   "min_residual": 0.0001,
+   "follower_in_release": [
+    2.0,
+    2.5
+   ],
+   "all_dynamic": true,
+   "window_drive_mode": "rigid_relative",
+   "window_cycles": {
+    "n": 8,
+    "scale": 0.8
+   },
+   "window_max_ups": 0
+  },
+  "human_study/al_v2/pilot_cyc8m03/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "window_drive_mode": "rigid_relative",
+   "window_cycles": {
+    "n": 8,
+    "scale": 0.8
+   },
+   "mu": 0.3
+  },
+  "human_study/al_v2/pilot_cyc8m03rN/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "window_drive_mode": "rigid_relative",
+   "window_cycles": {
+    "n": 8,
+    "scale": 0.8
+   },
+   "window_max_ups": 0,
+   "mu": 0.3
+  },
+  "human_study/al_v2/pilot_cyc8m03GN/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "release_all_dofs": true,
+   "min_residual": 0.0001,
+   "follower_in_release": [
+    2.0,
+    2.5
+   ],
+   "all_dynamic": true,
+   "window_drive_mode": "rigid_relative",
+   "window_cycles": {
+    "n": 8,
+    "scale": 0.8
+   },
+   "window_max_ups": 0,
+   "mu": 0.3
+  },
+  "human_study/al_v2/pilot_mu03rdt/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "window_drive_mode": "rigid_relative",
+   "mu": 0.3,
+   "window_dt": 0.001
+  },
+  "human_study/al_v2/pilot_mu03rpen/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "window_drive_mode": "rigid_relative",
+   "mu": 0.3,
+   "window_lc_redefine": {
+    "16": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1.001,
+      1
+     ],
+     [
+      3.5,
+      1
+     ],
+     [
+      3.6,
+      2
+     ],
+     [
+      1000,
+      2
+     ]
+    ]
+   }
+  },
+  "human_study/al_v2/pilot_mu03Grdt/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "release_all_dofs": true,
+   "min_residual": 0.0001,
+   "follower_in_release": [
+    2.0,
+    2.5
+   ],
+   "all_dynamic": true,
+   "window_drive_mode": "rigid_relative",
+   "mu": 0.3,
+   "window_dt": 0.005
+  },
+  "human_study/al_v2/pilot_ffG/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "release_all_dofs": true,
+   "min_residual": 0.0001,
+   "follower_in_release": [
+    2.0,
+    2.5
+   ],
+   "all_dynamic": true,
+   "mu": 0.3
+  },
+  "human_study/al_v2/pilot_ffGrN/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "release_all_dofs": true,
+   "min_residual": 0.0001,
+   "follower_in_release": [
+    2.0,
+    2.5
+   ],
+   "all_dynamic": true,
+   "window_drive_mode": "rigid_relative",
+   "mu": 0.3,
+   "window_max_ups": 0
+  },
+  "human_study/al_v2/pilot_smokeG/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "release_all_dofs": true,
+   "min_residual": 0.0001,
+   "follower_in_release": [
+    2.0,
+    2.5
+   ],
+   "all_dynamic": true,
+   "mu": 0.3
+  },
+  "human_study/al_v2/pilot_smokeGrN/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "release_all_dofs": true,
+   "min_residual": 0.0001,
+   "follower_in_release": [
+    2.0,
+    2.5
+   ],
+   "all_dynamic": true,
+   "window_drive_mode": "rigid_relative",
+   "mu": 0.3,
+   "window_max_ups": 0
+  },
+  "human_study/al_v2/pilot_cyc8m03rNdt/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "window_drive_mode": "rigid_relative",
+   "window_cycles": {
+    "n": 8,
+    "scale": 0.8
+   },
+   "window_max_ups": 0,
+   "mu": 0.3,
+   "window_dt": 0.005
+  },
+  "human_study/al_v2/pilot_cyc8m03GNdt/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "release_all_dofs": true,
+   "min_residual": 0.0001,
+   "follower_in_release": [
+    2.0,
+    2.5
+   ],
+   "all_dynamic": true,
+   "window_drive_mode": "rigid_relative",
+   "window_cycles": {
+    "n": 8,
+    "scale": 0.8
+   },
+   "window_max_ups": 0,
+   "mu": 0.3,
+   "window_dt": 0.005
+  },
+  "human_study/al_v2/pilot_mu03_r2G/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "release_all_dofs": true,
+   "min_residual": 0.0001,
+   "follower_in_release": [
+    2.0,
+    2.5
+   ],
+   "all_dynamic": true,
+   "mu": 0.3
+  },
+  "human_study/al_v2/pilot_mu03_r2GrN/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "release_all_dofs": true,
+   "min_residual": 0.0001,
+   "follower_in_release": [
+    2.0,
+    2.5
+   ],
+   "all_dynamic": true,
+   "window_drive_mode": "rigid_relative",
+   "mu": 0.3,
+   "window_max_ups": 0
+  },
+  "human_study/al_v2/r2_tied_prerun/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01
+  },
+  "human_study/al_v2/r2_tied_split/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01
+  },
+  "human_study/al_v2/r2_tied_split_b/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01
+  },
+  "human_study/al_v2/r2_tied_split_c/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01
+  },
+  "human_study/al_v2/pilot_muramp/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension",
+    "LB_right",
+    "LB_left",
+    "AR_left",
+    "AR_right"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161,
+    "LB_right": 0.0891,
+    "LB_left": 0.0896,
+    "AR_left": 0.1131,
+    "AR_right": 0.1134
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "window_drive_mode": "rigid_relative",
+   "mu": 0.3,
+   "window_max_ups": 0,
+   "physio_hold": {
+    "ramp": 0.4,
+    "frac": 0.8,
+    "T": 1.0
+   },
+   "mu_tail": [
+    [
+     3.9,
+     1.0
+    ],
+    [
+     4.9,
+     0.1
+    ]
+   ],
+   "window_dt": 0.025
+  },
+  "human_study/al_v2/pilot_murampr/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension",
+    "LB_right",
+    "LB_left",
+    "AR_left",
+    "AR_right"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161,
+    "LB_right": 0.0891,
+    "LB_left": 0.0896,
+    "AR_left": 0.1131,
+    "AR_right": 0.1134
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "window_drive_mode": "rigid_relative",
+   "mu": 0.3,
+   "window_max_ups": 0,
+   "physio_hold": {
+    "ramp": 0.4,
+    "frac": 0.8,
+    "T": 1.0
+   },
+   "mu_tail": [
+    [
+     3.9,
+     1.0
+    ],
+    [
+     4.9,
+     0.1
+    ]
+   ],
+   "window_dt": 0.025
+  },
+  "human_study/al_v2/pilot_murampS/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "extension",
+    "LB_right"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161,
+    "LB_right": 0.0891,
+    "LB_left": 0.0896,
+    "AR_left": 0.1131,
+    "AR_right": 0.1134
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "window_drive_mode": "rigid_relative",
+   "mu": 0.3,
+   "window_max_ups": 0,
+   "physio_hold": {
+    "ramp": 0.4,
+    "frac": 0.8,
+    "T": 2.0
+   },
+   "mu_tail": [
+    [
+     3.9,
+     1.0
+    ],
+    [
+     5.9,
+     0.1
+    ]
+   ],
+   "window_dt": 0.025
+  },
+  "human_study/al_v2/pilot_murampSr/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "extension",
+    "LB_right"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161,
+    "LB_right": 0.0891,
+    "LB_left": 0.0896,
+    "AR_left": 0.1131,
+    "AR_right": 0.1134
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "window_drive_mode": "rigid_relative",
+   "mu": 0.3,
+   "window_max_ups": 0,
+   "physio_hold": {
+    "ramp": 0.4,
+    "frac": 0.8,
+    "T": 2.0
+   },
+   "mu_tail": [
+    [
+     3.9,
+     1.0
+    ],
+    [
+     5.9,
+     0.1
+    ]
+   ],
+   "window_dt": 0.025
+  },
+  "human_study/al_v2/tied_cov_split/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01
+  },
+  "human_study/al_v2/pilot_rel49b/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "mu": 0.3,
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "0"
+   }
+  },
+  "human_study/al_v2/pilot_rel49br/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "mu": 0.3,
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "window_drive_mode": "rigid_relative",
+   "window_max_ups": 0
+  },
+  "human_study/al_v2/pilot_rel49d/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "mu": 0.3,
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "0"
+   },
+   "physio_dt": 0.0125
+  },
+  "human_study/al_v2/pilot_rel49dr/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "mu": 0.3,
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "physio_dt": 0.0125,
+   "window_min_residual": 0.0001,
+   "window_drive_mode": "rigid_relative",
+   "window_max_ups": 0,
+   "window_dt": 0.05
+  },
+  "human_study/al_v2/pilot_rel49e/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "mu": 0.3,
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "0"
+   },
+   "physio_dt": 0.005
+  },
+  "human_study/al_v2/pilot_rel49er/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "mu": 0.3,
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "physio_dt": 0.005,
+   "window_min_residual": 0.0001,
+   "window_drive_mode": "rigid_relative",
+   "window_max_ups": 0,
+   "window_dt": 0.05
+  },
+  "human_study/al_v2/pilot_rel49s/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "mu": 0.3,
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   }
+  },
+  "human_study/al_v2/pilot_rel49sr/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "mu": 0.3,
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "window_drive_mode": "rigid_relative",
+   "window_max_ups": 0
+  },
+  "human_study/al_v2/pilot_rel49G/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "release_all_dofs": true,
+   "min_residual": 0.0001,
+   "follower_in_release": [
+    2.0,
+    2.5
+   ],
+   "all_dynamic": true,
+   "mu": 0.3
+  },
+  "human_study/al_v2/pilot_rel49Gr/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "release_all_dofs": true,
+   "min_residual": 0.0001,
+   "follower_in_release": [
+    2.0,
+    2.5
+   ],
+   "all_dynamic": true,
+   "mu": 0.3,
+   "window_drive_mode": "rigid_relative",
+   "window_max_ups": 0
+  },
+  "human_study/al_v2/pilot_rel49Gd/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.025,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "release_all_dofs": true,
+   "min_residual": 0.0001,
+   "follower_in_release": [
+    2.0,
+    2.5
+   ],
+   "all_dynamic": true,
+   "mu": 0.3,
+   "physio_dt": 0.0125
+  },
+  "human_study/al_v2/pilot_rel49Gdr/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.025,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "release_all_dofs": true,
+   "min_residual": 0.0001,
+   "follower_in_release": [
+    2.0,
+    2.5
+   ],
+   "all_dynamic": true,
+   "mu": 0.3,
+   "physio_dt": 0.0125,
+   "window_drive_mode": "rigid_relative",
+   "window_max_ups": 0,
+   "window_dt": 0.05
+  },
+  "human_study/al_v2/pilot_rel49k0/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "mu": 0.3,
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "0",
+    "BIOCAGE_RIGID_STATIC_REST": "0"
+   }
+  },
+  "human_study/al_v2/pilot_rel49k0r/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "mu": 0.3,
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "window_drive_mode": "rigid_relative",
+   "window_max_ups": 0
+  },
+  "human_study/al_v2/pilot_rel49k1/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "mu": 0.3,
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "0",
+    "BIOCAGE_RIGID_STATIC_REST": "1"
+   }
+  },
+  "human_study/al_v2/pilot_rel49k1r/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "mu": 0.3,
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "window_drive_mode": "rigid_relative",
+   "window_max_ups": 0
+  },
+  "human_study/al_v2/pilot_rel56b/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "mu": 0.3,
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "0"
+   }
+  },
+  "human_study/al_v2/pilot_rel56br/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "mu": 0.3,
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "window_drive_mode": "rigid_relative"
+  },
+  "human_study/al_v2/pilot_rel56d/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "mu": 0.3,
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "0"
+   },
+   "physio_dt": 0.0125
+  },
+  "human_study/al_v2/pilot_rel56dr/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "mu": 0.3,
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "physio_dt": 0.0125,
+   "window_min_residual": 0.0001,
+   "window_drive_mode": "rigid_relative",
+   "window_dt": 0.05
+  },
+  "human_study/al_v2/pilot_rel56e/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "mu": 0.3,
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "0"
+   },
+   "physio_dt": 0.005
+  },
+  "human_study/al_v2/pilot_rel56er/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "mu": 0.3,
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "physio_dt": 0.005,
+   "window_min_residual": 0.0001,
+   "window_drive_mode": "rigid_relative",
+   "window_dt": 0.05
+  },
+  "human_study/al_v2/pilot_tie53c/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "physio_split": false,
+   "physio_windows": [
+    "flexion"
+   ]
+  },
+  "human_study/al_v2/pilot_tie57/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "penalty": 20.0
+  },
+  "human_study/al_v2/pilot_mu03rdt5/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "window_drive_mode": "rigid_relative",
+   "mu": 0.3,
+   "window_dt": 0.005
+  },
+  "human_study/al_v2/tied_cov_split_b/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01
+  },
+  "human_study/al_v2/pilot_numstab_r/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "window_drive_mode": "rigid_relative",
+   "mu": 0.3
+  },
+  "human_study/al_v2/pilot_numstab_c/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1"
+   },
+   "window_min_residual": 0.0001,
+   "window_drive_mode": "rigid_relative",
+   "window_cycles": {
+    "n": 8,
+    "scale": 0.8
+   },
+   "window_max_ups": 0,
+   "mu": 0.3
+  }
+ }
+}

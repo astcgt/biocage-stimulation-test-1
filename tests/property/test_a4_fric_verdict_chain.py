@@ -62,6 +62,10 @@ def _plan(src):
 def run_fric_compare(root, e04_of, src=SRC):
     """Run the production statements on the tree root/al_v2; -> (rows of compare.json, verdicts without _meta)."""
     al = os.path.join(root, 'al_v2') + os.sep; out = os.path.join(root, 'fric'); os.makedirs(out, exist_ok=True)
+    # 2026-12-15 (QA D-20261215-12): the small-step block (pending item 39 b) reads three registered read-outs from OUT. The generated trees hold no
+    # small-step windows, so the sandbox gets read-outs that give an empty whitelist (step verdict not 通過): the production statements run unchanged.
+    for f_, x_ in (('mu03_dt_pilot2_p104.json', {'verdict': 'sandbox'}), ('mu03_dt_ext.json', {'classes': {}}), ('mu03_dt_step.json', {'verdict': 'sandbox', 'new_windows': []})):
+        json.dump(x_, open(os.path.join(out, f_), 'w'))
 
     def guarded_open(path, mode='r', *a, **k):
         if any(c in mode for c in 'wax+') and not os.path.abspath(path).startswith(os.path.abspath(root) + os.sep):

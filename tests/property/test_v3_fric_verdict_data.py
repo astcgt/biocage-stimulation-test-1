@@ -29,8 +29,11 @@ import pytest
 from _harness import E, HS, RES, extract, assert_catches
 
 C = extract(os.path.join(E, 'ops', 'fric_compare.py'),
-            ['SETS', 'MU03_SETS', 'MU', 'BOUNDARY', 'STICK_SETS', 'FALLBACK_SRC', 'FALLBACK_ONLY', 'REPL_NOISE', 'GREY_LO', 'GREY_HI', 'RANK', 'LIM_ANY', 'REQ'],
+            ['SETS', 'MU03_SETS', 'SMALL_STEP_SETS', 'MU', 'BOUNDARY', 'STICK_SETS', 'FALLBACK_SRC', 'FALLBACK_ONLY', 'REPL_NOISE', 'GREY_LO', 'GREY_HI', 'RANK', 'LIM_ANY', 'REQ'],
             allow_calls=('MU', 'RANK', 'BOUNDARY', 'REPL_NOISE'))
+# 2026-12-15 (QA D-20261215-12): small-step windows (pending item 39 b, MU03_DT_STEP 通過) hold whitelisted mu 0.3 slots; they are stick-law
+# route-E windows at mu 0.3 outside SETS (they never compete by RANK; fric_compare.py places them after the ranking, flag small_step).
+SMALL = tuple(C.SMALL_STEP_SETS); MU_ALL = dict(C.MU, **{s: 0.3 for s in SMALL})
 ROUTE_E = tuple(s for s in C.FALLBACK_SRC if s.endswith('r'))            # stick-law sets with the relative window drive that have a fallback source
 OWN_ONLY = ('open_reason', 'computability', 'soft_face_locking', 'soft_face_locking_evidence', 'soft_face_locking_note', 'first_increment_pattern')
 ORDER = {'fail': 0, 'grey': 1, 'pass': 2}
@@ -70,7 +73,7 @@ def check_verdict_follows_its_windows(verd):
         v = d.get('own_verdict', d['verdict']); wins = d.get('windows') or {}; exceed, grey = [], []
         for w, x in wins.items():
             n += 1
-            assert x.get('set') in C.SETS, f'{p} {w}: no source set on record'
+            assert x.get('set') in C.SETS or (x.get('set') in SMALL and x.get('small_step')), f'{p} {w}: no source set on record'
             assert bool(x['usable']) == (x['eval_point'] is not None), f'{p} {w}: usable {x["usable"]} with evaluation point {x["eval_point"]}'
             post, uh = read_out(x)
             if not x['usable']:
@@ -92,7 +95,7 @@ def check_no_unflagged_superseded_row(verd, rows):
             stick = [r for r in bw.get((p, w), []) if r['set'] in C.STICK_SETS]
             if not stick: continue
             n += 1
-            if x['set'] in C.STICK_SETS: continue
+            if x['set'] in C.STICK_SETS or x['set'] in SMALL: continue
             fb = x.get('fallback')
             only_mu03 = all(r['set'] in C.MU03_SETS for r in stick) and any(str(s).startswith(w + ':') for s in d.get('mu03_not_computable', []))
             assert (fb and fb.get('source') and fb.get('margin_mm')) or only_mu03, \
@@ -106,6 +109,10 @@ def check_usable_stick_row_wins(verd, rows):
     for p, d in designs(verd).items():
         for w, x in own_wins(d).items():
             if x['set'] in C.MU03_SETS: assert x['usable'], f'{p} {w}: a mu 0.3 row that reached no evaluation point holds the slot'
+            if x['set'] in SMALL:
+                assert x['usable'] and x.get('small_step'), f'{p} {w}: a small-step slot without an evaluation point or without its flag'
+                assert not any(r['set'] in C.MU03_SETS and reached(r) for r in bw.get((p, w), [])), f'{p} {w}: small-step slot although a production-step mu 0.3 window reached an evaluation point'
+                n += 1; continue
             good = [r for r in bw.get((p, w), []) if r['set'] in C.STICK_SETS and 'note' not in r and reached(r)]
             if not good: continue
             n += 1; top = max(good, key=lambda r: C.RANK[r['set']])
@@ -161,7 +168,7 @@ def check_mu_bookkeeping(verd, rows):
         if not wins: continue
         for w, x in wins.items():
             n['windows'] += 1
-            assert x.get('mu') == C.MU[x['set']], f'{p} {w}: mu {x.get("mu")} on record, its set {x["set"]} ran at {C.MU[x["set"]]}'
+            assert x.get('mu') == MU_ALL[x['set']], f'{p} {w}: mu {x.get("mu")} on record, its set {x["set"]} ran at {MU_ALL[x["set"]]}'
             assert not x.get('mu035') or x['mu035']['set'] not in C.MU03_SETS, f'{p} {w}: the kept mu 0.35 read-out comes from a mu 0.3 set'
         mus = sorted({wins[w]['mu'] for w in C.REQ if w in wins})
         assert d.get('mu_basis') == (mus[0] if len(mus) == 1 else mus), f'{p}: mu_basis {d.get("mu_basis")} does not name the coefficients of its required windows {mus}'
@@ -329,7 +336,11 @@ def test_fallback_is_decided_by_the_production_law_row_only():
 @pytest.mark.fe('FE-359')
 @pytest.mark.fe('FE-394')
 def test_fallback_margin_is_the_margin_of_its_source():
-    assert check_fallback_margin(load('fric/verdicts.json'), load('fric/compare.json')) >= 1
+    verd = load('fric/verdicts.json'); n = check_fallback_margin(verd, load('fric/compare.json'))
+    if n == 0:   # 2026-12-15 (QA D-20261215-12): the last two fallback slots (p095 / p104 extension) became small-step slots (pending item 39 b)
+        repl = [(p, w) for p, d in designs(verd).items() for w, x in own_wins(d).items() if ((x.get('small_step') or {}).get('replaced') or {}).get('fallback')]
+        assert repl, 'no fallback window and no small-step slot that replaced one: the data check would pass vacuously'
+        pytest.skip(f'no fallback window holds a slot in the live data ({repl} are small-step slots now); the rule stays covered by the fixtures of test_checks_catch_the_original_errors')
 
 
 @pytest.mark.fe('FE-467')
