@@ -1,0 +1,26 @@
+{
+ "design": "accept_p036_retarget",
+ "source": "acceptance of h63 build-tied --stage tied_split --prerun physio_v3 --prev physio_rot_split3: rebuild of the second retarget pass physio_rot_split4/p036",
+ "geometry": {
+  "kind": "family",
+  "family": "axial_mix"
+ },
+ "genes": {
+  "E_hard": 642.51,
+  "E_soft": 1.697,
+  "theta": 0.2
+ },
+ "case_ids": {
+  "1.482": "p036"
+ },
+ "heights_mm": [
+  1.482
+ ],
+ "heights_reason": "acceptance test of the retarget pass: reproduction of a first-round run at its own height; not a round-2 run",
+ "reproduce": {
+  "1.482": {
+   "params": "human_study/al_v2/physio_rot_split4/p036_params.json",
+   "run_dir": "human_study/al_v2/physio_rot_split4/p036_gpu2"
+  }
+ }
+}

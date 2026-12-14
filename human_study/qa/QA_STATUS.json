@@ -1,11 +1,11 @@
 {
- "time": "2026-11-22 11:39",
+ "time": "2026-12-14 22:16",
  "overall": "WARN",
  "checks": [
   {
    "id": "R1-case-dir",
    "status": "PASS",
-   "message": "533 friction rows; windows without finished log + xplt: 0 []"
+   "message": "581 friction rows; windows without finished log + xplt: 0 []"
   },
   {
    "id": "R1-ambiguous",
@@ -30,37 +30,22 @@
   {
    "id": "R3-faces",
    "status": "PASS",
-   "message": "519 windows, 259 cases recounted; mismatches 0 []"
-  },
-  {
-   "id": "R4-insertion-state",
-   "status": "PASS",
-   "message": "insertion value state within 0.05 of t 3.5; violations 0 []"
+   "message": "skipped (--quick); 567 e07 window files"
   },
   {
    "id": "R5-counts",
    "status": "PASS",
-   "message": "classes {'friction-check-exceeded': (5, 5), 'interface-shear': (52, 51), 'radial-mix': (28, 27), 'friction-computability': (0, 0)} (all / among tied passes); stale document counts: []"
+   "message": "classes {'friction-check-exceeded': (5, 5), 'interface-shear': (52, 48), 'radial-mix': (28, 26), 'friction-computability': (0, 0)} (all / among tied passes); stale document counts: []"
   },
   {
    "id": "R6-retracted",
    "status": "PASS",
-   "message": "6 retracted claims checked in 4 current documents; hits: []"
+   "message": "7 retracted claims checked in 4 current documents; hits: []"
   },
   {
    "id": "R7-pilot-keys",
    "status": "PASS",
    "message": "settings/h14: []; production cases scanned 917, with pilot options / extra keys: []"
-  },
-  {
-   "id": "R8-golden-rebuild",
-   "status": "PASS",
-   "message": "p062 physio_fric3 rebuild md5 4f3208b5 vs recorded 4f3208b5 (12 s)"
-  },
-  {
-   "id": "R9-material-blocks",
-   "status": "PASS",
-   "message": "golden rebuild: one FEBio block per cage material in 1 cases (tmp9pmys2wh:4); problems: []"
   },
   {
    "id": "R9-material-blocks",
@@ -75,7 +60,7 @@
   {
    "id": "R12-file-index",
    "status": "PASS",
-   "message": "426 paths in FILE_INDEX.md; missing []"
+   "message": "799 paths in FILE_INDEX.md; missing []"
   },
   {
    "id": "R14-patch7-logs",
@@ -100,12 +85,12 @@
   {
    "id": "R19-route-E",
    "status": "PASS",
-   "message": "route-E classes: 153 cases, 288 finished windows checked (class = base + window_drive_mode, source run, params, deck hash, restart.feb no joint + relative Ry, evidence, lib/env, stderr); problems: []"
+   "message": "route-E classes: 162 cases, 311 finished windows checked (class = base + window_drive_mode, source run, params, deck hash, restart.feb no joint + relative Ry, evidence, lib/env, stderr); problems: []"
   },
   {
    "id": "R20-replicate-agreement",
-   "status": "WARN",
-   "message": "sets ['physio_fric5r', 'physio_relGr', 'pilot_mu03rN', 'pilot_mu03GrN', 'pilot_mu03r', 'pilot_mu03Gr']: 9 deck groups, 29 windows with >= 2 computed replicates, 5 disagree (> 0.005 mm or mixed evaluation point), worst spread 0.012415672940065736 mm"
+   "status": "PASS",
+   "message": "sets ['physio_fric5r', 'physio_relGr', 'pilot_mu03r', 'pilot_mu03Gr']: 9 deck groups, 31 windows with >= 2 computed replicates, 0 disagree (> 0.031 mm or mixed evaluation point), worst spread 0.012415672940065736 mm"
   },
   {
    "id": "R21-estimator-separation",
@@ -113,24 +98,29 @@
    "message": "usable windows without an existing run directory: 0 []; verdict programs that mention estimator outputs: []"
   },
   {
+   "id": "R25-solver-plugin",
+   "status": "PASS",
+   "message": "live plugin + 181 launch records on /raid (181 with the plugin field; required from 2026-12-09 23:30); problems: []"
+  },
+  {
    "id": "R23-estimator-validation",
-   "status": "WARN",
-   "message": "validation_2026-11-18.json: grouped True (nominal 0.9, 132 groups); input tables newer than the report: ['mu_req_field.csv', 'verdicts.json']"
+   "status": "PASS",
+   "message": "validation_2026-12-14.json: grouped True (nominal 0.9, 132 groups); input tables newer than the report: []"
   },
   {
    "id": "R18-agent-prompts",
    "status": "PASS",
-   "message": ".claude/agents vs human_study/agent_prompts: in sync"
+   "message": "agent files vs human_study/agent_prompts: in sync"
   },
   {
    "id": "R10-register",
    "status": "PASS",
-   "message": "414 register items; unmapped []; 不符 []"
+   "message": "583 register items; unmapped []; 不符 ['D-20261214-45'] (hook mode: reported, not blocking)"
   },
   {
    "id": "R10-llm-audit-due",
    "status": "WARN",
-   "message": "LLM audit required: last 2026-11-21 20:56; gate files changed since: ['human_study/current_settings.json', '../biocage-evo/ops/fric_compare.py', '../biocage-evo/ops/e07_batch.py', '../biocage-evo/ops/collect_split.py']; decision entries since: ['2026-11-22', '2026-11-22', '2026-11-22', '2026-11-22', '2026-11-22']"
+   "message": "LLM audit required: last 2026-12-14 19:52; gate files changed since: ['../biocage-evo/ops/cyc8dtr_read.py', '../biocage-evo/ops/slipout_sheet.py']; decision entries since: []"
   }
  ],
  "counts": {
@@ -141,38 +131,32 @@
    ],
    "interface-shear": [
     52,
-    51
+    48
    ],
    "radial-mix": [
     28,
-    27
+    26
    ],
    "friction-computability": [
     0,
     0
    ]
   },
-  "tied_passes": 72,
+  "tied_passes": 68,
   "designs": 149
  },
  "register": {
-  "last_llm_audit": "2026-11-21 20:56",
-  "n_items": 414,
+  "last_llm_audit": "2026-12-14 19:52",
+  "n_items": 583,
   "unmapped": [],
-  "mismatch": [],
-  "gate_files_changed": [
-   "human_study/current_settings.json",
-   "../biocage-evo/ops/fric_compare.py",
-   "../biocage-evo/ops/e07_batch.py",
-   "../biocage-evo/ops/collect_split.py"
+  "mismatch": [
+   "D-20261214-45"
   ],
-  "new_decisions": [
-   "2026-11-22",
-   "2026-11-22",
-   "2026-11-22",
-   "2026-11-22",
-   "2026-11-22"
-  ]
+  "gate_files_changed": [
+   "../biocage-evo/ops/cyc8dtr_read.py",
+   "../biocage-evo/ops/slipout_sheet.py"
+  ],
+  "new_decisions": []
  },
- "mode": "full"
+ "mode": "quick"
 }

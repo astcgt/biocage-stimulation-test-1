@@ -210,7 +210,7 @@
 - **T23 [流程]** ✅ 2026-11-02（`al/loop.done` 標記）看門狗每 5 分鐘重啟 `biocage_al_loop`，它立刻結束（預算 150 已達）；無害但是雜訊，加 .done 標記即可。
 - **T24 [流程]** `queue/failed/` 的 `physrot2_p001.job`、`zz_mc_c0.1_tied.job` 已過時，應移到 cancelled。
 - **T25 [流程]** 資料夾改名後：結果 json 的 `case` 欄位保留舊路徑（刻意，作為紀錄）；本 session 一開始在舊路徑誤建了一個空目錄
-  （只含一個標記檔 `.cwd_restore_marker`；Claude 的安全檢查不允許自行刪除工作目錄，請 PI 執行
+  （只含一個標記檔 `.cwd_restore_marker`；工具的安全檢查不允許自行刪除工作目錄，請 PI 執行
   `rm -r "/raid/jupyter-alz.ee09/projects/claude-work/biocage stimulation test 1"`）。VS Code 工作區請改開新路徑。
 
 ---
@@ -245,7 +245,7 @@
 - `results/method/split/*_merged.json` 目前的合併判定；`e04_rot/failed_runs_lastJ.json` 失敗 run 的最後狀態表。
 
 **人與角色**
-- PI：計畫主持人（使用者）。整合者：主 Claude session。驗證者／安全守衛／紅隊：evo 的三個獨立代理人；紅隊發現編號 F-00xx。
+- PI：計畫主持人（使用者）。整合者：主工作階段。驗證者／安全守衛／紅隊：evo 的三個獨立代理人；紅隊發現編號 F-00xx。
   工頭（foreman）：每小時跑一次的資源管理代理人。RISKS A1…F3、IDEAS D1…P7：`biocage-evo/docs/RISKS.md`、`IDEAS_ARCHITECTURE.md` 的編號。
 - gate 1–5：GPU 求解器的可信度關卡；gate 4 = 真實摩擦的 cage 案例對照（本清單 T01）。
 - **T26 [多元]／[速度]** 2026-11-02：AL 取樣沒有去重——split2 有 4 對 cage 參數完全相同的設計（p082=p088、p092=p117、p093=p145、p100=p142，只有 h28 重定的振幅不同），約 8 GPU-h 重複計算、家族統計重複計數。順帶成了 NUM-11 的證據：振幅相同的視窗在 cuDSS(GPU) 與 pardiso(CPU) 之間一致到 ≤ 3e-10（GAPS 2.10）。修法：AL 候選點對既有設計做參數去重。

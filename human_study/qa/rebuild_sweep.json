@@ -1,33 +1,34 @@
 {
- "time": "2026-11-21T14:47",
+ "time": "2026-12-13T06:55",
  "sets": {
-  "physio_rot_dyn": 18,
-  "physio_rot_split3": 7,
-  "physio_rot_split4": 5,
-  "physio_rot_split2": 16,
   "physio_rot": 28,
+  "physio_rot_dyn": 17,
+  "physio_rot_split3": 7,
+  "physio_rot_split2": 16,
   "physio_rot_r2": 7,
+  "physio_rot_split4": 5,
   "physio_rot_dyn2": 4,
-  "pilot_mu03r": 38,
-  "physio_fric5r": 12,
-  "physio_relGr": 18,
-  "physio_relG": 21,
-  "pilot_mu03Gr": 8,
+  "pilot_mu03r": 44,
+  "pilot_mu03rN": 5,
+  "pilot_mu03Gr": 25,
+  "physio_relGr": 8,
+  "pilot_mu03GrN": 1,
   "physio_fric2": 4,
-  "physio_fric5": 2,
+  "physio_relG": 12,
+  "physio_fric5r": 3,
   "physio_relG_pl": 2,
-  "physio_fric3": 13,
-  "pilot_mu03": 38,
-  "pilot_mu03G": 8
+  "physio_fric3": 3,
+  "pilot_mu03": 44,
+  "pilot_mu03G": 25
  },
- "n_checked": 52,
- "n_identical": 52,
+ "n_checked": 54,
+ "n_identical": 54,
  "gate_files": {
-  "scripts/3_cage_case/h14_build_case.py": "2026-11-21T14:40",
-  "scripts/3_cage_case/h30_split_windows.py": "2026-11-21T14:40",
-  "scripts/3_cage_case/h12_cage_mesh.py": "2026-10-22T16:58",
+  "scripts/3_cage_case/h14_build_case.py": "2026-12-13T05:11",
+  "scripts/3_cage_case/h30_split_windows.py": "2026-12-08T11:00",
+  "scripts/3_cage_case/h12_cage_mesh.py": "2026-12-08T10:18",
   "scripts/common/cage_geom.py": "2026-10-22T16:58",
-  "human_study/current_settings.json": "2026-11-21T14:40"
+  "human_study/current_settings.json": "2026-12-13T06:41"
  },
  "results": [
   {
@@ -98,10 +99,10 @@
   },
   {
    "set": "physio_fric3",
-   "case_dir": "p014",
+   "case_dir": "p079_gpu3",
    "problems": [],
-   "case_feb": "a67ee6d615cd",
-   "reference": "a67ee6d615cd",
+   "case_feb": "1b566bf48320",
+   "reference": "1b566bf48320",
    "reference_kind": "launched_feb.sha256",
    "windows": {
     "w_extension/restart.feb": "identical",
@@ -139,39 +140,11 @@
    }
   },
   {
-   "set": "physio_fric5",
-   "case_dir": "p067",
-   "problems": [],
-   "case_feb": "862636f1d9de",
-   "reference": "862636f1d9de",
-   "reference_kind": "launched_feb.sha256",
-   "windows": {
-    "w_extension/restart.feb": "identical",
-    "w_extension/physio_schedule.json": "identical",
-    "w_flexion/restart.feb": "identical",
-    "w_flexion/physio_schedule.json": "identical"
-   }
-  },
-  {
-   "set": "physio_fric5",
-   "case_dir": "p125",
-   "problems": [],
-   "case_feb": "50cb5f49a69c",
-   "reference": "50cb5f49a69c",
-   "reference_kind": "launched_feb.sha256",
-   "windows": {
-    "w_extension/restart.feb": "identical",
-    "w_extension/physio_schedule.json": "identical",
-    "w_flexion/restart.feb": "identical",
-    "w_flexion/physio_schedule.json": "identical"
-   }
-  },
-  {
    "set": "physio_fric5r",
-   "case_dir": "p014",
+   "case_dir": "p079",
    "problems": [],
-   "case_feb": "a67ee6d615cd",
-   "reference": "a67ee6d615cd",
+   "case_feb": "1b566bf48320",
+   "reference": "1b566bf48320",
    "reference_kind": "launched_feb.sha256",
    "windows": {
     "w_extension/restart.feb": "identical",
@@ -210,10 +183,10 @@
   },
   {
    "set": "physio_relG",
-   "case_dir": "p039_gpu1",
+   "case_dir": "p048_gpu2",
    "problems": [],
-   "case_feb": "860678597c19",
-   "reference": "860678597c19",
+   "case_feb": "72573844fcc5",
+   "reference": "72573844fcc5",
    "reference_kind": "launched_feb.sha256",
    "windows": {
     "w_extension/restart.feb": "identical",
@@ -224,10 +197,10 @@
   },
   {
    "set": "physio_relG",
-   "case_dir": "p101_gpu3",
+   "case_dir": "p104_gpu4",
    "problems": [],
-   "case_feb": "747225949853",
-   "reference": "747225949853",
+   "case_feb": "5339439c94b8",
+   "reference": "5339439c94b8",
    "reference_kind": "launched_feb.sha256",
    "windows": {
     "w_extension/restart.feb": "identical",
@@ -238,10 +211,10 @@
   },
   {
    "set": "physio_relG",
-   "case_dir": "p149_gpu4",
+   "case_dir": "p128_gpu2",
    "problems": [],
-   "case_feb": "92b87dd3a19c",
-   "reference": "92b87dd3a19c",
+   "case_feb": "b4d715d988c7",
+   "reference": "b4d715d988c7",
    "reference_kind": "launched_feb.sha256",
    "windows": {
     "w_extension/restart.feb": "identical",
@@ -280,10 +253,10 @@
   },
   {
    "set": "physio_relGr",
-   "case_dir": "p039",
+   "case_dir": "p048",
    "problems": [],
-   "case_feb": "860678597c19",
-   "reference": "860678597c19",
+   "case_feb": "72573844fcc5",
+   "reference": "72573844fcc5",
    "reference_kind": "launched_feb.sha256",
    "windows": {
     "w_extension/restart.feb": "identical",
@@ -294,10 +267,10 @@
   },
   {
    "set": "physio_relGr",
-   "case_dir": "p101",
+   "case_dir": "p082",
    "problems": [],
-   "case_feb": "747225949853",
-   "reference": "747225949853",
+   "case_feb": "561d0a01ff4d",
+   "reference": "561d0a01ff4d",
    "reference_kind": "launched_feb.sha256",
    "windows": {
     "w_extension/restart.feb": "identical",
@@ -308,10 +281,10 @@
   },
   {
    "set": "physio_relGr",
-   "case_dir": "p149",
+   "case_dir": "p127",
    "problems": [],
-   "case_feb": "92b87dd3a19c",
-   "reference": "92b87dd3a19c",
+   "case_feb": "0de67c0a8319",
+   "reference": "0de67c0a8319",
    "reference_kind": "launched_feb.sha256",
    "windows": {
     "w_extension/restart.feb": "identical",
@@ -358,10 +331,10 @@
   },
   {
    "set": "physio_rot_dyn",
-   "case_dir": "p120_gpu1",
+   "case_dir": "p115_gpu4",
    "problems": [],
-   "case_feb": "2dcce117b70c",
-   "reference": "2dcce117b70c",
+   "case_feb": "823035c622d0",
+   "reference": "823035c622d0",
    "reference_kind": "launched_feb.sha256",
    "windows": {}
   },
@@ -642,10 +615,10 @@
   },
   {
    "set": "pilot_mu03",
-   "case_dir": "p100_gpu1",
+   "case_dir": "p094_gpu0",
    "problems": [],
-   "case_feb": "fa6c80786301",
-   "reference": "fa6c80786301",
+   "case_feb": "c4c19d812524",
+   "reference": "c4c19d812524",
    "reference_kind": "launched_feb.sha256",
    "windows": {
     "w_extension/restart.feb": "identical",
@@ -670,10 +643,10 @@
   },
   {
    "set": "pilot_mu03G",
-   "case_dir": "p052_gpu2",
+   "case_dir": "p039_gpu1",
    "problems": [],
-   "case_feb": "956966af3700",
-   "reference": "956966af3700",
+   "case_feb": "9eb9d8ab93cc",
+   "reference": "9eb9d8ab93cc",
    "reference_kind": "launched_feb.sha256",
    "windows": {
     "w_extension/restart.feb": "identical",
@@ -684,10 +657,10 @@
   },
   {
    "set": "pilot_mu03G",
-   "case_dir": "p104_gpu3",
+   "case_dir": "p097_gpu0",
    "problems": [],
-   "case_feb": "6d04b015c8eb",
-   "reference": "6d04b015c8eb",
+   "case_feb": "0ab0bf5179c0",
+   "reference": "0ab0bf5179c0",
    "reference_kind": "launched_feb.sha256",
    "windows": {
     "w_extension/restart.feb": "identical",
@@ -698,10 +671,10 @@
   },
   {
    "set": "pilot_mu03G",
-   "case_dir": "p129_gpu3",
+   "case_dir": "p149_gpu3",
    "problems": [],
-   "case_feb": "bb790737387a",
-   "reference": "bb790737387a",
+   "case_feb": "3ef2f4464076",
+   "reference": "3ef2f4464076",
    "reference_kind": "launched_feb.sha256",
    "windows": {
     "w_extension/restart.feb": "identical",
@@ -712,10 +685,10 @@
   },
   {
    "set": "pilot_mu03Gr",
-   "case_dir": "p052",
+   "case_dir": "p039",
    "problems": [],
-   "case_feb": "956966af3700",
-   "reference": "956966af3700",
+   "case_feb": "9eb9d8ab93cc",
+   "reference": "9eb9d8ab93cc",
    "reference_kind": "launched_feb.sha256",
    "windows": {
     "w_extension/restart.feb": "identical",
@@ -726,10 +699,10 @@
   },
   {
    "set": "pilot_mu03Gr",
-   "case_dir": "p104",
+   "case_dir": "p097",
    "problems": [],
-   "case_feb": "6d04b015c8eb",
-   "reference": "6d04b015c8eb",
+   "case_feb": "0ab0bf5179c0",
+   "reference": "0ab0bf5179c0",
    "reference_kind": "launched_feb.sha256",
    "windows": {
     "w_extension/restart.feb": "identical",
@@ -740,10 +713,24 @@
   },
   {
    "set": "pilot_mu03Gr",
-   "case_dir": "p129",
+   "case_dir": "p149",
    "problems": [],
-   "case_feb": "bb790737387a",
-   "reference": "bb790737387a",
+   "case_feb": "3ef2f4464076",
+   "reference": "3ef2f4464076",
+   "reference_kind": "launched_feb.sha256",
+   "windows": {
+    "w_extension/restart.feb": "identical",
+    "w_extension/physio_schedule.json": "identical",
+    "w_flexion/restart.feb": "identical",
+    "w_flexion/physio_schedule.json": "identical"
+   }
+  },
+  {
+   "set": "pilot_mu03GrN",
+   "case_dir": "p050",
+   "problems": [],
+   "case_feb": "b7c5c1f4ab15",
+   "reference": "b7c5c1f4ab15",
    "reference_kind": "launched_feb.sha256",
    "windows": {
     "w_extension/restart.feb": "identical",
@@ -768,10 +755,10 @@
   },
   {
    "set": "pilot_mu03r",
-   "case_dir": "p100",
+   "case_dir": "p094",
    "problems": [],
-   "case_feb": "fa6c80786301",
-   "reference": "fa6c80786301",
+   "case_feb": "c4c19d812524",
+   "reference": "c4c19d812524",
    "reference_kind": "launched_feb.sha256",
    "windows": {
     "w_extension/restart.feb": "identical",
@@ -786,6 +773,48 @@
    "problems": [],
    "case_feb": "c494a6fd5f26",
    "reference": "c494a6fd5f26",
+   "reference_kind": "launched_feb.sha256",
+   "windows": {
+    "w_extension/restart.feb": "identical",
+    "w_extension/physio_schedule.json": "identical",
+    "w_flexion/restart.feb": "identical",
+    "w_flexion/physio_schedule.json": "identical"
+   }
+  },
+  {
+   "set": "pilot_mu03rN",
+   "case_dir": "p014",
+   "problems": [],
+   "case_feb": "6f8beb5b4fb2",
+   "reference": "6f8beb5b4fb2",
+   "reference_kind": "launched_feb.sha256",
+   "windows": {
+    "w_extension/restart.feb": "identical",
+    "w_extension/physio_schedule.json": "identical",
+    "w_flexion/restart.feb": "identical",
+    "w_flexion/physio_schedule.json": "identical"
+   }
+  },
+  {
+   "set": "pilot_mu03rN",
+   "case_dir": "p093",
+   "problems": [],
+   "case_feb": "31396a49e60a",
+   "reference": "31396a49e60a",
+   "reference_kind": "launched_feb.sha256",
+   "windows": {
+    "w_extension/restart.feb": "identical",
+    "w_extension/physio_schedule.json": "identical",
+    "w_flexion/restart.feb": "identical",
+    "w_flexion/physio_schedule.json": "identical"
+   }
+  },
+  {
+   "set": "pilot_mu03rN",
+   "case_dir": "p125",
+   "problems": [],
+   "case_feb": "048013d0cb46",
+   "reference": "048013d0cb46",
    "reference_kind": "launched_feb.sha256",
    "windows": {
     "w_extension/restart.feb": "identical",

@@ -1,0 +1,44 @@
+{
+ "p077b": {
+  "h24": true,
+  "err": [],
+  "gate2_feb_identical": true,
+  "stored": "human_study/al_v2/pilot_mu03/p077_gpu0/case.feb"
+ },
+ "p077d": {
+  "h24": true,
+  "err": []
+ },
+ "p077e": {
+  "h24": true,
+  "err": []
+ },
+ "p105b": {
+  "h24": true,
+  "err": [],
+  "gate2_feb_identical": true,
+  "stored": "human_study/al_v2/pilot_mu03/p105_gpu0/case.feb"
+ },
+ "p105d": {
+  "h24": true,
+  "err": []
+ },
+ "p105e": {
+  "h24": true,
+  "err": []
+ },
+ "p062b": {
+  "h24": true,
+  "err": [],
+  "gate2_feb_identical": true,
+  "stored": "human_study/al_v2/pilot_mu03/p062_gpu0/case.feb"
+ },
+ "p062d": {
+  "h24": true,
+  "err": []
+ },
+ "p062e": {
+  "h24": true,
+  "err": []
+ }
+}

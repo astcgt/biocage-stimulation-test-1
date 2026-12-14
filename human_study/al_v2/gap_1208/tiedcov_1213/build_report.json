@@ -1,0 +1,842 @@
+[
+ {
+  "design": "p000",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p005",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p006",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p007",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p008",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p009",
+  "tied_class": "DESIGN/compression-sustained-lowerbound",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p010",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p011",
+  "tied_class": "DESIGN/compression-sustained-lowerbound",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p012",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p016",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p017",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p018",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p019",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p020",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p021",
+  "tied_class": "DESIGN/compression-sustained-lowerbound",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p022",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p023",
+  "tied_class": "[多元]/computability",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p025",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p030",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p031",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p032",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p033",
+  "tied_class": "DESIGN/compression-sustained-lowerbound",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p034",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p035",
+  "tied_class": "DESIGN/compression-sustained-lowerbound",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p037",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p039",
+  "tied_class": "[數值]/cycles-not-computable",
+  "refused": null,
+  "windows_on_fallback": [
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p040",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p042",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p043",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p044",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p045",
+  "tied_class": "DESIGN/compression-sustained-lowerbound",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p046",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p047",
+  "tied_class": "DESIGN/compression-sustained-lowerbound",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p049",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p053",
+  "tied_class": "[多元]/computability",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p055",
+  "tied_class": "DESIGN/compression-sustained-lowerbound",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p056",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p057",
+  "tied_class": "DESIGN/compression-sustained-lowerbound",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p058",
+  "tied_class": "DESIGN/compression-sustained-lowerbound",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p080",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p087",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p089",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p090",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p091",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p096",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p098",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p099",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p103",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "flexion",
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p106",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p108",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p118",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p119",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p121",
+  "tied_class": "[數值]/cycles-not-computable",
+  "refused": null,
+  "windows_on_fallback": [
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p126",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p131",
+  "tied_class": "[數值]/cycles-not-computable",
+  "refused": null,
+  "windows_on_fallback": [],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p136",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p137",
+  "tied_class": "DESIGN/compression-peak-lowerbound",
+  "refused": null,
+  "windows_on_fallback": [
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p141",
+  "tied_class": "DESIGN/compression-sustained",
+  "refused": null,
+  "windows_on_fallback": [
+   "extension",
+   "LB_right",
+   "LB_left",
+   "AR_left",
+   "AR_right"
+  ],
+  "h24": true,
+  "h24_errors": []
+ }
+]

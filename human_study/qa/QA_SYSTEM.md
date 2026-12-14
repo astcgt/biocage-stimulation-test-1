@@ -10,7 +10,7 @@ PI 2026-11-04 指示：要有保證測試品質的 agent 定期檢查模擬方�
 | 層 | 做什麼 | 誰做 | 多快 | 失敗時 |
 |---|---|---|---|---|
 | A 機械檢查 `scripts/8_audit/h37_qa_check.py` | 可以用程式判斷的「回歸測試」：每條都來自本週一個真實錯誤 | 腳本（tmux `biocage_qa` 每 6 h；每個 run 起跑前 h24 呼叫 `launch` 子命令） | 秒～十幾秒 | 寫 `qa/QA_STATUS.{json,md}`；起跑門 FAIL 則該 case 不得啟動 |
-| B 語意稽核 `.claude/agents/qa-auditor.md` | 「程式有沒有做到決策的意思」：需要讀決策原文和程式、下判斷 | LLM agent（可由 `/qa-audit` 叫出） | 20–40 min | 填 `qa/QA_SPEC.json` 登記表；「不符」要進 DECISIONS 並改標籤狀態 |
+| B 語意稽核 代理 qa-auditor（本機代理設定資料夾） | 「程式有沒有做到決策的意思」：需要讀決策原文和程式、下判斷 | LLM agent（可由 `/qa-audit` 叫出） | 20–40 min | 填 `qa/QA_SPEC.json` 登記表；「不符」要進 DECISIONS 並改標籤狀態 |
 
 ## A 層檢查清單（每條對應的真實錯誤）
 
@@ -26,7 +26,9 @@ PI 2026-11-04 指示：要有保證測試品質的 agent 定期檢查模擬方�
 | R8 golden-rebuild：用現行 h14 重建 p062 fric3，md5 必須等於 4f3208b5 | h14 改動是否影響 production（不等起跑才發現） |
 | R9 material-blocks：cage 每種材料一個 FEBio block（production 三型抽樣＋golden） | 標準規則：材料圖不得均質化 |
 | R10 register：登記表無 unmapped／不符；gate 檔案有改動或 DECISIONS 有新的 PI 決策條目 → 標「LLM audit required」 | 決策寫了、程式沒跟（評估點） |
-| R18 agent-prompts：`.claude/agents/*.md` 必須等於 h52 從 `human_study/agent_prompts/`（核心＋補丁）產生的內容 | 代理設定寫死過時範圍、各檔各自漂移（2026-11-11 提示詞稽核） |
+| R18 agent-prompts：本機代理設定檔必須等於 h52 從 `human_study/agent_prompts/`（核心＋補丁）產生的內容 | 代理設定寫死過時範圍、各檔各自漂移（2026-11-11 提示詞稽核） |
+| R24 property-tests（只在完整模式）：`tests/property/` 的屬性測試全部通過；有測試失敗、測試檔無法載入、一個測試都沒收集到、沒有任何測試通過、有測試沒被計入任何一欄，或「預期失敗」的測試意外通過（代表問題已修，要把標記拿掉）→ FAIL；有「新發現」（嚴格預期失敗）→ WARN | PI 2026-12-07：修過的每一個錯誤都要留下測試。登記表 `human_study/qa/FIXED_ERRORS.json`；每個測試都先拿「當初的錯誤版本」試過，確認會失敗 |
+| R25 solver-plugin：現在磁碟上的顯示卡線性求解外掛（`febio_cudss/libfebio_cudss.so`，經 `febio_cudss.xml` 載入）必須是驗證版（2026-10-20 建置，指紋 820de7ad…）；2026-12-09 23:30 以後寫的起跑紀錄（launch*.json，只掃還在 /raid 的集合）必須帶 `solver_plugin` 欄，而且外掛指紋相同、預設求解器是 cudss → 否則 FAIL | PI 2026-12-09：起跑紀錄加記外掛的指紋；屬性測試 `tests/property/test_x5_solver_plugin.py` |
 
 A 層只報告，不改 DECISIONS、標籤或結果檔。
 

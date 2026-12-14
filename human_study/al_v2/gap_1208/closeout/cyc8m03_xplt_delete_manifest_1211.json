@@ -1,0 +1,159 @@
+{
+ "note": "PI 2026-12-11 item 35 (b): window result files (case.xplt) of the 8-cycle runs CYC8M03 deleted; the read-out uses the insertion logs (all 25 baselines = insertion log) and the window logs/node files, which are kept",
+ "files": [
+  {
+   "path": "human_study/al_v2/pilot_cyc8m03rN/p036/w_flexion/case.xplt",
+   "bytes": 46604934235,
+   "mtime": 1796731170.384541,
+   "links": 1
+  },
+  {
+   "path": "human_study/al_v2/pilot_cyc8m03rN/p063/w_flexion/case.xplt",
+   "bytes": 28860797967,
+   "mtime": 1796726874.4123752,
+   "links": 1
+  },
+  {
+   "path": "human_study/al_v2/pilot_cyc8m03rN/p065/w_flexion/case.xplt",
+   "bytes": 63250583,
+   "mtime": 1796807470.3289163,
+   "links": 1
+  },
+  {
+   "path": "human_study/al_v2/pilot_cyc8m03rN/p066/w_flexion/case.xplt",
+   "bytes": 72331275,
+   "mtime": 1796796636.321093,
+   "links": 1
+  },
+  {
+   "path": "human_study/al_v2/pilot_cyc8m03rN/p067/w_flexion/case.xplt",
+   "bytes": 59655992123,
+   "mtime": 1796889120.526735,
+   "links": 1
+  },
+  {
+   "path": "human_study/al_v2/pilot_cyc8m03rN/p077/w_flexion/case.xplt",
+   "bytes": 9604429827,
+   "mtime": 1796685830.3676963,
+   "links": 1
+  },
+  {
+   "path": "human_study/al_v2/pilot_cyc8m03rN/p094/w_flexion/case.xplt",
+   "bytes": 41426657207,
+   "mtime": 1796742851.2725337,
+   "links": 1
+  },
+  {
+   "path": "human_study/al_v2/pilot_cyc8m03rN/p105/w_flexion/case.xplt",
+   "bytes": 43800742403,
+   "mtime": 1796816676.7580264,
+   "links": 1
+  },
+  {
+   "path": "human_study/al_v2/pilot_cyc8m03rN/p110/w_flexion/case.xplt",
+   "bytes": 45357573059,
+   "mtime": 1796809987.5356882,
+   "links": 1
+  },
+  {
+   "path": "human_study/al_v2/pilot_cyc8m03rN/p111/w_flexion/case.xplt",
+   "bytes": 34994307819,
+   "mtime": 1796817560.4092245,
+   "links": 1
+  },
+  {
+   "path": "human_study/al_v2/pilot_cyc8m03rN/p124/w_flexion/case.xplt",
+   "bytes": 54138917243,
+   "mtime": 1796755106.8036542,
+   "links": 1
+  },
+  {
+   "path": "human_study/al_v2/pilot_cyc8m03rN/p131/w_flexion/case.xplt",
+   "bytes": 13390060443,
+   "mtime": 1796826819.9283514,
+   "links": 1
+  },
+  {
+   "path": "human_study/al_v2/pilot_cyc8m03rN/p139/w_flexion/case.xplt",
+   "bytes": 16225917819,
+   "mtime": 1796702123.697931,
+   "links": 1
+  },
+  {
+   "path": "human_study/al_v2/pilot_cyc8m03rN/p146/w_flexion/case.xplt",
+   "bytes": 5718922567,
+   "mtime": 1796765409.4494486,
+   "links": 1
+  },
+  {
+   "path": "human_study/al_v2/pilot_cyc8m03GN/p039_gpu3/w_flexion/case.xplt",
+   "bytes": 42644832699,
+   "mtime": 1796795291.7042513,
+   "links": 1
+  },
+  {
+   "path": "human_study/al_v2/pilot_cyc8m03GN/p052_gpu5/w_flexion/case.xplt",
+   "bytes": 41916888359,
+   "mtime": 1796803419.5744712,
+   "links": 1
+  },
+  {
+   "path": "human_study/al_v2/pilot_cyc8m03GN/p064_gpu6/w_flexion/case.xplt",
+   "bytes": 1960938347,
+   "mtime": 1796691997.4577427,
+   "links": 1
+  },
+  {
+   "path": "human_study/al_v2/pilot_cyc8m03GN/p082_gpu0/w_flexion/case.xplt",
+   "bytes": 34013089983,
+   "mtime": 1796749601.1797364,
+   "links": 1
+  },
+  {
+   "path": "human_study/al_v2/pilot_cyc8m03GN/p083_gpu3/w_flexion/case.xplt",
+   "bytes": 18500068327,
+   "mtime": 1796753727.3702226,
+   "links": 1
+  },
+  {
+   "path": "human_study/al_v2/pilot_cyc8m03GN/p088_gpu3/w_flexion/case.xplt",
+   "bytes": 5366624587,
+   "mtime": 1796806370.0555046,
+   "links": 1
+  },
+  {
+   "path": "human_study/al_v2/pilot_cyc8m03GN/p101_gpu6/w_flexion/case.xplt",
+   "bytes": 4240021835,
+   "mtime": 1796824643.1931887,
+   "links": 1
+  },
+  {
+   "path": "human_study/al_v2/pilot_cyc8m03GN/p120_gpu6/w_flexion/case.xplt",
+   "bytes": 10262803427,
+   "mtime": 1796758258.943135,
+   "links": 1
+  },
+  {
+   "path": "human_study/al_v2/pilot_cyc8m03GN/p121_gpu0/w_flexion/case.xplt",
+   "bytes": 34485241939,
+   "mtime": 1796864781.453626,
+   "links": 1
+  },
+  {
+   "path": "human_study/al_v2/pilot_cyc8m03GN/p129_gpu3/w_flexion/case.xplt",
+   "bytes": 6533210507,
+   "mtime": 1796819861.7467268,
+   "links": 1
+  },
+  {
+   "path": "human_study/al_v2/pilot_cyc8m03GN/p140_gpu3/w_flexion/case.xplt",
+   "bytes": 3604028359,
+   "mtime": 1796680119.0680292,
+   "links": 1
+  }
+ ],
+ "total_bytes": 603442582939,
+ "deleted_at": "2026-12-11 10:5x",
+ "check_after_delete": "the 25 read-outs (methods/e10_cycles.py) rerun after the deletion into a scratch folder: 25/25 byte-identical to results/method/e10/cyc8m03/*.json",
+ "raid_free_before_after": "2.6T -> 3.2T (df -h /raid)"
+}

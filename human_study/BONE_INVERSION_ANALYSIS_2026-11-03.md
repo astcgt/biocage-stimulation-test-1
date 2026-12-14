@@ -2,7 +2,7 @@
 
 對象：16 個插入 run ERROR（15 個 log 含 C3/C4 皮質骨元素翻轉）、192 個視窗含翻轉紀錄（WINDOW_SCAN_2026-11-02.md 第 2 節）。
 資料：physio_rot_split2 / split3 / split4 / physio_fric / physio_degr* 的 case.feb、case.log、case.json、w_*/case.log，FEBio 4.13 原始碼（third_party/FEBio，含本平台三個補丁）。
-分析腳本（可重跑）：`/tmp/claude-1024/-raid-jupyter-alz-ee09-projects-claude-work-biocage-simulation-test-oct2026/d99ba160-8118-43e3-9211-3a3e1396acb6/scratchpad/bone/`（negjac_timeline.py、bone_geom_quality.py、scan_all_runs.py、scan_windows.py、feb_structure.py）。
+分析腳本（可重跑）：當時工作階段的暫存區（未保留）（negjac_timeline.py、bone_geom_quality.py、scan_all_runs.py、scan_windows.py、feb_structure.py）。
 只讀分析，沒有啟動任何模擬，沒有改程式碼。
 
 ---

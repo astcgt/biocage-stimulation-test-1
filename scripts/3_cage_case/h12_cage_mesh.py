@@ -25,6 +25,11 @@ from shapely import vectorized
 import os; sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'common')]
 from cage_geom import Endplates
 
+# 2026-12-08 (capability check NUM-16): optional flag --layer-div=N, N element layers per printed layer of the 'interleave' fabrication. Without the
+# flag (N = 1) every array and the info record are as before. With N = 2 and HZ 0.1 the through-thickness mesh is refined and the printed layout stays.
+LAYER_DIV = 1
+for _a in [a for a in sys.argv if a.startswith('--layer-div=')]: LAYER_DIV = int(_a.split('=', 1)[1]); sys.argv.remove(_a)
+assert LAYER_DIV >= 1
 fsu, frame, design, d, grad, fab, out = sys.argv[1], sys.argv[2], sys.argv[3], float(sys.argv[4]), sys.argv[5], sys.argv[6], sys.argv[7]
 H = float(sys.argv[8]) if len(sys.argv) > 8 else 0.2      # in-plane element size (mesh convergence)
 HZ = float(sys.argv[9]) if len(sys.argv) > 9 else H       # through-thickness element size (z-only refinement: H 0.2, HZ 0.1)
@@ -110,7 +115,7 @@ for k in range(K):
         phi.append(f)
         # interleave: thin walls are printed as contour-following perimeters (0.4 mm); each perimeter in a layer is
         # all-hard or all-soft; hard if (perimeter + layer) mod 4 < 4*phi, so the local hard fraction averages phi
-        li = perim[i, j] + k; lineidx.append(li)
+        li = perim[i, j] + k // LAYER_DIV; lineidx.append(li)
         hard.append(bool((li % 4) < round(4 * f)))
 hexes = np.array(hexes); region = np.array(region); phi = np.array(phi); hard = np.array(hard)
 phi[region == 1] = np.nan
@@ -130,6 +135,7 @@ info = dict(H_mm=H, HZ_mm=HZ, footprint_area_mm2=round(fp.area, 2), window_area_
             cage_volume_mm3=round(float((region == 0).sum() * H * H * np.mean(hgt[used]) / K), 1),
             phi_hist={str(v): int((phi[region == 0] == v).sum()) for v in (0.0, 0.25, 0.5, 0.75, 1.0)},
             interleave_hard_frac=round(float(hard[region == 0].mean()), 3))
+if LAYER_DIV != 1: info['layer_div'] = LAYER_DIV
 np.savez_compressed(out, Q=Q, G=G, hexes=hexes, region=region, phi=phi, hard=hard, layer=np.array(layer),
                     top=top, bot=bot, post=post, ant=ant, info=json.dumps(info))
 print(json.dumps(info, indent=1))

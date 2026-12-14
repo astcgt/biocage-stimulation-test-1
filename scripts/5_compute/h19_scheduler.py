@@ -192,7 +192,7 @@ def first_fit(jobs, fits):
 
 
 def main():
-    running = {}; paused = None
+    running = {}; paused = None; gpu_fail = None
     log('scheduler start')
     resume_orphans()
     while True:
@@ -214,7 +214,10 @@ def main():
             jobs = []
         elif paused: log('resumed: disk ok'); paused = None
         if jobs:
-            st = gpu_state()
+            try: st = gpu_state(); gq = None
+            except Exception as ex_g:       # 2026-12-08: a failed or hung GPU query must not hold back the CPU-only jobs (it used to end the whole pass)
+                st = {}; gq = repr(ex_g)[:200]
+            if gq != gpu_fail: log(f'GPU query failed ({gq}): this pass launches cpu_only jobs only' if gq else 'GPU query answers again'); gpu_fail = gq
             b = cpu_busy(); c = claimed_cores(); free = sum(1 for k, v in b.items() if v < 0.10 and k not in c)
             free = min(free, int(cpu_quota() * T['CPU_OVERCOMMIT']) - running_cores())   # idle host cores are not mine past the cgroup CPU quota
             for g in sorted(g for g, s in st.items() if s['idle']):           # GPU runs need idle cores too (h18)
@@ -225,7 +228,7 @@ def main():
                 running[os.path.basename(j)[:-4]] = launch(j, g); time.sleep(20)
             if jobs:
                 for _ in range(T['CPU_LAUNCH_MAX']):       # several CPU launches per pass: fill an idle machine in minutes
-                    j = first_fit(jobs, lambda sp: free >= sp.get('cores', 16) and mem_free_gb() >= sp.get('mem_gb', 8) + T['MEM_HEADROOM'])
+                    j = first_fit(jobs, lambda sp: (gq is None or sp.get('cpu_only')) and free >= sp.get('cores', 16) and mem_free_gb() >= sp.get('mem_gb', 8) + T['MEM_HEADROOM'])
                     if j is None: break
                     jobs.remove(j); free -= json.load(open(j)).get('cores', 16)
                     running[os.path.basename(j)[:-4]] = launch(j); time.sleep(20)

@@ -1,0 +1,30 @@
+{
+ "note": "PI 2026-12-11 item 35 (b): window result files (case.xplt) of the 8-cycle runs deleted; here the CYC8DT runs (window step 0.005), after the read-out and the conclusion audit (results/method/e10/CYC8DT_CONCLUSION_AUDIT.md passed postflight --check 2026-12-13). The read-out uses the insertion logs (all 4 baselines = insertion log) and the window logs / node files, which are kept.",
+ "files": [
+  {
+   "path": "human_study/al_v2/pilot_cyc8m03rNdt/p065/w_flexion/case.xplt",
+   "bytes": 23242949463,
+   "mtime": 1796982243.1715543,
+   "links": 1
+  },
+  {
+   "path": "human_study/al_v2/pilot_cyc8m03rNdt/p094/w_flexion/case.xplt",
+   "bytes": 140573090363,
+   "mtime": 1797091245.4568655,
+   "links": 1
+  },
+  {
+   "path": "human_study/al_v2/pilot_cyc8m03GNdt/p064/w_flexion/case.xplt",
+   "bytes": 7131389275,
+   "mtime": 1796964523.2566907,
+   "links": 1
+  },
+  {
+   "path": "human_study/al_v2/pilot_cyc8m03GNdt/p082/w_flexion/case.xplt",
+   "bytes": 138250309515,
+   "mtime": 1797109004.0704784,
+   "links": 1
+  }
+ ],
+ "written": "2026-12-13 05:28"
+}

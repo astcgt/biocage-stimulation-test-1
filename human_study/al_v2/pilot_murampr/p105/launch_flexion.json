@@ -1,0 +1,39 @@
+{
+ "cmd": [
+  "prlimit",
+  "--stack=unlimited",
+  "taskset",
+  "-c",
+  "1,5,6,7,9,13",
+  "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/third_party/FEBio/cbuild_fric/bin/febio4",
+  "-r",
+  "restart.feb",
+  "-o",
+  "case.log",
+  "-silent",
+  "-output_negative_jacobians=50",
+  "-cnf",
+  "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/febio_cudss/febio_cudss.xml"
+ ],
+ "env": {
+  "CUDA_VISIBLE_DEVICES": "6",
+  "OMP_NUM_THREADS": "6",
+  "OMP_STACKSIZE": "1G",
+  "BIOCAGE_STICK_MEMORY": "1"
+ },
+ "febio": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/third_party/FEBio/cbuild_fric/bin/febio4",
+ "febio_sha256": "88c24a0d06811eaf5c1637a649998b49eddb11b154ba24dd89c2a83e9e7c6700",
+ "lib_sha256": "be7b357f71f155e462e1c3e3ca60d60b7bd9308d35d79b5cef5805ca149b2f89",
+ "window": "flexion",
+ "solver_plugin": {
+  "cnf": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/febio_cudss/febio_cudss.xml",
+  "cnf_sha256": "11be80086b37d52e0ff648e94ba95aec29f47e35cc395771496125eeedb7659b",
+  "plugins": [
+   {
+    "path": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/febio_cudss/libfebio_cudss.so",
+    "sha256": "820de7ad1c9bf4a1eff43259d7577f0275c988e0c19854b3e36ab64cf35092a3"
+   }
+  ],
+  "default_linear_solver": "cudss"
+ }
+}

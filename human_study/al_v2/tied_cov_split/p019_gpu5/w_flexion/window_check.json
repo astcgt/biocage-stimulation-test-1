@@ -1,0 +1,15 @@
+{
+ "exit": 1,
+ "banner": "ERROR",
+ "n_converged": 13,
+ "t_last": 3.93098,
+ "n_negjac": 2346,
+ "static_retry": false,
+ "drive_rows": 13,
+ "dt_min": 0.026229980000000097,
+ "M_max_Nmm": 3153.32029249,
+ "target_reached": false,
+ "n_dyn": 7,
+ "rb_res_max_Nmm": 11.936009281945793,
+ "rb_fres_max_N": 71.03371997065669
+}

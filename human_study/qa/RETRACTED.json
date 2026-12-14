@@ -73,6 +73,20 @@
     "P(y1 < 0.45 both windows)"
    ],
    "correction": "in flexion the cage moves anteriorly; the judged quantity there is the any-direction translation (limit 1 mm); the posterior limit acts in extension only (targets post_ext, uh_flex)"
+  },
+  {
+   "id": "RT-07",
+   "retracted_on": "2026-12-14 15:02",
+   "decisions_line": null,
+   "claim": "p094 is on the pass list (pass list p036, p094, p110; FE-802 13:2x)",
+   "phrases": [
+    "通過名單 p036、p094、p110",
+    "p094 → 通過（",
+    "pass 3（p036、p094、p110）",
+    "Pass list p036 p094 p110",
+    "Pass list: p036, p094, p110"
+   ],
+   "correction": "p094 rests only on a small-step series that replaced a stopped production run; it is [數值]/cycles-pass-not-confirmed until the CYC8DTR replicate confirms it (FE-803, audit QA_AUDIT_2026-12-14b D-20261214-12). Pass list p036, p110. Also withdrawn: \"MU03_DT_STEP 通過 confirms p094\" (DECISIONS 13:34) - MU03_DT_STEP measures single windows, not 8 cycles."
   }
  ]
 }

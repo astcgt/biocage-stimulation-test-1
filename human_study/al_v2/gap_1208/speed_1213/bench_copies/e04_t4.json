@@ -1,0 +1,94 @@
+{
+ "case": "../biocage_simulation_test_oct2026/human_study/al_v2/gap_1208/speed_1213/bench_copies/t4",
+ "windows": {
+  "flexion": {
+   "t": 3.88189702,
+   "target_reached": false,
+   "M_at_target": -1324.10975258,
+   "mu_squeeze": 0.02120605422805815,
+   "net_push_N": 6.965479817485375,
+   "net_twist_Nmm": 0.33607648086337594,
+   "N_total": 330.2424563770791,
+   "one_face_slip_bound_mm": 0.34831060038626055,
+   "cage_translation_tied_mm": [
+    0.14828691939844815,
+    0.00019280851491875546,
+    -0.08923207912121156
+   ],
+   "t19_available": true,
+   "posterior_rim_n": 3556,
+   "posterior_rim_translation_mm": [
+    0.12752918692253945,
+    0.0004018495476585009,
+    -0.0001750685576826174
+   ],
+   "posterior_rim_posterior_mm": -0.12752918692253945,
+   "posterior_most_node_posterior_mm": 0.018583514937632876,
+   "posterior_rim_minus_mean_mm": 0.020758785024532714,
+   "hard_fit_n": 24076,
+   "hard_phi": 1.0,
+   "hard_fit_translation_mm": [
+    0.1347203118396917,
+    0.0005155517493223658,
+    -0.08139013593450528
+   ],
+   "hard_fit_rotation_deg": 1.136747527829371,
+   "hard_fit_rotation_z_deg": 0.0008720079824709013,
+   "hard_fit_rms_mm": 0.03580716972947154,
+   "hard_fit_minus_mean_mm": 0.013570445970883247,
+   "hard_local_max_inplane_mm": 0.07587792567207284,
+   "eval": {
+    "t_a": 3.88189702,
+    "M_a": -1324.10975258,
+    "t_b": 3.88189702,
+    "M_b": -1324.10975258,
+    "frac": 0.0,
+    "coarse": false,
+    "invalid": [
+     [
+      3.59842817,
+      0.048428170000000215,
+      -545.616026766,
+      "dyn",
+      36.1,
+      0.56
+     ],
+     [
+      3.91537461,
+      0.03347759000000039,
+      -703.998330463,
+      "dyn",
+      701.7,
+      3.43
+     ],
+     [
+      3.95215667,
+      0.03678205999999973,
+      -1533.11212803,
+      "dyn",
+      39.0,
+      10.92
+     ]
+    ]
+   },
+   "window_check": {
+    "n_rows": 10,
+    "n_invalid": 3,
+    "n_dyn": 3,
+    "dt_min": 0.04224254999999966,
+    "monotonic": true,
+    "rb_res_max": 23.002701693077466,
+    "rb_fres_max": 3.6984828614603336,
+    "t_last": 3.88189702,
+    "complete": false
+   }
+  }
+ },
+ "provenance": {
+  "git": "3ca4862e26dd812ea8b94b5bdd35bee98ad9a526",
+  "script_dirty": false,
+  "script_sha256": "6ae52596d92f6c0cb51def6ed9375b33e314b0016541e880ef77e977810c9dab",
+  "case_feb": "697e78b10527a724810223ee6736ca03c97d6aa08424a631fb6f5dadbda816b9",
+  "case_xplt": "f45ccfeb34215352a4dcd8f6ad3462f1b5855f99868540f29504ce155304a979"
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "case": "human_study/al_v2/pilot_smokeGrN/p901/w_flexion",
+ "windows": {
+  "flexion": {
+   "t": 3.689710168265959,
+   "target_reached": true,
+   "M_at_target": -1500.0,
+   "mu_squeeze": 0.0318912067779318,
+   "net_push_N": 9.152671878547014,
+   "net_twist_Nmm": 1.6549137814182195,
+   "N_total": 291.52293344232265,
+   "one_face_slip_bound_mm": 0.4667522389194093,
+   "cage_translation_tied_mm": [
+    0.18932248890905667,
+    0.0008855145020238051,
+    -0.030017469577674743
+   ],
+   "t19_available": true,
+   "posterior_rim_n": 3302.0,
+   "posterior_rim_translation_mm": [
+    0.18427932643495565,
+    -0.00038190163393761353,
+    0.079019153691416
+   ],
+   "posterior_rim_posterior_mm": -0.18427932643495565,
+   "posterior_most_node_posterior_mm": -0.06319721919988548,
+   "posterior_rim_minus_mean_mm": 0.005232111160936229,
+   "hard_fit_n": 21832.0,
+   "hard_phi": 1.0,
+   "hard_fit_translation_mm": [
+    0.1805682299087864,
+    0.00018520069671821703,
+    -0.02229820482919603
+   ],
+   "hard_fit_rotation_deg": 1.4533753941465781,
+   "hard_fit_rotation_z_deg": 0.009071033374958674,
+   "hard_fit_rms_mm": 0.03573984230175292,
+   "hard_fit_minus_mean_mm": 0.008783264952734371,
+   "hard_local_max_inplane_mm": 0.08713631743602854,
+   "eval": {
+    "t_a": 3.64842817,
+    "M_a": -886.630799793,
+    "t_b": 3.69394884,
+    "M_b": -1562.97831502,
+    "frac": 0.9068846804310904,
+    "coarse": false,
+    "invalid": []
+   },
+   "window_check": {
+    "n_rows": 4,
+    "n_invalid": 0,
+    "n_dyn": 0,
+    "dt_min": 0.04552067000000015,
+    "monotonic": true,
+    "rb_res_max": 0.0,
+    "rb_fres_max": 89.03384977188503,
+    "t_last": 3.69394884,
+    "complete": false
+   }
+  }
+ },
+ "provenance": {
+  "git": "4072912c8d059994b0b860f831047c182d51d021",
+  "script_dirty": false,
+  "script_sha256": "6ae52596d92f6c0cb51def6ed9375b33e314b0016541e880ef77e977810c9dab",
+  "case_feb": "dcf77bebcb12301674ccbb46913dd936c51621f182b7d88867f2d2b8224debce",
+  "case_xplt": "1b1b5357f8fca497b02522dd38bb8d7b86cd51feb6991e64be7763b1e6d97933"
+ }
+}

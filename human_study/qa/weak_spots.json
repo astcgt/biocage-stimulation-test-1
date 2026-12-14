@@ -1,5 +1,5 @@
 {
- "time": "2026-11-22T01:55",
+ "time": "2026-12-07T10:53",
  "rule": "usage limit R18: a stopped run is never a design verdict; its weak spot is recorded here",
  "sets": {
   "tied": [
@@ -31,75 +31,76 @@
    "pilot_cyc3vGN"
   ]
  },
- "n_stopped": 245,
+ "n_stopped": 283,
  "summary": {
   "by_config": {
    "tied": 23,
-   "friction": 178,
-   "test": 44
+   "friction": 207,
+   "test": 53
   },
   "stop_vs_intact_rom": {
-   "insertion / push / no rotation": 111,
-   "after the intact ROM (read-out unaffected)": 25,
-   "before the intact ROM": 109
+   "insertion / push / no rotation": 126,
+   "after the intact ROM (read-out unaffected)": 28,
+   "before the intact ROM": 129
   },
   "by_category": {
-   "cage soft / C4 face / anterior": 56,
-   "cage soft / C3 face / anterior": 46,
-   "cage hard / C4 face / anterior": 34,
-   "cage soft / C3 face / right": 18,
-   "cage hard / C3 face / anterior": 10,
-   "cage soft / C3 face / posterior": 9,
+   "cage soft / C4 face / anterior": 63,
+   "cage soft / C3 face / anterior": 54,
+   "cage hard / C4 face / anterior": 38,
+   "cage soft / C3 face / right": 21,
+   "cage soft / C3 face / posterior": 14,
+   "cage hard / C3 face / anterior": 12,
    "cage soft / C4 face / right": 9,
    "cage soft / C4 face / left": 8,
    "cage soft / C4 face / posterior": 8,
+   "watchdog stall": 7,
    "cage soft / C3 face / left": 7,
-   "watchdog stall": 6,
-   "cage hard / C4 face / posterior": 5,
+   "cage hard / C4 face / posterior": 6,
    "cage soft / mid-height / anterior": 4,
    "cage mix 0.25 / C3 face / anterior": 4,
+   "cage hard / C4 face / left": 3,
+   "cage mix 0.25 / C4 face / anterior": 3,
+   "cage mix 0.25 / C4 face / posterior": 3,
    "cage soft / mid-height / right": 2,
    "cage hard / mid-height / posterior": 2,
-   "cage hard / C4 face / left": 2,
+   "cage mix 0.25 / C3 face / posterior": 2,
    "cage mix 0.25 / C3 face / right": 2,
    "cage mix 0.25 / C3 face / left": 2,
    "cage hard / C4 face / right": 2,
    "cage soft / mid-height / posterior": 1,
    "cage soft / mid-height / left": 1,
    "cage mix 0.25 / C4 face / left": 1,
-   "cage mix 0.25 / C3 face / posterior": 1,
    "no inversion": 1,
    "cage hard / C3 face / left": 1,
-   "cage mix 0.25 / C4 face / anterior": 1,
    "bone only printed": 1,
    "cage hard / mid-height / anterior": 1
   },
   "first_printed_group": {
-   "cage": 174,
-   "bone": 68,
+   "cage": 200,
+   "bone": 80,
    "none": 3
   },
   "bone_place": {
-   "rigid-pot boundary": 133,
-   "under the cage footprint": 71,
-   "none": 39,
+   "rigid-pot boundary": 148,
+   "under the cage footprint": 84,
+   "none": 49,
    "elsewhere": 2
   },
   "cage_face": {
    "mid-height": 11,
-   "C4 face": 129,
-   "C3 face": 101
+   "C4 face": 148,
+   "C3 face": 120
   },
   "cage_sector": {
-   "right": 34,
-   "anterior": 159,
-   "posterior": 26,
-   "left": 22
+   "right": 37,
+   "anterior": 183,
+   "posterior": 36,
+   "left": 23
   },
   "cage_phi": {
-   "0.0": 172,
-   "1.0": 58,
-   "0.25": 11
+   "0.0": 196,
+   "1.0": 66,
+   "0.25": 17
   }
  },
  "by_design": {
@@ -305,6 +306,13 @@
     "kind": "window:flexion",
     "category": "cage mix 0.25 / C4 face / anterior",
     "label": "前屈 1.1° 停算（在正常活動範圍之前）｜先讓步的籠體：混合相（硬相比例 0.25）｜貼 C4 面（第 0–0 層／共 26 層，佔先翻轉籠體元素的 92%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（剛體灌注層交界）"
+   },
+   {
+    "config": "friction",
+    "set": "pilot_mu03r",
+    "kind": "window:flexion",
+    "category": "cage mix 0.25 / C4 face / anterior",
+    "label": "前屈 0.0° 停算（在正常活動範圍之前）｜先讓步的籠體：混合相（硬相比例 0.25）｜貼 C4 面（第 0–0 層／共 26 層，佔先翻轉籠體元素的 92%）｜前方"
    }
   ],
   "p014": [
@@ -668,6 +676,20 @@
     "label": "後伸 1.9° 停算（在正常活動範圍之前）｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C3 面（第 23–25 層／共 27 層，佔先翻轉籠體元素的 100%）｜後方"
    },
    {
+    "config": "friction",
+    "set": "pilot_mu03Gr",
+    "kind": "window:flexion",
+    "category": "cage soft / C4 face / anterior",
+    "label": "前屈 3.5° 停算（在正常活動範圍之前）｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C4 面（第 0–1 層／共 27 層，佔先翻轉籠體元素的 82%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（籠體足跡下的終板）"
+   },
+   {
+    "config": "friction",
+    "set": "pilot_mu03GrN",
+    "kind": "window:extension",
+    "category": "cage soft / C3 face / posterior",
+    "label": "後伸 1.9° 停算（在正常活動範圍之前）｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C3 面（第 23–25 層／共 27 層，佔先翻轉籠體元素的 100%）｜後方"
+   },
+   {
     "config": "test",
     "set": "pilot_pushG",
     "kind": "window:push_post",
@@ -719,6 +741,20 @@
     "kind": "window:extension",
     "category": "cage soft / C4 face / anterior",
     "label": "後伸 3.2° 停算（在正常活動範圍之前）｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C4 面（第 0–5 層／共 28 層，佔先翻轉籠體元素的 100%）｜前方｜同一批試探步波及骨頭：C3 鬆質骨（剛體灌注層交界）"
+   },
+   {
+    "config": "friction",
+    "set": "pilot_mu03G",
+    "kind": "window:extension",
+    "category": "watchdog stall",
+    "label": "後伸 5.2° 停算（在正常活動範圍之前）｜看門狗判定停滯（無進度），非元素翻轉"
+   },
+   {
+    "config": "friction",
+    "set": "pilot_mu03G",
+    "kind": "window:flexion",
+    "category": "cage soft / C3 face / anterior",
+    "label": "前屈 t None 停算｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C3 面（第 25–27 層／共 28 層，佔先翻轉籠體元素的 76%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（剛體灌注層交界）"
    }
   ],
   "p071": [
@@ -735,6 +771,27 @@
     "kind": "insertion",
     "category": "cage soft / mid-height / right",
     "label": "插入段 t 3.06144 停算｜先讓步的籠體：軟相（硬相比例 0.0）｜中段（第 9–16 層／共 26 層，佔先翻轉籠體元素的 48%）｜右側｜同一批試探步波及骨頭：C3 皮質骨（剛體灌注層交界）"
+   },
+   {
+    "config": "friction",
+    "set": "pilot_mu03G",
+    "kind": "window:extension",
+    "category": "cage soft / C3 face / anterior",
+    "label": "後伸 1.9° 停算（在正常活動範圍之前）｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C3 面（第 21–25 層／共 26 層，佔先翻轉籠體元素的 52%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（剛體灌注層交界）"
+   },
+   {
+    "config": "friction",
+    "set": "pilot_mu03G",
+    "kind": "window:flexion",
+    "category": "cage soft / C3 face / anterior",
+    "label": "前屈 t None 停算｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C3 面（第 24–25 層／共 26 層，佔先翻轉籠體元素的 72%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（剛體灌注層交界）"
+   },
+   {
+    "config": "friction",
+    "set": "pilot_mu03Gr",
+    "kind": "window:extension",
+    "category": "cage soft / C3 face / right",
+    "label": "後伸 1.4° 停算（在正常活動範圍之前）｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C3 面（第 22–25 層／共 26 層，佔先翻轉籠體元素的 100%）｜右側"
    }
   ],
   "p074": [
@@ -843,6 +900,27 @@
     "label": "前屈 5.8° 停算（已過正常活動範圍，判定讀值不受影響）｜先讓步的籠體：硬相（硬相比例 1.0）｜貼 C3 面（第 18–26 層／共 27 層，佔先翻轉籠體元素的 80%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（籠體足跡下的終板）"
    },
    {
+    "config": "friction",
+    "set": "pilot_mu03G",
+    "kind": "window:flexion",
+    "category": "cage hard / C3 face / anterior",
+    "label": "前屈 5.5° 停算（在正常活動範圍之前）｜先讓步的籠體：硬相（硬相比例 1.0）｜貼 C3 面（第 18–26 層／共 27 層，佔先翻轉籠體元素的 50%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（剛體灌注層交界）"
+   },
+   {
+    "config": "friction",
+    "set": "pilot_mu03Gr",
+    "kind": "window:extension",
+    "category": "cage soft / C3 face / posterior",
+    "label": "後伸 1.7° 停算（在正常活動範圍之前）｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C3 面（第 23–26 層／共 27 層，佔先翻轉籠體元素的 100%）｜後方"
+   },
+   {
+    "config": "friction",
+    "set": "pilot_mu03Gr",
+    "kind": "window:flexion",
+    "category": "cage hard / C3 face / anterior",
+    "label": "前屈 6.3° 停算（已過正常活動範圍，判定讀值不受影響）｜先讓步的籠體：硬相（硬相比例 1.0）｜貼 C3 面（第 19–26 層／共 27 層，佔先翻轉籠體元素的 78%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（籠體足跡下的終板）"
+   },
+   {
     "config": "test",
     "set": "pilot_pushG",
     "kind": "window:push_post",
@@ -892,6 +970,13 @@
     "kind": "window:push_post",
     "category": "cage hard / C4 face / anterior",
     "label": "往後推（單牆） t 3.864 停算｜先讓步的籠體：硬相（硬相比例 1.0）｜貼 C4 面（第 0–0 層／共 26 層，佔先翻轉籠體元素的 100%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（籠體足跡下的終板）"
+   },
+   {
+    "config": "test",
+    "set": "pilot_pushG",
+    "kind": "window:push_post2",
+    "category": "cage hard / C4 face / anterior",
+    "label": "往後推（整顆） t 3.86213 停算｜先讓步的籠體：硬相（硬相比例 1.0）｜貼 C4 面（第 0–1 層／共 26 層，佔先翻轉籠體元素的 100%）｜前方｜同一批試探步波及骨頭：C4 皮質骨（籠體足跡下的終板）"
    }
   ],
   "p084": [
@@ -922,6 +1007,20 @@
     "kind": "window:extension",
     "category": "cage soft / C3 face / anterior",
     "label": "後伸 t None 停算｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C3 面（第 26–27 層／共 28 層，佔先翻轉籠體元素的 60%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（剛體灌注層交界）"
+   },
+   {
+    "config": "friction",
+    "set": "pilot_mu03G",
+    "kind": "window:extension",
+    "category": "cage soft / C3 face / anterior",
+    "label": "後伸 t None 停算｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C3 面（第 24–27 層／共 28 層，佔先翻轉籠體元素的 80%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（剛體灌注層交界）"
+   },
+   {
+    "config": "friction",
+    "set": "pilot_mu03G",
+    "kind": "window:flexion",
+    "category": "cage soft / C4 face / anterior",
+    "label": "前屈 2.5° 停算（在正常活動範圍之前）｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C4 面（第 0–2 層／共 28 層，佔先翻轉籠體元素的 68%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（剛體灌注層交界）"
    }
   ],
   "p086": [
@@ -984,6 +1083,20 @@
     "label": "前屈 5.9° 停算（已過正常活動範圍，判定讀值不受影響）｜先讓步的籠體：硬相（硬相比例 1.0）｜貼 C3 面（第 19–26 層／共 27 層，佔先翻轉籠體元素的 60%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（籠體足跡下的終板）"
    },
    {
+    "config": "friction",
+    "set": "pilot_mu03G",
+    "kind": "window:flexion",
+    "category": "cage hard / C4 face / anterior",
+    "label": "前屈 5.9° 停算（已過正常活動範圍，判定讀值不受影響）｜先讓步的籠體：硬相（硬相比例 1.0）｜貼 C4 面（第 0–1 層／共 27 層，佔先翻轉籠體元素的 62%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（剛體灌注層交界）"
+   },
+   {
+    "config": "friction",
+    "set": "pilot_mu03Gr",
+    "kind": "window:flexion",
+    "category": "cage soft / C4 face / anterior",
+    "label": "前屈 6.2° 停算（已過正常活動範圍，判定讀值不受影響）｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C4 面（第 0–3 層／共 27 層，佔先翻轉籠體元素的 100%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（籠體足跡下的終板）"
+   },
+   {
     "config": "test",
     "set": "pilot_pushG",
     "kind": "window:push_post",
@@ -995,7 +1108,7 @@
     "set": "pilot_pushG",
     "kind": "window:push_post2",
     "category": "cage hard / C4 face / posterior",
-    "label": "往後推（整顆） t 3.50734 停算｜先讓步的籠體：硬相（硬相比例 1.0）｜貼 C4 面（第 0–7 層／共 27 層，佔先翻轉籠體元素的 50%）｜後方｜同一批試探步波及骨頭：C3 皮質骨（籠體足跡下的終板）"
+    "label": "往後推（整顆） t 3.86458 停算｜先讓步的籠體：硬相（硬相比例 1.0）｜貼 C4 面（第 0–7 層／共 27 層，佔先翻轉籠體元素的 50%）｜後方｜同一批試探步波及骨頭：C3 皮質骨（籠體足跡下的終板）"
    },
    {
     "config": "test",
@@ -1114,6 +1227,13 @@
     "kind": "window:flexion",
     "category": "cage soft / C3 face / anterior",
     "label": "前屈 t None 停算｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C3 面（第 24–27 層／共 28 層，佔先翻轉籠體元素的 100%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（剛體灌注層交界）"
+   },
+   {
+    "config": "friction",
+    "set": "pilot_mu03G",
+    "kind": "window:flexion",
+    "category": "cage soft / C4 face / anterior",
+    "label": "前屈 t None 停算｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C4 面（第 0–6 層／共 28 層，佔先翻轉籠體元素的 100%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（剛體灌注層交界）"
    }
   ],
   "p101": [
@@ -1350,6 +1470,20 @@
     "kind": "window:flexion",
     "category": "cage soft / C3 face / left",
     "label": "前屈 2.9° 停算（在正常活動範圍之前）｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C3 面（第 23–27 層／共 28 層，佔先翻轉籠體元素的 96%）｜左側｜同一批試探步波及骨頭：C3 皮質骨（剛體灌注層交界）"
+   },
+   {
+    "config": "friction",
+    "set": "pilot_mu03Gr",
+    "kind": "window:extension",
+    "category": "cage soft / C3 face / right",
+    "label": "後伸 2.1° 停算（在正常活動範圍之前）｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C3 面（第 24–27 層／共 28 層，佔先翻轉籠體元素的 88%）｜右側"
+   },
+   {
+    "config": "friction",
+    "set": "pilot_mu03GrN",
+    "kind": "window:extension",
+    "category": "cage soft / C3 face / right",
+    "label": "後伸 2.1° 停算（在正常活動範圍之前）｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C3 面（第 24–27 層／共 28 層，佔先翻轉籠體元素的 88%）｜右側"
    }
   ],
   "p120": [
@@ -1412,11 +1546,46 @@
     "label": "前屈 5.7° 停算（在正常活動範圍之前）｜先讓步的籠體：硬相（硬相比例 1.0）｜貼 C3 面（第 19–26 層／共 27 層，佔先翻轉籠體元素的 70%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（籠體足跡下的終板）"
    },
    {
+    "config": "friction",
+    "set": "pilot_mu03G",
+    "kind": "window:flexion",
+    "category": "cage hard / C4 face / left",
+    "label": "前屈 2.1° 停算（在正常活動範圍之前）｜先讓步的籠體：硬相（硬相比例 1.0）｜貼 C4 面（第 0–4 層／共 27 層，佔先翻轉籠體元素的 94%）｜左側｜同一批試探步波及骨頭：C3 皮質骨（剛體灌注層交界）"
+   },
+   {
+    "config": "friction",
+    "set": "pilot_mu03Gr",
+    "kind": "window:extension",
+    "category": "cage soft / C3 face / posterior",
+    "label": "後伸 1.5° 停算（在正常活動範圍之前）｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C3 面（第 23–26 層／共 27 層，佔先翻轉籠體元素的 80%）｜後方"
+   },
+   {
+    "config": "friction",
+    "set": "pilot_mu03Gr",
+    "kind": "window:flexion",
+    "category": "cage soft / C4 face / anterior",
+    "label": "前屈 5.5° 停算（在正常活動範圍之前）｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C4 面（第 0–1 層／共 27 層，佔先翻轉籠體元素的 100%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（籠體足跡下的終板）"
+   },
+   {
+    "config": "friction",
+    "set": "pilot_mu03GrN",
+    "kind": "window:extension",
+    "category": "cage soft / C3 face / posterior",
+    "label": "後伸 1.5° 停算（在正常活動範圍之前）｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C3 面（第 23–26 層／共 27 層，佔先翻轉籠體元素的 80%）｜後方"
+   },
+   {
     "config": "test",
     "set": "pilot_pushG",
     "kind": "window:push_post",
     "category": "cage hard / C4 face / anterior",
     "label": "往後推（單牆） t 3.84299 停算｜先讓步的籠體：硬相（硬相比例 1.0）｜貼 C4 面（第 0–8 層／共 27 層，佔先翻轉籠體元素的 100%）｜前方｜同一批試探步波及骨頭：C4 皮質骨（籠體足跡下的終板）"
+   },
+   {
+    "config": "test",
+    "set": "pilot_pushG",
+    "kind": "window:push_post2",
+    "category": "cage hard / C4 face / posterior",
+    "label": "往後推（整顆） t 3.86263 停算｜先讓步的籠體：硬相（硬相比例 1.0）｜貼 C4 面（第 0–7 層／共 27 層，佔先翻轉籠體元素的 48%）｜後方"
    },
    {
     "config": "test",
@@ -1477,6 +1646,27 @@
     "kind": "window:flexion",
     "category": "cage soft / C3 face / anterior",
     "label": "前屈 t None 停算｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C3 面（第 23–27 層／共 28 層，佔先翻轉籠體元素的 100%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（剛體灌注層交界）"
+   },
+   {
+    "config": "friction",
+    "set": "pilot_mu03G",
+    "kind": "window:extension",
+    "category": "cage soft / C3 face / anterior",
+    "label": "後伸 t None 停算｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C3 面（第 23–27 層／共 28 層，佔先翻轉籠體元素的 100%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（剛體灌注層交界）"
+   },
+   {
+    "config": "friction",
+    "set": "pilot_mu03G",
+    "kind": "window:flexion",
+    "category": "cage soft / C3 face / anterior",
+    "label": "前屈 t None 停算｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C3 面（第 25–27 層／共 28 層，佔先翻轉籠體元素的 88%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（剛體灌注層交界）"
+   },
+   {
+    "config": "friction",
+    "set": "pilot_mu03Gr",
+    "kind": "window:extension",
+    "category": "cage soft / C4 face / anterior",
+    "label": "後伸 3.0° 停算（在正常活動範圍之前）｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C4 面（第 0–5 層／共 28 層，佔先翻轉籠體元素的 100%）｜前方"
    }
   ],
   "p128": [
@@ -1551,6 +1741,13 @@
     "kind": "window:push_post",
     "category": "cage hard / C4 face / anterior",
     "label": "往後推（單牆） t 3.89521 停算｜先讓步的籠體：硬相（硬相比例 1.0）｜貼 C4 面（第 0–1 層／共 25 層，佔先翻轉籠體元素的 86%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（籠體足跡下的終板）"
+   },
+   {
+    "config": "test",
+    "set": "pilot_pushG",
+    "kind": "window:push_post2",
+    "category": "cage hard / C4 face / anterior",
+    "label": "往後推（整顆） t 3.86561 停算｜先讓步的籠體：硬相（硬相比例 1.0）｜貼 C4 面（第 0–2 層／共 25 層，佔先翻轉籠體元素的 100%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（籠體足跡下的終板）"
    }
   ],
   "p130": [
@@ -1576,6 +1773,20 @@
     "kind": "window:flexion",
     "category": "cage hard / C3 face / anterior",
     "label": "前屈 6.4° 停算（已過正常活動範圍，判定讀值不受影響）｜先讓步的籠體：硬相（硬相比例 1.0）｜貼 C3 面（第 23–25 層／共 26 層，佔先翻轉籠體元素的 54%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（剛體灌注層交界）"
+   },
+   {
+    "config": "friction",
+    "set": "pilot_mu03G",
+    "kind": "window:extension",
+    "category": "cage soft / C3 face / posterior",
+    "label": "後伸 1.9° 停算（在正常活動範圍之前）｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C3 面（第 22–25 層／共 26 層，佔先翻轉籠體元素的 84%）｜後方｜同一批試探步波及骨頭：C3 皮質骨（剛體灌注層交界）"
+   },
+   {
+    "config": "friction",
+    "set": "pilot_mu03G",
+    "kind": "window:flexion",
+    "category": "cage hard / C4 face / anterior",
+    "label": "前屈 3.9° 停算（在正常活動範圍之前）｜先讓步的籠體：硬相（硬相比例 1.0）｜貼 C4 面（第 0–1 層／共 26 層，佔先翻轉籠體元素的 74%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（剛體灌注層交界）"
    },
    {
     "config": "test",
@@ -1613,6 +1824,20 @@
     "kind": "window:flexion",
     "category": "cage soft / C3 face / anterior",
     "label": "前屈 0.3° 停算（在正常活動範圍之前）｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C3 面（第 22–23 層／共 25 層，佔先翻轉籠體元素的 100%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（籠體足跡下的終板）"
+   },
+   {
+    "config": "friction",
+    "set": "pilot_mu03G",
+    "kind": "window:flexion",
+    "category": "cage soft / C3 face / anterior",
+    "label": "前屈 2.9° 停算（在正常活動範圍之前）｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C3 面（第 22–23 層／共 25 層，佔先翻轉籠體元素的 56%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（剛體灌注層交界）"
+   },
+   {
+    "config": "friction",
+    "set": "pilot_mu03Gr",
+    "kind": "window:flexion",
+    "category": "cage soft / C3 face / anterior",
+    "label": "前屈 5.7° 停算（在正常活動範圍之前）｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C3 面（第 22–23 層／共 25 層，佔先翻轉籠體元素的 100%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（籠體足跡下的終板）"
    }
   ],
   "p002": [
@@ -1730,6 +1955,13 @@
     "kind": "window:push_post",
     "category": "cage hard / C4 face / anterior",
     "label": "往後推（單牆） t 3.84092 停算｜先讓步的籠體：硬相（硬相比例 1.0）｜貼 C4 面（第 0–1 層／共 25 層，佔先翻轉籠體元素的 84%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（其他位置）"
+   },
+   {
+    "config": "test",
+    "set": "pilot_push",
+    "kind": "window:push_post2",
+    "category": "cage soft / C4 face / anterior",
+    "label": "往後推（整顆） t 3.86701 停算｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C4 面（第 0–2 層／共 25 層，佔先翻轉籠體元素的 98%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（籠體足跡下的終板）"
    }
   ],
   "p148": [
@@ -1762,6 +1994,13 @@
     "kind": "window:flexion",
     "category": "cage mix 0.25 / C3 face / anterior",
     "label": "前屈 4.0° 停算（在正常活動範圍之前）｜先讓步的籠體：混合相（硬相比例 0.25）｜貼 C3 面（第 24–24 層／共 25 層，佔先翻轉籠體元素的 92%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（剛體灌注層交界）"
+   },
+   {
+    "config": "test",
+    "set": "pilot_push",
+    "kind": "window:push_post2",
+    "category": "cage mix 0.25 / C4 face / anterior",
+    "label": "往後推（整顆） t 3.64454 停算｜先讓步的籠體：混合相（硬相比例 0.25）｜貼 C4 面（第 0–0 層／共 25 層，佔先翻轉籠體元素的 54%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（籠體足跡下的終板）"
    }
   ],
   "p067": [
@@ -1835,6 +2074,13 @@
     "kind": "window:flexion",
     "category": "cage mix 0.25 / C3 face / right",
     "label": "前屈 3.8° 停算（在正常活動範圍之前）｜先讓步的籠體：混合相（硬相比例 0.25）｜貼 C3 面（第 23–23 層／共 24 層，佔先翻轉籠體元素的 94%）｜右側｜同一批試探步波及骨頭：C3 皮質骨（剛體灌注層交界）"
+   },
+   {
+    "config": "test",
+    "set": "pilot_push",
+    "kind": "window:push_post2",
+    "category": "cage mix 0.25 / C4 face / posterior",
+    "label": "往後推（整顆） t 3.62725 停算｜先讓步的籠體：混合相（硬相比例 0.25）｜貼 C4 面（第 0–0 層／共 24 層，佔先翻轉籠體元素的 50%）｜後方｜同一批試探步波及骨頭：C3 皮質骨（籠體足跡下的終板）"
    }
   ],
   "p079": [
@@ -1947,6 +2193,15 @@
     "label": "往後推（整顆） t 3.86331 停算｜先讓步的籠體：硬相（硬相比例 1.0）｜貼 C4 面（第 0–2 層／共 24 層，佔先翻轉籠體元素的 100%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（籠體足跡下的終板）"
    }
   ],
+  "p076": [
+   {
+    "config": "test",
+    "set": "pilot_push",
+    "kind": "window:push_post2",
+    "category": "cage mix 0.25 / C4 face / posterior",
+    "label": "往後推（整顆） t 3.57202 停算｜先讓步的籠體：混合相（硬相比例 0.25）｜貼 C4 面（第 0–0 層／共 23 層，佔先翻轉籠體元素的 52%）｜後方｜同一批試探步波及骨頭：C3 皮質骨（籠體足跡下的終板）"
+   }
+  ],
   "p114": [
    {
     "config": "test",
@@ -1960,7 +2215,25 @@
     "set": "pilot_push",
     "kind": "window:push_post2",
     "category": "cage soft / C4 face / anterior",
-    "label": "往後推（整顆） t None 停算｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C4 面（第 0–2 層／共 23 層，佔先翻轉籠體元素的 100%）｜前方｜同一批試探步波及骨頭：C4 皮質骨（籠體足跡下的終板）"
+    "label": "往後推（整顆） t 3.8685 停算｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C4 面（第 0–2 層／共 23 層，佔先翻轉籠體元素的 100%）｜前方｜同一批試探步波及骨頭：C4 皮質骨（籠體足跡下的終板）"
+   }
+  ],
+  "p135": [
+   {
+    "config": "test",
+    "set": "pilot_push",
+    "kind": "window:push_post2",
+    "category": "cage mix 0.25 / C4 face / posterior",
+    "label": "往後推（整顆） t 3.53674 停算｜先讓步的籠體：混合相（硬相比例 0.25）｜貼 C4 面（第 0–0 層／共 23 層，佔先翻轉籠體元素的 78%）｜後方｜同一批試探步波及骨頭：C3 皮質骨（籠體足跡下的終板）"
+   }
+  ],
+  "p139": [
+   {
+    "config": "test",
+    "set": "pilot_push",
+    "kind": "window:push_post2",
+    "category": "cage mix 0.25 / C3 face / posterior",
+    "label": "往後推（整顆） t 3.92478 停算｜先讓步的籠體：混合相（硬相比例 0.25）｜貼 C3 面（第 23–23 層／共 24 層，佔先翻轉籠體元素的 52%）｜後方｜同一批試探步波及骨頭：C3 皮質骨（籠體足跡下的終板）"
    }
   ],
   "p145": [
@@ -18035,6 +18308,888 @@
   {
    "config": "friction",
    "set": "pilot_mu03G",
+   "design": "p068",
+   "kind": "window:extension",
+   "log": "human_study/al_v2/pilot_mu03G/p068_gpu1/w_extension/case.log",
+   "t_last_converged": 3.78001,
+   "n_converged": 75,
+   "n_inversion_lines": 9432,
+   "end": "watchdog stall",
+   "rotation_at_stop_deg": 5.17,
+   "past_intact_rom": false,
+   "inversion_lines_by_block": {
+    "cage_mix_0.0": 2092,
+    "C3_cortical": 7334,
+    "cage_mix_1.0": 6
+   },
+   "first_inverted": {
+    "element": 115691,
+    "block": "cage_mix_0.0",
+    "xyz_mm": [
+     2.3,
+     -2.1,
+     4.46
+    ],
+    "group": "cage",
+    "phi": 0.0,
+    "layer": 0,
+    "K": 28,
+    "rel_height": 0.018,
+    "layers_from_nearest_face": 0,
+    "face": "C4 face",
+    "sector": "anterior",
+    "radius_mm": 3.93,
+    "jacobian": -0.173949
+   },
+   "first_cage_inverted": {
+    "element": 115691,
+    "block": "cage_mix_0.0",
+    "xyz_mm": [
+     2.3,
+     -2.1,
+     4.46
+    ],
+    "group": "cage",
+    "phi": 0.0,
+    "layer": 0,
+    "K": 28,
+    "rel_height": 0.018,
+    "layers_from_nearest_face": 0,
+    "face": "C4 face",
+    "sector": "anterior",
+    "radius_mm": 3.93,
+    "jacobian": -0.173949
+   },
+   "first_bone_inverted": {
+    "element": 19880,
+    "block": "C3_cortical",
+    "xyz_mm": [
+     -18.53,
+     -14.17,
+     13.28
+    ],
+    "group": "bone",
+    "vertebra": "C3",
+    "tissue": "cortical",
+    "place": "rigid-pot boundary",
+    "dist_to_cage_mm": 16.86,
+    "jacobian": -22.9762
+   },
+   "cage_weak_zone": {
+    "n": 50,
+    "face": {
+     "C4 face": 50
+    },
+    "sector": {
+     "anterior": 50
+    },
+    "phi": {
+     "0.0": 50
+    },
+    "layer_min": 0,
+    "layer_max": 5,
+    "K": 28,
+    "main_face": "C4 face",
+    "main_face_share": 1.0,
+    "main_face_layers": [
+     0,
+     5
+    ],
+    "centroid_mm": [
+     2.67,
+     -1.36,
+     4.7
+    ]
+   },
+   "label": "後伸 5.2° 停算（在正常活動範圍之前）｜看門狗判定停滯（無進度），非元素翻轉",
+   "category": "watchdog stall"
+  },
+  {
+   "config": "friction",
+   "set": "pilot_mu03G",
+   "design": "p068",
+   "kind": "window:flexion",
+   "log": "human_study/al_v2/pilot_mu03G/p068_gpu1/w_flexion/case.log",
+   "t_last_converged": null,
+   "n_converged": 0,
+   "n_inversion_lines": 6792,
+   "end": "inverted elements",
+   "inversion_lines_by_block": {
+    "C3_cortical": 438,
+    "cage_mix_0.0": 6353,
+    "cage_mix_1.0": 1
+   },
+   "first_inverted": {
+    "element": 19038,
+    "block": "C3_cortical",
+    "xyz_mm": [
+     0.1,
+     -5.83,
+     13.39
+    ],
+    "group": "bone",
+    "vertebra": "C3",
+    "tissue": "cortical",
+    "place": "rigid-pot boundary",
+    "dist_to_cage_mm": 2.91,
+    "jacobian": -0.000564064
+   },
+   "first_cage_inverted": {
+    "element": 123166,
+    "block": "cage_mix_0.0",
+    "xyz_mm": [
+     2.9,
+     0.3,
+     8.66
+    ],
+    "group": "cage",
+    "phi": 0.0,
+    "layer": 26,
+    "K": 28,
+    "rel_height": 0.946,
+    "layers_from_nearest_face": 1,
+    "face": "C3 face",
+    "sector": "anterior",
+    "radius_mm": 3.94,
+    "jacobian": -0.00757889
+   },
+   "first_bone_inverted": {
+    "element": 19038,
+    "block": "C3_cortical",
+    "xyz_mm": [
+     0.1,
+     -5.83,
+     13.39
+    ],
+    "group": "bone",
+    "vertebra": "C3",
+    "tissue": "cortical",
+    "place": "rigid-pot boundary",
+    "dist_to_cage_mm": 2.91,
+    "jacobian": -0.000564064
+   },
+   "cage_weak_zone": {
+    "n": 50,
+    "face": {
+     "C3 face": 38,
+     "C4 face": 12
+    },
+    "sector": {
+     "anterior": 49,
+     "right": 1
+    },
+    "phi": {
+     "0.0": 50
+    },
+    "layer_min": 0,
+    "layer_max": 27,
+    "K": 28,
+    "main_face": "C3 face",
+    "main_face_share": 0.76,
+    "main_face_layers": [
+     25,
+     27
+    ],
+    "centroid_mm": [
+     2.76,
+     -0.77,
+     8.82
+    ]
+   },
+   "label": "前屈 t None 停算｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C3 面（第 25–27 層／共 28 層，佔先翻轉籠體元素的 76%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（剛體灌注層交界）",
+   "category": "cage soft / C3 face / anterior"
+  },
+  {
+   "config": "friction",
+   "set": "pilot_mu03G",
+   "design": "p071",
+   "kind": "window:extension",
+   "log": "human_study/al_v2/pilot_mu03G/p071_gpu1/w_extension/case.log",
+   "t_last_converged": 3.59949,
+   "n_converged": 3,
+   "n_inversion_lines": 3910,
+   "end": "inverted elements",
+   "rotation_at_stop_deg": 1.87,
+   "past_intact_rom": false,
+   "inversion_lines_by_block": {
+    "C3_cortical": 382,
+    "cage_mix_0.0": 3528
+   },
+   "first_inverted": {
+    "element": 11931,
+    "block": "C3_cortical",
+    "xyz_mm": [
+     -7.76,
+     20.34,
+     13.81
+    ],
+    "group": "bone",
+    "vertebra": "C3",
+    "tissue": "cortical",
+    "place": "rigid-pot boundary",
+    "dist_to_cage_mm": 15.87,
+    "jacobian": -1.12505
+   },
+   "first_cage_inverted": {
+    "element": 115977,
+    "block": "cage_mix_0.0",
+    "xyz_mm": [
+     2.3,
+     -2.1,
+     4.63
+    ],
+    "group": "cage",
+    "phi": 0.0,
+    "layer": 1,
+    "K": 26,
+    "rel_height": 0.058,
+    "layers_from_nearest_face": 1,
+    "face": "C4 face",
+    "sector": "anterior",
+    "radius_mm": 3.93,
+    "jacobian": -0.0195981
+   },
+   "first_bone_inverted": {
+    "element": 11931,
+    "block": "C3_cortical",
+    "xyz_mm": [
+     -7.76,
+     20.34,
+     13.81
+    ],
+    "group": "bone",
+    "vertebra": "C3",
+    "tissue": "cortical",
+    "place": "rigid-pot boundary",
+    "dist_to_cage_mm": 15.87,
+    "jacobian": -1.12505
+   },
+   "cage_weak_zone": {
+    "n": 50,
+    "face": {
+     "C4 face": 24,
+     "C3 face": 26
+    },
+    "sector": {
+     "anterior": 50
+    },
+    "phi": {
+     "0.0": 50
+    },
+    "layer_min": 0,
+    "layer_max": 25,
+    "K": 26,
+    "main_face": "C3 face",
+    "main_face_share": 0.52,
+    "main_face_layers": [
+     21,
+     25
+    ],
+    "centroid_mm": [
+     2.97,
+     0.13,
+     8.34
+    ]
+   },
+   "label": "後伸 1.9° 停算（在正常活動範圍之前）｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C3 面（第 21–25 層／共 26 層，佔先翻轉籠體元素的 52%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（剛體灌注層交界）",
+   "category": "cage soft / C3 face / anterior"
+  },
+  {
+   "config": "friction",
+   "set": "pilot_mu03G",
+   "design": "p071",
+   "kind": "window:flexion",
+   "log": "human_study/al_v2/pilot_mu03G/p071_gpu1/w_flexion/case.log",
+   "t_last_converged": null,
+   "n_converged": 0,
+   "n_inversion_lines": 2020,
+   "end": "inverted elements",
+   "inversion_lines_by_block": {
+    "C3_cortical": 1094,
+    "cage_mix_0.0": 899,
+    "cage_mix_1.0": 27
+   },
+   "first_inverted": {
+    "element": 15915,
+    "block": "C3_cortical",
+    "xyz_mm": [
+     -18.13,
+     -17.66,
+     12.89
+    ],
+    "group": "bone",
+    "vertebra": "C3",
+    "tissue": "cortical",
+    "place": "rigid-pot boundary",
+    "dist_to_cage_mm": 18.77,
+    "jacobian": -1.40348
+   },
+   "first_cage_inverted": {
+    "element": 122590,
+    "block": "cage_mix_0.0",
+    "xyz_mm": [
+     2.9,
+     -0.5,
+     8.33
+    ],
+    "group": "cage",
+    "phi": 0.0,
+    "layer": 24,
+    "K": 26,
+    "rel_height": 0.942,
+    "layers_from_nearest_face": 1,
+    "face": "C3 face",
+    "sector": "anterior",
+    "radius_mm": 3.96,
+    "jacobian": -0.359332
+   },
+   "first_bone_inverted": {
+    "element": 15915,
+    "block": "C3_cortical",
+    "xyz_mm": [
+     -18.13,
+     -17.66,
+     12.89
+    ],
+    "group": "bone",
+    "vertebra": "C3",
+    "tissue": "cortical",
+    "place": "rigid-pot boundary",
+    "dist_to_cage_mm": 18.77,
+    "jacobian": -1.40348
+   },
+   "cage_weak_zone": {
+    "n": 50,
+    "face": {
+     "C3 face": 36,
+     "C4 face": 14
+    },
+    "sector": {
+     "anterior": 50
+    },
+    "phi": {
+     "0.0": 48,
+     "1.0": 2
+    },
+    "layer_min": 0,
+    "layer_max": 25,
+    "K": 26,
+    "main_face": "C3 face",
+    "main_face_share": 0.72,
+    "main_face_layers": [
+     24,
+     25
+    ],
+    "centroid_mm": [
+     3.02,
+     0.04,
+     8.42
+    ]
+   },
+   "label": "前屈 t None 停算｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C3 面（第 24–25 層／共 26 層，佔先翻轉籠體元素的 72%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（剛體灌注層交界）",
+   "category": "cage soft / C3 face / anterior"
+  },
+  {
+   "config": "friction",
+   "set": "pilot_mu03G",
+   "design": "p082",
+   "kind": "window:flexion",
+   "log": "human_study/al_v2/pilot_mu03G/p082_gpu1/w_flexion/case.log",
+   "t_last_converged": 3.88302,
+   "n_converged": 212,
+   "n_inversion_lines": 3511,
+   "end": "inverted elements",
+   "rotation_at_stop_deg": 5.53,
+   "past_intact_rom": false,
+   "inversion_lines_by_block": {
+    "C3_cortical": 1867,
+    "cage_hard_1.0": 481,
+    "cage_soft_0.0": 1053,
+    "C4_cortical": 109,
+    "disc_or_facet_mat5": 1
+   },
+   "first_inverted": {
+    "element": 15914,
+    "block": "C3_cortical",
+    "xyz_mm": [
+     -4.5,
+     10.71,
+     13.14
+    ],
+    "group": "bone",
+    "vertebra": "C3",
+    "tissue": "cortical",
+    "place": "rigid-pot boundary",
+    "dist_to_cage_mm": 6.08,
+    "jacobian": -0.899808
+   },
+   "first_cage_inverted": {
+    "element": 128551,
+    "block": "cage_hard_1.0",
+    "xyz_mm": [
+     3.7,
+     -0.9,
+     8.55
+    ],
+    "group": "cage",
+    "phi": 1.0,
+    "layer": 26,
+    "K": 27,
+    "rel_height": 0.981,
+    "layers_from_nearest_face": 0,
+    "face": "C3 face",
+    "sector": "anterior",
+    "radius_mm": 4.81,
+    "jacobian": -0.107268
+   },
+   "first_bone_inverted": {
+    "element": 15914,
+    "block": "C3_cortical",
+    "xyz_mm": [
+     -4.5,
+     10.71,
+     13.14
+    ],
+    "group": "bone",
+    "vertebra": "C3",
+    "tissue": "cortical",
+    "place": "rigid-pot boundary",
+    "dist_to_cage_mm": 6.08,
+    "jacobian": -0.899808
+   },
+   "cage_weak_zone": {
+    "n": 50,
+    "face": {
+     "C3 face": 25,
+     "C4 face": 25
+    },
+    "sector": {
+     "anterior": 42,
+     "right": 6,
+     "left": 2
+    },
+    "phi": {
+     "1.0": 45,
+     "0.0": 5
+    },
+    "layer_min": 0,
+    "layer_max": 26,
+    "K": 27,
+    "main_face": "C3 face",
+    "main_face_share": 0.5,
+    "main_face_layers": [
+     18,
+     26
+    ],
+    "centroid_mm": [
+     3.57,
+     0.06,
+     8.42
+    ]
+   },
+   "label": "前屈 5.5° 停算（在正常活動範圍之前）｜先讓步的籠體：硬相（硬相比例 1.0）｜貼 C3 面（第 18–26 層／共 27 層，佔先翻轉籠體元素的 50%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（剛體灌注層交界）",
+   "category": "cage hard / C3 face / anterior"
+  },
+  {
+   "config": "friction",
+   "set": "pilot_mu03G",
+   "design": "p084",
+   "kind": "window:extension",
+   "log": "human_study/al_v2/pilot_mu03G/p084_gpu1/w_extension/case.log",
+   "t_last_converged": null,
+   "n_converged": 0,
+   "n_inversion_lines": 1294,
+   "end": "inverted elements",
+   "inversion_lines_by_block": {
+    "cage_mix_0.0": 1104,
+    "C3_cortical": 187,
+    "cage_mix_0.5": 1,
+    "cage_mix_1.0": 2
+   },
+   "first_inverted": {
+    "element": 123301,
+    "block": "cage_mix_0.0",
+    "xyz_mm": [
+     -2.3,
+     -4.7,
+     10.15
+    ],
+    "group": "cage",
+    "phi": 0.0,
+    "layer": 27,
+    "K": 28,
+    "rel_height": 0.982,
+    "layers_from_nearest_face": 0,
+    "face": "C3 face",
+    "sector": "right",
+    "radius_mm": 4.86,
+    "jacobian": -0.0269206
+   },
+   "first_cage_inverted": {
+    "element": 123301,
+    "block": "cage_mix_0.0",
+    "xyz_mm": [
+     -2.3,
+     -4.7,
+     10.15
+    ],
+    "group": "cage",
+    "phi": 0.0,
+    "layer": 27,
+    "K": 28,
+    "rel_height": 0.982,
+    "layers_from_nearest_face": 0,
+    "face": "C3 face",
+    "sector": "right",
+    "radius_mm": 4.86,
+    "jacobian": -0.0269206
+   },
+   "first_bone_inverted": {
+    "element": 15915,
+    "block": "C3_cortical",
+    "xyz_mm": [
+     -18.13,
+     -17.66,
+     12.89
+    ],
+    "group": "bone",
+    "vertebra": "C3",
+    "tissue": "cortical",
+    "place": "rigid-pot boundary",
+    "dist_to_cage_mm": 18.72,
+    "jacobian": -0.703911
+   },
+   "cage_weak_zone": {
+    "n": 50,
+    "face": {
+     "C3 face": 40,
+     "C4 face": 10
+    },
+    "sector": {
+     "right": 11,
+     "anterior": 38,
+     "left": 1
+    },
+    "phi": {
+     "0.0": 50
+    },
+    "layer_min": 0,
+    "layer_max": 27,
+    "K": 28,
+    "main_face": "C3 face",
+    "main_face_share": 0.8,
+    "main_face_layers": [
+     24,
+     27
+    ],
+    "centroid_mm": [
+     1.63,
+     -1.81,
+     9.19
+    ]
+   },
+   "label": "後伸 t None 停算｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C3 面（第 24–27 層／共 28 層，佔先翻轉籠體元素的 80%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（剛體灌注層交界）",
+   "category": "cage soft / C3 face / anterior"
+  },
+  {
+   "config": "friction",
+   "set": "pilot_mu03G",
+   "design": "p084",
+   "kind": "window:flexion",
+   "log": "human_study/al_v2/pilot_mu03G/p084_gpu1/w_flexion/case.log",
+   "t_last_converged": 3.66988,
+   "n_converged": 13,
+   "n_inversion_lines": 1859,
+   "end": "inverted elements",
+   "rotation_at_stop_deg": 2.45,
+   "past_intact_rom": false,
+   "inversion_lines_by_block": {
+    "cage_mix_0.0": 1425,
+    "C3_cortical": 431,
+    "cage_mix_1.0": 3
+   },
+   "first_inverted": {
+    "element": 123117,
+    "block": "cage_mix_0.0",
+    "xyz_mm": [
+     2.1,
+     -2.9,
+     9.14
+    ],
+    "group": "cage",
+    "phi": 0.0,
+    "layer": 26,
+    "K": 28,
+    "rel_height": 0.946,
+    "layers_from_nearest_face": 1,
+    "face": "C3 face",
+    "sector": "anterior",
+    "radius_mm": 4.26,
+    "jacobian": -0.11675
+   },
+   "first_cage_inverted": {
+    "element": 123117,
+    "block": "cage_mix_0.0",
+    "xyz_mm": [
+     2.1,
+     -2.9,
+     9.14
+    ],
+    "group": "cage",
+    "phi": 0.0,
+    "layer": 26,
+    "K": 28,
+    "rel_height": 0.946,
+    "layers_from_nearest_face": 1,
+    "face": "C3 face",
+    "sector": "anterior",
+    "radius_mm": 4.26,
+    "jacobian": -0.11675
+   },
+   "first_bone_inverted": {
+    "element": 12087,
+    "block": "C3_cortical",
+    "xyz_mm": [
+     0.39,
+     -6.25,
+     13.54
+    ],
+    "group": "bone",
+    "vertebra": "C3",
+    "tissue": "cortical",
+    "place": "rigid-pot boundary",
+    "dist_to_cage_mm": 3.12,
+    "jacobian": -0.125828
+   },
+   "cage_weak_zone": {
+    "n": 50,
+    "face": {
+     "C3 face": 16,
+     "C4 face": 34
+    },
+    "sector": {
+     "anterior": 50
+    },
+    "phi": {
+     "0.0": 50
+    },
+    "layer_min": 0,
+    "layer_max": 27,
+    "K": 28,
+    "main_face": "C4 face",
+    "main_face_share": 0.68,
+    "main_face_layers": [
+     0,
+     2
+    ],
+    "centroid_mm": [
+     2.78,
+     -1.05,
+     4.52
+    ]
+   },
+   "label": "前屈 2.5° 停算（在正常活動範圍之前）｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C4 面（第 0–2 層／共 28 層，佔先翻轉籠體元素的 68%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（剛體灌注層交界）",
+   "category": "cage soft / C4 face / anterior"
+  },
+  {
+   "config": "friction",
+   "set": "pilot_mu03G",
+   "design": "p088",
+   "kind": "window:flexion",
+   "log": "human_study/al_v2/pilot_mu03G/p088_gpu3/w_flexion/case.log",
+   "t_last_converged": 3.90868,
+   "n_converged": 206,
+   "n_inversion_lines": 8451,
+   "end": "inverted elements",
+   "rotation_at_stop_deg": 5.9,
+   "past_intact_rom": true,
+   "inversion_lines_by_block": {
+    "C3_cortical": 1821,
+    "cage_hard_1.0": 314,
+    "cage_soft_0.0": 6113,
+    "C4_cortical": 4,
+    "disc_or_facet_mat5": 199
+   },
+   "first_inverted": {
+    "element": 11931,
+    "block": "C3_cortical",
+    "xyz_mm": [
+     -7.76,
+     20.34,
+     13.81
+    ],
+    "group": "bone",
+    "vertebra": "C3",
+    "tissue": "cortical",
+    "place": "rigid-pot boundary",
+    "dist_to_cage_mm": 15.86,
+    "jacobian": -3.66972
+   },
+   "first_cage_inverted": {
+    "element": 128552,
+    "block": "cage_hard_1.0",
+    "xyz_mm": [
+     3.7,
+     -0.7,
+     8.53
+    ],
+    "group": "cage",
+    "phi": 1.0,
+    "layer": 26,
+    "K": 27,
+    "rel_height": 0.981,
+    "layers_from_nearest_face": 0,
+    "face": "C3 face",
+    "sector": "anterior",
+    "radius_mm": 4.78,
+    "jacobian": -0.885377
+   },
+   "first_bone_inverted": {
+    "element": 11931,
+    "block": "C3_cortical",
+    "xyz_mm": [
+     -7.76,
+     20.34,
+     13.81
+    ],
+    "group": "bone",
+    "vertebra": "C3",
+    "tissue": "cortical",
+    "place": "rigid-pot boundary",
+    "dist_to_cage_mm": 15.86,
+    "jacobian": -3.66972
+   },
+   "cage_weak_zone": {
+    "n": 50,
+    "face": {
+     "C3 face": 19,
+     "C4 face": 31
+    },
+    "sector": {
+     "anterior": 23,
+     "left": 8,
+     "right": 19
+    },
+    "phi": {
+     "1.0": 33,
+     "0.0": 17
+    },
+    "layer_min": 0,
+    "layer_max": 26,
+    "K": 27,
+    "main_face": "C4 face",
+    "main_face_share": 0.62,
+    "main_face_layers": [
+     0,
+     1
+    ],
+    "centroid_mm": [
+     -0.3,
+     -1.65,
+     4.92
+    ]
+   },
+   "label": "前屈 5.9° 停算（已過正常活動範圍，判定讀值不受影響）｜先讓步的籠體：硬相（硬相比例 1.0）｜貼 C4 面（第 0–1 層／共 27 層，佔先翻轉籠體元素的 62%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（剛體灌注層交界）",
+   "category": "cage hard / C4 face / anterior"
+  },
+  {
+   "config": "friction",
+   "set": "pilot_mu03G",
+   "design": "p097",
+   "kind": "window:flexion",
+   "log": "human_study/al_v2/pilot_mu03G/p097_gpu0/w_flexion/case.log",
+   "t_last_converged": null,
+   "n_converged": 0,
+   "n_inversion_lines": 2801,
+   "end": "inverted elements",
+   "inversion_lines_by_block": {
+    "C3_cortical": 1701,
+    "cage_mix_0.0": 1036,
+    "cage_mix_1.0": 18,
+    "cage_mix_0.5": 1,
+    "C4_cortical": 45
+   },
+   "first_inverted": {
+    "element": 12174,
+    "block": "C3_cortical",
+    "xyz_mm": [
+     0.03,
+     -6.22,
+     13.58
+    ],
+    "group": "bone",
+    "vertebra": "C3",
+    "tissue": "cortical",
+    "place": "rigid-pot boundary",
+    "dist_to_cage_mm": 3.13,
+    "jacobian": -0.384891
+   },
+   "first_cage_inverted": {
+    "element": 116858,
+    "block": "cage_mix_0.0",
+    "xyz_mm": [
+     2.7,
+     -0.9,
+     5.07
+    ],
+    "group": "cage",
+    "phi": 0.0,
+    "layer": 4,
+    "K": 28,
+    "rel_height": 0.161,
+    "layers_from_nearest_face": 4,
+    "face": "C4 face",
+    "sector": "anterior",
+    "radius_mm": 3.84,
+    "jacobian": -0.152054
+   },
+   "first_bone_inverted": {
+    "element": 12174,
+    "block": "C3_cortical",
+    "xyz_mm": [
+     0.03,
+     -6.22,
+     13.58
+    ],
+    "group": "bone",
+    "vertebra": "C3",
+    "tissue": "cortical",
+    "place": "rigid-pot boundary",
+    "dist_to_cage_mm": 3.13,
+    "jacobian": -0.384891
+   },
+   "cage_weak_zone": {
+    "n": 50,
+    "face": {
+     "C4 face": 50
+    },
+    "sector": {
+     "anterior": 50
+    },
+    "phi": {
+     "0.0": 50
+    },
+    "layer_min": 0,
+    "layer_max": 6,
+    "K": 28,
+    "main_face": "C4 face",
+    "main_face_share": 1.0,
+    "main_face_layers": [
+     0,
+     6
+    ],
+    "centroid_mm": [
+     2.99,
+     -0.06,
+     4.94
+    ]
+   },
+   "label": "前屈 t None 停算｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C4 面（第 0–6 層／共 28 層，佔先翻轉籠體元素的 100%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（剛體灌注層交界）",
+   "category": "cage soft / C4 face / anterior"
+  },
+  {
+   "config": "friction",
+   "set": "pilot_mu03G",
    "design": "p101",
    "kind": "window:flexion",
    "log": "human_study/al_v2/pilot_mu03G/p101_gpu3/w_flexion/case.log",
@@ -18633,6 +19788,300 @@
   {
    "config": "friction",
    "set": "pilot_mu03G",
+   "design": "p121",
+   "kind": "window:flexion",
+   "log": "human_study/al_v2/pilot_mu03G/p121_gpu3/w_flexion/case.log",
+   "t_last_converged": 3.64297,
+   "n_converged": 6,
+   "n_inversion_lines": 2536,
+   "end": "inverted elements",
+   "rotation_at_stop_deg": 2.06,
+   "past_intact_rom": false,
+   "inversion_lines_by_block": {
+    "C3_cortical": 1503,
+    "cage_hard_1.0": 116,
+    "cage_soft_0.0": 917
+   },
+   "first_inverted": {
+    "element": 11931,
+    "block": "C3_cortical",
+    "xyz_mm": [
+     -7.76,
+     20.34,
+     13.81
+    ],
+    "group": "bone",
+    "vertebra": "C3",
+    "tissue": "cortical",
+    "place": "rigid-pot boundary",
+    "dist_to_cage_mm": 15.85,
+    "jacobian": -5.80395
+   },
+   "first_cage_inverted": {
+    "element": 128556,
+    "block": "cage_hard_1.0",
+    "xyz_mm": [
+     3.7,
+     0.1,
+     8.53
+    ],
+    "group": "cage",
+    "phi": 1.0,
+    "layer": 26,
+    "K": 27,
+    "rel_height": 0.981,
+    "layers_from_nearest_face": 0,
+    "face": "C3 face",
+    "sector": "anterior",
+    "radius_mm": 4.73,
+    "jacobian": -0.256184
+   },
+   "first_bone_inverted": {
+    "element": 11931,
+    "block": "C3_cortical",
+    "xyz_mm": [
+     -7.76,
+     20.34,
+     13.81
+    ],
+    "group": "bone",
+    "vertebra": "C3",
+    "tissue": "cortical",
+    "place": "rigid-pot boundary",
+    "dist_to_cage_mm": 15.85,
+    "jacobian": -5.80395
+   },
+   "cage_weak_zone": {
+    "n": 50,
+    "face": {
+     "C3 face": 3,
+     "C4 face": 47
+    },
+    "sector": {
+     "anterior": 12,
+     "posterior": 5,
+     "left": 22,
+     "right": 11
+    },
+    "phi": {
+     "1.0": 28,
+     "0.0": 22
+    },
+    "layer_min": 0,
+    "layer_max": 26,
+    "K": 27,
+    "main_face": "C4 face",
+    "main_face_share": 0.94,
+    "main_face_layers": [
+     0,
+     4
+    ],
+    "centroid_mm": [
+     -1.04,
+     1.13,
+     4.73
+    ]
+   },
+   "label": "前屈 2.1° 停算（在正常活動範圍之前）｜先讓步的籠體：硬相（硬相比例 1.0）｜貼 C4 面（第 0–4 層／共 27 層，佔先翻轉籠體元素的 94%）｜左側｜同一批試探步波及骨頭：C3 皮質骨（剛體灌注層交界）",
+   "category": "cage hard / C4 face / left"
+  },
+  {
+   "config": "friction",
+   "set": "pilot_mu03G",
+   "design": "p127",
+   "kind": "window:extension",
+   "log": "human_study/al_v2/pilot_mu03G/p127_gpu3/w_extension/case.log",
+   "t_last_converged": null,
+   "n_converged": 0,
+   "n_inversion_lines": 2054,
+   "end": "inverted elements",
+   "inversion_lines_by_block": {
+    "C3_cortical": 920,
+    "cage_mix_0.0": 1133,
+    "cage_mix_1.0": 1
+   },
+   "first_inverted": {
+    "element": 19880,
+    "block": "C3_cortical",
+    "xyz_mm": [
+     -18.53,
+     -14.17,
+     13.28
+    ],
+    "group": "bone",
+    "vertebra": "C3",
+    "tissue": "cortical",
+    "place": "rigid-pot boundary",
+    "dist_to_cage_mm": 16.86,
+    "jacobian": -4.4985
+   },
+   "first_cage_inverted": {
+    "element": 123404,
+    "block": "cage_mix_0.0",
+    "xyz_mm": [
+     2.1,
+     -2.7,
+     9.29
+    ],
+    "group": "cage",
+    "phi": 0.0,
+    "layer": 27,
+    "K": 28,
+    "rel_height": 0.982,
+    "layers_from_nearest_face": 0,
+    "face": "C3 face",
+    "sector": "anterior",
+    "radius_mm": 4.13,
+    "jacobian": -0.00853383
+   },
+   "first_bone_inverted": {
+    "element": 19880,
+    "block": "C3_cortical",
+    "xyz_mm": [
+     -18.53,
+     -14.17,
+     13.28
+    ],
+    "group": "bone",
+    "vertebra": "C3",
+    "tissue": "cortical",
+    "place": "rigid-pot boundary",
+    "dist_to_cage_mm": 16.86,
+    "jacobian": -4.4985
+   },
+   "cage_weak_zone": {
+    "n": 50,
+    "face": {
+     "C3 face": 50
+    },
+    "sector": {
+     "anterior": 43,
+     "right": 6,
+     "left": 1
+    },
+    "phi": {
+     "0.0": 50
+    },
+    "layer_min": 23,
+    "layer_max": 27,
+    "K": 28,
+    "main_face": "C3 face",
+    "main_face_share": 1.0,
+    "main_face_layers": [
+     23,
+     27
+    ],
+    "centroid_mm": [
+     2.55,
+     -1.61,
+     8.96
+    ]
+   },
+   "label": "後伸 t None 停算｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C3 面（第 23–27 層／共 28 層，佔先翻轉籠體元素的 100%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（剛體灌注層交界）",
+   "category": "cage soft / C3 face / anterior"
+  },
+  {
+   "config": "friction",
+   "set": "pilot_mu03G",
+   "design": "p127",
+   "kind": "window:flexion",
+   "log": "human_study/al_v2/pilot_mu03G/p127_gpu3/w_flexion/case.log",
+   "t_last_converged": null,
+   "n_converged": 0,
+   "n_inversion_lines": 2685,
+   "end": "inverted elements",
+   "inversion_lines_by_block": {
+    "cage_mix_0.0": 1605,
+    "C3_cortical": 975,
+    "cage_mix_1.0": 105
+   },
+   "first_inverted": {
+    "element": 123118,
+    "block": "cage_mix_0.0",
+    "xyz_mm": [
+     2.1,
+     -2.7,
+     9.11
+    ],
+    "group": "cage",
+    "phi": 0.0,
+    "layer": 26,
+    "K": 28,
+    "rel_height": 0.946,
+    "layers_from_nearest_face": 1,
+    "face": "C3 face",
+    "sector": "anterior",
+    "radius_mm": 4.13,
+    "jacobian": -0.0906449
+   },
+   "first_cage_inverted": {
+    "element": 123118,
+    "block": "cage_mix_0.0",
+    "xyz_mm": [
+     2.1,
+     -2.7,
+     9.11
+    ],
+    "group": "cage",
+    "phi": 0.0,
+    "layer": 26,
+    "K": 28,
+    "rel_height": 0.946,
+    "layers_from_nearest_face": 1,
+    "face": "C3 face",
+    "sector": "anterior",
+    "radius_mm": 4.13,
+    "jacobian": -0.0906449
+   },
+   "first_bone_inverted": {
+    "element": 19038,
+    "block": "C3_cortical",
+    "xyz_mm": [
+     0.1,
+     -5.83,
+     13.39
+    ],
+    "group": "bone",
+    "vertebra": "C3",
+    "tissue": "cortical",
+    "place": "rigid-pot boundary",
+    "dist_to_cage_mm": 2.91,
+    "jacobian": -0.0615517
+   },
+   "cage_weak_zone": {
+    "n": 50,
+    "face": {
+     "C3 face": 44,
+     "C4 face": 6
+    },
+    "sector": {
+     "anterior": 48,
+     "right": 2
+    },
+    "phi": {
+     "0.0": 50
+    },
+    "layer_min": 0,
+    "layer_max": 27,
+    "K": 28,
+    "main_face": "C3 face",
+    "main_face_share": 0.88,
+    "main_face_layers": [
+     25,
+     27
+    ],
+    "centroid_mm": [
+     2.52,
+     -1.4,
+     8.94
+    ]
+   },
+   "label": "前屈 t None 停算｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C3 面（第 25–27 層／共 28 層，佔先翻轉籠體元素的 88%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（剛體灌注層交界）",
+   "category": "cage soft / C3 face / anterior"
+  },
+  {
+   "config": "friction",
+   "set": "pilot_mu03G",
    "design": "p128",
    "kind": "window:flexion",
    "log": "human_study/al_v2/pilot_mu03G/p128_gpu2/w_flexion/case.log",
@@ -18730,6 +20179,310 @@
    },
    "label": "前屈 1.5° 停算（在正常活動範圍之前）｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C4 面（第 0–4 層／共 27 層，佔先翻轉籠體元素的 74%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（剛體灌注層交界）",
    "category": "cage soft / C4 face / anterior"
+  },
+  {
+   "config": "friction",
+   "set": "pilot_mu03G",
+   "design": "p140",
+   "kind": "window:extension",
+   "log": "human_study/al_v2/pilot_mu03G/p140_gpu3/w_extension/case.log",
+   "t_last_converged": 3.6024,
+   "n_converged": 3,
+   "n_inversion_lines": 936,
+   "end": "inverted elements",
+   "rotation_at_stop_deg": 1.89,
+   "past_intact_rom": false,
+   "inversion_lines_by_block": {
+    "cage_soft_0.0": 640,
+    "cage_hard_1.0": 14,
+    "C3_cortical": 282
+   },
+   "first_inverted": {
+    "element": 139764,
+    "block": "cage_soft_0.0",
+    "xyz_mm": [
+     3.5,
+     -0.1,
+     8.42
+    ],
+    "group": "cage",
+    "phi": 0.0,
+    "layer": 25,
+    "K": 26,
+    "rel_height": 0.981,
+    "layers_from_nearest_face": 0,
+    "face": "C3 face",
+    "sector": "anterior",
+    "radius_mm": 4.53,
+    "jacobian": -0.228087
+   },
+   "first_cage_inverted": {
+    "element": 139764,
+    "block": "cage_soft_0.0",
+    "xyz_mm": [
+     3.5,
+     -0.1,
+     8.42
+    ],
+    "group": "cage",
+    "phi": 0.0,
+    "layer": 25,
+    "K": 26,
+    "rel_height": 0.981,
+    "layers_from_nearest_face": 0,
+    "face": "C3 face",
+    "sector": "anterior",
+    "radius_mm": 4.53,
+    "jacobian": -0.228087
+   },
+   "first_bone_inverted": {
+    "element": 19881,
+    "block": "C3_cortical",
+    "xyz_mm": [
+     -0.28,
+     -6.81,
+     13.24
+    ],
+    "group": "bone",
+    "vertebra": "C3",
+    "tissue": "cortical",
+    "place": "rigid-pot boundary",
+    "dist_to_cage_mm": 3.26,
+    "jacobian": -0.356509
+   },
+   "cage_weak_zone": {
+    "n": 50,
+    "face": {
+     "C3 face": 42,
+     "C4 face": 8
+    },
+    "sector": {
+     "anterior": 11,
+     "left": 3,
+     "right": 2,
+     "posterior": 34
+    },
+    "phi": {
+     "0.0": 45,
+     "1.0": 5
+    },
+    "layer_min": 0,
+    "layer_max": 25,
+    "K": 26,
+    "main_face": "C3 face",
+    "main_face_share": 0.84,
+    "main_face_layers": [
+     22,
+     25
+    ],
+    "centroid_mm": [
+     -2.95,
+     1.29,
+     9.38
+    ]
+   },
+   "label": "後伸 1.9° 停算（在正常活動範圍之前）｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C3 面（第 22–25 層／共 26 層，佔先翻轉籠體元素的 84%）｜後方｜同一批試探步波及骨頭：C3 皮質骨（剛體灌注層交界）",
+   "category": "cage soft / C3 face / posterior"
+  },
+  {
+   "config": "friction",
+   "set": "pilot_mu03G",
+   "design": "p140",
+   "kind": "window:flexion",
+   "log": "human_study/al_v2/pilot_mu03G/p140_gpu3/w_flexion/case.log",
+   "t_last_converged": 3.75859,
+   "n_converged": 138,
+   "n_inversion_lines": 4062,
+   "end": "inverted elements",
+   "rotation_at_stop_deg": 3.87,
+   "past_intact_rom": false,
+   "inversion_lines_by_block": {
+    "cage_hard_1.0": 622,
+    "cage_soft_0.0": 1190,
+    "C3_cortical": 2245,
+    "disc_or_facet_mat5": 5
+   },
+   "first_inverted": {
+    "element": 115990,
+    "block": "cage_hard_1.0",
+    "xyz_mm": [
+     2.9,
+     -3.5,
+     4.58
+    ],
+    "group": "cage",
+    "phi": 1.0,
+    "layer": 0,
+    "K": 26,
+    "rel_height": 0.019,
+    "layers_from_nearest_face": 0,
+    "face": "C4 face",
+    "sector": "anterior",
+    "radius_mm": 5.26,
+    "jacobian": -0.193344
+   },
+   "first_cage_inverted": {
+    "element": 115990,
+    "block": "cage_hard_1.0",
+    "xyz_mm": [
+     2.9,
+     -3.5,
+     4.58
+    ],
+    "group": "cage",
+    "phi": 1.0,
+    "layer": 0,
+    "K": 26,
+    "rel_height": 0.019,
+    "layers_from_nearest_face": 0,
+    "face": "C4 face",
+    "sector": "anterior",
+    "radius_mm": 5.26,
+    "jacobian": -0.193344
+   },
+   "first_bone_inverted": {
+    "element": 19880,
+    "block": "C3_cortical",
+    "xyz_mm": [
+     -18.53,
+     -14.17,
+     13.28
+    ],
+    "group": "bone",
+    "vertebra": "C3",
+    "tissue": "cortical",
+    "place": "rigid-pot boundary",
+    "dist_to_cage_mm": 16.93,
+    "jacobian": -212.037
+   },
+   "cage_weak_zone": {
+    "n": 50,
+    "face": {
+     "C4 face": 37,
+     "C3 face": 13
+    },
+    "sector": {
+     "anterior": 41,
+     "left": 4,
+     "right": 5
+    },
+    "phi": {
+     "1.0": 45,
+     "0.0": 5
+    },
+    "layer_min": 0,
+    "layer_max": 25,
+    "K": 26,
+    "main_face": "C4 face",
+    "main_face_share": 0.74,
+    "main_face_layers": [
+     0,
+     1
+    ],
+    "centroid_mm": [
+     3.27,
+     -0.76,
+     4.56
+    ]
+   },
+   "label": "前屈 3.9° 停算（在正常活動範圍之前）｜先讓步的籠體：硬相（硬相比例 1.0）｜貼 C4 面（第 0–1 層／共 26 層，佔先翻轉籠體元素的 74%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（剛體灌注層交界）",
+   "category": "cage hard / C4 face / anterior"
+  },
+  {
+   "config": "friction",
+   "set": "pilot_mu03G",
+   "design": "p149",
+   "kind": "window:flexion",
+   "log": "human_study/al_v2/pilot_mu03G/p149_gpu3/w_flexion/case.log",
+   "t_last_converged": 3.69751,
+   "n_converged": 18,
+   "n_inversion_lines": 7756,
+   "end": "inverted elements",
+   "rotation_at_stop_deg": 2.85,
+   "past_intact_rom": false,
+   "inversion_lines_by_block": {
+    "C3_cortical": 1702,
+    "cage_soft_0.0": 5694,
+    "cage_hard_1.0": 360
+   },
+   "first_inverted": {
+    "element": 19880,
+    "block": "C3_cortical",
+    "xyz_mm": [
+     -18.53,
+     -14.17,
+     13.28
+    ],
+    "group": "bone",
+    "vertebra": "C3",
+    "tissue": "cortical",
+    "place": "rigid-pot boundary",
+    "dist_to_cage_mm": 16.98,
+    "jacobian": -75.04
+   },
+   "first_cage_inverted": {
+    "element": 137860,
+    "block": "cage_soft_0.0",
+    "xyz_mm": [
+     3.5,
+     -1.1,
+     7.95
+    ],
+    "group": "cage",
+    "phi": 0.0,
+    "layer": 22,
+    "K": 25,
+    "rel_height": 0.9,
+    "layers_from_nearest_face": 2,
+    "face": "C3 face",
+    "sector": "anterior",
+    "radius_mm": 4.66,
+    "jacobian": -0.268315
+   },
+   "first_bone_inverted": {
+    "element": 19880,
+    "block": "C3_cortical",
+    "xyz_mm": [
+     -18.53,
+     -14.17,
+     13.28
+    ],
+    "group": "bone",
+    "vertebra": "C3",
+    "tissue": "cortical",
+    "place": "rigid-pot boundary",
+    "dist_to_cage_mm": 16.98,
+    "jacobian": -75.04
+   },
+   "cage_weak_zone": {
+    "n": 50,
+    "face": {
+     "C3 face": 28,
+     "C4 face": 22
+    },
+    "sector": {
+     "anterior": 50
+    },
+    "phi": {
+     "0.0": 50
+    },
+    "layer_min": 2,
+    "layer_max": 23,
+    "K": 25,
+    "main_face": "C3 face",
+    "main_face_share": 0.56,
+    "main_face_layers": [
+     22,
+     23
+    ],
+    "centroid_mm": [
+     3.71,
+     -0.08,
+     7.99
+    ]
+   },
+   "label": "前屈 2.9° 停算（在正常活動範圍之前）｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C3 面（第 22–23 層／共 25 層，佔先翻轉籠體元素的 56%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（剛體灌注層交界）",
+   "category": "cage soft / C3 face / anterior"
   },
   {
    "config": "friction",
@@ -19921,6 +21674,92 @@
   },
   {
    "config": "friction",
+   "set": "pilot_mu03r",
+   "design": "p146",
+   "kind": "window:flexion",
+   "log": "human_study/al_v2/pilot_mu03r/p146/w_flexion/case.log",
+   "t_last_converged": 3.55,
+   "n_converged": 1,
+   "n_inversion_lines": 1810,
+   "end": "inverted elements",
+   "rotation_at_stop_deg": 0.03,
+   "past_intact_rom": false,
+   "inversion_lines_by_block": {
+    "cage_mix_0.25": 1810
+   },
+   "first_inverted": {
+    "element": 116144,
+    "block": "cage_mix_0.25",
+    "xyz_mm": [
+     2.1,
+     -4.7,
+     4.84
+    ],
+    "group": "cage",
+    "phi": 0.25,
+    "layer": 0,
+    "K": 26,
+    "rel_height": 0.019,
+    "layers_from_nearest_face": 0,
+    "face": "C4 face",
+    "sector": "right",
+    "radius_mm": 5.64,
+    "jacobian": -0.0149342
+   },
+   "first_cage_inverted": {
+    "element": 116144,
+    "block": "cage_mix_0.25",
+    "xyz_mm": [
+     2.1,
+     -4.7,
+     4.84
+    ],
+    "group": "cage",
+    "phi": 0.25,
+    "layer": 0,
+    "K": 26,
+    "rel_height": 0.019,
+    "layers_from_nearest_face": 0,
+    "face": "C4 face",
+    "sector": "right",
+    "radius_mm": 5.64,
+    "jacobian": -0.0149342
+   },
+   "first_bone_inverted": null,
+   "cage_weak_zone": {
+    "n": 50,
+    "face": {
+     "C4 face": 46,
+     "C3 face": 4
+    },
+    "sector": {
+     "right": 2,
+     "left": 2,
+     "anterior": 46
+    },
+    "phi": {
+     "0.25": 50
+    },
+    "layer_min": 0,
+    "layer_max": 25,
+    "K": 26,
+    "main_face": "C4 face",
+    "main_face_share": 0.92,
+    "main_face_layers": [
+     0,
+     0
+    ],
+    "centroid_mm": [
+     3.24,
+     0.24,
+     4.54
+    ]
+   },
+   "label": "前屈 0.0° 停算（在正常活動範圍之前）｜先讓步的籠體：混合相（硬相比例 0.25）｜貼 C4 面（第 0–0 層／共 26 層，佔先翻轉籠體元素的 92%）｜前方",
+   "category": "cage mix 0.25 / C4 face / anterior"
+  },
+  {
+   "config": "friction",
    "set": "pilot_mu03Gr",
    "design": "p039",
    "kind": "window:flexion",
@@ -20189,6 +22028,476 @@
    },
    "label": "後伸 1.9° 停算（在正常活動範圍之前）｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C3 面（第 23–25 層／共 27 層，佔先翻轉籠體元素的 100%）｜後方",
    "category": "cage soft / C3 face / posterior"
+  },
+  {
+   "config": "friction",
+   "set": "pilot_mu03Gr",
+   "design": "p064",
+   "kind": "window:flexion",
+   "log": "human_study/al_v2/pilot_mu03Gr/p064/w_flexion/case.log",
+   "t_last_converged": 3.81622,
+   "n_converged": 200,
+   "n_inversion_lines": 3318,
+   "end": "inverted elements",
+   "rotation_at_stop_deg": 3.53,
+   "past_intact_rom": false,
+   "inversion_lines_by_block": {
+    "cage_hard_1.0": 220,
+    "cage_soft_0.0": 2875,
+    "disc_or_facet_mat5": 149,
+    "C3_cortical": 73,
+    "C4_cortical": 1
+   },
+   "first_inverted": {
+    "element": 116047,
+    "block": "cage_hard_1.0",
+    "xyz_mm": [
+     3.3,
+     -0.1,
+     4.43
+    ],
+    "group": "cage",
+    "phi": 1.0,
+    "layer": 0,
+    "K": 27,
+    "rel_height": 0.019,
+    "layers_from_nearest_face": 0,
+    "face": "C4 face",
+    "sector": "anterior",
+    "radius_mm": 4.33,
+    "jacobian": -0.44889
+   },
+   "first_cage_inverted": {
+    "element": 116047,
+    "block": "cage_hard_1.0",
+    "xyz_mm": [
+     3.3,
+     -0.1,
+     4.43
+    ],
+    "group": "cage",
+    "phi": 1.0,
+    "layer": 0,
+    "K": 27,
+    "rel_height": 0.019,
+    "layers_from_nearest_face": 0,
+    "face": "C4 face",
+    "sector": "anterior",
+    "radius_mm": 4.33,
+    "jacobian": -0.44889
+   },
+   "first_bone_inverted": {
+    "element": 15906,
+    "block": "C3_cortical",
+    "xyz_mm": [
+     1.85,
+     4.82,
+     8.58
+    ],
+    "group": "bone",
+    "vertebra": "C3",
+    "tissue": "cortical",
+    "place": "under the cage footprint",
+    "dist_to_cage_mm": 0.09,
+    "jacobian": -0.365234
+   },
+   "cage_weak_zone": {
+    "n": 50,
+    "face": {
+     "C4 face": 41,
+     "C3 face": 9
+    },
+    "sector": {
+     "anterior": 50
+    },
+    "phi": {
+     "1.0": 19,
+     "0.0": 31
+    },
+    "layer_min": 0,
+    "layer_max": 26,
+    "K": 27,
+    "main_face": "C4 face",
+    "main_face_share": 0.82,
+    "main_face_layers": [
+     0,
+     1
+    ],
+    "centroid_mm": [
+     3.28,
+     -0.03,
+     4.53
+    ]
+   },
+   "label": "前屈 3.5° 停算（在正常活動範圍之前）｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C4 面（第 0–1 層／共 27 層，佔先翻轉籠體元素的 82%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（籠體足跡下的終板）",
+   "category": "cage soft / C4 face / anterior"
+  },
+  {
+   "config": "friction",
+   "set": "pilot_mu03Gr",
+   "design": "p071",
+   "kind": "window:extension",
+   "log": "human_study/al_v2/pilot_mu03Gr/p071/w_extension/case.log",
+   "t_last_converged": 3.53636,
+   "n_converged": 1,
+   "n_inversion_lines": 1865,
+   "end": "inverted elements",
+   "rotation_at_stop_deg": 1.35,
+   "past_intact_rom": false,
+   "inversion_lines_by_block": {
+    "cage_mix_0.0": 1865
+   },
+   "first_inverted": {
+    "element": 122362,
+    "block": "cage_mix_0.0",
+    "xyz_mm": [
+     -4.3,
+     -3.3,
+     9.55
+    ],
+    "group": "cage",
+    "phi": 0.0,
+    "layer": 24,
+    "K": 26,
+    "rel_height": 0.942,
+    "layers_from_nearest_face": 1,
+    "face": "C3 face",
+    "sector": "right",
+    "radius_mm": 4.64,
+    "jacobian": -0.607418
+   },
+   "first_cage_inverted": {
+    "element": 122362,
+    "block": "cage_mix_0.0",
+    "xyz_mm": [
+     -4.3,
+     -3.3,
+     9.55
+    ],
+    "group": "cage",
+    "phi": 0.0,
+    "layer": 24,
+    "K": 26,
+    "rel_height": 0.942,
+    "layers_from_nearest_face": 1,
+    "face": "C3 face",
+    "sector": "right",
+    "radius_mm": 4.64,
+    "jacobian": -0.607418
+   },
+   "first_bone_inverted": null,
+   "cage_weak_zone": {
+    "n": 50,
+    "face": {
+     "C3 face": 50
+    },
+    "sector": {
+     "right": 47,
+     "posterior": 3
+    },
+    "phi": {
+     "0.0": 50
+    },
+    "layer_min": 22,
+    "layer_max": 25,
+    "K": 26,
+    "main_face": "C3 face",
+    "main_face_share": 1.0,
+    "main_face_layers": [
+     22,
+     25
+    ],
+    "centroid_mm": [
+     -4.05,
+     -3.86,
+     9.52
+    ]
+   },
+   "label": "後伸 1.4° 停算（在正常活動範圍之前）｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C3 面（第 22–25 層／共 26 層，佔先翻轉籠體元素的 100%）｜右側",
+   "category": "cage soft / C3 face / right"
+  },
+  {
+   "config": "friction",
+   "set": "pilot_mu03Gr",
+   "design": "p082",
+   "kind": "window:extension",
+   "log": "human_study/al_v2/pilot_mu03Gr/p082/w_extension/case.log",
+   "t_last_converged": 3.55,
+   "n_converged": 1,
+   "n_inversion_lines": 1562,
+   "end": "inverted elements",
+   "rotation_at_stop_deg": 1.73,
+   "past_intact_rom": false,
+   "inversion_lines_by_block": {
+    "cage_soft_0.0": 1562
+   },
+   "first_inverted": {
+    "element": 138981,
+    "block": "cage_soft_0.0",
+    "xyz_mm": [
+     -4.3,
+     -0.9,
+     9.16
+    ],
+    "group": "cage",
+    "phi": 0.0,
+    "layer": 23,
+    "K": 27,
+    "rel_height": 0.87,
+    "layers_from_nearest_face": 3,
+    "face": "C3 face",
+    "sector": "posterior",
+    "radius_mm": 3.39,
+    "jacobian": -0.12207
+   },
+   "first_cage_inverted": {
+    "element": 138981,
+    "block": "cage_soft_0.0",
+    "xyz_mm": [
+     -4.3,
+     -0.9,
+     9.16
+    ],
+    "group": "cage",
+    "phi": 0.0,
+    "layer": 23,
+    "K": 27,
+    "rel_height": 0.87,
+    "layers_from_nearest_face": 3,
+    "face": "C3 face",
+    "sector": "posterior",
+    "radius_mm": 3.39,
+    "jacobian": -0.12207
+   },
+   "first_bone_inverted": null,
+   "cage_weak_zone": {
+    "n": 50,
+    "face": {
+     "C3 face": 50
+    },
+    "sector": {
+     "posterior": 50
+    },
+    "phi": {
+     "0.0": 50
+    },
+    "layer_min": 23,
+    "layer_max": 26,
+    "K": 27,
+    "main_face": "C3 face",
+    "main_face_share": 1.0,
+    "main_face_layers": [
+     23,
+     26
+    ],
+    "centroid_mm": [
+     -4.54,
+     -0.92,
+     9.69
+    ]
+   },
+   "label": "後伸 1.7° 停算（在正常活動範圍之前）｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C3 面（第 23–26 層／共 27 層，佔先翻轉籠體元素的 100%）｜後方",
+   "category": "cage soft / C3 face / posterior"
+  },
+  {
+   "config": "friction",
+   "set": "pilot_mu03Gr",
+   "design": "p082",
+   "kind": "window:flexion",
+   "log": "human_study/al_v2/pilot_mu03Gr/p082/w_flexion/case.log",
+   "t_last_converged": 3.99274,
+   "n_converged": 458,
+   "n_inversion_lines": 2690,
+   "end": "inverted elements",
+   "rotation_at_stop_deg": 6.31,
+   "past_intact_rom": true,
+   "inversion_lines_by_block": {
+    "C3_cortical": 311,
+    "cage_hard_1.0": 579,
+    "cage_soft_0.0": 1787,
+    "disc_or_facet_mat5": 5,
+    "C4_cortical": 8
+   },
+   "first_inverted": {
+    "element": 733,
+    "block": "C3_cortical",
+    "xyz_mm": [
+     3.95,
+     -0.2,
+     7.54
+    ],
+    "group": "bone",
+    "vertebra": "C3",
+    "tissue": "cortical",
+    "place": "under the cage footprint",
+    "dist_to_cage_mm": 0.05,
+    "jacobian": -0.669823
+   },
+   "first_cage_inverted": {
+    "element": 116066,
+    "block": "cage_hard_1.0",
+    "xyz_mm": [
+     3.5,
+     -1.3,
+     4.51
+    ],
+    "group": "cage",
+    "phi": 1.0,
+    "layer": 0,
+    "K": 27,
+    "rel_height": 0.019,
+    "layers_from_nearest_face": 0,
+    "face": "C4 face",
+    "sector": "anterior",
+    "radius_mm": 4.71,
+    "jacobian": -0.590494
+   },
+   "first_bone_inverted": {
+    "element": 733,
+    "block": "C3_cortical",
+    "xyz_mm": [
+     3.95,
+     -0.2,
+     7.54
+    ],
+    "group": "bone",
+    "vertebra": "C3",
+    "tissue": "cortical",
+    "place": "under the cage footprint",
+    "dist_to_cage_mm": 0.05,
+    "jacobian": -0.669823
+   },
+   "cage_weak_zone": {
+    "n": 50,
+    "face": {
+     "C4 face": 11,
+     "C3 face": 39
+    },
+    "sector": {
+     "anterior": 48,
+     "right": 1,
+     "left": 1
+    },
+    "phi": {
+     "1.0": 50
+    },
+    "layer_min": 0,
+    "layer_max": 26,
+    "K": 27,
+    "main_face": "C3 face",
+    "main_face_share": 0.78,
+    "main_face_layers": [
+     19,
+     26
+    ],
+    "centroid_mm": [
+     3.69,
+     -0.33,
+     8.28
+    ]
+   },
+   "label": "前屈 6.3° 停算（已過正常活動範圍，判定讀值不受影響）｜先讓步的籠體：硬相（硬相比例 1.0）｜貼 C3 面（第 19–26 層／共 27 層，佔先翻轉籠體元素的 78%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（籠體足跡下的終板）",
+   "category": "cage hard / C3 face / anterior"
+  },
+  {
+   "config": "friction",
+   "set": "pilot_mu03Gr",
+   "design": "p088",
+   "kind": "window:flexion",
+   "log": "human_study/al_v2/pilot_mu03Gr/p088/w_flexion/case.log",
+   "t_last_converged": 3.98321,
+   "n_converged": 380,
+   "n_inversion_lines": 7478,
+   "end": "inverted elements",
+   "rotation_at_stop_deg": 6.17,
+   "past_intact_rom": true,
+   "inversion_lines_by_block": {
+    "cage_soft_0.0": 6747,
+    "cage_hard_1.0": 553,
+    "C3_cortical": 114,
+    "C4_cortical": 64
+   },
+   "first_inverted": {
+    "element": 128802,
+    "block": "cage_soft_0.0",
+    "xyz_mm": [
+     2.3,
+     -2.5,
+     4.5
+    ],
+    "group": "cage",
+    "phi": 0.0,
+    "layer": 0,
+    "K": 27,
+    "rel_height": 0.019,
+    "layers_from_nearest_face": 0,
+    "face": "C4 face",
+    "sector": "anterior",
+    "radius_mm": 4.16,
+    "jacobian": -0.0317442
+   },
+   "first_cage_inverted": {
+    "element": 128802,
+    "block": "cage_soft_0.0",
+    "xyz_mm": [
+     2.3,
+     -2.5,
+     4.5
+    ],
+    "group": "cage",
+    "phi": 0.0,
+    "layer": 0,
+    "K": 27,
+    "rel_height": 0.019,
+    "layers_from_nearest_face": 0,
+    "face": "C4 face",
+    "sector": "anterior",
+    "radius_mm": 4.16,
+    "jacobian": -0.0317442
+   },
+   "first_bone_inverted": {
+    "element": 4025,
+    "block": "C3_cortical",
+    "xyz_mm": [
+     4.07,
+     -0.64,
+     7.53
+    ],
+    "group": "bone",
+    "vertebra": "C3",
+    "tissue": "cortical",
+    "place": "under the cage footprint",
+    "dist_to_cage_mm": 0.08,
+    "jacobian": -2.20743
+   },
+   "cage_weak_zone": {
+    "n": 50,
+    "face": {
+     "C4 face": 50
+    },
+    "sector": {
+     "anterior": 50
+    },
+    "phi": {
+     "0.0": 50
+    },
+    "layer_min": 0,
+    "layer_max": 3,
+    "K": 27,
+    "main_face": "C4 face",
+    "main_face_share": 1.0,
+    "main_face_layers": [
+     0,
+     3
+    ],
+    "centroid_mm": [
+     2.7,
+     -2.0,
+     4.72
+    ]
+   },
+   "label": "前屈 6.2° 停算（已過正常活動範圍，判定讀值不受影響）｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C4 面（第 0–3 層／共 27 層，佔先翻轉籠體元素的 100%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（籠體足跡下的終板）",
+   "category": "cage soft / C4 face / anterior"
   },
   {
    "config": "friction",
@@ -20565,6 +22874,366 @@
   {
    "config": "friction",
    "set": "pilot_mu03Gr",
+   "design": "p116",
+   "kind": "window:extension",
+   "log": "human_study/al_v2/pilot_mu03Gr/p116/w_extension/case.log",
+   "t_last_converged": 3.56001,
+   "n_converged": 2,
+   "n_inversion_lines": 1800,
+   "end": "inverted elements",
+   "rotation_at_stop_deg": 2.11,
+   "past_intact_rom": false,
+   "inversion_lines_by_block": {
+    "cage_mix_0.0": 1800
+   },
+   "first_inverted": {
+    "element": 122688,
+    "block": "cage_mix_0.0",
+    "xyz_mm": [
+     -4.1,
+     -3.5,
+     9.62
+    ],
+    "group": "cage",
+    "phi": 0.0,
+    "layer": 25,
+    "K": 28,
+    "rel_height": 0.911,
+    "layers_from_nearest_face": 2,
+    "face": "C3 face",
+    "sector": "right",
+    "radius_mm": 4.65,
+    "jacobian": -0.15543
+   },
+   "first_cage_inverted": {
+    "element": 122688,
+    "block": "cage_mix_0.0",
+    "xyz_mm": [
+     -4.1,
+     -3.5,
+     9.62
+    ],
+    "group": "cage",
+    "phi": 0.0,
+    "layer": 25,
+    "K": 28,
+    "rel_height": 0.911,
+    "layers_from_nearest_face": 2,
+    "face": "C3 face",
+    "sector": "right",
+    "radius_mm": 4.65,
+    "jacobian": -0.15543
+   },
+   "first_bone_inverted": null,
+   "cage_weak_zone": {
+    "n": 50,
+    "face": {
+     "C3 face": 44,
+     "C4 face": 6
+    },
+    "sector": {
+     "right": 27,
+     "posterior": 17,
+     "anterior": 6
+    },
+    "phi": {
+     "0.0": 50
+    },
+    "layer_min": 1,
+    "layer_max": 27,
+    "K": 28,
+    "main_face": "C3 face",
+    "main_face_share": 0.88,
+    "main_face_layers": [
+     24,
+     27
+    ],
+    "centroid_mm": [
+     -4.27,
+     -3.4,
+     9.6
+    ]
+   },
+   "label": "後伸 2.1° 停算（在正常活動範圍之前）｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C3 面（第 24–27 層／共 28 層，佔先翻轉籠體元素的 88%）｜右側",
+   "category": "cage soft / C3 face / right"
+  },
+  {
+   "config": "friction",
+   "set": "pilot_mu03Gr",
+   "design": "p121",
+   "kind": "window:extension",
+   "log": "human_study/al_v2/pilot_mu03Gr/p121/w_extension/case.log",
+   "t_last_converged": 3.53636,
+   "n_converged": 1,
+   "n_inversion_lines": 755,
+   "end": "inverted elements",
+   "rotation_at_stop_deg": 1.54,
+   "past_intact_rom": false,
+   "inversion_lines_by_block": {
+    "cage_soft_0.0": 754,
+    "cage_hard_1.0": 1
+   },
+   "first_inverted": {
+    "element": 128666,
+    "block": "cage_soft_0.0",
+    "xyz_mm": [
+     -3.5,
+     -4.5,
+     4.89
+    ],
+    "group": "cage",
+    "phi": 0.0,
+    "layer": 0,
+    "K": 27,
+    "rel_height": 0.019,
+    "layers_from_nearest_face": 0,
+    "face": "C4 face",
+    "sector": "right",
+    "radius_mm": 5.13,
+    "jacobian": -0.0534063
+   },
+   "first_cage_inverted": {
+    "element": 128666,
+    "block": "cage_soft_0.0",
+    "xyz_mm": [
+     -3.5,
+     -4.5,
+     4.89
+    ],
+    "group": "cage",
+    "phi": 0.0,
+    "layer": 0,
+    "K": 27,
+    "rel_height": 0.019,
+    "layers_from_nearest_face": 0,
+    "face": "C4 face",
+    "sector": "right",
+    "radius_mm": 5.13,
+    "jacobian": -0.0534063
+   },
+   "first_bone_inverted": null,
+   "cage_weak_zone": {
+    "n": 50,
+    "face": {
+     "C4 face": 10,
+     "C3 face": 40
+    },
+    "sector": {
+     "right": 3,
+     "posterior": 40,
+     "anterior": 4,
+     "left": 3
+    },
+    "phi": {
+     "0.0": 49,
+     "1.0": 1
+    },
+    "layer_min": 0,
+    "layer_max": 26,
+    "K": 27,
+    "main_face": "C3 face",
+    "main_face_share": 0.8,
+    "main_face_layers": [
+     23,
+     26
+    ],
+    "centroid_mm": [
+     -4.38,
+     0.67,
+     9.59
+    ]
+   },
+   "label": "後伸 1.5° 停算（在正常活動範圍之前）｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C3 面（第 23–26 層／共 27 層，佔先翻轉籠體元素的 80%）｜後方",
+   "category": "cage soft / C3 face / posterior"
+  },
+  {
+   "config": "friction",
+   "set": "pilot_mu03Gr",
+   "design": "p121",
+   "kind": "window:flexion",
+   "log": "human_study/al_v2/pilot_mu03Gr/p121/w_flexion/case.log",
+   "t_last_converged": 3.94374,
+   "n_converged": 309,
+   "n_inversion_lines": 3298,
+   "end": "inverted elements",
+   "rotation_at_stop_deg": 5.54,
+   "past_intact_rom": false,
+   "inversion_lines_by_block": {
+    "cage_soft_0.0": 2926,
+    "C3_cortical": 159,
+    "cage_hard_1.0": 176,
+    "disc_or_facet_mat5": 29,
+    "C4_cortical": 8
+   },
+   "first_inverted": {
+    "element": 128802,
+    "block": "cage_soft_0.0",
+    "xyz_mm": [
+     2.3,
+     -2.5,
+     4.5
+    ],
+    "group": "cage",
+    "phi": 0.0,
+    "layer": 0,
+    "K": 27,
+    "rel_height": 0.019,
+    "layers_from_nearest_face": 0,
+    "face": "C4 face",
+    "sector": "anterior",
+    "radius_mm": 4.16,
+    "jacobian": -0.112106
+   },
+   "first_cage_inverted": {
+    "element": 128802,
+    "block": "cage_soft_0.0",
+    "xyz_mm": [
+     2.3,
+     -2.5,
+     4.5
+    ],
+    "group": "cage",
+    "phi": 0.0,
+    "layer": 0,
+    "K": 27,
+    "rel_height": 0.019,
+    "layers_from_nearest_face": 0,
+    "face": "C4 face",
+    "sector": "anterior",
+    "radius_mm": 4.16,
+    "jacobian": -0.112106
+   },
+   "first_bone_inverted": {
+    "element": 62,
+    "block": "C3_cortical",
+    "xyz_mm": [
+     4.23,
+     -0.94,
+     8.34
+    ],
+    "group": "bone",
+    "vertebra": "C3",
+    "tissue": "cortical",
+    "place": "under the cage footprint",
+    "dist_to_cage_mm": 0.28,
+    "jacobian": -0.0646576
+   },
+   "cage_weak_zone": {
+    "n": 50,
+    "face": {
+     "C4 face": 50
+    },
+    "sector": {
+     "anterior": 50
+    },
+    "phi": {
+     "0.0": 50
+    },
+    "layer_min": 0,
+    "layer_max": 1,
+    "K": 27,
+    "main_face": "C4 face",
+    "main_face_share": 1.0,
+    "main_face_layers": [
+     0,
+     1
+    ],
+    "centroid_mm": [
+     2.66,
+     -0.44,
+     4.59
+    ]
+   },
+   "label": "前屈 5.5° 停算（在正常活動範圍之前）｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C4 面（第 0–1 層／共 27 層，佔先翻轉籠體元素的 100%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（籠體足跡下的終板）",
+   "category": "cage soft / C4 face / anterior"
+  },
+  {
+   "config": "friction",
+   "set": "pilot_mu03Gr",
+   "design": "p127",
+   "kind": "window:extension",
+   "log": "human_study/al_v2/pilot_mu03Gr/p127/w_extension/case.log",
+   "t_last_converged": 3.59919,
+   "n_converged": 3,
+   "n_inversion_lines": 580,
+   "end": "inverted elements",
+   "rotation_at_stop_deg": 2.98,
+   "past_intact_rom": false,
+   "inversion_lines_by_block": {
+    "cage_mix_0.0": 580
+   },
+   "first_inverted": {
+    "element": 115954,
+    "block": "cage_mix_0.0",
+    "xyz_mm": [
+     1.7,
+     3.5,
+     4.81
+    ],
+    "group": "cage",
+    "phi": 0.0,
+    "layer": 1,
+    "K": 28,
+    "rel_height": 0.054,
+    "layers_from_nearest_face": 1,
+    "face": "C4 face",
+    "sector": "left",
+    "radius_mm": 4.44,
+    "jacobian": -0.296852
+   },
+   "first_cage_inverted": {
+    "element": 115954,
+    "block": "cage_mix_0.0",
+    "xyz_mm": [
+     1.7,
+     3.5,
+     4.81
+    ],
+    "group": "cage",
+    "phi": 0.0,
+    "layer": 1,
+    "K": 28,
+    "rel_height": 0.054,
+    "layers_from_nearest_face": 1,
+    "face": "C4 face",
+    "sector": "left",
+    "radius_mm": 4.44,
+    "jacobian": -0.296852
+   },
+   "first_bone_inverted": null,
+   "cage_weak_zone": {
+    "n": 50,
+    "face": {
+     "C4 face": 50
+    },
+    "sector": {
+     "left": 1,
+     "anterior": 49
+    },
+    "phi": {
+     "0.0": 50
+    },
+    "layer_min": 0,
+    "layer_max": 5,
+    "K": 28,
+    "main_face": "C4 face",
+    "main_face_share": 1.0,
+    "main_face_layers": [
+     0,
+     5
+    ],
+    "centroid_mm": [
+     2.8,
+     -0.38,
+     4.61
+    ]
+   },
+   "label": "後伸 3.0° 停算（在正常活動範圍之前）｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C4 面（第 0–5 層／共 28 層，佔先翻轉籠體元素的 100%）｜前方",
+   "category": "cage soft / C4 face / anterior"
+  },
+  {
+   "config": "friction",
+   "set": "pilot_mu03Gr",
    "design": "p128",
    "kind": "window:extension",
    "log": "human_study/al_v2/pilot_mu03Gr/p128/w_extension/case.log",
@@ -20764,6 +23433,106 @@
    },
    "label": "前屈 6.5° 停算（已過正常活動範圍，判定讀值不受影響）｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C4 面（第 0–5 層／共 25 層，佔先翻轉籠體元素的 70%）｜前方｜同一批試探步波及骨頭：C4 皮質骨（籠體足跡下的終板）",
    "category": "cage soft / C4 face / anterior"
+  },
+  {
+   "config": "friction",
+   "set": "pilot_mu03Gr",
+   "design": "p149",
+   "kind": "window:flexion",
+   "log": "human_study/al_v2/pilot_mu03Gr/p149/w_flexion/case.log",
+   "t_last_converged": 3.92703,
+   "n_converged": 586,
+   "n_inversion_lines": 5775,
+   "end": "inverted elements",
+   "rotation_at_stop_deg": 5.71,
+   "past_intact_rom": false,
+   "inversion_lines_by_block": {
+    "cage_soft_0.0": 4029,
+    "cage_hard_1.0": 1685,
+    "C3_cortical": 43,
+    "C4_cortical": 18
+   },
+   "first_inverted": {
+    "element": 137860,
+    "block": "cage_soft_0.0",
+    "xyz_mm": [
+     3.5,
+     -1.1,
+     7.95
+    ],
+    "group": "cage",
+    "phi": 0.0,
+    "layer": 22,
+    "K": 25,
+    "rel_height": 0.9,
+    "layers_from_nearest_face": 2,
+    "face": "C3 face",
+    "sector": "anterior",
+    "radius_mm": 4.66,
+    "jacobian": -0.548101
+   },
+   "first_cage_inverted": {
+    "element": 137860,
+    "block": "cage_soft_0.0",
+    "xyz_mm": [
+     3.5,
+     -1.1,
+     7.95
+    ],
+    "group": "cage",
+    "phi": 0.0,
+    "layer": 22,
+    "K": 25,
+    "rel_height": 0.9,
+    "layers_from_nearest_face": 2,
+    "face": "C3 face",
+    "sector": "anterior",
+    "radius_mm": 4.66,
+    "jacobian": -0.548101
+   },
+   "first_bone_inverted": {
+    "element": 4160,
+    "block": "C3_cortical",
+    "xyz_mm": [
+     2.59,
+     1.32,
+     7.68
+    ],
+    "group": "bone",
+    "vertebra": "C3",
+    "tissue": "cortical",
+    "place": "under the cage footprint",
+    "dist_to_cage_mm": 0.09,
+    "jacobian": -0.0103922
+   },
+   "cage_weak_zone": {
+    "n": 50,
+    "face": {
+     "C3 face": 50
+    },
+    "sector": {
+     "anterior": 50
+    },
+    "phi": {
+     "0.0": 50
+    },
+    "layer_min": 22,
+    "layer_max": 23,
+    "K": 25,
+    "main_face": "C3 face",
+    "main_face_share": 1.0,
+    "main_face_layers": [
+     22,
+     23
+    ],
+    "centroid_mm": [
+     3.74,
+     -0.07,
+     8.0
+    ]
+   },
+   "label": "前屈 5.7° 停算（在正常活動範圍之前）｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C3 面（第 22–23 層／共 25 層，佔先翻轉籠體元素的 100%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（籠體足跡下的終板）",
+   "category": "cage soft / C3 face / anterior"
   },
   {
    "config": "friction",
@@ -20975,6 +23744,91 @@
   {
    "config": "friction",
    "set": "pilot_mu03GrN",
+   "design": "p064",
+   "kind": "window:extension",
+   "log": "human_study/al_v2/pilot_mu03GrN/p064/w_extension/case.log",
+   "t_last_converged": 3.54545,
+   "n_converged": 1,
+   "n_inversion_lines": 5004,
+   "end": "inverted elements",
+   "rotation_at_stop_deg": 1.88,
+   "past_intact_rom": false,
+   "inversion_lines_by_block": {
+    "cage_soft_0.0": 4977,
+    "cage_hard_1.0": 27
+   },
+   "first_inverted": {
+    "element": 138969,
+    "block": "cage_soft_0.0",
+    "xyz_mm": [
+     -4.3,
+     -3.3,
+     9.32
+    ],
+    "group": "cage",
+    "phi": 0.0,
+    "layer": 23,
+    "K": 27,
+    "rel_height": 0.87,
+    "layers_from_nearest_face": 3,
+    "face": "C3 face",
+    "sector": "right",
+    "radius_mm": 4.64,
+    "jacobian": -0.0897162
+   },
+   "first_cage_inverted": {
+    "element": 138969,
+    "block": "cage_soft_0.0",
+    "xyz_mm": [
+     -4.3,
+     -3.3,
+     9.32
+    ],
+    "group": "cage",
+    "phi": 0.0,
+    "layer": 23,
+    "K": 27,
+    "rel_height": 0.87,
+    "layers_from_nearest_face": 3,
+    "face": "C3 face",
+    "sector": "right",
+    "radius_mm": 4.64,
+    "jacobian": -0.0897162
+   },
+   "first_bone_inverted": null,
+   "cage_weak_zone": {
+    "n": 50,
+    "face": {
+     "C3 face": 50
+    },
+    "sector": {
+     "right": 4,
+     "posterior": 46
+    },
+    "phi": {
+     "0.0": 50
+    },
+    "layer_min": 23,
+    "layer_max": 25,
+    "K": 27,
+    "main_face": "C3 face",
+    "main_face_share": 1.0,
+    "main_face_layers": [
+     23,
+     25
+    ],
+    "centroid_mm": [
+     -4.66,
+     -0.97,
+     9.66
+    ]
+   },
+   "label": "後伸 1.9° 停算（在正常活動範圍之前）｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C3 面（第 23–25 層／共 27 層，佔先翻轉籠體元素的 100%）｜後方",
+   "category": "cage soft / C3 face / posterior"
+  },
+  {
+   "config": "friction",
+   "set": "pilot_mu03GrN",
    "design": "p095",
    "kind": "window:extension",
    "log": "human_study/al_v2/pilot_mu03GrN/p095/w_extension/case.log",
@@ -21160,6 +24014,181 @@
    },
    "label": "後伸 1.5° 停算（在正常活動範圍之前）｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C3 面（第 21–24 層／共 25 層，佔先翻轉籠體元素的 82%）｜右側",
    "category": "cage soft / C3 face / right"
+  },
+  {
+   "config": "friction",
+   "set": "pilot_mu03GrN",
+   "design": "p116",
+   "kind": "window:extension",
+   "log": "human_study/al_v2/pilot_mu03GrN/p116/w_extension/case.log",
+   "t_last_converged": 3.56001,
+   "n_converged": 2,
+   "n_inversion_lines": 2638,
+   "end": "inverted elements",
+   "rotation_at_stop_deg": 2.11,
+   "past_intact_rom": false,
+   "inversion_lines_by_block": {
+    "cage_mix_0.0": 2638
+   },
+   "first_inverted": {
+    "element": 122688,
+    "block": "cage_mix_0.0",
+    "xyz_mm": [
+     -4.1,
+     -3.5,
+     9.62
+    ],
+    "group": "cage",
+    "phi": 0.0,
+    "layer": 25,
+    "K": 28,
+    "rel_height": 0.911,
+    "layers_from_nearest_face": 2,
+    "face": "C3 face",
+    "sector": "right",
+    "radius_mm": 4.65,
+    "jacobian": -0.15543
+   },
+   "first_cage_inverted": {
+    "element": 122688,
+    "block": "cage_mix_0.0",
+    "xyz_mm": [
+     -4.1,
+     -3.5,
+     9.62
+    ],
+    "group": "cage",
+    "phi": 0.0,
+    "layer": 25,
+    "K": 28,
+    "rel_height": 0.911,
+    "layers_from_nearest_face": 2,
+    "face": "C3 face",
+    "sector": "right",
+    "radius_mm": 4.65,
+    "jacobian": -0.15543
+   },
+   "first_bone_inverted": null,
+   "cage_weak_zone": {
+    "n": 50,
+    "face": {
+     "C3 face": 44,
+     "C4 face": 6
+    },
+    "sector": {
+     "right": 27,
+     "posterior": 17,
+     "anterior": 6
+    },
+    "phi": {
+     "0.0": 50
+    },
+    "layer_min": 1,
+    "layer_max": 27,
+    "K": 28,
+    "main_face": "C3 face",
+    "main_face_share": 0.88,
+    "main_face_layers": [
+     24,
+     27
+    ],
+    "centroid_mm": [
+     -4.27,
+     -3.4,
+     9.6
+    ]
+   },
+   "label": "後伸 2.1° 停算（在正常活動範圍之前）｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C3 面（第 24–27 層／共 28 層，佔先翻轉籠體元素的 88%）｜右側",
+   "category": "cage soft / C3 face / right"
+  },
+  {
+   "config": "friction",
+   "set": "pilot_mu03GrN",
+   "design": "p121",
+   "kind": "window:extension",
+   "log": "human_study/al_v2/pilot_mu03GrN/p121/w_extension/case.log",
+   "t_last_converged": 3.53636,
+   "n_converged": 1,
+   "n_inversion_lines": 2009,
+   "end": "inverted elements",
+   "rotation_at_stop_deg": 1.54,
+   "past_intact_rom": false,
+   "inversion_lines_by_block": {
+    "cage_soft_0.0": 2008,
+    "cage_hard_1.0": 1
+   },
+   "first_inverted": {
+    "element": 128666,
+    "block": "cage_soft_0.0",
+    "xyz_mm": [
+     -3.5,
+     -4.5,
+     4.89
+    ],
+    "group": "cage",
+    "phi": 0.0,
+    "layer": 0,
+    "K": 27,
+    "rel_height": 0.019,
+    "layers_from_nearest_face": 0,
+    "face": "C4 face",
+    "sector": "right",
+    "radius_mm": 5.13,
+    "jacobian": -0.0534063
+   },
+   "first_cage_inverted": {
+    "element": 128666,
+    "block": "cage_soft_0.0",
+    "xyz_mm": [
+     -3.5,
+     -4.5,
+     4.89
+    ],
+    "group": "cage",
+    "phi": 0.0,
+    "layer": 0,
+    "K": 27,
+    "rel_height": 0.019,
+    "layers_from_nearest_face": 0,
+    "face": "C4 face",
+    "sector": "right",
+    "radius_mm": 5.13,
+    "jacobian": -0.0534063
+   },
+   "first_bone_inverted": null,
+   "cage_weak_zone": {
+    "n": 50,
+    "face": {
+     "C4 face": 10,
+     "C3 face": 40
+    },
+    "sector": {
+     "right": 3,
+     "posterior": 40,
+     "anterior": 4,
+     "left": 3
+    },
+    "phi": {
+     "0.0": 49,
+     "1.0": 1
+    },
+    "layer_min": 0,
+    "layer_max": 26,
+    "K": 27,
+    "main_face": "C3 face",
+    "main_face_share": 0.8,
+    "main_face_layers": [
+     23,
+     26
+    ],
+    "centroid_mm": [
+     -4.38,
+     0.67,
+     9.59
+    ]
+   },
+   "label": "後伸 1.5° 停算（在正常活動範圍之前）｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C3 面（第 23–26 層／共 27 層，佔先翻轉籠體元素的 80%）｜後方",
+   "category": "cage soft / C3 face / posterior"
   },
   {
    "config": "friction",
@@ -21663,6 +24692,106 @@
   {
    "config": "test",
    "set": "pilot_push",
+   "design": "p065",
+   "kind": "window:push_post2",
+   "log": "human_study/al_v2/pilot_push/p065/w_push_post2/case.log",
+   "t_last_converged": 3.64454,
+   "n_converged": 34,
+   "n_inversion_lines": 3171,
+   "end": "inverted elements",
+   "rotation_at_stop_deg": 0.33,
+   "inversion_lines_by_block": {
+    "cage_mix_0.25": 3117,
+    "C3_cortical": 39,
+    "C4_cortical": 15
+   },
+   "first_inverted": {
+    "element": 115460,
+    "block": "cage_mix_0.25",
+    "xyz_mm": [
+     -5.3,
+     -3.3,
+     4.05
+    ],
+    "group": "cage",
+    "phi": 0.25,
+    "layer": 0,
+    "K": 25,
+    "rel_height": 0.02,
+    "layers_from_nearest_face": 0,
+    "face": "C4 face",
+    "sector": "posterior",
+    "radius_mm": 5.39,
+    "jacobian": -0.367429
+   },
+   "first_cage_inverted": {
+    "element": 115460,
+    "block": "cage_mix_0.25",
+    "xyz_mm": [
+     -5.3,
+     -3.3,
+     4.05
+    ],
+    "group": "cage",
+    "phi": 0.25,
+    "layer": 0,
+    "K": 25,
+    "rel_height": 0.02,
+    "layers_from_nearest_face": 0,
+    "face": "C4 face",
+    "sector": "posterior",
+    "radius_mm": 5.39,
+    "jacobian": -0.367429
+   },
+   "first_bone_inverted": {
+    "element": 6545,
+    "block": "C3_cortical",
+    "xyz_mm": [
+     3.75,
+     1.33,
+     7.56
+    ],
+    "group": "bone",
+    "vertebra": "C3",
+    "tissue": "cortical",
+    "place": "under the cage footprint",
+    "dist_to_cage_mm": 0.09,
+    "jacobian": -0.533555
+   },
+   "cage_weak_zone": {
+    "n": 50,
+    "face": {
+     "C4 face": 27,
+     "C3 face": 23
+    },
+    "sector": {
+     "posterior": 13,
+     "anterior": 37
+    },
+    "phi": {
+     "0.25": 50
+    },
+    "layer_min": 0,
+    "layer_max": 24,
+    "K": 25,
+    "main_face": "C4 face",
+    "main_face_share": 0.54,
+    "main_face_layers": [
+     0,
+     0
+    ],
+    "centroid_mm": [
+     1.69,
+     0.25,
+     4.44
+    ]
+   },
+   "label": "往後推（整顆） t 3.64454 停算｜先讓步的籠體：混合相（硬相比例 0.25）｜貼 C4 面（第 0–0 層／共 25 層，佔先翻轉籠體元素的 54%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（籠體足跡下的終板）",
+   "category": "cage mix 0.25 / C4 face / anterior"
+  },
+  {
+   "config": "test",
+   "set": "pilot_push",
    "design": "p072",
    "kind": "window:push_post",
    "log": "human_study/al_v2/pilot_push/p072/w_push_post/case.log",
@@ -22056,6 +25185,201 @@
    },
    "label": "往後推（整顆） t 3.8644 停算｜看門狗判定停滯（無進度），非元素翻轉",
    "category": "watchdog stall"
+  },
+  {
+   "config": "test",
+   "set": "pilot_push",
+   "design": "p076",
+   "kind": "window:push_post2",
+   "log": "human_study/al_v2/pilot_push/p076/w_push_post2/case.log",
+   "t_last_converged": 3.57202,
+   "n_converged": 29,
+   "n_inversion_lines": 4150,
+   "end": "inverted elements",
+   "rotation_at_stop_deg": 0.12,
+   "inversion_lines_by_block": {
+    "cage_mix_0.25": 3943,
+    "C3_cortical": 205,
+    "C4_cortical": 2
+   },
+   "first_inverted": {
+    "element": 116398,
+    "block": "cage_mix_0.25",
+    "xyz_mm": [
+     -5.3,
+     -2.7,
+     9.04
+    ],
+    "group": "cage",
+    "phi": 0.25,
+    "layer": 22,
+    "K": 23,
+    "rel_height": 0.978,
+    "layers_from_nearest_face": 0,
+    "face": "C3 face",
+    "sector": "posterior",
+    "radius_mm": 5.05,
+    "jacobian": -0.0166578
+   },
+   "first_cage_inverted": {
+    "element": 116398,
+    "block": "cage_mix_0.25",
+    "xyz_mm": [
+     -5.3,
+     -2.7,
+     9.04
+    ],
+    "group": "cage",
+    "phi": 0.25,
+    "layer": 22,
+    "K": 23,
+    "rel_height": 0.978,
+    "layers_from_nearest_face": 0,
+    "face": "C3 face",
+    "sector": "posterior",
+    "radius_mm": 5.05,
+    "jacobian": -0.0166578
+   },
+   "first_bone_inverted": {
+    "element": 735,
+    "block": "C3_cortical",
+    "xyz_mm": [
+     3.76,
+     0.18,
+     7.43
+    ],
+    "group": "bone",
+    "vertebra": "C3",
+    "tissue": "cortical",
+    "place": "under the cage footprint",
+    "dist_to_cage_mm": 0.05,
+    "jacobian": -0.403354
+   },
+   "cage_weak_zone": {
+    "n": 50,
+    "face": {
+     "C3 face": 24,
+     "C4 face": 26
+    },
+    "sector": {
+     "posterior": 48,
+     "anterior": 2
+    },
+    "phi": {
+     "0.25": 50
+    },
+    "layer_min": 0,
+    "layer_max": 22,
+    "K": 23,
+    "main_face": "C4 face",
+    "main_face_share": 0.52,
+    "main_face_layers": [
+     0,
+     0
+    ],
+    "centroid_mm": [
+     -4.58,
+     -0.14,
+     3.95
+    ]
+   },
+   "label": "往後推（整顆） t 3.57202 停算｜先讓步的籠體：混合相（硬相比例 0.25）｜貼 C4 面（第 0–0 層／共 23 層，佔先翻轉籠體元素的 52%）｜後方｜同一批試探步波及骨頭：C3 皮質骨（籠體足跡下的終板）",
+   "category": "cage mix 0.25 / C4 face / posterior"
+  },
+  {
+   "config": "test",
+   "set": "pilot_push",
+   "design": "p077",
+   "kind": "window:push_post2",
+   "log": "human_study/al_v2/pilot_push/p077/w_push_post2/case.log",
+   "t_last_converged": 3.62725,
+   "n_converged": 29,
+   "n_inversion_lines": 3677,
+   "end": "inverted elements",
+   "rotation_at_stop_deg": 0.21,
+   "inversion_lines_by_block": {
+    "C3_cortical": 162,
+    "C4_cortical": 54,
+    "cage_mix_0.25": 3461
+   },
+   "first_inverted": {
+    "element": 6077,
+    "block": "C3_cortical",
+    "xyz_mm": [
+     3.7,
+     -0.2,
+     7.42
+    ],
+    "group": "bone",
+    "vertebra": "C3",
+    "tissue": "cortical",
+    "place": "under the cage footprint",
+    "dist_to_cage_mm": 0.1,
+    "jacobian": -0.357459
+   },
+   "first_cage_inverted": {
+    "element": 115459,
+    "block": "cage_mix_0.25",
+    "xyz_mm": [
+     -5.3,
+     -3.5,
+     4.12
+    ],
+    "group": "cage",
+    "phi": 0.25,
+    "layer": 0,
+    "K": 24,
+    "rel_height": 0.021,
+    "layers_from_nearest_face": 0,
+    "face": "C4 face",
+    "sector": "posterior",
+    "radius_mm": 5.52,
+    "jacobian": -0.838959
+   },
+   "first_bone_inverted": {
+    "element": 6077,
+    "block": "C3_cortical",
+    "xyz_mm": [
+     3.7,
+     -0.2,
+     7.42
+    ],
+    "group": "bone",
+    "vertebra": "C3",
+    "tissue": "cortical",
+    "place": "under the cage footprint",
+    "dist_to_cage_mm": 0.1,
+    "jacobian": -0.357459
+   },
+   "cage_weak_zone": {
+    "n": 50,
+    "face": {
+     "C4 face": 25,
+     "C3 face": 25
+    },
+    "sector": {
+     "posterior": 50
+    },
+    "phi": {
+     "0.25": 50
+    },
+    "layer_min": 0,
+    "layer_max": 23,
+    "K": 24,
+    "main_face": "C4 face",
+    "main_face_share": 0.5,
+    "main_face_layers": [
+     0,
+     0
+    ],
+    "centroid_mm": [
+     -5.3,
+     -0.49,
+     3.72
+    ]
+   },
+   "label": "往後推（整顆） t 3.62725 停算｜先讓步的籠體：混合相（硬相比例 0.25）｜貼 C4 面（第 0–0 層／共 24 層，佔先翻轉籠體元素的 50%）｜後方｜同一批試探步波及骨頭：C3 皮質骨（籠體足跡下的終板）",
+   "category": "cage mix 0.25 / C4 face / posterior"
   },
   {
    "config": "test",
@@ -22656,15 +25980,16 @@
    "design": "p114",
    "kind": "window:push_post2",
    "log": "human_study/al_v2/pilot_push/p114/w_push_post2/case.log",
-   "t_last_converged": null,
-   "n_converged": 0,
-   "n_inversion_lines": 1833,
+   "t_last_converged": 3.8685,
+   "n_converged": 477,
+   "n_inversion_lines": 4638,
    "end": "inverted elements",
+   "rotation_at_stop_deg": 0.12,
    "inversion_lines_by_block": {
-    "cage_soft_0.0": 1230,
-    "cage_hard_1.0": 509,
+    "cage_soft_0.0": 3967,
+    "cage_hard_1.0": 576,
     "C4_cortical": 44,
-    "C3_cortical": 50
+    "C3_cortical": 51
    },
    "first_inverted": {
     "element": 126869,
@@ -22746,7 +26071,7 @@
      4.62
     ]
    },
-   "label": "往後推（整顆） t None 停算｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C4 面（第 0–2 層／共 23 層，佔先翻轉籠體元素的 100%）｜前方｜同一批試探步波及骨頭：C4 皮質骨（籠體足跡下的終板）",
+   "label": "往後推（整顆） t 3.8685 停算｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C4 面（第 0–2 層／共 23 層，佔先翻轉籠體元素的 100%）｜前方｜同一批試探步波及骨頭：C4 皮質骨（籠體足跡下的終板）",
    "category": "cage soft / C4 face / anterior"
   },
   {
@@ -22854,6 +26179,201 @@
   {
    "config": "test",
    "set": "pilot_push",
+   "design": "p135",
+   "kind": "window:push_post2",
+   "log": "human_study/al_v2/pilot_push/p135/w_push_post2/case.log",
+   "t_last_converged": 3.53674,
+   "n_converged": 14,
+   "n_inversion_lines": 3157,
+   "end": "inverted elements",
+   "rotation_at_stop_deg": 0.12,
+   "inversion_lines_by_block": {
+    "cage_mix_0.25": 3020,
+    "C3_cortical": 114,
+    "C4_cortical": 23
+   },
+   "first_inverted": {
+    "element": 115459,
+    "block": "cage_mix_0.25",
+    "xyz_mm": [
+     -5.3,
+     -3.5,
+     4.12
+    ],
+    "group": "cage",
+    "phi": 0.25,
+    "layer": 0,
+    "K": 23,
+    "rel_height": 0.022,
+    "layers_from_nearest_face": 0,
+    "face": "C4 face",
+    "sector": "posterior",
+    "radius_mm": 5.52,
+    "jacobian": -0.0203676
+   },
+   "first_cage_inverted": {
+    "element": 115459,
+    "block": "cage_mix_0.25",
+    "xyz_mm": [
+     -5.3,
+     -3.5,
+     4.12
+    ],
+    "group": "cage",
+    "phi": 0.25,
+    "layer": 0,
+    "K": 23,
+    "rel_height": 0.022,
+    "layers_from_nearest_face": 0,
+    "face": "C4 face",
+    "sector": "posterior",
+    "radius_mm": 5.52,
+    "jacobian": -0.0203676
+   },
+   "first_bone_inverted": {
+    "element": 11945,
+    "block": "C3_cortical",
+    "xyz_mm": [
+     -5.31,
+     -1.33,
+     8.85
+    ],
+    "group": "bone",
+    "vertebra": "C3",
+    "tissue": "cortical",
+    "place": "under the cage footprint",
+    "dist_to_cage_mm": 0.17,
+    "jacobian": -0.558523
+   },
+   "cage_weak_zone": {
+    "n": 50,
+    "face": {
+     "C4 face": 39,
+     "C3 face": 11
+    },
+    "sector": {
+     "posterior": 36,
+     "anterior": 14
+    },
+    "phi": {
+     "0.25": 50
+    },
+    "layer_min": 0,
+    "layer_max": 22,
+    "K": 23,
+    "main_face": "C4 face",
+    "main_face_share": 0.78,
+    "main_face_layers": [
+     0,
+     0
+    ],
+    "centroid_mm": [
+     -2.66,
+     -1.26,
+     4.13
+    ]
+   },
+   "label": "往後推（整顆） t 3.53674 停算｜先讓步的籠體：混合相（硬相比例 0.25）｜貼 C4 面（第 0–0 層／共 23 層，佔先翻轉籠體元素的 78%）｜後方｜同一批試探步波及骨頭：C3 皮質骨（籠體足跡下的終板）",
+   "category": "cage mix 0.25 / C4 face / posterior"
+  },
+  {
+   "config": "test",
+   "set": "pilot_push",
+   "design": "p139",
+   "kind": "window:push_post2",
+   "log": "human_study/al_v2/pilot_push/p139/w_push_post2/case.log",
+   "t_last_converged": 3.92478,
+   "n_converged": 95,
+   "n_inversion_lines": 3580,
+   "end": "inverted elements",
+   "rotation_at_stop_deg": 0.21,
+   "inversion_lines_by_block": {
+    "C3_cortical": 24,
+    "C4_cortical": 22,
+    "cage_mix_0.25": 3534
+   },
+   "first_inverted": {
+    "element": 6077,
+    "block": "C3_cortical",
+    "xyz_mm": [
+     3.7,
+     -0.2,
+     7.42
+    ],
+    "group": "bone",
+    "vertebra": "C3",
+    "tissue": "cortical",
+    "place": "under the cage footprint",
+    "dist_to_cage_mm": 0.1,
+    "jacobian": -0.357485
+   },
+   "first_cage_inverted": {
+    "element": 116395,
+    "block": "cage_mix_0.25",
+    "xyz_mm": [
+     -5.3,
+     -3.3,
+     9.16
+    ],
+    "group": "cage",
+    "phi": 0.25,
+    "layer": 23,
+    "K": 24,
+    "rel_height": 0.979,
+    "layers_from_nearest_face": 0,
+    "face": "C3 face",
+    "sector": "posterior",
+    "radius_mm": 5.39,
+    "jacobian": -3.24554
+   },
+   "first_bone_inverted": {
+    "element": 6077,
+    "block": "C3_cortical",
+    "xyz_mm": [
+     3.7,
+     -0.2,
+     7.42
+    ],
+    "group": "bone",
+    "vertebra": "C3",
+    "tissue": "cortical",
+    "place": "under the cage footprint",
+    "dist_to_cage_mm": 0.1,
+    "jacobian": -0.357485
+   },
+   "cage_weak_zone": {
+    "n": 50,
+    "face": {
+     "C3 face": 26,
+     "C4 face": 24
+    },
+    "sector": {
+     "posterior": 50
+    },
+    "phi": {
+     "0.25": 50
+    },
+    "layer_min": 0,
+    "layer_max": 23,
+    "K": 24,
+    "main_face": "C3 face",
+    "main_face_share": 0.52,
+    "main_face_layers": [
+     23,
+     23
+    ],
+    "centroid_mm": [
+     -5.3,
+     -0.59,
+     9.24
+    ]
+   },
+   "label": "往後推（整顆） t 3.92478 停算｜先讓步的籠體：混合相（硬相比例 0.25）｜貼 C3 面（第 23–23 層／共 24 層，佔先翻轉籠體元素的 52%）｜後方｜同一批試探步波及骨頭：C3 皮質骨（籠體足跡下的終板）",
+   "category": "cage mix 0.25 / C3 face / posterior"
+  },
+  {
+   "config": "test",
+   "set": "pilot_push",
    "design": "p142",
    "kind": "window:push_post",
    "log": "human_study/al_v2/pilot_push/p142/w_push_post/case.log",
@@ -22951,6 +26471,109 @@
    },
    "label": "往後推（單牆） t 3.84092 停算｜先讓步的籠體：硬相（硬相比例 1.0）｜貼 C4 面（第 0–1 層／共 25 層，佔先翻轉籠體元素的 84%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（其他位置）",
    "category": "cage hard / C4 face / anterior"
+  },
+  {
+   "config": "test",
+   "set": "pilot_push",
+   "design": "p142",
+   "kind": "window:push_post2",
+   "log": "human_study/al_v2/pilot_push/p142/w_push_post2/case.log",
+   "t_last_converged": 3.86701,
+   "n_converged": 538,
+   "n_inversion_lines": 3270,
+   "end": "inverted elements",
+   "rotation_at_stop_deg": 0.31,
+   "inversion_lines_by_block": {
+    "cage_hard_1.0": 209,
+    "cage_soft_0.0": 2995,
+    "C3_cortical": 65,
+    "C4_cortical": 1
+   },
+   "first_inverted": {
+    "element": 126531,
+    "block": "cage_hard_1.0",
+    "xyz_mm": [
+     2.7,
+     -3.3,
+     8.27
+    ],
+    "group": "cage",
+    "phi": 1.0,
+    "layer": 22,
+    "K": 25,
+    "rel_height": 0.9,
+    "layers_from_nearest_face": 2,
+    "face": "C3 face",
+    "sector": "anterior",
+    "radius_mm": 4.98,
+    "jacobian": -0.135747
+   },
+   "first_cage_inverted": {
+    "element": 126531,
+    "block": "cage_hard_1.0",
+    "xyz_mm": [
+     2.7,
+     -3.3,
+     8.27
+    ],
+    "group": "cage",
+    "phi": 1.0,
+    "layer": 22,
+    "K": 25,
+    "rel_height": 0.9,
+    "layers_from_nearest_face": 2,
+    "face": "C3 face",
+    "sector": "anterior",
+    "radius_mm": 4.98,
+    "jacobian": -0.135747
+   },
+   "first_bone_inverted": {
+    "element": 17927,
+    "block": "C3_cortical",
+    "xyz_mm": [
+     -6.16,
+     1.73,
+     9.46
+    ],
+    "group": "bone",
+    "vertebra": "C3",
+    "tissue": "cortical",
+    "place": "under the cage footprint",
+    "dist_to_cage_mm": 0.76,
+    "jacobian": -0.152925
+   },
+   "cage_weak_zone": {
+    "n": 50,
+    "face": {
+     "C3 face": 1,
+     "C4 face": 49
+    },
+    "sector": {
+     "anterior": 37,
+     "right": 8,
+     "left": 5
+    },
+    "phi": {
+     "1.0": 1,
+     "0.0": 49
+    },
+    "layer_min": 0,
+    "layer_max": 22,
+    "K": 25,
+    "main_face": "C4 face",
+    "main_face_share": 0.98,
+    "main_face_layers": [
+     0,
+     2
+    ],
+    "centroid_mm": [
+     2.36,
+     -0.17,
+     4.68
+    ]
+   },
+   "label": "往後推（整顆） t 3.86701 停算｜先讓步的籠體：軟相（硬相比例 0.0）｜貼 C4 面（第 0–2 層／共 25 層，佔先翻轉籠體元素的 98%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（籠體足跡下的終板）",
+   "category": "cage soft / C4 face / anterior"
   },
   {
    "config": "test",
@@ -24248,6 +27871,106 @@
   {
    "config": "test",
    "set": "pilot_pushG",
+   "design": "p083",
+   "kind": "window:push_post2",
+   "log": "human_study/al_v2/pilot_pushG/p083/w_push_post2/case.log",
+   "t_last_converged": 3.86213,
+   "n_converged": 522,
+   "n_inversion_lines": 7500,
+   "end": "inverted elements",
+   "rotation_at_stop_deg": 0.64,
+   "inversion_lines_by_block": {
+    "cage_hard_1.0": 671,
+    "cage_soft_0.0": 6826,
+    "C4_cortical": 3
+   },
+   "first_inverted": {
+    "element": 115930,
+    "block": "cage_hard_1.0",
+    "xyz_mm": [
+     2.1,
+     -3.5,
+     4.62
+    ],
+    "group": "cage",
+    "phi": 1.0,
+    "layer": 0,
+    "K": 26,
+    "rel_height": 0.019,
+    "layers_from_nearest_face": 0,
+    "face": "C4 face",
+    "sector": "right",
+    "radius_mm": 4.69,
+    "jacobian": -3.47708
+   },
+   "first_cage_inverted": {
+    "element": 115930,
+    "block": "cage_hard_1.0",
+    "xyz_mm": [
+     2.1,
+     -3.5,
+     4.62
+    ],
+    "group": "cage",
+    "phi": 1.0,
+    "layer": 0,
+    "K": 26,
+    "rel_height": 0.019,
+    "layers_from_nearest_face": 0,
+    "face": "C4 face",
+    "sector": "right",
+    "radius_mm": 4.69,
+    "jacobian": -3.47708
+   },
+   "first_bone_inverted": {
+    "element": 72661,
+    "block": "C4_cortical",
+    "xyz_mm": [
+     -5.31,
+     2.07,
+     3.59
+    ],
+    "group": "bone",
+    "vertebra": "C4",
+    "tissue": "cortical",
+    "place": "under the cage footprint",
+    "dist_to_cage_mm": 0.12,
+    "jacobian": -0.383817
+   },
+   "cage_weak_zone": {
+    "n": 50,
+    "face": {
+     "C4 face": 50
+    },
+    "sector": {
+     "right": 4,
+     "left": 4,
+     "anterior": 42
+    },
+    "phi": {
+     "1.0": 50
+    },
+    "layer_min": 0,
+    "layer_max": 1,
+    "K": 26,
+    "main_face": "C4 face",
+    "main_face_share": 1.0,
+    "main_face_layers": [
+     0,
+     1
+    ],
+    "centroid_mm": [
+     2.72,
+     0.07,
+     4.6
+    ]
+   },
+   "label": "往後推（整顆） t 3.86213 停算｜先讓步的籠體：硬相（硬相比例 1.0）｜貼 C4 面（第 0–1 層／共 26 層，佔先翻轉籠體元素的 100%）｜前方｜同一批試探步波及骨頭：C4 皮質骨（籠體足跡下的終板）",
+   "category": "cage hard / C4 face / anterior"
+  },
+  {
+   "config": "test",
+   "set": "pilot_pushG",
    "design": "p088",
    "kind": "window:push_post",
    "log": "human_study/al_v2/pilot_pushG/p088/w_push_post/case.log",
@@ -24346,14 +28069,14 @@
    "design": "p088",
    "kind": "window:push_post2",
    "log": "human_study/al_v2/pilot_pushG/p088/w_push_post2/case.log",
-   "t_last_converged": 3.50734,
-   "n_converged": 2,
-   "n_inversion_lines": 3065,
+   "t_last_converged": 3.86458,
+   "n_converged": 632,
+   "n_inversion_lines": 12792,
    "end": "inverted elements",
    "rotation_at_stop_deg": 0.81,
    "inversion_lines_by_block": {
-    "cage_hard_1.0": 918,
-    "cage_soft_0.0": 2100,
+    "cage_hard_1.0": 1048,
+    "cage_soft_0.0": 11697,
     "C3_cortical": 9,
     "C4_cortical": 38
    },
@@ -24438,7 +28161,7 @@
      4.6
     ]
    },
-   "label": "往後推（整顆） t 3.50734 停算｜先讓步的籠體：硬相（硬相比例 1.0）｜貼 C4 面（第 0–7 層／共 27 層，佔先翻轉籠體元素的 50%）｜後方｜同一批試探步波及骨頭：C3 皮質骨（籠體足跡下的終板）",
+   "label": "往後推（整顆） t 3.86458 停算｜先讓步的籠體：硬相（硬相比例 1.0）｜貼 C4 面（第 0–7 層／共 27 層，佔先翻轉籠體元素的 50%）｜後方｜同一批試探步波及骨頭：C3 皮質骨（籠體足跡下的終板）",
    "category": "cage hard / C4 face / posterior"
   },
   {
@@ -24846,6 +28569,91 @@
   {
    "config": "test",
    "set": "pilot_pushG",
+   "design": "p121",
+   "kind": "window:push_post2",
+   "log": "human_study/al_v2/pilot_pushG/p121/w_push_post2/case.log",
+   "t_last_converged": 3.86263,
+   "n_converged": 521,
+   "n_inversion_lines": 7169,
+   "end": "inverted elements",
+   "rotation_at_stop_deg": 0.87,
+   "inversion_lines_by_block": {
+    "cage_hard_1.0": 1087,
+    "cage_soft_0.0": 6082
+   },
+   "first_inverted": {
+    "element": 122016,
+    "block": "cage_hard_1.0",
+    "xyz_mm": [
+     -5.3,
+     -1.5,
+     6.78
+    ],
+    "group": "cage",
+    "phi": 1.0,
+    "layer": 13,
+    "K": 27,
+    "rel_height": 0.5,
+    "layers_from_nearest_face": 13,
+    "face": "mid-height",
+    "sector": "posterior",
+    "radius_mm": 4.52,
+    "jacobian": -1.12246
+   },
+   "first_cage_inverted": {
+    "element": 122016,
+    "block": "cage_hard_1.0",
+    "xyz_mm": [
+     -5.3,
+     -1.5,
+     6.78
+    ],
+    "group": "cage",
+    "phi": 1.0,
+    "layer": 13,
+    "K": 27,
+    "rel_height": 0.5,
+    "layers_from_nearest_face": 13,
+    "face": "mid-height",
+    "sector": "posterior",
+    "radius_mm": 4.52,
+    "jacobian": -1.12246
+   },
+   "first_bone_inverted": null,
+   "cage_weak_zone": {
+    "n": 50,
+    "face": {
+     "mid-height": 13,
+     "C3 face": 13,
+     "C4 face": 24
+    },
+    "sector": {
+     "posterior": 50
+    },
+    "phi": {
+     "1.0": 50
+    },
+    "layer_min": 0,
+    "layer_max": 20,
+    "K": 27,
+    "main_face": "C4 face",
+    "main_face_share": 0.48,
+    "main_face_layers": [
+     0,
+     7
+    ],
+    "centroid_mm": [
+     -5.3,
+     -2.4,
+     4.66
+    ]
+   },
+   "label": "往後推（整顆） t 3.86263 停算｜先讓步的籠體：硬相（硬相比例 1.0）｜貼 C4 面（第 0–7 層／共 27 層，佔先翻轉籠體元素的 48%）｜後方",
+   "category": "cage hard / C4 face / posterior"
+  },
+  {
+   "config": "test",
+   "set": "pilot_pushG",
    "design": "p129",
    "kind": "window:push_post",
    "log": "human_study/al_v2/pilot_pushG/p129/w_push_post/case.log",
@@ -24943,6 +28751,107 @@
     ]
    },
    "label": "往後推（單牆） t 3.89521 停算｜先讓步的籠體：硬相（硬相比例 1.0）｜貼 C4 面（第 0–1 層／共 25 層，佔先翻轉籠體元素的 86%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（籠體足跡下的終板）",
+   "category": "cage hard / C4 face / anterior"
+  },
+  {
+   "config": "test",
+   "set": "pilot_pushG",
+   "design": "p129",
+   "kind": "window:push_post2",
+   "log": "human_study/al_v2/pilot_pushG/p129/w_push_post2/case.log",
+   "t_last_converged": 3.86561,
+   "n_converged": 528,
+   "n_inversion_lines": 5156,
+   "end": "inverted elements",
+   "rotation_at_stop_deg": 0.52,
+   "inversion_lines_by_block": {
+    "cage_hard_1.0": 491,
+    "cage_soft_0.0": 4421,
+    "C3_cortical": 227,
+    "C4_cortical": 17
+   },
+   "first_inverted": {
+    "element": 115943,
+    "block": "cage_hard_1.0",
+    "xyz_mm": [
+     2.3,
+     -3.5,
+     4.61
+    ],
+    "group": "cage",
+    "phi": 1.0,
+    "layer": 0,
+    "K": 25,
+    "rel_height": 0.02,
+    "layers_from_nearest_face": 0,
+    "face": "C4 face",
+    "sector": "right",
+    "radius_mm": 4.83,
+    "jacobian": -6.18117
+   },
+   "first_cage_inverted": {
+    "element": 115943,
+    "block": "cage_hard_1.0",
+    "xyz_mm": [
+     2.3,
+     -3.5,
+     4.61
+    ],
+    "group": "cage",
+    "phi": 1.0,
+    "layer": 0,
+    "K": 25,
+    "rel_height": 0.02,
+    "layers_from_nearest_face": 0,
+    "face": "C4 face",
+    "sector": "right",
+    "radius_mm": 4.83,
+    "jacobian": -6.18117
+   },
+   "first_bone_inverted": {
+    "element": 17895,
+    "block": "C3_cortical",
+    "xyz_mm": [
+     -6.84,
+     2.33,
+     8.47
+    ],
+    "group": "bone",
+    "vertebra": "C3",
+    "tissue": "cortical",
+    "place": "under the cage footprint",
+    "dist_to_cage_mm": 1.44,
+    "jacobian": -23.9621
+   },
+   "cage_weak_zone": {
+    "n": 50,
+    "face": {
+     "C4 face": 50
+    },
+    "sector": {
+     "right": 3,
+     "anterior": 42,
+     "left": 5
+    },
+    "phi": {
+     "1.0": 50
+    },
+    "layer_min": 0,
+    "layer_max": 2,
+    "K": 25,
+    "main_face": "C4 face",
+    "main_face_share": 1.0,
+    "main_face_layers": [
+     0,
+     2
+    ],
+    "centroid_mm": [
+     2.76,
+     1.23,
+     4.67
+    ]
+   },
+   "label": "往後推（整顆） t 3.86561 停算｜先讓步的籠體：硬相（硬相比例 1.0）｜貼 C4 面（第 0–2 層／共 25 層，佔先翻轉籠體元素的 100%）｜前方｜同一批試探步波及骨頭：C3 皮質骨（籠體足跡下的終板）",
    "category": "cage hard / C4 face / anterior"
   },
   {

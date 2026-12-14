@@ -1,0 +1,32 @@
+{
+ "what": "Same-input reruns of tied_cov_split/p000_gpu5 flexion window from its restart file (core_bench.sh); friction read-out methods/e04_dislocation.py (unchanged). orig = the lane run (4 cores, pinned); t6/t4/t2 = 6/4/2 threads, not pinned.",
+ "runs": {
+  "orig": {
+   "target_reached": true,
+   "t": 3.932042522822988,
+   "M_at_target": -1500.0,
+   "mu_squeeze": 0.02204409131804229
+  },
+  "t6": {
+   "target_reached": true,
+   "t": 3.9422594259137274,
+   "M_at_target": -1500.0,
+   "mu_squeeze": 0.02186816984434354
+  },
+  "t2": {
+   "target_reached": true,
+   "t": 3.9431009311628933,
+   "M_at_target": -1500.0,
+   "mu_squeeze": 0.02190100557596399
+  },
+  "t4": {
+   "target_reached": false,
+   "t": 3.88189702,
+   "M_at_target": -1324.10975258,
+   "mu_squeeze": 0.02120605422805815
+  }
+ },
+ "mu_squeeze_spread_normal_runs": 0.0001759214736987494,
+ "relative_spread": 0.007980436624065517,
+ "note": "t4 stopped (negative Jacobian) at t 3.956 before the 1.5 N m target; its read-out is at the last state (M -1324 N mm) and is not a value."
+}

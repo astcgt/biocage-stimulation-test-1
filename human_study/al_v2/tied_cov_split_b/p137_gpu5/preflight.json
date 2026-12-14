@@ -1,0 +1,13 @@
+{
+ "ok": true,
+ "errors": [],
+ "warnings": [],
+ "checked": "2026-12-14 12:20:32",
+ "fp": {
+  "feb": "cf52a9aff365508d099784d381e51fafcb3b41496af0499b52dd8e9b7d222975",
+  "h14": "a94e3e4a18b79473dc9408c1be2b6b980debef230cf13674479b77b47ed2fad9",
+  "h12": "0f0318ccc15cf7a72ee87442b3af707c1a245c50328659b3fa7cd8305c21c8c5",
+  "settings": "0c61a51d42c4186556743408946c086ffca40c9f622e26b96f81df1911ce6f23",
+  "lib": "16f309d37f2c5137eae0f2975548d6d6198e7eb393eb72f66fb1883f9981148b"
+ }
+}

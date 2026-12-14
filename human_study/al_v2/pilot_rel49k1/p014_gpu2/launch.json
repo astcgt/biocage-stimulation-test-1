@@ -1,0 +1,24 @@
+{
+ "febio": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/third_party/FEBio_rk9/bin/febio4",
+ "febio_sha256": "88c24a0d06811eaf5c1637a649998b49eddb11b154ba24dd89c2a83e9e7c6700",
+ "lib_sha256": "9ec447f257eaf1fe9a153057191d22250622b8b0abe9b9e41b2e6b28cc037e50",
+ "env": {
+  "BIOCAGE_FEBIO": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/third_party/FEBio_rk9/bin/febio4",
+  "BIOCAGE_RIGID_STATIC_REST": "1",
+  "BIOCAGE_STICK_MEMORY": "0"
+ },
+ "gpu": 2,
+ "cores": 6,
+ "resumed": false,
+ "solver_plugin": {
+  "cnf": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/febio_cudss/febio_cudss.xml",
+  "cnf_sha256": "11be80086b37d52e0ff648e94ba95aec29f47e35cc395771496125eeedb7659b",
+  "plugins": [
+   {
+    "path": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/febio_cudss/libfebio_cudss.so",
+    "sha256": "820de7ad1c9bf4a1eff43259d7577f0275c988e0c19854b3e36ab64cf35092a3"
+   }
+  ],
+  "default_linear_solver": "cudss"
+ }
+}

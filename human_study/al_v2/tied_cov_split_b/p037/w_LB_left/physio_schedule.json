@@ -1,0 +1,28 @@
+{
+ "control": "rotation",
+ "target_moment_Nmm": 1500.0,
+ "follower_N": 100.0,
+ "t_follower": [
+  3.0,
+  3.5
+ ],
+ "rot_rad": {
+  "flexion": 0.057104170467244995,
+  "extension": 0.10587372805004257,
+  "LB_right": 0.05011514299619872,
+  "LB_left": 0.050464939903315464,
+  "AR_left": 0.05168373397698818,
+  "AR_right": 0.05454473174803469
+ },
+ "windows": [
+  {
+   "name": "LB_left",
+   "dof": "Rx",
+   "sign": -1,
+   "t0": 3.5,
+   "t_peak": 4.0,
+   "t1": 4.0
+  }
+ ],
+ "split": true
+}

@@ -12,7 +12,7 @@ run:   python h47_restart_pilot.py run <case_dir> <gpu> <cores> [window=extensio
          runs w_<window>/restart.feb in place (like h31) on the given GPU (cuDSS plugin) with the restart_env variables;
          writes started_at, resources.json, done.
 """
-import os, sys, json, glob, shutil, subprocess, time, fcntl
+import errno, os, sys, json, glob, shutil, subprocess, time, fcntl
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from h06_run_cpu_batch import cpu_busy, claimed_cores, P
 import h24_preflight
@@ -37,7 +37,10 @@ def build(cd, src, extra):
     subprocess.run([sys.executable, H14, cd + '_params.json', cd], check=True, cwd=P, stdout=subprocess.DEVNULL)
     a, b = h24_preflight.sha(os.path.join(src, 'case.feb')), h24_preflight.sha(os.path.join(cd, 'case.feb'))
     if a != b: sys.exit(f'{cd}: rebuilt case.feb differs from the source run {src} (the checkpoint does not belong to this deck)')
-    os.link(os.path.join(src, 'case.dmp'), os.path.join(cd, 'case.dmp'))   # hard link: run() passes NO -dump flag, so the source checkpoint is never rewritten; keep it that way
+    try: os.link(os.path.join(src, 'case.dmp'), os.path.join(cd, 'case.dmp'))   # hard link: run() passes NO -dump flag, so the source checkpoint is never rewritten; keep it that way
+    except OSError as ex:                       # 2026-12-14: a source set archived to the NAS (symlink) is on another file system; a copy is just as safe
+        if ex.errno != errno.EXDEV: raise
+        shutil.copy2(os.path.join(src, 'case.dmp'), os.path.join(cd, 'case.dmp'))
     shutil.copy2(os.path.join(src, 'case.xplt'), os.path.join(cd, 'case.xplt'))
     shutil.copy2(os.path.join(src, 'launched_feb.sha256'), os.path.join(cd, 'launched_feb.sha256'))
     r = h24_preflight.check(cd)
@@ -60,7 +63,8 @@ def run(cd, gpu, ncores, window='extension'):
            '-silent', '-output_negative_jacobians=50', '-cnf', CNF]
     t0 = time.time(); open(os.path.join(cd, 'started_at' + sfx), 'w').write(str(t0))
     json.dump(dict(cmd=cmd, env={k: env[k] for k in env if k.startswith(('BIOCAGE_', 'CUDA_', 'OMP_'))}, febio=FEBIO_FRIC,
-                   febio_sha256=h24_preflight.sha(FEBIO_FRIC), lib_sha256=h24_preflight.sha(os.path.join(P, 'third_party/FEBio/cbuild_fric/lib/libfebiomech.so')), window=window),
+                   febio_sha256=h24_preflight.sha(FEBIO_FRIC), lib_sha256=h24_preflight.sha(os.path.join(P, 'third_party/FEBio/cbuild_fric/lib/libfebiomech.so')), window=window,
+                   solver_plugin=h24_preflight.solver_plugin(CNF)),   # 2026-12-09 (PI): the cuDSS plugin is recorded too
               open(os.path.join(cd, 'launch' + sfx + '.json'), 'w'), indent=1)   # lib_sha256: the patched code lives in libfebiomech.so, the binary hash does not change between rebuilds
     p = subprocess.Popen(cmd, cwd=wd, env=env, stdout=subprocess.DEVNULL, stderr=open(os.path.join(cd, 'stderr' + sfx + '.log'), 'w'))   # per window (2026-11-09): profile_drops below must read this window's stderr
     print(f'started {os.path.relpath(cd, P)} on GPU {gpu}, cores {cores[0]}..{cores[-1]}, env {prm.get("restart_env")}', flush=True)

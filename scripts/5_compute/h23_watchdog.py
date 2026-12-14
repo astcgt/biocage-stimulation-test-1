@@ -70,7 +70,12 @@ def requeue_failed():
         m = re.search(r'finished (\S+) exit=(\S+)', l)
         if m: last[m.group(1)] = m.group(2)
     busy = {os.path.basename(f)[:-4] for f in glob.glob(os.path.join(Q, '*.job')) + glob.glob(os.path.join(Q, 'running', '*.job'))}
-    tries = load_json(RETRY, {})
+    tries = load_json(RETRY, None)
+    if tries is None:
+        tries = {}
+        if os.path.exists(RETRY):           # 2026-12-08: the file is there but unreadable -> the retry limits are lost. Fail closed: every job of the
+            tries = {name: MAX_RETRY for name in last}       # scheduler log counts as at its limit (a superseded set must not come back, 2026-10-31)
+            log(f'ALERT {os.path.basename(RETRY)} unreadable: no automatic re-queue for the {len(tries)} known jobs until their counts are reset by hand')
     for name, ex in last.items():
         # exit 0 without a termination line = FEBio killed (e.g. OOM) but the wrapper exited cleanly (2026-10-25; v2 only)
         if not name.startswith(('al_', 'physv3_', 'physfix_', 'physrot', 'val_')) or (ex == '0' and name.startswith('al_') and not name.startswith('al_v2')) or name in busy or tries.get(name, 0) >= MAX_RETRY: continue

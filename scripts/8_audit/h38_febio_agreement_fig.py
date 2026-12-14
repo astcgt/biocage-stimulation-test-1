@@ -123,7 +123,7 @@ def friction_groups(rows):
     for r in rows:
         if r['set'] != 'physio_fric3': continue
         c = idx.get((r['set'], r['dir'], r['win']))
-        if c is None: continue
+        if c is None or c.get('note') == 'missing' or 'fric_reached' not in c: continue      # 2026-12-08: compare.json carries rows of windows that do not exist (note 'missing', no read-out)
         ev = '1.5Nm' if c['fric_reached'] else ('ROM' if c.get('rom_reached') else None)      # ops/fric_compare.py, PI 2026-11-05 item 1
         u = c['fric_translation_mm'] if ev == '1.5Nm' else (c['u_h_at_rom'] if ev == 'ROM' else None)
         post = c['fric_posterior_mm'] if ev == '1.5Nm' else (c['post_at_rom'] if ev == 'ROM' else None)

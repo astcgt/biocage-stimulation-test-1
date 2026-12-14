@@ -1,0 +1,844 @@
+[
+ {
+  "design": "p000",
+  "changed": {
+   "extension": [
+    0.050411199999999996,
+    0.126028
+   ],
+   "AR_left": [
+    0.041810999999999994,
+    0.06735864696354245
+   ],
+   "AR_right": [
+    0.0419034,
+    0.06828958788738598
+   ]
+  },
+  "retarget_from": "human_study/al_v2/tied_cov_split",
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p005",
+  "changed": {},
+  "retarget_from": "human_study/al_v2/tied_cov_split"
+ },
+ {
+  "design": "p006",
+  "changed": {
+   "extension": [
+    0.050411199999999996,
+    0.126028
+   ],
+   "LB_left": [
+    0.030114,
+    0.07528499999999999
+   ]
+  },
+  "retarget_from": "human_study/al_v2/tied_cov_split",
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p007",
+  "changed": {},
+  "retarget_from": "human_study/al_v2/tied_cov_split"
+ },
+ {
+  "design": "p008",
+  "changed": {
+   "extension": [
+    0.050411199999999996,
+    0.126028
+   ],
+   "LB_left": [
+    0.030114,
+    0.07528499999999999
+   ],
+   "AR_right": [
+    0.0419034,
+    0.09720891798849872
+   ]
+  },
+  "retarget_from": "human_study/al_v2/tied_cov_split",
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p009",
+  "changed": {},
+  "retarget_from": "human_study/al_v2/tied_cov_split"
+ },
+ {
+  "design": "p010",
+  "changed": {
+   "extension": [
+    0.050411199999999996,
+    0.09969589241270904
+   ],
+   "LB_right": [
+    0.029946,
+    0.059892
+   ],
+   "LB_left": [
+    0.030114,
+    0.07528499999999999
+   ]
+  },
+  "retarget_from": "human_study/al_v2/tied_cov_split",
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p011",
+  "changed": {},
+  "retarget_from": "human_study/al_v2/tied_cov_split"
+ },
+ {
+  "design": "p012",
+  "changed": {
+   "extension": [
+    0.050411199999999996,
+    0.126028
+   ],
+   "LB_right": [
+    0.029946,
+    0.056667474964052035
+   ],
+   "LB_left": [
+    0.030114,
+    0.04291933884972232
+   ],
+   "AR_left": [
+    0.041810999999999994,
+    0.06776808445055953
+   ]
+  },
+  "retarget_from": "human_study/al_v2/tied_cov_split",
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p016",
+  "changed": {
+   "LB_right": [
+    0.029946,
+    0.074865
+   ],
+   "AR_left": [
+    0.041810999999999994,
+    0.06472691449474118
+   ]
+  },
+  "retarget_from": "human_study/al_v2/tied_cov_split",
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p017",
+  "changed": {
+   "extension": [
+    0.050411199999999996,
+    0.126028
+   ],
+   "LB_right": [
+    0.029946,
+    0.06280308041597688
+   ],
+   "AR_left": [
+    0.041810999999999994,
+    0.06708506557049096
+   ],
+   "AR_right": [
+    0.0419034,
+    0.047526947454244434
+   ]
+  },
+  "retarget_from": "human_study/al_v2/tied_cov_split",
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p018",
+  "changed": {},
+  "retarget_from": "human_study/al_v2/tied_cov_split"
+ },
+ {
+  "design": "p019",
+  "changed": {
+   "extension": [
+    0.050411199999999996,
+    0.126028
+   ],
+   "LB_right": [
+    0.029946,
+    0.074865
+   ],
+   "LB_left": [
+    0.030114,
+    0.07528499999999999
+   ],
+   "AR_left": [
+    0.041810999999999994,
+    0.10452749999999998
+   ],
+   "AR_right": [
+    0.0419034,
+    0.1047585
+   ]
+  },
+  "retarget_from": "human_study/al_v2/tied_cov_split",
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p020",
+  "changed": {
+   "LB_right": [
+    0.029946,
+    0.074865
+   ],
+   "AR_left": [
+    0.041810999999999994,
+    0.10452749999999998
+   ],
+   "AR_right": [
+    0.0419034,
+    0.1047585
+   ]
+  },
+  "retarget_from": "human_study/al_v2/tied_cov_split",
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p021",
+  "changed": {},
+  "retarget_from": "human_study/al_v2/tied_cov_split"
+ },
+ {
+  "design": "p022",
+  "changed": {
+   "extension": [
+    0.050411199999999996,
+    0.126028
+   ],
+   "LB_right": [
+    0.029946,
+    0.074865
+   ],
+   "LB_left": [
+    0.030114,
+    0.03528351824738973
+   ],
+   "AR_left": [
+    0.041810999999999994,
+    0.10452749999999998
+   ],
+   "AR_right": [
+    0.0419034,
+    0.1047585
+   ]
+  },
+  "retarget_from": "human_study/al_v2/tied_cov_split",
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p023",
+  "changed": {},
+  "retarget_from": "human_study/al_v2/tied_cov_split"
+ },
+ {
+  "design": "p025",
+  "changed": {
+   "extension": [
+    0.050411199999999996,
+    0.126028
+   ],
+   "LB_right": [
+    0.029946,
+    0.04628352836117813
+   ],
+   "LB_left": [
+    0.030114,
+    0.04714903533833869
+   ],
+   "AR_left": [
+    0.041810999999999994,
+    0.056217374759517796
+   ]
+  },
+  "retarget_from": "human_study/al_v2/tied_cov_split",
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p030",
+  "changed": {
+   "LB_left": [
+    0.030114,
+    0.07528499999999999
+   ]
+  },
+  "retarget_from": "human_study/al_v2/tied_cov_split",
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p031",
+  "changed": {
+   "extension": [
+    0.050411199999999996,
+    0.126028
+   ],
+   "LB_right": [
+    0.029946,
+    0.074865
+   ],
+   "AR_left": [
+    0.041810999999999994,
+    0.10452749999999998
+   ],
+   "AR_right": [
+    0.0419034,
+    0.1047585
+   ]
+  },
+  "retarget_from": "human_study/al_v2/tied_cov_split",
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p032",
+  "changed": {
+   "extension": [
+    0.050411199999999996,
+    0.126028
+   ],
+   "LB_left": [
+    0.030114,
+    0.07528499999999999
+   ],
+   "AR_left": [
+    0.041810999999999994,
+    0.10452749999999998
+   ],
+   "AR_right": [
+    0.0419034,
+    0.09925363930540268
+   ]
+  },
+  "retarget_from": "human_study/al_v2/tied_cov_split",
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p033",
+  "changed": {},
+  "retarget_from": "human_study/al_v2/tied_cov_split"
+ },
+ {
+  "design": "p034",
+  "changed": {
+   "extension": [
+    0.050411199999999996,
+    0.126028
+   ],
+   "LB_right": [
+    0.029946,
+    0.074865
+   ],
+   "AR_right": [
+    0.0419034,
+    0.1047585
+   ]
+  },
+  "retarget_from": "human_study/al_v2/tied_cov_split",
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p035",
+  "changed": {},
+  "retarget_from": "human_study/al_v2/tied_cov_split"
+ },
+ {
+  "design": "p037",
+  "changed": {
+   "extension": [
+    0.050411199999999996,
+    0.10587372805004257
+   ],
+   "LB_right": [
+    0.029946,
+    0.05011514299619872
+   ],
+   "LB_left": [
+    0.030114,
+    0.050464939903315464
+   ],
+   "AR_left": [
+    0.041810999999999994,
+    0.05168373397698818
+   ],
+   "AR_right": [
+    0.0419034,
+    0.05454473174803469
+   ]
+  },
+  "retarget_from": "human_study/al_v2/tied_cov_split",
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p039",
+  "changed": {
+   "extension": [
+    0.050411199999999996,
+    0.126028
+   ],
+   "LB_right": [
+    0.029946,
+    0.04834449325533552
+   ],
+   "LB_left": [
+    0.030114,
+    0.0481816922430057
+   ],
+   "AR_left": [
+    0.041810999999999994,
+    0.06421472188737642
+   ],
+   "AR_right": [
+    0.0419034,
+    0.06324454331530335
+   ]
+  },
+  "retarget_from": "human_study/al_v2/tied_cov_split",
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p040",
+  "changed": {
+   "extension": [
+    0.050411199999999996,
+    0.126028
+   ],
+   "LB_left": [
+    0.030114,
+    0.06121590679325448
+   ],
+   "AR_right": [
+    0.0419034,
+    0.06639523366255481
+   ]
+  },
+  "retarget_from": "human_study/al_v2/tied_cov_split",
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p042",
+  "changed": {},
+  "retarget_from": "human_study/al_v2/tied_cov_split"
+ },
+ {
+  "design": "p043",
+  "changed": {
+   "extension": [
+    0.050411199999999996,
+    0.059833107958276156
+   ],
+   "LB_right": [
+    0.029946,
+    0.074865
+   ],
+   "AR_left": [
+    0.041810999999999994,
+    0.10452749999999998
+   ],
+   "AR_right": [
+    0.0419034,
+    0.1047585
+   ]
+  },
+  "retarget_from": "human_study/al_v2/tied_cov_split",
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p044",
+  "changed": {
+   "LB_right": [
+    0.029946,
+    0.074865
+   ],
+   "AR_right": [
+    0.0419034,
+    0.04733761322407327
+   ]
+  },
+  "retarget_from": "human_study/al_v2/tied_cov_split",
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p045",
+  "changed": {},
+  "retarget_from": "human_study/al_v2/tied_cov_split"
+ },
+ {
+  "design": "p046",
+  "changed": {
+   "flexion": [
+    0.05367879999999999,
+    0.0923038020954671
+   ],
+   "extension": [
+    0.050411199999999996,
+    0.126028
+   ],
+   "LB_right": [
+    0.029946,
+    0.059892
+   ],
+   "LB_left": [
+    0.030114,
+    0.07528499999999999
+   ],
+   "AR_left": [
+    0.041810999999999994,
+    0.10452749999999998
+   ]
+  },
+  "retarget_from": "human_study/al_v2/tied_cov_split",
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p047",
+  "changed": {},
+  "retarget_from": "human_study/al_v2/tied_cov_split"
+ },
+ {
+  "design": "p049",
+  "changed": {},
+  "retarget_from": "human_study/al_v2/tied_cov_split"
+ },
+ {
+  "design": "p053",
+  "changed": {},
+  "retarget_from": "human_study/al_v2/tied_cov_split"
+ },
+ {
+  "design": "p055",
+  "changed": {},
+  "retarget_from": "human_study/al_v2/tied_cov_split"
+ },
+ {
+  "design": "p056",
+  "changed": {},
+  "retarget_from": "human_study/al_v2/tied_cov_split"
+ },
+ {
+  "design": "p057",
+  "changed": {},
+  "retarget_from": "human_study/al_v2/tied_cov_split"
+ },
+ {
+  "design": "p058",
+  "changed": {},
+  "retarget_from": "human_study/al_v2/tied_cov_split"
+ },
+ {
+  "design": "p080",
+  "changed": {},
+  "retarget_from": "human_study/al_v2/tied_cov_split"
+ },
+ {
+  "design": "p087",
+  "changed": {},
+  "retarget_from": "human_study/al_v2/tied_cov_split"
+ },
+ {
+  "design": "p089",
+  "changed": {
+   "AR_left": [
+    0.041810999999999994,
+    0.045992099999999994
+   ]
+  },
+  "retarget_from": "human_study/al_v2/tied_cov_split",
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p090",
+  "changed": {
+   "extension": [
+    0.050411199999999996,
+    0.126028
+   ]
+  },
+  "retarget_from": "human_study/al_v2/tied_cov_split",
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p091",
+  "changed": {},
+  "retarget_from": "human_study/al_v2/tied_cov_split"
+ },
+ {
+  "design": "p096",
+  "changed": {
+   "extension": [
+    0.050411199999999996,
+    0.12078840944086933
+   ],
+   "LB_right": [
+    0.029946,
+    0.04383820700105178
+   ],
+   "LB_left": [
+    0.030114,
+    0.042070021976305966
+   ],
+   "AR_left": [
+    0.041810999999999994,
+    0.0478992113880503
+   ],
+   "AR_right": [
+    0.0419034,
+    0.0838068
+   ]
+  },
+  "retarget_from": "human_study/al_v2/tied_cov_split",
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p098",
+  "changed": {},
+  "retarget_from": "human_study/al_v2/tied_cov_split"
+ },
+ {
+  "design": "p099",
+  "changed": {
+   "extension": [
+    0.050411199999999996,
+    0.126028
+   ],
+   "LB_right": [
+    0.029946,
+    0.06234777863728837
+   ],
+   "LB_left": [
+    0.030114,
+    0.06179094512493824
+   ],
+   "AR_left": [
+    0.041810999999999994,
+    0.06560645856399776
+   ],
+   "AR_right": [
+    0.0419034,
+    0.07204953115880972
+   ]
+  },
+  "retarget_from": "human_study/al_v2/tied_cov_split",
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p103",
+  "changed": {
+   "extension": [
+    0.050411199999999996,
+    0.126028
+   ],
+   "LB_right": [
+    0.029946,
+    0.04879771206576547
+   ],
+   "LB_left": [
+    0.030114,
+    0.04852915004675347
+   ],
+   "AR_left": [
+    0.041810999999999994,
+    0.05120172066161499
+   ],
+   "AR_right": [
+    0.0419034,
+    0.04636195480340779
+   ]
+  },
+  "retarget_from": "human_study/al_v2/tied_cov_split",
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p106",
+  "changed": {
+   "extension": [
+    0.050411199999999996,
+    0.126028
+   ],
+   "LB_right": [
+    0.029946,
+    0.03853322283690739
+   ],
+   "LB_left": [
+    0.030114,
+    0.03849690863151976
+   ],
+   "AR_right": [
+    0.0419034,
+    0.049848909146169386
+   ]
+  },
+  "retarget_from": "human_study/al_v2/tied_cov_split",
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p108",
+  "changed": {},
+  "retarget_from": "human_study/al_v2/tied_cov_split"
+ },
+ {
+  "design": "p118",
+  "changed": {
+   "extension": [
+    0.050411199999999996,
+    0.10524764386663568
+   ],
+   "LB_right": [
+    0.029946,
+    0.039173568587241636
+   ],
+   "LB_left": [
+    0.030114,
+    0.03917096818906282
+   ],
+   "AR_left": [
+    0.041810999999999994,
+    0.05062160990894796
+   ],
+   "AR_right": [
+    0.0419034,
+    0.05048686330792099
+   ]
+  },
+  "retarget_from": "human_study/al_v2/tied_cov_split",
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p119",
+  "changed": {
+   "extension": [
+    0.050411199999999996,
+    0.12092393796316453
+   ],
+   "LB_right": [
+    0.029946,
+    0.059321791601229426
+   ],
+   "LB_left": [
+    0.030114,
+    0.05071486661785682
+   ],
+   "AR_left": [
+    0.041810999999999994,
+    0.056138732253477916
+   ],
+   "AR_right": [
+    0.0419034,
+    0.058635962901220626
+   ]
+  },
+  "retarget_from": "human_study/al_v2/tied_cov_split",
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p121",
+  "changed": {
+   "AR_left": [
+    0.041810999999999994,
+    0.045992099999999994
+   ]
+  },
+  "retarget_from": "human_study/al_v2/tied_cov_split",
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p126",
+  "changed": {
+   "extension": [
+    0.050411199999999996,
+    0.126028
+   ],
+   "AR_left": [
+    0.041810999999999994,
+    0.10452749999999998
+   ],
+   "AR_right": [
+    0.0419034,
+    0.0838068
+   ]
+  },
+  "retarget_from": "human_study/al_v2/tied_cov_split",
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p131",
+  "changed": {},
+  "retarget_from": "human_study/al_v2/tied_cov_split"
+ },
+ {
+  "design": "p136",
+  "changed": {},
+  "retarget_from": "human_study/al_v2/tied_cov_split"
+ },
+ {
+  "design": "p137",
+  "changed": {
+   "extension": [
+    0.050411199999999996,
+    0.09465486692174077
+   ],
+   "LB_right": [
+    0.029946,
+    0.036516706139428985
+   ],
+   "LB_left": [
+    0.030114,
+    0.036493727612366564
+   ],
+   "AR_left": [
+    0.041810999999999994,
+    0.048955960262930025
+   ],
+   "AR_right": [
+    0.0419034,
+    0.049638670247014405
+   ]
+  },
+  "retarget_from": "human_study/al_v2/tied_cov_split",
+  "h24": true,
+  "h24_errors": []
+ },
+ {
+  "design": "p141",
+  "changed": {},
+  "retarget_from": "human_study/al_v2/tied_cov_split"
+ }
+]

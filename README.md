@@ -111,6 +111,8 @@ a GPU scheduler with watchdog, and a pre-flight check (`h24_preflight.py`) that 
 - **Not yet covered:** support-period creep and degradation to 26 weeks, bench measurements of PLCL friction and modulus,
   cadaver push-out validation, 59/64-year-old bone checks.
 
+**Note on tool names kept in tracked files (2026-12-08).** Three kinds of mention are kept on purpose: two quality programs read the local agent configuration folder by its path; the auditor's register `human_study/qa/QA_SPEC.json` is kept as the auditor wrote it; and the decision log keeps the PI's words verbatim. Result files carry absolute paths that contain the name of the parent folder of this checkout.
+
 ## 6. Literature (core references)
 
 Full compilation with key numbers and candidate experiments: `paper/LITERATURE.md` in the `biocage-evo` repository (entries

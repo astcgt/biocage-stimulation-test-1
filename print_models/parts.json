@@ -1,0 +1,266 @@
+{
+ "Cage_Simple_C3C4_Contour_Final.stl": {
+  "offset_mm": [
+   -5.434264,
+   -5.288619,
+   3.401538
+  ],
+  "extents_mm": [
+   8.828,
+   10.575,
+   5.419
+  ],
+  "volume_mm3": 127.92,
+  "n_triangles": 1080,
+  "watertight": true,
+  "bodies": 1,
+  "kind": "cage",
+  "d_mm": 0.0,
+  "outline": "ellipse inscribed in the footprint",
+  "ellipse_axes_mm": [
+   8.828,
+   10.584
+  ]
+ },
+ "Cage_Classic_C3C4_Contour_Final.stl": {
+  "offset_mm": [
+   -5.486457,
+   -5.725129,
+   3.40153
+  ],
+  "extents_mm": [
+   9.549,
+   11.45,
+   6.08
+  ],
+  "volume_mm3": 163.51,
+  "n_triangles": 1080,
+  "watertight": true,
+  "bodies": 1,
+  "kind": "cage",
+  "d_mm": 0.5,
+  "outline": "h12 design A footprint (disc outline inset 1 mm)",
+  "source_mesh": "human_study/al/meshes/cage_A_axial_mix_d0.500.npz",
+  "designs": [
+   "p105 PASS",
+   "p062 pilot (grey)"
+  ]
+ },
+ "Cage_Classic_With_Pores_C3C4_Contour_Final.stl": {
+  "offset_mm": [
+   -5.486457,
+   -5.725129,
+   3.40153
+  ],
+  "extents_mm": [
+   9.549,
+   11.45,
+   6.08
+  ],
+  "volume_mm3": 144.54,
+  "n_triangles": 2752,
+  "watertight": true,
+  "bodies": 1,
+  "kind": "cage",
+  "d_mm": 0.5,
+  "outline": "as the classic cage",
+  "pores": {
+   "diameter_mm": 1.6,
+   "sides": 16,
+   "n": 8,
+   "each": [
+    {
+     "angle_deg": 0.0,
+     "centre_frame_mm": [
+      3.453,
+      -0.001,
+      6.104
+     ],
+     "wall_height_mm": 3.477,
+     "min_wall_left_mm": 0.902
+    },
+    {
+     "angle_deg": 45.0,
+     "centre_frame_mm": [
+      2.375,
+      3.368,
+      6.473
+     ],
+     "wall_height_mm": 3.948,
+     "min_wall_left_mm": 1.165
+    },
+    {
+     "angle_deg": 90.0,
+     "centre_frame_mm": [
+      -0.994,
+      5.116,
+      7.218
+     ],
+     "wall_height_mm": 4.015,
+     "min_wall_left_mm": 0.744
+    },
+    {
+     "angle_deg": 135.0,
+     "centre_frame_mm": [
+      -4.663,
+      3.668,
+      6.708
+     ],
+     "wall_height_mm": 4.985,
+     "min_wall_left_mm": 1.591
+    },
+    {
+     "angle_deg": 180.0,
+     "centre_frame_mm": [
+      -4.835,
+      -0.001,
+      6.366
+     ],
+     "wall_height_mm": 5.775,
+     "min_wall_left_mm": 2.055
+    },
+    {
+     "angle_deg": 225.0,
+     "centre_frame_mm": [
+      -4.663,
+      -3.671,
+      6.708
+     ],
+     "wall_height_mm": 4.984,
+     "min_wall_left_mm": 1.589
+    },
+    {
+     "angle_deg": 270.0,
+     "centre_frame_mm": [
+      -0.994,
+      -5.116,
+      7.218
+     ],
+     "wall_height_mm": 4.015,
+     "min_wall_left_mm": 0.744
+    },
+    {
+     "angle_deg": 315.0,
+     "centre_frame_mm": [
+      2.375,
+      -3.369,
+      6.474
+     ],
+     "wall_height_mm": 3.951,
+     "min_wall_left_mm": 1.164
+    }
+   ]
+  },
+  "genus": 9,
+  "simulated": false
+ },
+ "C3_With_Top_Block_Final.stl": {
+  "offset_mm": [
+   -34.429385,
+   -27.927361,
+   -0.68463
+  ],
+  "extents_mm": [
+   41.433,
+   56.0,
+   28.837
+  ],
+  "volume_mm3": 27343.82,
+  "n_triangles": 3932,
+  "watertight": true,
+  "bodies": 1,
+  "kind": "bone+block",
+  "potting_plane_frame_z_mm": 14.36,
+  "block_bounds_frame_mm": [
+   [
+    -21.996,
+    -27.927,
+    14.36
+   ],
+   [
+    7.004,
+    28.073,
+    28.152
+   ]
+  ],
+  "block_size_mm": [
+   29.0,
+   56.0,
+   13.79
+  ],
+  "bone_z_range_frame_mm": [
+   -0.685,
+   25.152
+  ],
+  "embedded_height_frac": 0.418,
+  "relief_pocket": {
+   "area_mm2": 0.0,
+   "max_depth_mm": 0.0,
+   "rule": "face pushed back where the other vertebra, rotated +/-10 deg about each frame axis through the ICR, comes within 1.0 mm"
+  }
+ },
+ "C4_With_Bottom_Block_Final.stl": {
+  "offset_mm": [
+   -31.058613,
+   -28.240467,
+   -21.05883
+  ],
+  "extents_mm": [
+   45.5,
+   56.5,
+   29.676
+  ],
+  "volume_mm3": 52844.23,
+  "n_triangles": 5342,
+  "watertight": true,
+  "bodies": 1,
+  "kind": "bone+block",
+  "potting_plane_frame_z_mm": -1.986,
+  "block_bounds_frame_mm": [
+   [
+    -31.059,
+    -28.24,
+    -21.059
+   ],
+   [
+    14.441,
+    28.26,
+    -1.986
+   ]
+  ],
+  "block_size_mm": [
+   45.5,
+   56.5,
+   19.07
+  ],
+  "bone_z_range_frame_mm": [
+   -18.059,
+   8.617
+  ],
+  "embedded_height_frac": 0.603,
+  "relief_pocket": {
+   "area_mm2": 254.8,
+   "max_depth_mm": 4.54,
+   "rule": "face pushed back where the other vertebra, rotated +/-10 deg about each frame axis through the ICR, comes within 1.0 mm"
+  }
+ },
+ "_frame": {
+  "axes": "X anterior, Y left, Z superior (disc normal), origin = C3-C4 ICR (human_study/frame_c3c4.json)",
+  "block_clearance": {
+   "rom_checked_deg": 10,
+   "required_clearance_mm": 1.0,
+   "min_distance_bone_to_other_block_mm": {
+    "C4 block vs moving C3": 1.0,
+    "C3 block vs C4": 2.531
+   }
+  },
+  "assemble": "frame coordinates = file coordinates + offset_mm; for a cage with d > 0 lift C3 by d along Z",
+  "wall_mm": 1.2000000000000002,
+  "footprint_area_mm2": 92.83,
+  "window_area_frac_classic": 0.597,
+  "sources": {
+   "endplates": "human_study/fsu/C34_fsu_refined.feb (disc nodes shared with C3 / C4)",
+   "bones": "human bone/stl/C3.stl, C4.stl (Herron 2020 26yoF)"
+  }
+ }
+}
