@@ -536,3 +536,18 @@ gpufe items 51 52 54 58: decided as recommended, carried out by the gpufe sessio
 - PI 2026-12-14: 「這個GPU implicit FE solver可以做成新的獨立git repo https://github.com/astcgt/FEBio_all_on_GPU.git 我們自己優化的harness也可以放進去」. Remote reachable by SSH (git@github.com:astcgt/FEBio_all_on_GPU.git), empty; treat as public.
 - Plan (advisor 22:1x): export script in scratchpad reads `git show HEAD:` of evo (never the working tree; no evo `gpufe/` edit); local clone `../FEBio_all_on_GPU`, fresh history, identity as GPU-FEBio-Converger; bins core / self-contained checks / study-bound (code only); no snapshot, no study decks, no 94 GB results; README claims from status.json (7 of 23, R04); hold back anything overlapping pending items 53/56/57; preflight/postflight and agent files left out (own pending item); fresh-clone proof on GPU 0; blocking scan (server paths, account name, tool and vendor names, co-author trailers, other project names, e-mail) before push.
 - After: resume V5 (design in the 22:0x notes: jvp contact-tangent check).
+
+### gpufe line, 2026-12-14 22:32: public repo FEBio_all_on_GPU DONE and pushed (33cf544); evo pushed to ad64641
+- Export tool evo `publish/febio_all_on_gpu/export.py <dest>` (re-run after any gpufe change, then amend/commit in `../FEBio_all_on_GPU` and push with `SCAN_EXTRA='cl[a]ude|anthr[o]pic|t[o]nsil|jupyter-al[z]' harness/scan_gate.sh origin main`). Fresh-clone evidence lives in `publish/febio_all_on_gpu/static/results/gpufe_verify/fresh_clone_*.json` (regenerate when the code changes).
+- Pending item 67 written (MIT, V20 withheld, harness tools left out, cage-design records kept, GitHub description by the PI). DECISIONS, FILE_INDEX done.
+- NEXT: PI status report; resume V5 (jvp contact-tangent design, advisor first), then V6, V13/V14.
+
+### gpufe line, 2026-12-14 22:59: item 67 decided (照建議); bilingual Markdown pushed (FEBio_all_on_GPU ae1efad, GPU-FEBio-Converger a4c1a17)
+- Evo 159f983 waits for the main line to clean 54935e9 before any evo push (scan gate).
+- NEXT: PI status report; resume V5 (advisor first), V6, V13/V14.
+- 23:00 evo pushed by the main line (159f983 included; its 54935e9 keeps the path string in history, tree fixed forward).
+
+### 2026-12-14 23:1x
+- Done: MUROOT (root cause, audit passed), SLIPVEC (void), SLIPVEC2 (不通過), slip profile in the slip-out sheet; item 64 supplement (甲'), evo pushed 6bd4eaa, platform pushed.
+- NEXT: F11 MU03_DT_STEP lane ended 23:01 (summary 通過, max 0.0118 mm, n 5): conclusion audit, then small-step windows into fric_compare, verdict chain, labels. Then REL56 when lane B ends; batch the auditor re-check (D-45, slipout_sheet.py slip profile, cyc8dtr_read.py, REL56).
+- Waiter re-armed (bn8e92ea0 in the old session; re-arm on resume).
