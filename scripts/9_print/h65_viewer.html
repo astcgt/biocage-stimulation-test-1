@@ -2,9 +2,9 @@
 <title>C3-C4 cage contour fit</title>
 <!--META-->
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#14171a,#e9eef2);--mut:light-dark(#5b6670,#9aa7b2);--rule:light-dark(#dde3e8,#2a333b);--panel:light-dark(#f4f6f8,#171d23);--c3:#d9b27c;--c4:#7d9cc4;--cage:#f0701e;--ring:#7b5cd6;--acc:#0a8f5a;--h:max(420px,min(76vh,720px))}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#14171a,#e9eef2);--mut:light-dark(#5b6670,#9aa7b2);--rule:light-dark(#dde3e8,#2a333b);--panel:light-dark(#f4f6f8,#171d23);--c3:#d9b27c;--c4:#7d9cc4;--cage:#f0701e;--ring:#7b5cd6;--user:#0aa58a;--acc:#0a8f5a;--h:max(420px,min(76vh,720px))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 header,section{max-width:1240px;margin:0 auto;padding:18px 16px}
 h1{font-size:clamp(26px,4vw,40px);line-height:1.1;margin:0 0 8px}
@@ -36,13 +36,26 @@ input[type=range]{width:100%}select{font:inherit;font-size:16px;padding:4px;bord
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--rule);white-space:nowrap}th{color:var(--mut)}
 </style></head><body>
 <header><h1>All contoured cages follow the C3 and C4 endplates: in the design files every face is within %WORST% mm of the bone</h1>
-<p><span class="key" style="background:var(--c3)"></span>C3 + top block &nbsp; <span class="key" style="background:var(--c4)"></span>C4 + bottom block &nbsp; <span class="key" style="background:var(--cage)"></span>Contoured cage &nbsp; <span class="key" style="background:var(--ring)"></span>Reference ring (or coloured by gap: grey = touching, blue = open gap, red = cage inside bone). One print layer is 0.2 mm.</p>
+<p><span class="key" style="background:var(--c3)"></span>C3 + top block &nbsp; <span class="key" style="background:var(--c4)"></span>C4 + bottom block &nbsp; <span class="key" style="background:var(--cage)"></span>Contoured cage &nbsp; <span class="key" style="background:var(--ring)"></span>Reference ring &nbsp; <span class="key" style="background:var(--user)"></span>Your own STL file (cages and your file can be coloured by gap: grey = touching, blue = open gap, red = cage inside bone). One print layer is 0.2 mm.</p>
 <p>%RING%</p></header>
 <div id="app">
 <div id="view"><div id="hud">Loading&hellip;</div><div id="tip"></div></div>
 <aside>
 <fieldset><legend>Cage</legend><div class="seg" id="scen"><button data-v="simple" aria-pressed="true">Simple cage</button><button data-v="classic" aria-pressed="false">Classic cage (C3 raised 0.5 mm)</button><button data-v="classic_pores" aria-pressed="false">Classic cage with side pores (C3 raised 0.5 mm)</button><button data-v="reference" aria-pressed="false">Reference ring, flat (as printed)</button></div></fieldset>
-<fieldset><legend>Mouse action</legend><div class="seg" id="mode"><button data-v="orbit" aria-pressed="true">Rotate view</button><button data-v="drag" aria-pressed="false">Drag parts</button><button data-v="measure" aria-pressed="false">Measure gap on cage</button></div>
+<fieldset><legend>Your own STL file</legend>
+<label class="btn" style="justify-content:center">Open a local STL file&hellip;<input type="file" id="ufile" accept=".stl,model/stl" hidden></label>
+<p class="mut" style="margin:0">Or drop an STL file on the 3D view. The file stays in this browser; it is not sent anywhere.</p>
+<div id="uctl" hidden style="display:flex;flex-direction:column;gap:6px">
+<p id="uinfo" style="margin:0"></p>
+<label>Units in the file <select id="uunit"><option value="1">mm</option><option value="10">cm</option><option value="1000">m</option><option value="25.4">inch</option></select></label>
+<div class="seg" id="upl"><button data-v="auto" aria-pressed="true">Centre on the disc, rest on C4</button><button data-v="design" aria-pressed="false" hidden>Design position (print file)</button><button data-v="file" aria-pressed="false">File coordinates</button></div>
+<div class="seg" id="urot" data-momentary><button data-v="X">Turn 90&deg; about X</button><button data-v="Y">Turn 90&deg; about Y</button><button data-v="Z">Turn 90&deg; about Z</button></div>
+<label><input type="checkbox" id="ulift" checked>Raise C3 until it clears this part</label>
+<label><input type="checkbox" id="ub">Show the built-in cage too</label>
+<button class="btn" id="ugap">Measure the gap of this part and colour it</button>
+<div id="ures" class="mut"></div>
+<button class="btn" id="urm">Remove this part</button></div></fieldset>
+<fieldset><legend>Mouse action</legend><div class="seg" id="mode"><button data-v="orbit" aria-pressed="true">Rotate view</button><button data-v="drag" aria-pressed="false">Drag parts</button><button data-v="measure" aria-pressed="false">Measure gap on cage or your part</button></div>
 <label><input type="checkbox" id="ret" checked>Spring back on release</label>
 <button class="btn" id="home">Reset all parts</button></fieldset>
 <fieldset><legend>Gap marks</legend>
@@ -55,7 +68,7 @@ input[type=range]{width:100%}select{font:inherit;font-size:16px;padding:4px;bord
 <input type="range" id="cutpos" min="-10" max="10" step="0.1" value="0" aria-label="Cut position"></fieldset>
 <fieldset><legend>Explode <span id="ev">0</span> mm</legend><input type="range" id="explode" min="0" max="20" step="0.5" value="0" aria-label="Explode distance"></fieldset>
 <fieldset><legend>Bone opacity</legend><input type="range" id="op" min="0.15" max="1" step="0.05" value="0.55" aria-label="Bone opacity"></fieldset>
-<fieldset><legend>View</legend><div class="seg" id="cam"><button data-v="iso">Oblique</button><button data-v="front">Front</button><button data-v="side">Left side</button><button data-v="cage">Zoom to cage</button></div></fieldset>
+<fieldset><legend>View</legend><div class="seg" id="cam" data-momentary><button data-v="iso">Oblique</button><button data-v="front">Front</button><button data-v="side">Left side</button><button data-v="cage">Zoom to cage</button></div></fieldset>
 </aside></div>
 <section><h2>Fit numbers (20,000 points per face, measured on the exported STL files)</h2><div class="scroll"><table><thead><tr><th>Cage</th><th>Face against</th><th>95 % of points within</th><th>Largest gap</th><th>Deepest overlap</th><th>Within 0.1 mm</th><th>Fits</th></tr></thead><tbody>%ROWS%</tbody></table></div>
 <p class="mut">The reference ring is Ring_With_Pores_Final.stl at its real size, long axis left-right, notched side posterior, flat faces normal to the disc axis; it is lowered onto C4 and C3 is lifted until it clears the ring. The flat-face control has the classic outline with flat top and bottom faces. It is not a print file; it shows that this measurement does detect a face that does not follow the bone. The numbers prove that the design files fit each other; the printed parts also carry the printer error (one layer is 0.2 mm). Cage colours show the largest gap inside each small triangle in the assembled position. Hovering or clicking measures the current position, so it changes after a part is dragged.</p></section>
@@ -116,20 +129,25 @@ function paint() {
     }
     a.needsUpdate = true;
   }
+  userPaint();
   document.getElementById('t0').textContent = `−${scale} overlap`; document.getElementById('t1').textContent = `+${scale} gap`;
 }
+let user = null;   // the STL file opened by the reader (group like the built-in parts)
+const groups = () => [C3, C4, ...Object.values(cages), ...(user ? [user] : [])];
+const builtin = () => !user || document.getElementById('ub').checked;
 function place() {
-  const d = D.d[scen];
+  let d = builtin() ? D.d[scen] : 0;
+  if (user && document.getElementById('ulift').checked) d = Math.max(d, user.userData.lift);
   C3.userData.home.set(0, 0, d);
-  for (const grp of [C3, C4, ...Object.values(cages)])
+  for (const grp of groups())
     grp.position.copy(grp.userData.home).add(V3(0, 0, grp.userData.dir * explode)).add(grp.userData.off);
-  for (const k in cages) cages[k].visible = scen === k;
+  for (const k in cages) cages[k].visible = builtin() && scen === k;
   status();
 }
 function status(extra) {
   const o = C3.userData.off, c = cages[scen].userData.off, b = C4.userData.off;
-  const moved = [['C3', o], ['cage', c], ['C4', b]].filter(([, v]) => v.length() > 1e-3).map(([n, v]) => `${n} moved ${v.length().toFixed(2)} mm`);
-  hud.textContent = extra || (moved.length ? moved.join(', ') : (mode === 'drag' ? 'Drag any part; it springs back when released' : mode === 'measure' ? 'Point at the top or bottom face of the cage to measure its gap to the bone' : 'Drag to rotate, scroll to zoom, right-drag to pan'));
+  const moved = [['C3', o], ['cage', c], ['C4', b], ...(user ? [['your part', user.userData.off]] : [])].filter(([, v]) => v.length() > 1e-3).map(([n, v]) => `${n} moved ${v.length().toFixed(2)} mm`);
+  hud.textContent = extra || (moved.length ? moved.join(', ') : (mode === 'drag' ? 'Drag any part; it springs back when released' : mode === 'measure' ? 'Point at the top or bottom face of a cage or of your part to measure its gap to the bone' : 'Drag to rotate, scroll to zoom, right-drag to pan'));
 }
 
 // labels (HTML) attached to 3D points
@@ -156,22 +174,23 @@ function inner(hit, up) {   // true when cage material lies above (top) / below 
 }
 const fmt = g => g < 0 ? `overlap ${(-g).toFixed(3)} mm` : `gap ${g.toFixed(3)} mm`;
 document.getElementById('mark').onclick = () => {
-  for (const m of D.markers[scen]) addLabel(cages[scen], V3(...m.xyz), `${m.face === 'top' ? 'Top' : 'Bottom'} face, ${m.gap < 0 ? 'deepest overlap' : 'largest gap'}: ${fmt(m.gap)}`, m.gap < 0 ? 'pen' : 'gap');
+  if (user && user.userData.marks) for (const m of user.userData.marks) addLabel(user, m.p, `Your part, ${m.face === 'top' ? 'top' : 'bottom'} face, ${m.gap < 0 ? 'deepest overlap' : 'largest gap'}: ${fmt(m.gap)}`, m.gap < 0 ? 'pen' : 'gap');
+  if (cages[scen].visible) for (const m of D.markers[scen]) addLabel(cages[scen], V3(...m.xyz), `${m.face === 'top' ? 'Top' : 'Bottom'} face, ${m.gap < 0 ? 'deepest overlap' : 'largest gap'}: ${fmt(m.gap)}`, m.gap < 0 ? 'pen' : 'gap');
 };
 document.getElementById('clear').onclick = clearLabels;
 
 // measuring: vertical ray from the cage face to the bone in the CURRENT positions
 const ray = new THREE.Raycaster();
 function measureAt(hit) {
-  const n = hit.face.normal.clone().transformDirection(hit.object.matrixWorld);
-  if (Math.abs(n.z) < 0.3) { addLabel(cages[scen], cages[scen].worldToLocal(hit.point.clone()), 'Side wall: no endplate contact'); return; }
+  const G = hit.object.userData.grp, n = hit.face.normal.clone().transformDirection(hit.object.matrixWorld);
+  if (Math.abs(n.z) < 0.3) { addLabel(G, G.worldToLocal(hit.point.clone()), 'Side wall: no endplate contact'); return; }
   const up = n.z > 0, bone = up ? C3.userData.front : C4.userData.front;
-  if (inner(hit, up)) { addLabel(cages[scen], cages[scen].worldToLocal(hit.point.clone()), 'Pore wall: no endplate contact'); return; }
+  if (inner(hit, up)) { addLabel(G, G.worldToLocal(hit.point.clone()), 'Pore wall: no endplate contact'); return; }
   const o = hit.point.clone().add(V3(0, 0, up ? -3 : 3));
   ray.set(o, V3(0, 0, up ? 1 : -1)); ray.far = 30;
   const h = ray.intersectObject(bone, false)[0];
   const txt = h ? `${up ? 'Top face to C3' : 'Bottom face to C4'}: ${fmt(h.distance - 3)}` : 'No bone directly above or below this point';
-  addLabel(cages[scen], cages[scen].worldToLocal(hit.point.clone()), txt, h && h.distance < 3 ? 'pen' : 'gap');
+  addLabel(G, G.worldToLocal(hit.point.clone()), txt, h && h.distance < 3 ? 'pen' : 'gap');
 }
 // pointer: orbit / drag a part / measure
 const ndc = new THREE.Vector2(); let drag = null, down = null, anim = [];
@@ -181,7 +200,8 @@ function pick(e, objs) {
   ray.setFromCamera(ndc, camera); ray.far = Infinity;
   return ray.intersectObjects(objs.filter(o => o.userData.grp.visible), false)[0];
 }
-const draggable = () => [C3.userData.front, C4.userData.front, cages[scen].userData.front];
+const draggable = () => [C3.userData.front, C4.userData.front, cages[scen].userData.front, ...(user ? [user.userData.front] : [])];
+const measurable = () => [cages[scen].userData.front, ...(user ? [user.userData.front] : [])];
 view.addEventListener('pointerdown', e => {
   down = {x: e.clientX, y: e.clientY};
   if (mode !== 'drag') return;
@@ -200,7 +220,7 @@ renderer.domElement.addEventListener('pointermove', e => {
     return;
   }
   if (mode === 'measure') {
-    const h = pick(e, [cages[scen].userData.front]);
+    const h = pick(e, measurable());
     if (h) { const r = view.getBoundingClientRect(); tip.style.display = ''; tip.style.left = (e.clientX - r.left + 14) + 'px'; tip.style.top = (e.clientY - r.top + 10) + 'px';
       const n = h.face.normal.clone().transformDirection(h.object.matrixWorld);
       if (Math.abs(n.z) < 0.3) tip.textContent = 'Side wall (no endplate contact)';
@@ -218,18 +238,18 @@ renderer.domElement.addEventListener('pointerup', e => {
     drag = null; return;
   }
   if (mode === 'measure' && down && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 5) {
-    const h = pick(e, [cages[scen].userData.front]); if (h) measureAt(h);
+    const h = pick(e, measurable()); if (h) measureAt(h);
   }
 });
 renderer.domElement.addEventListener('pointerleave', () => { tip.style.display = 'none'; });
-document.getElementById('home').onclick = () => { for (const g of [C3, C4, ...Object.values(cages)]) anim.push({grp: g, from: g.userData.off.clone(), t0: performance.now()}); };
+document.getElementById('home').onclick = () => { for (const g of groups()) anim.push({grp: g, from: g.userData.off.clone(), t0: performance.now()}); };
 const easeBack = t => { const s = 1.6; t -= 1; return t * t * ((s + 1) * t + s) + 1; };
 
 // controls
 function seg(id, fn) {
   const box = document.getElementById(id);
   box.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
-    if (id !== 'cam') for (const x of box.querySelectorAll('button')) x.setAttribute('aria-pressed', x === b);
+    if (!box.hasAttribute('data-momentary')) for (const x of box.querySelectorAll('button')) x.setAttribute('aria-pressed', x === b);
     fn(b.dataset.v); });
 }
 seg('scen', v => { scen = v; clearLabels(); place(); });
@@ -253,6 +273,134 @@ function setCam(v) {
   controls.target.copy(c); camera.position.copy(c).addScaledVector(dir, far); controls.update();
 }
 seg('cam', setCam);
+
+// ---- the reader's own STL file: parsed in the browser, never sent anywhere ----
+const UCOL = new THREE.Color(css('--user'));
+for (const g of [C3, C4]) g.userData.front.geometry.computeBoundingBox();
+function parseSTL(buf) {             // binary or ASCII STL -> Float32Array of 9 numbers per triangle
+  const dv = new DataView(buf);
+  if (buf.byteLength >= 84) { const n = dv.getUint32(80, true);
+    if (n > 0 && 84 + 50 * n === buf.byteLength) { const p = new Float32Array(n * 9);
+      for (let i = 0; i < n; i++) for (let j = 0; j < 9; j++) p[i * 9 + j] = dv.getFloat32(84 + 50 * i + 12 + 4 * j, true);
+      return p; } }
+  const t = new TextDecoder().decode(buf), re = /vertex\s+(\S+)\s+(\S+)\s+(\S+)/g, out = []; let m;
+  while ((m = re.exec(t))) out.push(+m[1], +m[2], +m[3]);
+  if (!out.length || out.length % 9 || out.some(v => !Number.isFinite(v))) throw new Error('this is not a readable STL file');
+  return Float32Array.from(out);
+}
+const uel = id => document.getElementById(id);
+function userBuild() {               // positions = file x units, turned about the centre of the part
+  const u = user.userData, g = u.front.geometry, p = new Float32Array(u.raw.length);
+  for (let i = 0; i < p.length; i++) p[i] = u.raw[i] * u.unit;
+  g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.computeBoundingBox();
+  const c = V3(); g.boundingBox.getCenter(c); g.translate(-c.x, -c.y, -c.z);
+  for (const r of u.rots) g['rotate' + r](Math.PI / 2);
+  g.translate(c.x, c.y, c.z); g.computeVertexNormals(); g.computeBoundingBox(); g.computeBoundingSphere();
+  g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(p.length), 3));
+  u.gap = null; u.marks = null; uel('ures').textContent = ''; clearLabels(); userPaint();
+  const e = V3(); g.boundingBox.getSize(e);
+  uel('uinfo').textContent = `${u.name}: ${p.length / 9} triangles, ${e.x.toFixed(1)} × ${e.y.toFixed(1)} × ${e.z.toFixed(1)} mm`;
+}
+function userPaint() {
+  if (!user) return;
+  const u = user.userData, a = u.front.geometry.getAttribute('color'), c = new THREE.Color();
+  for (let i = 0; i < a.count; i++) {
+    const v = u.gap ? u.gap[Math.floor(i / 3)] : NaN;
+    if (cmode === 'solid' || !Number.isFinite(v)) c.copy(UCOL);
+    else { const t = Math.max(-1, Math.min(1, v / scale)); c.copy(mid).lerp(t < 0 ? red : blue, Math.abs(t)); }
+    a.setXYZ(i, c.r, c.g, c.b);
+  }
+  a.needsUpdate = true;
+}
+function samples(max) {              // triangle centres and corners (part coordinates)
+  const p = user.userData.front.geometry.getAttribute('position').array, n = p.length / 9, step = Math.max(1, Math.ceil(n / max)), out = [];
+  for (let t = 0; t < n; t += step) { const o = t * 9;
+    out.push(V3((p[o] + p[o + 3] + p[o + 6]) / 3, (p[o + 1] + p[o + 4] + p[o + 7]) / 3, (p[o + 2] + p[o + 5] + p[o + 8]) / 3), V3(p[o], p[o + 1], p[o + 2])); }
+  return out;
+}
+function userPlace() {               // with C3 and C4 at rest: put the part, then find how far C3 must rise to clear it
+  const u = user.userData, bb = u.front.geometry.boundingBox, rc = new THREE.Raycaster(), S = samples(1500);
+  for (const g of [C3, C4]) { g.position.set(0, 0, 0); g.updateMatrixWorld(true); }
+  let note = '';
+  if (u.pmode === 'file') { u.home.set(0, 0, 0); note = 'file coordinates are taken as the disc frame (mm)'; }
+  else if (u.pmode === 'design') { u.home.set(...u.known.offset); note = 'design position of this print file'; }
+  else {
+    const c = V3(); bb.getCenter(c); u.home.set(D.center[0] - c.x, D.center[1] - c.y, 0);
+    const z0 = C4.userData.front.geometry.boundingBox.max.z + 5; let dz = -Infinity;
+    for (const q of S) { rc.set(V3(q.x + u.home.x, q.y + u.home.y, z0), V3(0, 0, -1)); rc.far = 500;
+      const h = rc.intersectObject(C4.userData.front, false)[0]; if (h) dz = Math.max(dz, h.point.z - q.z); }
+    u.home.z = Number.isFinite(dz) ? dz : D.center[2] - c.z;
+    note = Number.isFinite(dz) ? 'centred on the disc and lowered onto C4' : 'centred on the disc (no C4 below it)';
+  }
+  const z1 = C3.userData.front.geometry.boundingBox.min.z - 5; let lift = -Infinity;
+  for (const q of S) { const w = q.clone().add(u.home); if (w.z < z1) continue;
+    rc.set(V3(w.x, w.y, z1), V3(0, 0, 1)); rc.far = 500;
+    const h = rc.intersectObject(C3.userData.front, false)[0]; if (h) lift = Math.max(lift, w.z - h.point.z); }
+  u.lift = Math.max(0, lift);
+  u.off.set(0, 0, 0); place();
+  status(`${u.name}: ${note}; C3 must rise ${u.lift.toFixed(2)} mm to clear it`);
+}
+async function userGap() {           // vertical gap from each upward / downward face triangle to the bone, in the current positions
+  const u = user.userData, p = u.front.geometry.getAttribute('position').array, n = p.length / 9, gap = new Float32Array(n).fill(NaN);
+  const btn = uel('ugap'); btn.disabled = true; scene.updateMatrixWorld(true);
+  const m = user.matrixWorld, rc = new THREE.Raycaster(), a = V3(), b = V3(), c = V3(), e1 = V3(), e2 = V3(), nn = V3(), ctr = V3();
+  const face = {top: [], bottom: []}, ext = {};
+  for (let t = 0; t < n; t++) {
+    if (t % 300 === 0) { hud.textContent = `Measuring ${u.name}: ${Math.round(100 * t / n)} %`; await new Promise(r => setTimeout(r)); if (!user || user.userData !== u) return; }
+    const o = t * 9; a.set(p[o], p[o + 1], p[o + 2]).applyMatrix4(m); b.set(p[o + 3], p[o + 4], p[o + 5]).applyMatrix4(m); c.set(p[o + 6], p[o + 7], p[o + 8]).applyMatrix4(m);
+    nn.crossVectors(e1.subVectors(b, a), e2.subVectors(c, a)); const L = nn.length(); if (L < 1e-12) continue; nn.divideScalar(L);
+    if (Math.abs(nn.z) < 0.3) continue;
+    const up = nn.z > 0, dir = V3(0, 0, up ? 1 : -1); ctr.copy(a).add(b).add(c).divideScalar(3);
+    rc.set(ctr.clone().addScaledVector(dir, 0.002), dir); rc.far = 20;
+    if (rc.intersectObject(u.front, false).length) continue;          // own material above / below: pore or inner wall
+    rc.set(ctr.clone().addScaledVector(dir, -3), dir); rc.far = 30;
+    const h = rc.intersectObject((up ? C3 : C4).userData.front, false)[0]; if (!h) continue;
+    const g = h.distance - 3, f = up ? 'top' : 'bottom'; gap[t] = g; face[f].push(g);
+    const lp = user.worldToLocal(ctr.clone());
+    if (!ext[f + '+'] || g > ext[f + '+'].gap) ext[f + '+'] = {face: f, gap: g, p: lp};
+    if (!ext[f + '-'] || g < ext[f + '-'].gap) ext[f + '-'] = {face: f, gap: g, p: lp};
+  }
+  u.gap = gap; u.marks = Object.values(ext); userPaint(); btn.disabled = false; status();
+  const row = (f, name) => { const g = face[f]; if (!g.length) return `${name}: no triangle faces this bone.`;
+    const s = g.map(Math.abs).sort((x, y) => x - y), p95 = s[Math.min(s.length - 1, Math.floor(0.95 * s.length))];
+    return `${name} (${g.length} triangles): 95 % within ${p95.toFixed(3)} mm; largest gap ${Math.max(0, ...g).toFixed(3)} mm; deepest overlap ${Math.max(0, ...g.map(v => -v)).toFixed(3)} mm; ${(100 * s.filter(v => v <= 0.1).length / s.length).toFixed(1)} % within 0.1 mm.`; };
+  uel('ures').textContent = `${row('top', 'Top face to C3')} ${row('bottom', 'Bottom face to C4')} Measured at each triangle centre, in the positions at the time of measuring; "Mark largest gap" pins the extremes.`;
+}
+function loadSTL(file) {
+  if (!file) return;
+  file.arrayBuffer().then(buf => {
+    let raw; try { raw = parseSTL(buf); } catch (e) { hud.textContent = `${file.name}: ${e.message}`; return; }
+    if (user) removeUser(true);
+    const g = new THREE.BufferGeometry();
+    const front = new THREE.Mesh(g, new THREE.MeshStandardMaterial({vertexColors: true, flatShading: true, roughness: 0.75, metalness: 0, clippingPlanes: [clip], side: THREE.FrontSide}));
+    const back = new THREE.Mesh(g, new THREE.MeshBasicMaterial({color: '#064f42', side: THREE.BackSide, clippingPlanes: [clip]}));
+    const grp = new THREE.Group(); grp.add(front, back); scene.add(grp);
+    const kn = D.known[file.name.toLowerCase()] || null;
+    grp.userData = {key: 'user', front, home: V3(), off: V3(), dir: 0, raw, unit: 1, rots: kn && kn.rot ? kn.rot.slice() : [], name: file.name, known: kn,
+                    pmode: kn && kn.offset ? 'design' : 'auto', gap: null, marks: null, lift: 0};
+    front.userData.grp = grp; user = grp;
+    uel('ugap').disabled = false;
+    uel('uctl').hidden = false; uel('uunit').value = '1'; uel('ub').checked = false;
+    uel('upl').querySelector('[data-v=design]').hidden = !(kn && kn.offset);
+    for (const x of uel('upl').querySelectorAll('button')) x.setAttribute('aria-pressed', x.dataset.v === grp.userData.pmode);
+    userBuild(); userPlace(); setCam('cage');
+  });
+}
+function removeUser(quiet) {
+  clearLabels(); scene.remove(user); user.userData.front.geometry.dispose(); user = null;
+  uel('uctl').hidden = true; uel('ures').textContent = ''; if (!quiet) place();
+}
+uel('ufile').onchange = e => { loadSTL(e.target.files[0]); e.target.value = ''; };
+view.addEventListener('dragover', e => { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; });
+view.addEventListener('drop', e => { e.preventDefault(); loadSTL(e.dataTransfer.files[0]); });
+uel('uunit').onchange = e => { const u = user.userData; u.unit = +e.target.value; if (u.pmode === 'design' && u.unit !== 1) setPmode('auto'); userBuild(); userPlace(); };
+function setPmode(v) { user.userData.pmode = v; for (const x of uel('upl').querySelectorAll('button')) x.setAttribute('aria-pressed', x.dataset.v === v); }
+seg('upl', v => { user.userData.pmode = v; userPlace(); });
+seg('urot', v => { const u = user.userData; u.rots.push(v); if (u.pmode === 'design') setPmode('auto'); userBuild(); userPlace(); });
+uel('ulift').onchange = () => place();
+uel('ub').onchange = () => { clearLabels(); place(); };
+uel('ugap').onclick = () => userGap();
+uel('urm').onclick = () => removeUser();
 
 function size() { const w = view.clientWidth, h = view.clientHeight; renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); }
 const ro = new ResizeObserver(size); ro.observe(view);

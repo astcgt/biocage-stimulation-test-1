@@ -35,7 +35,7 @@ LAYER, LINE = 0.2, 0.4
 BLUE, RED, MID = '#257de0', '#ec4647', '#efefef'    # diverging pair (gap / penetration), neutral grey midpoint
 INK, INK2 = '#191919', '#666666'
 DIV = LinearSegmentedColormap.from_list('gap', [RED, MID, BLUE])
-REF = os.path.join(ROOT, 'Ring_With_Pores_Final.stl')      # printed reference ring (flat faces), compared with the contoured cages
+REF = os.path.join(ROOT, 'print_models', 'Ring_With_Pores_Final.stl')      # printed reference ring (flat faces), compared with the contoured cages
 KEYS = ['simple', 'classic', 'classic_pores', 'reference', 'flat_control']     # every figure, table and page lists the parts in this order
 NAME = {'simple': 'Simple cage', 'classic': 'Classic cage', 'classic_pores': 'Classic cage, side pores', 'reference': 'Reference ring (flat)', 'flat_control': 'Flat-face control'}
 COL = {'simple': '#257de0', 'classic': '#0aa58a', 'classic_pores': '#e07a10', 'reference': '#7b5cd6', 'flat_control': '#8a8982'}
@@ -316,7 +316,11 @@ def page(C3, C4, vgap, res, maps):
             P, g = maps[(k, f)]; ok = np.isfinite(g)
             for j in (np.nanargmax(np.where(ok, g, -np.inf)), np.nanargmin(np.where(ok, g, np.inf))):
                 markers[k].append(dict(face=tag, gap=round(float(g[j]), 4), xyz=[round(float(v), 3) for v in P[j]]))
-    data = dict(parts=parts, d={k: vgap[k][2] for k in ('simple', 'classic', 'classic_pores', 'reference')}, markers=markers,
+    # print files the reader may open again: their design position (frame = file + offset); the ring is turned as in reference_ring()
+    known = {fn.lower(): dict(offset=v['offset_mm'], kind=v.get('kind')) for fn, v in json.load(open(os.path.join(DIR, 'parts.json'))).items()
+             if isinstance(v, dict) and 'offset_mm' in v}
+    known[os.path.basename(REF).lower()] = dict(rot=['Z'], kind='reference')
+    data = dict(parts=parts, d={k: vgap[k][2] for k in ('simple', 'classic', 'classic_pores', 'reference')}, markers=markers, known=known,
                 center=[round(float(v), 3) for v in vgap['classic'][0].bounds.mean(0)])
     name = NAME
     rows = ''.join(f"<tr><td>{name[k]}</td><td>{'Top face to C3' if f.startswith('top') else 'Bottom face to C4'}</td>"
