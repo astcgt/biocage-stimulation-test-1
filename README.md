@@ -10,3 +10,18 @@ https://astcgt.github.io/biocage-stimulation-test-1/
 The page is generated on `main` by `scripts/9_print/h64_print_models.py` (STL files) and
 `scripts/9_print/h65_print_contour_check.py` (validation and page). To update the site, run
 those scripts, copy the outputs here and push this branch.
+
+---
+
+# C3-C4 cage 貼合輪廓（網頁）
+
+這個分支只放公開的網頁。GitHub Pages 的網址是
+https://astcgt.github.io/biocage-stimulation-test-1/
+
+- `index.html`：互動 3D 檢視器，附驗證圖。網頁已內含 three.js r128（MIT 授權），所以離線也能用。也可以在網頁裡開啟自己的 STL 檔（檔案只在瀏覽器裡讀，不會上傳），量它到 C3 和 C4 的間隙。
+- `stl/`：列印檔（二進位 STL，單位 mm）和實際印過的參考環 `Ring_With_Pores_Final.stl`。`parts.json` 記錄每個列印檔在椎間盤座標系裡的位移。
+- `validation/`：貼合輪廓的數值（csv、json、md）和圖。
+
+網頁由 `main` 分支上的程式產生：`scripts/9_print/h64_print_models.py`（產生 STL 檔）和
+`scripts/9_print/h65_print_contour_check.py`（驗證並產生網頁）。要更新網站，就重跑這兩個程式，
+把輸出複製到這個分支，再推上去。
