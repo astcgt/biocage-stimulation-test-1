@@ -217,12 +217,12 @@ def F5():
     b.set_xlabel("cage height above disc space d (mm)"); b.set_ylabel("TIED friction demand μreq")
     hh, ll = b.get_legend_handles_labels()
     hh.append(Line2D([], [], marker="o", ls="", mfc="none", mec=INK2, ms=3.5)); ll.append("hollow = lower bound")
-    b.legend(hh, ll, fontsize=6, loc="upper right", handletextpad=0.1, borderaxespad=0.1, markerscale=1.2)
+    b.legend(hh, ll, fontsize=6, loc="lower left", handletextpad=0.4, borderaxespad=0.2, markerscale=1.2)
     b.grid(True, color=GRID, lw=0.4); b.set_axisbelow(True)
     title(b, "b", "Taller cage, less friction needed")
     # c: rank correlations (docs/DESIGN_PRINCIPLES.md, 2026-11-18)
     c = fig.add_subplot(gs[1, :])
-    labels = ["Height d\n(within family)", "Face stiffness\nsame d, pooled", "Face stiffness\nsame d, axial mix", "Face stiffness\nsame d, radial interleave"]
+    labels = ["Height d\n(within family)", "Face stiffness,\nsame d:\npooled", "Face stiffness,\nsame d:\naxial mix", "Face stiffness,\nsame d:\nradial interleave"]
     ext = [-0.97, -0.51, -0.87, -0.10]; flex = [-0.82, -0.31, -0.73, -0.04]; mu = [-0.99, None, None, None]
     x = np.arange(4); w = 0.26
     c.axhspan(-0.3, 0.3, color="#eeeeee", zorder=0, lw=0)
