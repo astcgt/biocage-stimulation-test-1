@@ -26,7 +26,7 @@ const V = {
 const b = BENCH;
 
 const BLOCKS = [
-  { t: 'linkbox', head: I('Code and data (all public)', '程式與資料（皆公開）'), cols: 3, items: [
+  { t: 'linkbox', head: I('Code and data (all public)', '程式與資料（皆公開）'), cols: 2, items: [
     { label: I('Simulation platform', '模擬平台'), url: 'https://github.com/astcgt/biocage-stimulation-test-1', show: 'github.com/astcgt/biocage-stimulation-test-1' },
     { label: I('Design evolution', '設計演化'), url: 'https://github.com/astcgt/biocage-evo', show: 'github.com/astcgt/biocage-evo' },
     { label: I('Dataset', '資料集'), url: 'https://huggingface.co/ast-atp/biocage_evo', show: 'huggingface.co/ast-atp/biocage_evo' },
