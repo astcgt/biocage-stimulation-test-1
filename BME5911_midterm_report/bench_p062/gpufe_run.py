@@ -3,7 +3,7 @@ GPU-synchronised stage timers (opts profile=True: torch / cupy synchronise at ev
 usage: python gpufe_run.py <out_json> <profile 0|1>"""
 # preflight-env: /opt/tljh/user/bin/python3
 import os, sys, time, json, subprocess, hashlib
-EVO = '/raid/jupyter-alz.ee09/projects/claude-work/biocage-evo'
+EVO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'biocage-evo'))
 sys.path[:0] = [os.path.join(EVO, 'gpufe'), os.path.join(EVO, 'gpufe', 'verify')]
 if __name__ != '__main__': raise SystemExit(0)
 import numpy as np, feb, model as mdl, newton
