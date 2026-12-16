@@ -3715,3 +3715,7 @@ PI (verbatim, 2026-12-14, after the report that the same restart file gave a nor
 - Verdict chain rerun (rc 0): the only class changes are p036 PASS -> [數值]/pass-not-reproduced and p094 [數值]/cycles-pass-not-confirmed -> PASS.
 - CYC8P036 (evo pre-registration ee26cc6, the NUMSTAB fix step for p036): two small-step 8-cycle runs (window_dt 0.005; run A 6 threads, run B 4 threads) from pilot_cyc8m03/p036_gpu3, inputs byte-identical, h24 OK, GPU 2, one start each, 72 h cap. `ops/collect_split.py` already holds the rule for its result (written before any read; property tests). Pending item 68 asks the PI about the 8-cycle ruler and about 8 cycles from process-G parents.
 - 授權自行決定 under the PI's 12-14 instruction; all revocable.
+
+## 2026-12-17 00:53 Pending item 68 decided (PI: 「68 照建議」)
+- (a) 甲: the 8-cycle reproducibility ruler stays U = 0.031 mm (no change). p036 stays [數值]/pass-not-reproduced until CYC8P036 reads; if CYC8P036 does not pass, the ruler question (乙 own 8-cycle budget / 丙 same state and class only) comes back to the PI.
+- (b) 乙: after G56 stage 2 and its switch-over, the designs that still PASS with process-G windows get their 8 cycles rerun from the process-G parents (own pre-registration before any run; about 16 GPU-h per design). Until then the 8-cycle records start from the one-step-release parents; every report states this.
