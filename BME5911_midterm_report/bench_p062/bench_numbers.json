@@ -1,7 +1,7 @@
 {
  "sentence_en": "FEBio with Pardiso took 1506 s, FEBio with cuDSS 918 s and gpufe 106 s, so gpufe was **8.6× faster than FEBio with cuDSS and 14.2× faster than FEBio with Pardiso** (<<F:gpu>>b). In the linear solve alone, gpufe needed 36 s against 369 s (cuDSS) and 962 s (Pardiso), with 222 factorisations against 372 stiffness reformations in FEBio; residual evaluation and the linear solve each took about a third of the gpufe run.",
  "sentence_zh": "FEBio + Pardiso 用 1506 s，FEBio + cuDSS 用 918 s，gpufe 用 106 s；也就是 gpufe **比 FEBio + cuDSS 快 8.6 倍，比 FEBio + Pardiso 快 14.2 倍**（圖 <<F:gpu>>b）。單看線性求解，gpufe 用 36 s，cuDSS 是 369 s、Pardiso 是 962 s；gpufe 做了 222 次分解，FEBio 做了 372 次剛度重組；殘差計算與線性求解各約佔 gpufe 時間的三分之一。",
- "no_output_en": "without that output time the ratios are 7.8× (cuDSS) and 13.3× (Pardiso). The same-day cuDSS run was 9 % slower than the V22 record of 844.6 s, within the expected run-to-run spread on a shared node.",
- "no_output_zh": "扣掉這段輸出時間，比值是 7.8 倍（cuDSS）與 13.3 倍（Pardiso）。同一天的 cuDSS 模擬比 V22 紀錄的 844.6 s 慢 9 %，在共用節點的重跑變動範圍內。",
+ "no_output_en": "without that output time the ratios are 7.8× (cuDSS) and 13.3× (Pardiso). The same-day FEBio + cuDSS run took 918 s against 844.6 s in the V22 record, within the run-to-run spread on a shared node.",
+ "no_output_zh": "扣掉這段輸出時間，比值是 7.8 倍（cuDSS）與 13.3 倍（Pardiso）。同一天的 FEBio + cuDSS 用 918 s，V22 紀錄是 844.6 s，差異在共用節點的重跑變動範圍內。",
  "gates_ok": true
 }

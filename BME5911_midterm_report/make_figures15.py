@@ -322,6 +322,8 @@ def F9():
     have = all(os.path.exists(p) for p in [os.path.join(F1r, "resources.json"), os.path.join(F2r, "resources.json"), G1, G2])
     if not have: print("F9: bench runs not complete, skipped"); return None
     sF1, tF1, cF1 = febio_stages(os.path.join(F1r, "case.log")); sF2, tF2, cF2 = febio_stages(os.path.join(F2r, "case.log"))
+    # whole-run times: the pre-registered read-out is resources.json wall_s (the TIMING total is used only inside the stage split)
+    tF1, tF2 = (json.load(open(os.path.join(r_, "resources.json")))["wall_s"] for r_ in (F1r, F2r))
     g1, g2 = json.load(open(G1)), json.load(open(G2)); sG2 = gpufe_stages(g2)
     # V22 records (FEBio + cuDSS 2026-10-26, gpufe 2026-12-13)
     v22 = {k: json.load(open(os.path.join(EVO, f"results/gpufe_verify/v2/v22_speed_{k}_tied.json"))) for k in ("p062", "p063")}

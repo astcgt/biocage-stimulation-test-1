@@ -99,10 +99,10 @@ if ok:
           f'殘差計算與線性求解各約佔 gpufe 時間的三分之一。')
     W = r['ratio_without_febio_output']
     en2 = (f'without that output time the ratios are {W["F1_over_G1"]:.1f}× (cuDSS) and {W["F2_over_G1"]:.1f}× (Pardiso). '
-           f'The same-day cuDSS run was {100 * (tF1 / 844.6 - 1):.0f} % slower than the V22 record of 844.6 s, '
-           f'within the expected run-to-run spread on a shared node.')
+           f'The same-day FEBio + cuDSS run took {tF1:.0f} s against 844.6 s in the V22 record, '
+           f'within the run-to-run spread on a shared node.')
     zh2 = (f'扣掉這段輸出時間，比值是 {W["F1_over_G1"]:.1f} 倍（cuDSS）與 {W["F2_over_G1"]:.1f} 倍（Pardiso）。'
-           f'同一天的 cuDSS 模擬比 V22 紀錄的 844.6 s 慢 {100 * (tF1 / 844.6 - 1):.0f} %，在共用節點的重跑變動範圍內。')
+           f'同一天的 FEBio + cuDSS 用 {tF1:.0f} s，V22 紀錄是 844.6 s，差異在共用節點的重跑變動範圍內。')
 else:
     en = '[BENCH GATE FAILED: see bench_summary.json]'; zh = '[基準閘門未過]'; en2 = zh2 = ''
 json.dump(dict(sentence_en=en, sentence_zh=zh, no_output_en=en2, no_output_zh=zh2, gates_ok=ok),
