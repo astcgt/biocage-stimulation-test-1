@@ -1,0 +1,10 @@
+{
+ "exit": 0,
+ "normal": true,
+ "wall_s": 918.3,
+ "cores": 4,
+ "solver_in_log": [
+  "cudss"
+ ],
+ "ended": "2026-12-17 01:48:11"
+}

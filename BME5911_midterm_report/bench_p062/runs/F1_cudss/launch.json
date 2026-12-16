@@ -1,0 +1,31 @@
+{
+ "mode": "cudss",
+ "cmd": [
+  "prlimit",
+  "--stack=unlimited",
+  "taskset",
+  "-c",
+  "1,4,9,14",
+  "<repo>/third_party/FEBio/cbuild/bin/febio4",
+  "-i",
+  "case.feb",
+  "-silent",
+  "-dump=1",
+  "-dump_stride=5",
+  "-output_negative_jacobians=50",
+  "-cnf",
+  "<repo>/febio_cudss/febio_cudss.xml"
+ ],
+ "cores": [
+  1,
+  4,
+  9,
+  14
+ ],
+ "febio_sha256": "2224996d451a4ae6e9cc0b8bae8f27b5954fd4f8e0fbab703de1cc643353b4c3",
+ "lib_sha256": "16f309d37f2c5137eae0f2975548d6d6198e7eb393eb72f66fb1883f9981148b",
+ "cnf_plugin_sha256": "820de7ad1c9bf4a1eff43259d7577f0275c988e0c19854b3e36ab64cf35092a3",
+ "deck_sha256": "e6dfada165076bd0c41d581401d0ad5edeca20ce54afcf94e6c9c9dd4ae77cd0",
+ "CUDA_VISIBLE_DEVICES": "3",
+ "started": "2026-12-17 01:32:52"
+}
