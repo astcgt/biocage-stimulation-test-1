@@ -1,13 +1,15 @@
 {
- "time": "2026-12-14T20:40",
- "exit_code": 0,
- "collected": 350,
- "passed": 346,
- "failed": 0,
- "skipped": 0,
+ "time": "2026-12-17T00:36",
+ "exit_code": 1,
+ "collected": 354,
+ "passed": 347,
+ "failed": 1,
+ "skipped": 2,
  "xfailed": 4,
  "xpassed": 0,
  "error": 0,
- "not_passing": [],
+ "not_passing": [
+  "test_x4_h37_guards.py::test_every_verdict_set_is_scanned_whatever_its_name"
+ ],
  "profile": "qa"
 }

@@ -293,3 +293,67 @@ def test_computed_fail_wins_over_a_missing_field(tmp_path):
             put_cycles_raw(root, {'p036': full, 'p037': series(3, False, inplane=over, over_at=(1, 'flexion'))})
             comp = run_collect_split(root, SRC)
             for q in ('p036', 'p037'): assert (comp[q]['verdict'], comp[q]['class']) == want, (over, q, comp[q]['verdict'], comp[q]['class'])
+
+
+# ---- NUMSTAB (pre-registration biocage-evo results/method/fric/NUMSTAB_PREREGISTRATION.md, verdict 不通過 read 2026-12-17) ----------------
+NUMSTAB_OFF = mutant("    if c['verdict'] == 'pass' and p in lists['both'] and p in numstab_unstable:", "    if False:")   # twin: the NUMSTAB result is ignored
+
+
+def prop_numstab(src, root, stable, gate2_ok):
+    """A PASS design whose same-input replicate was not stable (numstab.json design_stable false, gate 2 passed) leaves the pass list:
+    [數值]/pass-not-reproduced (open). Stable, absent, or a read-out whose gate 2 failed (verdict 算不出) leave the PASS unchanged."""
+    put_run(root, 'physio_rot_split2', 'p036_gpu3', PRM, sus=0.10, wins=GOOD()); put_friction(root, {'p036': 'pass'}); put_cycles(root, {'p036': 'steady'})
+    if stable is not None:
+        json.dump(dict(gate2_ok=gate2_ok, design_stable={'p036': stable}, windows=[], cycles=[dict(design='p036', max_abs_d_peak=0.0320, ok=stable)]),
+                  open(os.path.join(root, 'evo', 'results', 'method', 'fric', 'numstab.json'), 'w'))
+    c = run_collect_split(root, src)['p036']
+    want = ('open', '[數值]/pass-not-reproduced') if stable is False and gate2_ok else ('pass', 'PASS')
+    assert (c['verdict'], c['class']) == want, f'NUMSTAB stable={stable} gate2_ok={gate2_ok}: {c["verdict"]} {c["class"]}, rule gives {want}'
+
+
+@given(stable=st.sampled_from([None, True, False]), gate2_ok=st.booleans())
+@settings(max_examples=8)
+def test_pass_not_reproduced_leaves_the_pass_list(tmp_path, stable, gate2_ok):
+    with Box(tmp_path) as root: prop_numstab(SRC, root, stable, gate2_ok)
+
+
+def test_numstab_property_catches_the_missing_rule(tmp_path):
+    with Box(tmp_path) as root: assert_catches(prop_numstab, NUMSTAB_OFF, root, False, True)
+
+
+# ---- CYC8P036 (pre-registration biocage-evo results/method/e10/CYC8P036_PREREGISTRATION.md, written 2026-12-17 before the runs) -------------
+FIX_OFF = mutant("        elif fx.get('confirmed') and ra.get('state') in ('steady', 'settling') and ra.get('max_inplane_mm') is not None and ra['max_inplane_mm'] <= CYC_INPLANE_LIMIT:",
+                 "        elif False:")   # twin: a confirmed fix step is ignored (the design stays open)
+FIX_LOOSE = mutant("        if over: move(", "        if False: move(")   # twin: a computed small-step peak over 1.0 mm is ignored
+
+
+def prop_fix_step(src, root, confirmed, state_a, max_a, over):
+    """A NUMSTAB-unstable PASS design with a CYC8P036 read-out: confirmed and run A steady / settling with every peak <= 1.0 mm -> PASS
+    (8-cycle record run A); confirmed and run A ratcheting -> DESIGN/cyclic-ratcheting; a computed peak of either run over 1.0 mm ->
+    DESIGN/cyclic-displacement-limit-lowerbound; otherwise [數值]/pass-not-reproduced (open)."""
+    put_run(root, 'physio_rot_split2', 'p036_gpu3', PRM, sus=0.10, wins=GOOD()); put_friction(root, {'p036': 'pass'}); put_cycles(root, {'p036': 'steady'})
+    d = os.path.join(root, 'evo', 'results', 'method'); os.makedirs(os.path.join(d, 'e10'), exist_ok=True)
+    json.dump(dict(gate2_ok=True, design_stable={'p036': False}, windows=[], cycles=[dict(design='p036', max_abs_d_peak=0.0320, ok=False)]), open(os.path.join(d, 'fric', 'numstab.json'), 'w'))
+    pk = series(8, True, inplane=over if over else 0.6, over_at=(3, 'extension') if over else None)['peaks_inplane']
+    json.dump(dict(runs={'A': dict(state=state_a, max_inplane_mm=max_a, peak_posterior_mm=[0.6] * 8)},
+                   designs={'p036': dict(confirmed=confirmed, verdict='通過' if confirmed else '不通過', record='pilot_cyc8m03rNdt/p036 (run A)', peaks_inplane=pk)}),
+              open(os.path.join(d, 'e10', 'cyc8p036.json'), 'w'))
+    c = run_collect_split(root, src)['p036']
+    if over and over > 1.0: want = ('fail', 'DESIGN/cyclic-displacement-limit-lowerbound')
+    elif confirmed and state_a == 'ratcheting': want = ('fail', 'DESIGN/cyclic-ratcheting')
+    elif confirmed and state_a in ('steady', 'settling') and max_a is not None and max_a <= 1.0: want = ('pass', 'PASS')
+    else: want = ('open', '[數值]/pass-not-reproduced')
+    assert (c['verdict'], c['class']) == want, f'fix step confirmed={confirmed} A {state_a} {max_a} over {over}: {c["verdict"]} {c["class"]}, rule gives {want}'
+    if want == ('pass', 'PASS'): assert c.get('cycles_8_fix', {}).get('state') == state_a, c.get('cycles_8_fix')
+
+
+@given(confirmed=st.booleans(), state_a=st.sampled_from(['steady', 'settling', 'ratcheting', None]),
+       max_a=st.one_of(st.none(), st.floats(0.3, 1.5, allow_nan=False), st.sampled_from([1.0, 1.0000001])), over=st.one_of(st.none(), st.sampled_from([0.9, 1.0, 1.2])))
+@settings(max_examples=30)
+def test_numstab_fix_step_rule(tmp_path, confirmed, state_a, max_a, over):
+    with Box(tmp_path) as root: prop_fix_step(SRC, root, confirmed, state_a, max_a, over)
+
+
+def test_fix_step_property_catches_its_twins(tmp_path):
+    with Box(tmp_path) as root: assert_catches(prop_fix_step, FIX_OFF, root, True, 'steady', 0.64, None)
+    with Box(tmp_path) as root: assert_catches(prop_fix_step, FIX_LOOSE, root, False, 'steady', 0.64, 1.2)

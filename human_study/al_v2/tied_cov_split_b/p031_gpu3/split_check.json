@@ -1,0 +1,93 @@
+{
+ "windows": {
+  "flexion": {
+   "exit": 1,
+   "banner": "ERROR",
+   "n_converged": 0,
+   "t_last": null,
+   "n_negjac": 1515,
+   "static_retry": true,
+   "drive_rows": 0,
+   "dt_min": null,
+   "M_max_Nmm": null,
+   "target_reached": null
+  },
+  "extension": {
+   "exit": 1,
+   "banner": "ERROR",
+   "n_converged": 29,
+   "t_last": 3.96613,
+   "n_negjac": 4386,
+   "static_retry": false,
+   "drive_rows": 29,
+   "dt_min": 0.005128880000000002,
+   "M_max_Nmm": 799.949681267,
+   "target_reached": false,
+   "n_dyn": 3,
+   "rb_res_max_Nmm": 22.65825476343259,
+   "rb_fres_max_N": 18.1272728730492
+  },
+  "LB_right": {
+   "exit": 1,
+   "banner": "ERROR",
+   "n_converged": 1,
+   "t_last": 3.52727,
+   "n_negjac": 749,
+   "static_retry": false,
+   "drive_rows": 1,
+   "dt_min": 0.027272729999999967,
+   "M_max_Nmm": 55.6764438289,
+   "target_reached": false,
+   "n_dyn": 1,
+   "rb_res_max_Nmm": null,
+   "rb_fres_max_N": 1.3444573004579836
+  },
+  "LB_left": {
+   "exit": 0,
+   "banner": "NORMAL",
+   "n_converged": 21,
+   "t_last": 4.0,
+   "n_negjac": 2683,
+   "static_retry": false,
+   "drive_rows": 21,
+   "dt_min": 0.007696430000000198,
+   "M_max_Nmm": 275.168412688,
+   "target_reached": false,
+   "n_dyn": 2,
+   "rb_res_max_Nmm": 6.529240775891806,
+   "rb_fres_max_N": 0.6536506292429473
+  },
+  "AR_left": {
+   "exit": 1,
+   "banner": "ERROR",
+   "n_converged": 21,
+   "t_last": 3.73551,
+   "n_negjac": 9891,
+   "static_retry": false,
+   "drive_rows": 21,
+   "dt_min": 0.006446190000000129,
+   "M_max_Nmm": 528.042737713,
+   "target_reached": false,
+   "n_dyn": 10,
+   "rb_res_max_Nmm": 28.290968413981634,
+   "rb_fres_max_N": 24.043624782444603
+  },
+  "AR_right": {
+   "exit": 1,
+   "banner": "ERROR",
+   "n_converged": 10,
+   "t_last": 3.67399,
+   "n_negjac": 2486,
+   "static_retry": false,
+   "drive_rows": 10,
+   "dt_min": 0.008599110000000021,
+   "M_max_Nmm": 263.746725888,
+   "target_reached": false,
+   "n_dyn": 3,
+   "rb_res_max_Nmm": 9.187294478064834,
+   "rb_fres_max_N": 5.6151004772401185
+  }
+ },
+ "n_error": 5,
+ "n_below_target": 6
+}
