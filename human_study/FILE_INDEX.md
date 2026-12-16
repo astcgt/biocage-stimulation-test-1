@@ -214,6 +214,7 @@
 | `human_study/qa/audits/QA_AUDIT_2026-12-08c.md`, `human_study/qa/audits/QA_AUDIT_2026-12-08d.md` | 2026-12-08 兩次窄範圍第二層稽核：R20、閘門檔改動、重新確認、PHY-05（c）；修正複查、h30、作廢試算與第二份註冊、R21、R22（d） |
 | `human_study/qa/audits/QA_AUDIT_2026-12-09.md` | 2026-12-09 獨立稽核第四次（接續 12-08d）：前次兩條不符經稽核員複查改為符合；8 個小時間步窗口的先後、分類、位移由稽核員重算相同；兩條新的低嚴重度數字錯已更正並複查；7 點待負責人簽核 |
 | `human_study/qa/audits/QA_AUDIT_2026-12-13_gpufe.md` | 2026-12-13 獨立稽核（gpufe 自製求解器當天的全部說法）：與 PI 決策不符 0 條、R04 完好；六份預先註冊先後、數字、判定規則、保留設計紀律逐份核對；發現高 0、中 6、低 15（共 21 條）（都是說法強於證據），已更正（evo bb1d82e 與平台紀錄 DECISIONS 18:1x-18:4x、待決第 50 題） |
+| `human_study/qa/audits/QA_AUDIT_2026-12-17.md` | 2026-12-17 獨立稽核（G56 閘門 1、CYC8DTR、NUMSTAB、TIEDCOV2 判讀，collect_split 的 NUMSTAB 與 CYC8P036 規則，滑脫總表 TIEDCOV2 合併，h37 ROUTE_E）：20 條新登記；不符 2 條（D-20261217-12 p039 排序值未用 TIEDCOV2 值，當天已修；D-20261215-13 能力標籤過期，G56 切換後一次更新）；判定、類別、通過名單沒有被悄悄改動 |
 | `../biocage-evo/ops/service_check.sh`, `../biocage-evo/work/ops/services.log` | 2026-12-09 每小時的服務檢查（由 `../biocage-evo/roles/run_foreman.sh` 在工頭之前呼叫，工頭跑不起來時也照跑）：看門程式不在就重開；其他常駐服務（排程器、起跑前檢查、顯示卡取樣、品質檢查、核心分配、兩個保活、演化常駐程式）不在就寫 ALERT；每次一行 |
 | `tests/property/test_x5_solver_plugin.py` | 2026-12-09 起跑紀錄記下顯示卡求解外掛指紋（`scripts/5_compute/h24_preflight.py` 的 solver_plugin）與品質規則 R25 的屬性測試，含故意寫錯的對照 |
 | `../biocage-evo/results/method/e10/cyc8m03/`, `../biocage-evo/results/method/e10/cyc8m03_summary.json`, `../biocage-evo/results/method/e10/CYC8M03_CONCLUSION_AUDIT.md`, `../biocage-evo/ops/cyc8m03_summary.py` | 2026-12-11 8 圈運算（25 個通過設計、摩擦係數 0.3）的逐設計讀值、彙整、結論稽核（已通過檢查）與彙整程式（運算結束後才寫，稽核內已揭露）。算完 7 個；算不出 18 個；待決第 42 題 |

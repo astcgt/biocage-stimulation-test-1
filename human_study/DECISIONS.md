@@ -3719,3 +3719,12 @@ PI (verbatim, 2026-12-14, after the report that the same restart file gave a nor
 ## 2026-12-17 00:53 Pending item 68 decided (PI: 「68 照建議」)
 - (a) 甲: the 8-cycle reproducibility ruler stays U = 0.031 mm (no change). p036 stays [數值]/pass-not-reproduced until CYC8P036 reads; if CYC8P036 does not pass, the ruler question (乙 own 8-cycle budget / 丙 same state and class only) comes back to the PI.
 - (b) 乙: after G56 stage 2 and its switch-over, the designs that still PASS with process-G windows get their 8 cycles rerun from the process-G parents (own pre-registration before any run; about 16 GPU-h per design). Until then the 8-cycle records start from the one-step-release parents; every report states this.
+
+## 2026-12-17 01:27 QA audit of the 12-17 changes (audit `qa/audits/QA_AUDIT_2026-12-17.md`)
+- Auditor result: 20 new register items; 2 不符; no verdict, class or pass list changed silently (pass list p094, p110).
+- D-20261217-12 (fixed, evo 80c8983): p039 has a TIEDCOV2 value (six motions reached, 0.0996, LB_right) but screening_rank still showed the round-1 screening lower bound 0.0998. Now a TIEDCOV2 value replaces a screening lower bound; only p039 changed; the sheet is ranking only.
+- D-20261215-13 (open, unchanged plan): capability labels stale (25 cells by the in-memory h33 result); the pass-list change p036 -> p094 and the finished NUMSTAB are two more reasons. One refresh after the G56 switch-over; until then the scorecard is not quoted.
+- Item 68 (b) partly done now: the pass-scope note in verdict_classes_merged.json states that the 8 cycles start from the one-step-release parents (chain rerun, rc 0, no class change).
+- 實作時自選 for PI sign-off: D-20261217-2 (reading the 12-15 PI sentence as approval of 64 甲′), -9 (a NUMSTAB run that never ran would also count as not stable: conservative, not in the pre-registration; no effect today), -13 (TIEDCOV2 merge applied to all 32 designs, 30 still lower bounds), -16 (CYC8P036 rule: a confirmed run A that ratchets fails; the run-A record goes to a new field cycles_8_fix while cycles_8 keeps CYC8M03).
+- Tool gaps reported by the auditor, not changed here: QA_SPEC meta.gate_files lacks numstab.py, cyc8p036_read.py, cyc8p036_lane.sh, tiedcov2_read.py (auditor file); h37 R10 counts only decision headings with keywords; no h37 rule scans pilot_numstab_c and pilot_cyc8m03rNdt.
+- After the fixes h37 R10 asks for an audit again (collect_split.py and slipout_sheet.py changed after 01:22); the changes are the D-12 fix and one note sentence.
