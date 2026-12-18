@@ -362,12 +362,13 @@ def test_fix_step_property_catches_its_twins(tmp_path):
 # ---- CYC8G (pre-registration biocage-evo results/method/e10/CYC8G_PREREGISTRATION.md, PI pending item 68 b, written 2026-12-18 before any run) ----
 G8_OFF = mutant("    gq8 = [q for q in dup.get(p, [p]) if q in cyc8g] if g56_switched(p) else []; use_g8 = bool(gq8)",
                 "    gq8 = []; use_g8 = False")   # twin: the process-G 8-cycle verdict is ignored (the production-parent record keeps deciding)
+G8_ONE_FILE = mutant("for _f8 in ('cyc8g.json', 'cyc8g2.json'):", "for _f8 in ('cyc8g.json',):")   # twin: the CYC8G2 read-out (p066, p146) is ignored
 G8_WANT = {'通過': ('pass', 'PASS'), '算不出': ('open', '[數值]/cycles-not-computable'), '持續累積': ('fail', 'DESIGN/cyclic-ratcheting'),
            '超過位移限值': ('fail', 'DESIGN/cyclic-displacement-limit'), '超過位移限值（下界）': ('fail', 'DESIGN/cyclic-displacement-limit-lowerbound'),
            '不重現': ('open', '[數值]/pass-not-reproduced'), '位移未讀': ('open', '[觀測]/cycles-displacement-not-read')}
 
 
-def prop_cyc8g(src, root, verdict, switched, gate2_ok, prod_state):
+def prop_cyc8g(src, root, verdict, switched, gate2_ok, prod_state, fname='cyc8g.json'):
     """A G56-switched design (a friction window carries g56) with a CYC8G verdict (gate 2 passed, verdict not 無法判定) takes the class of that
     verdict whatever its production-parent 8-cycle record says; a design that is not switched, a read-out whose gate 2 failed, or 無法判定
     leave the production-parent rules in charge."""
@@ -377,18 +378,21 @@ def prop_cyc8g(src, root, verdict, switched, gate2_ok, prod_state):
     json.dump(v, open(f, 'w')); os.makedirs(os.path.join(d, 'e10'), exist_ok=True)
     json.dump(dict(gate2=dict(ok=gate2_ok), designs={'p094': dict(verdict=verdict, confirmed=verdict == '通過', why=[], record='pilot_cyc8g56GNdt/p094 (run A)',
                                                                    runs=dict(A=dict(state='steady', max_inplane_mm=0.6, peak_posterior_mm=[0.6] * 8)))}),
-              open(os.path.join(d, 'e10', 'cyc8g.json'), 'w'))
+              open(os.path.join(d, 'e10', fname), 'w'))
     c = run_collect_split(root, src)['p094']
     want = G8_WANT[verdict] if (switched and gate2_ok and verdict not in ('無法判定', '作廢')) else WANT[prod_state]
     assert (c['verdict'], c['class']) == want, f'CYC8G {verdict} switched={switched} gate2={gate2_ok} production {prod_state}: {c["verdict"]} {c["class"]}, rule gives {want}'
     if want != WANT[prod_state] or (switched and gate2_ok and verdict not in ('無法判定', '作廢')): assert c.get('cycles_8_G', {}).get('verdict') == verdict, c.get('cycles_8_G')
 
 
-@given(verdict=st.sampled_from(sorted(G8_WANT) + ['無法判定', '作廢']), switched=st.booleans(), gate2_ok=st.booleans(), prod_state=st.sampled_from(['steady', 'ratcheting']))
-@settings(max_examples=30)
-def test_process_g_cycles_decide_switched_designs(tmp_path, verdict, switched, gate2_ok, prod_state):
-    with Box(tmp_path) as root: prop_cyc8g(SRC, root, verdict, switched, gate2_ok, prod_state)
+@given(verdict=st.sampled_from(sorted(G8_WANT) + ['無法判定', '作廢']), switched=st.booleans(), gate2_ok=st.booleans(), prod_state=st.sampled_from(['steady', 'ratcheting']),
+       fname=st.sampled_from(['cyc8g.json', 'cyc8g2.json']))
+@settings(max_examples=40)
+def test_process_g_cycles_decide_switched_designs(tmp_path, verdict, switched, gate2_ok, prod_state, fname):
+    """cyc8g2.json = CYC8G2 (PI pending item 69 甲: p066, p146, same method; each read-out file carries its own gate 2)."""
+    with Box(tmp_path) as root: prop_cyc8g(SRC, root, verdict, switched, gate2_ok, prod_state, fname)
 
 
 def test_cyc8g_property_catches_the_missing_rule(tmp_path):
     with Box(tmp_path) as root: assert_catches(prop_cyc8g, G8_OFF, root, '持續累積', True, True, 'steady')
+    with Box(tmp_path) as root: assert_catches(prop_cyc8g, G8_ONE_FILE, root, '持續累積', True, True, 'steady', 'cyc8g2.json')
