@@ -428,7 +428,12 @@ ROUTE_E = {'human_study/al_v2/physio_fric5r/': dict(base='human_study/al_v2/phys
            # 2026-12-17 (property test FE-715 found them unscanned): since MU03_DT_STEP / pending item 39 b (2026-12-15) the small-step window sets
            # fill whitelisted mu 0.3 verdict slots (ops/fric_compare.py SMALL_STEP_SETS) - same checkpoints, window step 0.005
            'human_study/al_v2/pilot_mu03rdt5/': dict(base='human_study/al_v2/physio_fric5/', src_set='pilot_mu03', src_params='human_study/al_v2/pilot_mu03', extra=('restart_env', 'window_min_residual', 'window_drive_mode', 'restart_source', 'window_dt'), plus=dict(mu=0.3, window_dt=0.005)),
-           'human_study/al_v2/pilot_mu03Grdt/': dict(base='human_study/al_v2/physio_relG/', src_set='pilot_mu03G', src_params='human_study/al_v2/pilot_mu03G', extra=('window_drive_mode', 'restart_source', 'window_dt'), plus=dict(mu=0.3, window_dt=0.005))}
+           'human_study/al_v2/pilot_mu03Grdt/': dict(base='human_study/al_v2/physio_relG/', src_set='pilot_mu03G', src_params='human_study/al_v2/pilot_mu03G', extra=('window_drive_mode', 'restart_source', 'window_dt'), plus=dict(mu=0.3, window_dt=0.005)),
+           # 2026-12-18 (G56 switch-over, PI pending item 56; ops/fric_compare.py G56_SETS): the process-G recompute of the 45 step-release designs
+           # decides their flexion / extension slots - full-Newton route-E windows (pilot_g56Gr; p014 pilot_rel49Gr) and small-step windows (pilot_g56Grdt)
+           'human_study/al_v2/pilot_g56Gr/': dict(base='human_study/al_v2/physio_relG/', src_set='pilot_g56G', src_params='human_study/al_v2/pilot_g56G', extra=('window_drive_mode', 'restart_source', 'window_max_ups'), plus=dict(mu=0.3, window_max_ups=0)),
+           'human_study/al_v2/pilot_g56Grdt/': dict(base='human_study/al_v2/physio_relG/', src_set=('pilot_g56G', 'pilot_rel49G'), src_params='human_study/al_v2/pilot_g56G', extra=('window_drive_mode', 'restart_source', 'window_dt'), plus=dict(mu=0.3, window_dt=0.005)),
+           'human_study/al_v2/pilot_rel49Gr/': dict(base='human_study/al_v2/physio_relG/', src_set='pilot_rel49G', src_params='human_study/al_v2/pilot_rel49G', extra=('window_drive_mode', 'restart_source', 'window_max_ups'), plus=dict(mu=0.3, window_max_ups=0))}
 def r19_route_e():
     """Route E (PI 2026-11-11 decision 1a): physio_fric5r / physio_relGr = the stick-law windows restarted from the SAME checkpoints (physio_fric3
     insertion run dirs / physio_relG run dirs) with the window drive as a RELATIVE prescribed rotation of the C3 pot (h30 window_drive_mode
@@ -447,9 +452,10 @@ def r19_route_e():
             if not os.path.exists(os.path.join(cd, 'preflight.json')): continue   # case still being built by h47 (launched_feb.sha256 is copied before the preflight is written): checked on the next pass
             n += 1
             fin = os.path.exists(os.path.join(sp, 'case.dmp')) and (os.path.exists(os.path.join(sp, 'resources.json')) or (os.path.exists(os.path.join(sp, 'case.log')) and 'N O R M A L' in open(os.path.join(sp, 'case.log'), errors='ignore').read()[-4000:]))
-            if not src.startswith('human_study/al_v2/' + cfg['src_set'] + '/') or not fin: bad.append(f'{rel}: restart_source {src!r} is not a finished {cfg["src_set"]} run'); continue   # prefix WITH slash (audit 2026-11-13 S2)
+            _ss = cfg['src_set'] if isinstance(cfg['src_set'], tuple) else (cfg['src_set'],); _m = next((x for x in _ss if src.startswith('human_study/al_v2/' + x + '/')), None)   # 2026-12-18: a tuple lists every allowed parent set (pilot_g56Grdt/p014 restarts from pilot_rel49G)
+            if _m is None or not fin: bad.append(f'{rel}: restart_source {src!r} is not a finished {" / ".join(_ss)} run'); continue   # prefix WITH slash (audit 2026-11-13 S2)
             if prm.get('window_drive_mode') != 'rigid_relative': bad.append(rel + ': window_drive_mode != rigid_relative')
-            spj = os.path.join(P, cfg['src_params'], os.path.basename(cd) + '_params.json'); sprm = json.load(open(spj)) if os.path.exists(spj) else {}
+            spj = os.path.join(P, cfg['src_params'] if _m == _ss[0] else 'human_study/al_v2/' + _m, os.path.basename(cd) + '_params.json'); sprm = json.load(open(spj)) if os.path.exists(spj) else {}
             diff = sorted(k for k in set(prm) | set(sprm) if k not in cfg['extra'] and prm.get(k) != sprm.get(k))
             if diff: bad.append(f'{rel}: params differ from the source beyond {cfg["extra"]}: {diff}')
             a, b = os.path.join(cd, 'launched_feb.sha256'), os.path.join(sp, 'launched_feb.sha256')

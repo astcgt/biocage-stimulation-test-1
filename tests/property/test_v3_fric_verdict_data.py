@@ -29,11 +29,12 @@ import pytest
 from _harness import E, HS, RES, extract, assert_catches
 
 C = extract(os.path.join(E, 'ops', 'fric_compare.py'),
-            ['SETS', 'MU03_SETS', 'SMALL_STEP_SETS', 'MU', 'BOUNDARY', 'STICK_SETS', 'FALLBACK_SRC', 'FALLBACK_ONLY', 'REPL_NOISE', 'GREY_LO', 'GREY_HI', 'RANK', 'LIM_ANY', 'REQ'],
+            ['SETS', 'MU03_SETS', 'SMALL_STEP_SETS', 'G56_SETS', 'MU', 'BOUNDARY', 'STICK_SETS', 'FALLBACK_SRC', 'FALLBACK_ONLY', 'REPL_NOISE', 'GREY_LO', 'GREY_HI', 'RANK', 'LIM_ANY', 'REQ'],
             allow_calls=('MU', 'RANK', 'BOUNDARY', 'REPL_NOISE'))
 # 2026-12-15 (QA D-20261215-12): small-step windows (pending item 39 b, MU03_DT_STEP 通過) hold whitelisted mu 0.3 slots; they are stick-law
 # route-E windows at mu 0.3 outside SETS (they never compete by RANK; fric_compare.py places them after the ranking, flag small_step).
-SMALL = tuple(C.SMALL_STEP_SETS); MU_ALL = dict(C.MU, **{s: 0.3 for s in SMALL})
+SMALL = tuple(C.SMALL_STEP_SETS); G56 = tuple(C.G56_SETS); MU_ALL = dict(C.MU, **{s: 0.3 for s in SMALL + G56})
+# 2026-12-18 (G56 switch-over, PI pending item 56): process-G windows hold BOTH required slots of a switched design, flag g56 (source, replaced slot)
 ROUTE_E = tuple(s for s in C.FALLBACK_SRC if s.endswith('r'))            # stick-law sets with the relative window drive that have a fallback source
 OWN_ONLY = ('open_reason', 'computability', 'soft_face_locking', 'soft_face_locking_evidence', 'soft_face_locking_note', 'first_increment_pattern')
 ORDER = {'fail': 0, 'grey': 1, 'pass': 2}
@@ -73,7 +74,7 @@ def check_verdict_follows_its_windows(verd):
         v = d.get('own_verdict', d['verdict']); wins = d.get('windows') or {}; exceed, grey = [], []
         for w, x in wins.items():
             n += 1
-            assert x.get('set') in C.SETS or (x.get('set') in SMALL and x.get('small_step')), f'{p} {w}: no source set on record'
+            assert x.get('set') in C.SETS or (x.get('set') in SMALL and x.get('small_step')) or (x.get('set') in G56 and x.get('g56')), f'{p} {w}: no source set on record'
             assert bool(x['usable']) == (x['eval_point'] is not None), f'{p} {w}: usable {x["usable"]} with evaluation point {x["eval_point"]}'
             post, uh = read_out(x)
             if not x['usable']:
@@ -95,7 +96,7 @@ def check_no_unflagged_superseded_row(verd, rows):
             stick = [r for r in bw.get((p, w), []) if r['set'] in C.STICK_SETS]
             if not stick: continue
             n += 1
-            if x['set'] in C.STICK_SETS or x['set'] in SMALL: continue
+            if x['set'] in C.STICK_SETS or x['set'] in SMALL or x['set'] in G56: continue
             fb = x.get('fallback')
             only_mu03 = all(r['set'] in C.MU03_SETS for r in stick) and any(str(s).startswith(w + ':') for s in d.get('mu03_not_computable', []))
             assert (fb and fb.get('source') and fb.get('margin_mm')) or only_mu03, \
@@ -112,6 +113,10 @@ def check_usable_stick_row_wins(verd, rows):
             if x['set'] in SMALL:
                 assert x['usable'] and x.get('small_step'), f'{p} {w}: a small-step slot without an evaluation point or without its flag'
                 assert not any(r['set'] in C.MU03_SETS and reached(r) for r in bw.get((p, w), [])), f'{p} {w}: small-step slot although a production-step mu 0.3 window reached an evaluation point'
+                n += 1; continue
+            if x['set'] in G56:   # G56 whole-design switch: both required windows from process G, each with an evaluation point and its provenance
+                assert x['usable'] and (x.get('g56') or {}).get('source'), f'{p} {w}: a G56 slot without an evaluation point or without its source'
+                assert all((own_wins(d).get(r_) or {}).get('set') in G56 for r_ in C.REQ), f'{p}: G56 switch of {w} only - the rule switches the whole design'
                 n += 1; continue
             good = [r for r in bw.get((p, w), []) if r['set'] in C.STICK_SETS and 'note' not in r and reached(r)]
             if not good: continue
@@ -349,7 +354,12 @@ def test_fallback_margin_is_the_margin_of_its_source():
 @pytest.mark.fe('FE-489')
 def test_friction_coefficient_is_on_record_per_window_and_flagged_when_not_official():
     n = check_mu_bookkeeping(load('fric/verdicts.json'), load('fric/compare.json'))
-    assert n['windows'] > 100 and n['not_computable'] >= 1, n            # n['not_run'] is 0 on the 2026-11-22 files: that branch is shown by the counter-example only
+    assert n['windows'] > 100, n            # n['not_run'] is 0 on the 2026-11-22 files: that branch is shown by the counter-example only
+    if n['not_computable'] == 0:            # 2026-12-18: the last such slot (p079 extension, mu 0.35) became a G56 process-G slot (PI pending item 56)
+        verd = load('fric/verdicts.json')
+        g = [(p, w) for p, d in designs(verd).items() for w, x in own_wins(d).items() if not str(((x.get('g56') or {}).get('replaced') or {}).get('set') or 'pilot_mu03').startswith('pilot_mu03')]
+        assert g, n
+        pytest.skip(f'no not-computable mu 0.3 window in the live data (G56 replaced the mu 0.35 slots {g}); the branch stays covered by the counter-example')
 
 
 @pytest.mark.fe('FE-489')

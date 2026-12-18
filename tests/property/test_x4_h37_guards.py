@@ -253,7 +253,7 @@ def check_set_coverage(verd, sets, scanned, req=('flexion', 'extension')):
 def test_every_verdict_set_is_scanned_whatever_its_name():
     f = os.path.join(RES, 'fric', 'verdicts.json')
     if not os.path.exists(f): pytest.skip('results/method/fric/verdicts.json is absent')
-    fc = extract(FC, ['SETS', 'SMALL_STEP_SETS']); sets = tuple(fc.SETS) + tuple(fc.SMALL_STEP_SETS); verd = json.load(open(f))   # 2026-12-17: small-step slots (pending item 39 b) are verdict sources too
+    fc = extract(FC, ['SETS', 'SMALL_STEP_SETS', 'G56_SETS']); sets = tuple(fc.SETS) + tuple(fc.SMALL_STEP_SETS) + tuple(fc.G56_SETS); verd = json.load(open(f))   # 2026-12-17: small-step slots (pending item 39 b) are verdict sources too; 2026-12-18: G56 slots (item 56)
     scanned = scanned_sets(h37.ROUTE_E, h37.LAW_CLASSES, h37.FALLBACK_CLASSES, r7_sets())
     bad, used, foreign = check_set_coverage(verd, sets, scanned)
     assert not foreign, f'verdict windows from sets outside fric_compare SETS: {foreign}'

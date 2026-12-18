@@ -29,7 +29,8 @@ def src_of(name):
 
 
 E07_SRC, CS_SRC, MF_SRC = src_of('e07_batch.py'), src_of('collect_split.py'), src_of('mu_req_field.py')
-FC = extract(os.path.join(OPS, 'fric_compare.py'), ['SETS', 'MU03_SETS', 'MU', 'STICK_SETS', 'FALLBACK_SRC', 'RANK'], allow_calls=('MU', 'RANK'))
+FC = extract(os.path.join(OPS, 'fric_compare.py'), ['SETS', 'MU03_SETS', 'SMALL_STEP_SETS', 'G56_SETS', 'MU', 'STICK_SETS', 'FALLBACK_SRC', 'RANK'], allow_calls=('MU', 'RANK'))
+MU_ALL = dict(FC.MU, **{s: 0.3 for s in tuple(FC.SMALL_STEP_SETS) + tuple(FC.G56_SETS)})   # 2026-12-18: small-step and G56 sets run at mu 0.3 (fric_compare sets their MU after the ranking)
 E07 = extract_source(E07_SRC, ['SETS', 'RANK'], allow_calls=('RANK',))
 RA = extract(os.path.join(OPS, 'replicate_agreement.py'), ['MU', 'readout'], allow_calls=('MU',))
 
@@ -385,7 +386,7 @@ def test_field_program_reads_the_official_mu_and_warns_when_it_cannot():
 
 # ---- replicate_agreement: one friction coefficient per comparison ------------------------------------------------------------------
 def prop_same_mu_as_the_verdict_program(mu_of):
-    bad = {s: (mu_of(s), FC.MU[s]) for s in FC.SETS if mu_of(s) != FC.MU[s]}
+    bad = {s: (mu_of(s), MU_ALL[s]) for s in MU_ALL if mu_of(s) != MU_ALL[s]}
     assert not bad, f'replicate agreement assigns another friction coefficient than the verdict program: {bad}'
 
 
@@ -395,7 +396,7 @@ def check_agreement_table(ra):
     for g in ra['groups']:
         for key, x in g['windows'].items():
             n['windows'] += 1; vals = x['values']
-            mus = {FC.MU[v['set']] for v in vals.values()}
+            mus = {MU_ALL[v['set']] for v in vals.values()}
             assert len(mus) <= 1, f"{g['designs']} {key}: read-outs of different friction coefficients are compared ({sorted(v['set'] for v in vals.values())})"
             assert all(('@mu' in key) == (m != 0.35) for m in mus), f"{g['designs']} {key}: window label does not say the friction coefficient {mus}"
             assert set(vals) <= set(g['designs'])
