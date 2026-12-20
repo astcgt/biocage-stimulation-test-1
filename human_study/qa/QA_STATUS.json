@@ -1,5 +1,5 @@
 {
- "time": "2026-12-21 02:50",
+ "time": "2026-12-21 02:54",
  "overall": "WARN",
  "checks": [
   {
@@ -115,12 +115,12 @@
   {
    "id": "R10-register",
    "status": "PASS",
-   "message": "652 register items; unmapped []; 不符 ['D-20261215-13', 'D-20261217-20', 'D-20261221-6'] (hook mode: reported, not blocking)"
+   "message": "652 register items; unmapped []; 不符 []"
   },
   {
    "id": "R10-llm-audit-due",
-   "status": "WARN",
-   "message": "LLM audit required: last 2026-12-21 02:21; gate files changed since: ['../biocage-evo/ops/slipout_sheet.py']; decision entries since: []"
+   "status": "PASS",
+   "message": "LLM audit current: last 2026-12-21 02:53; gate files changed since: []; decision entries since: []"
   }
  ],
  "counts": {
@@ -146,17 +146,11 @@
   "designs": 149
  },
  "register": {
-  "last_llm_audit": "2026-12-21 02:21",
+  "last_llm_audit": "2026-12-21 02:53",
   "n_items": 652,
   "unmapped": [],
-  "mismatch": [
-   "D-20261215-13",
-   "D-20261217-20",
-   "D-20261221-6"
-  ],
-  "gate_files_changed": [
-   "../biocage-evo/ops/slipout_sheet.py"
-  ],
+  "mismatch": [],
+  "gate_files_changed": [],
   "new_decisions": []
  },
  "mode": "quick"

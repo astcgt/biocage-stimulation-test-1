@@ -1,4 +1,4 @@
-# QA status 2026-12-21 02:50 — WARN
+# QA status 2026-12-21 02:54 — WARN
 
 h37_qa_check.py (layer A, deterministic). PASS = check held; FAIL = drift found, fix before any number is reported; WARN = information or an audit is due. Layer B (meaning of the decisions) = qa-auditor agent, register human_study/qa/QA_SPEC.json.
 
@@ -26,5 +26,5 @@ h37_qa_check.py (layer A, deterministic). PASS = check held; FAIL = drift found,
 | R25-solver-plugin | PASS | live plugin + 374 launch records on /raid (374 with the plugin field; required from 2026-12-09 23:30); problems: [] |
 | R23-estimator-validation | WARN | validation_2026-12-18.json: grouped True (nominal 0.9, 132 groups); input tables newer than the report: ['mu_req_field.csv'] |
 | R18-agent-prompts | PASS | agent files vs human_study/agent_prompts: in sync |
-| R10-register | PASS | 652 register items; unmapped []; 不符 ['D-20261215-13', 'D-20261217-20', 'D-20261221-6'] (hook mode: reported, not blocking) |
-| R10-llm-audit-due | WARN | LLM audit required: last 2026-12-21 02:21; gate files changed since: ['../biocage-evo/ops/slipout_sheet.py']; decision entries since: [] |
+| R10-register | PASS | 652 register items; unmapped []; 不符 [] |
+| R10-llm-audit-due | PASS | LLM audit current: last 2026-12-21 02:53; gate files changed since: []; decision entries since: [] |
