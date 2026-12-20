@@ -1,7 +1,7 @@
 {
  "meta": {
   "note": "Register: one entry per PI decision that the code must implement. status in {符合, 不符, 未實作, 實作時自選, PI待決, unmapped}. check = h37 check id or 'llm' (judged by the qa-auditor agent). last_llm_audit is set by the auditor, never by h37.",
-  "last_llm_audit": "2026-12-18 14:55",
+  "last_llm_audit": "2026-12-21 02:21",
   "gate_files": [
    "scripts/3_cage_case/h14_build_case.py",
    "scripts/6_active_learning/h22_active_learning.py",
@@ -54,7 +54,7 @@
    "../biocage-evo/ops/cyc8g_lane.sh",
    "../biocage-evo/ops/cyc8g_read.py"
   ],
-  "audit_report": "human_study/qa/audits/QA_AUDIT_2026-12-18.md",
+  "audit_report": "human_study/qa/audits/QA_AUDIT_2026-12-21.md",
   "note_15_10": "statuses updated by the main session after the 14:50-15:00 label maintenance; register content from the qa-auditor run of 14:41",
   "note_20261105": "second LLM audit (qa-auditor) 2026-11-05 04:13-04:21: PI decisions of 04:10 registered (D-20261105-*); 11 existing items revised; 不符 D-20261104-L1, D-20261104-L5, D-20261105-L3 (label / document text and numbers, no verdict change)",
   "note_recheck": "2026-11-05 04:29: re-check after main-session fixes (DECISIONS 04:24 / 04:25 / 04:28 entries): D-20261104-L1, D-20261104-L5, D-20261105-L3 -> 符合; D-20261105-6 -> 符合; new D-20261105-S4 (NUM-10 pass with threshold exception, PI sign-off), D-20261105-L6 (labels stale after gate-file edits). 不符 0.",
@@ -120,7 +120,8 @@
   "note_20261217": "qa-auditor 2026-12-17 01:22: DECISIONS 3700-3706 (item 64 甲′), 3708-3717 (G56 gate 1, CYC8DTR, NUMSTAB, TIEDCOV2, CYC8P036), 3719-3721 (item 68) registered as D-20261217-1..20; D-20261215-6 and D-20261214-46 PI待決 -> 符合; D-20261215-13 stays 不符 (25 stale labels, pass list text p036/p110 outdated); new 不符 D-20261217-12 (p039 slip-out sheet ranking value, TIEDCOV2 pre-registration :55). Gaps reported, not changed: gate_files lack ops/numstab.py, ops/cyc8p036_read.py, ops/cyc8p036_lane.sh, ops/tiedcov2_read.py; h37 R10 heading filter missed the 3700 and 3708 headings.",
   "note_gate_files_20261218": "qa-auditor 2026-12-18: added ops/numstab.py, ops/cyc8p036_read.py, ops/cyc8p036_lane.sh, ops/tiedcov2_read.py (reported 2026-12-17) and ops/cyc8g_build.py, ops/cyc8g_lane.sh, ops/cyc8g_read.py: their outputs decide or will decide the pass list (numstab.json, cyc8p036.json, cyc8g.json) or the slip-out sheet (tiedcov2_summary.json).",
   "note_20261218": "qa-auditor 2026-12-18 14:32: DECISIONS 3732-3737 (PI sign-offs 12:45) and 3739-3750 (G56 stage 2 and switch-over 13:31), plus CYC8G (evo c220788, 55a89a0; PENDING:680) registered as D-20261218-1..20. Sign-offs: D-20261217-2/-9/-13/-16, D-20261214-36, D-20261214-20, D-20261214-14 -> 符合. D-20261217-12 -> 符合 (evo 80c8983). 不符: D-20261218-20 (slip-out sheet not rebuilt after the G56 switch: 45 rows, 4 verdicts, 90 read-outs), D-20261218-16 (CYC8G gate-2 failure ignored by collect_split; pre-registration :45/:52 say cycles-not-computable; latent), D-20261217-20 (parent disclosure missing in the slip-out sheet), D-20261215-13 (13 label cells stale again after 13:45; NUM-14 FRIC reconfirm text vs its own limit; DIV-04 evidence uncommitted). 實作時自選: D-20261218-10, -17, -18, -19.",
-  "note_20261218_recheck": "qa-auditor 2026-12-18 14:55: re-check after evo 03a9ac8 and platform 7903d3d4 (DECISIONS 3752-3762). D-20261218-20, D-20261218-16, D-20261217-20, D-20261215-13 -> 符合; D-20261218-19 (a)(b) fixed, (c) stays 實作時自選. 不符 0. Residual low: 3 label cells stale by mtime only (OBS-01 TIED/FRIC, NUM-14 TIED; shown in the scorecard) while DECISIONS:3759 says 0; cyc8g_read.py rule string omits 作廢 / 位移未讀."
+  "note_20261218_recheck": "qa-auditor 2026-12-18 14:55: re-check after evo 03a9ac8 and platform 7903d3d4 (DECISIONS 3752-3762). D-20261218-20, D-20261218-16, D-20261217-20, D-20261215-13 -> 符合; D-20261218-19 (a)(b) fixed, (c) stays 實作時自選. 不符 0. Residual low: 3 label cells stale by mtime only (OBS-01 TIED/FRIC, NUM-14 TIED; shown in the scorecard) while DECISIONS:3759 says 0; cyc8g_read.py rule string omits 作廢 / 位移未讀.",
+  "note_20261221": "qa-auditor 2026-12-21 02:21: audit of PI item 69 (DECISIONS 3763-3766) and the 12-21 read-outs (3768-3772); evo d44c239, 6305f53; platform 621bebb6, d44ee4c8, bea3fa74. New: D-20261218-21, -22, D-20261221-1 to -6. Signed off -> 符合: D-20261218-10, -17, -18, -19. Reopened 不符: D-20261217-20 (slip-out sheet 8-cycle block shows the production record for the 5 designs decided by process-G records), D-20261215-13 (13 new stale label cells; scorecard 12-18 14:55). New 不符: D-20261221-6 (FE-799 live-data test reads cycles_8 only; fails on 5 designs). 實作時自選: D-20261221-2 (p036 PASS via CYC8P036 while CYC8G is 無法判定). Classes reproduced byte for byte; only p036, p066, p086, p100, p142, p146 changed. Gate files: ../biocage-evo/ops/resume_all.sh recommended (stage-2 run B list)."
  },
  "items": [
   {
@@ -8916,11 +8917,13 @@
     "human_study/CAPABILITY_SCORECARD.md (19:37)",
     "scripts/8_audit/h33_capability_audit.py:86-100",
     "../biocage-evo/ops/num14_force_residual.py:73-75",
-    "human_study/platform_capabilities.json (13:45; NUM-14 FRIC reconfirmed note)"
+    "human_study/platform_capabilities.json (13:45; NUM-14 FRIC reconfirmed note)",
+    "human_study/CAPABILITY_SCORECARD.md (2026-12-18 14:55)",
+    "human_study/platform_capabilities.json (2026-12-18 14:55)"
    ],
-   "status": "符合",
-   "evidence": "2026-12-18 14:55 複查（evo 03a9ac8、平台 7903d3d4；DECISIONS:3752-3762）：不符 -> 符合。13 格已核對改日期（14:50 註記寫明原因）；NUM-14 FRIC 已在原處重跑（num14_force_residual.json 14:49：162 個判定窗口、路線 E 144、基準 141 個讀值差 0、評估點 144／144；10 %／20 % 類別變動 0、最大 0.000；事後 2 % 最大 0.0058），標籤值與檔案一致，13:45 那句已更正。DIV-04 證據檔已 commit（03a9ac8）。h33 result() 現在：狀態為「過期」的 3 格——OBS-01 TIED／FRIC（obs01_summary.json 14:48 判定鏈重寫，git 差異只有 generated 與 wall_s）與 NUM-14 TIED（共用 num14_force_residual.json，14:49）；CAPABILITY_SCORECARD.md（14:50）第 3 節有列出這 3 格，所以計分表照實顯示，數字不變。低：DECISIONS:3759 寫「h33: 0 stale cells」不對，實際是 3 格（只差 mtime）；下次標籤維護時改日期即可。 ｜2026-12-18 14:32 複查：不符（維持，原因換了）。12-17 列的內容問題已修：platform_capabilities.json 13:45 版的現行註記寫通過名單 p094、p110，摩擦判定 50／15／5／3，剪力 52／15／6，DIV-04 未定 15／149（我核對 verdicts.json、e07_verdicts.json、div04_noncomputable_bias_20261218.json、shortcut_consistency.json：0.0479、0.925 都相同）；現行段落沒有「NUMSTAB 進行中」或舊名單。新原因 (1)：h33 result() 即時計算有 13 格「合格／部分」變成過期：PHY-05 TIED、PHY-06 TIED／FRIC、OBS-05 TIED／FRIC、OBS-06 TIED、OBS-09 TIED／FRIC、OBS-10 TIED／FRIC、DIV-04 TIED、DIV-05 TIED、NUM-17 FRIC。原因是標籤日期 13:45 之後的改動：current_settings.json 13:49（CYC8G 設定類別）、collect_split.py 13:51（CYC8G 規則）、verdict_classes_merged.json 與 comp_by_design_merged.json 13:52 重寫。13:52 的兩個檔內容與 evo 6bf53a9 相同（git 無差異），所以數字不變，只要核對後改日期。CAPABILITY_SCORECARD.md（13:45）第 3 節沒有列這 13 格。新原因 (2)：NUM-14 FRIC 的 13:45 再確認寫「本列掃描的是 C3pot.txt 的剛體反力矩，與選窗口無關」。但這一列的值自己寫「限制：這是對今天的判定來源窗口的檢驗；新一批窗口要重跑本程式」，而且 num14_force_residual.py:73-75 從 verdicts.json 取窗口。證據檔 num14_force_residual.json 是 12-08 版（162 個窗口），不含 90 個 G 窗口。我在暫存區只對 90 個 G 窗口跑同一程式：基準重現 90／90（最大差 0.000）；10 %、20 % 門檻：類別變動 0，最大變動 0.000 mm；事後 2 %：最大 0.0058 mm。所以狀態「合格」仍對，但證據檔與理由不對。新原因 (3)：DIV-04 的證據檔 ../biocage-evo/results/method/split/div04_noncomputable_bias_20261218.json 在 evo 沒有 commit。後果：標籤狀態都不變；13 格要核對後改日期；NUM-14 FRIC 要在原處重跑 num14_force_residual.py 並更新數值；DIV-04 證據檔要 commit。 ｜2026-12-17 01:22 複查：不符（不變）。h33 即時計算（只呼叫 result()，不寫檔）：25 格過期（PHY-05 TIED；PHY-06、OBS-01/02/03/05/07/09/10、NUM-14 兩種設定；OBS-06、DIV-04、DIV-05 TIED；PHY-09、NUM-15、NUM-17 FRIC）。新原因：COLLECT 元件 collect_split.py 12-17 00:42 改動，證據 verdict_classes_merged.json 00:25 重寫。標籤本文已有錯數：platform_capabilities.json 的註記寫「通過名單 p036、p110（2 個）」，現行 verdict_classes_merged.json 的 PASS 是 p094、p110（p036 → [數值]/pass-not-reproduced）。CAPABILITY_SCORECARD.md 仍是 12-14 19:37 版。主線的處理（DECISIONS:3696：G56 切換後一次更新，之前不引用計分表）仍有效；後果：任何引用 [觀測] OBS-10 或通過名單的標籤句子都用舊名單。 另：platform_capabilities.json 有 2 處寫「NUMSTAB … 進行中」（已讀完，判不通過）；沒有任何標籤帶 8 圈同輸入重跑的差（0.0143、0.0181、0.0320），也沒有 pass-not-reproduced 類別；NUM-17 的同模型複本項 0.0024 仍是單次動作窗口量的（第 68 題 (a) 維持 U，不改）。 ｜h33 即時計算（不寫檔，只呼叫 result()）：31 格過期；其中 5 格在 19:37 的計分表上已經列為過期（NUM-12、NUM-13、OBS-01 GPUFE，SPD-02、DIV-06 TIED），其餘 26 格是新過期的，包括 DIV-03 TIED/FRIC 與 NUM-15、NUM-17 FRIC（證據 verdicts.json 00:03）、OBS-10（verdict_classes_merged.json 00:13）、OBS-01/02/03/07、NUM-14、PHY-09、NUM-16（METRICS 元件 fric_compare.py 23:54）、PHY-06、GEN-02/03、TIM-01/03（SETTINGS 00:15）。磁碟上的計分表（19:37）只列 6 格過期。數字已經不對：R20 本文寫「12 個必要窗口在 0.3 下算不出」「旗標 5 個：p071、p079、p086、p095、p104」「65／73 = 89.0 %」；verdicts.json 現在是 1 個混合設計（p079）、1 個旗標（p079）。PHY-05 TIED 註記的後伸峰值偏差數字也會變（見 D-20261215-11）。h37 --quick 不查標籤過期，所以沒有擋。後果：任何引用 [多元]／[數值] FRIC 標籤或 R20 的 PI 報告句子都用舊數字。修法：先修 D-20261215-11，再重寫 R20 的數字、重跑 h33 並逐格重新確認或重做。 另：shortcut_consistency.json 00:13 重算，Spearman 0.911 → 0.918、殘差均方根 0.0480 → 0.0473 mm（門檻 0.9／0.05 仍過，方向變好），PHY-05 註記仍寫 0.911／0.048。有實際錯誤的是 R20 與 verdicts.json 的數字不一致（這部分是 不符）；其他格是過期待重新確認。",
-   "checked": "2026-12-18 14:55"
+   "status": "不符",
+   "evidence": "2026-12-21 02:21 複查（evo 6305f53、平台 bea3fa74；DECISIONS:3763-3772）：符合 -> 不符。能力標籤又過期。h33 以暫存區副本在記憶體內執行（計分表寫到暫存區，不寫 repo）：12-18 14:55 之後新增 13 格「過期」——PHY-05 TIED、OBS-01 TIED／FRIC、OBS-05 TIED／FRIC、OBS-06 TIED、OBS-09 TIED／FRIC、OBS-10 TIED／FRIC、DIV-04 TIED、DIV-05 TIED、NUM-17 FRIC（原因：元件 COLLECT collect_split.py 12-18 23:55 改；證據檔 verdict_classes_merged.json、comp_by_design_merged.json、obs01_summary.json、shortcut_consistency.json、compression_under_friction.json 12-21 02:06 重寫）。另一個元件 LANES（resume_all.sh 02:04）也改了。總表變化：[觀測] TIED 有條件合格 -> 未評；[觀測] 終點相關性 TIED／FRIC 合格 -> 未評；完整性 TIED／FRIC 合格 -> 未評；分類 TIED 合格 -> 未評；[多元] 程序普適 TIED 合格 -> 未評。CAPABILITY_SCORECARD.md 仍是 12-18 14:55 版。標籤內文仍寫「通過名單 PASS 2（p094、p110）」（PHY-05 TIED 數值；OBS-05/06/09/10、DIV-04/05、NUM-17 的 14:50 註記），現在是 3 個（p036、p094、p110）。 ｜2026-12-18 14:55 複查（evo 03a9ac8、平台 7903d3d4；DECISIONS:3752-3762）：不符 -> 符合。13 格已核對改日期（14:50 註記寫明原因）；NUM-14 FRIC 已在原處重跑（num14_force_residual.json 14:49：162 個判定窗口、路線 E 144、基準 141 個讀值差 0、評估點 144／144；10 %／20 % 類別變動 0、最大 0.000；事後 2 % 最大 0.0058），標籤值與檔案一致，13:45 那句已更正。DIV-04 證據檔已 commit（03a9ac8）。h33 result() 現在：狀態為「過期」的 3 格——OBS-01 TIED／FRIC（obs01_summary.json 14:48 判定鏈重寫，git 差異只有 generated 與 wall_s）與 NUM-14 TIED（共用 num14_force_residual.json，14:49）；CAPABILITY_SCORECARD.md（14:50）第 3 節有列出這 3 格，所以計分表照實顯示，數字不變。低：DECISIONS:3759 寫「h33: 0 stale cells」不對，實際是 3 格（只差 mtime）；下次標籤維護時改日期即可。 ｜2026-12-18 14:32 複查：不符（維持，原因換了）。12-17 列的內容問題已修：platform_capabilities.json 13:45 版的現行註記寫通過名單 p094、p110，摩擦判定 50／15／5／3，剪力 52／15／6，DIV-04 未定 15／149（我核對 verdicts.json、e07_verdicts.json、div04_noncomputable_bias_20261218.json、shortcut_consistency.json：0.0479、0.925 都相同）；現行段落沒有「NUMSTAB 進行中」或舊名單。新原因 (1)：h33 result() 即時計算有 13 格「合格／部分」變成過期：PHY-05 TIED、PHY-06 TIED／FRIC、OBS-05 TIED／FRIC、OBS-06 TIED、OBS-09 TIED／FRIC、OBS-10 TIED／FRIC、DIV-04 TIED、DIV-05 TIED、NUM-17 FRIC。原因是標籤日期 13:45 之後的改動：current_settings.json 13:49（CYC8G 設定類別）、collect_split.py 13:51（CYC8G 規則）、verdict_classes_merged.json 與 comp_by_design_merged.json 13:52 重寫。13:52 的兩個檔內容與 evo 6bf53a9 相同（git 無差異），所以數字不變，只要核對後改日期。CAPABILITY_SCORECARD.md（13:45）第 3 節沒有列這 13 格。新原因 (2)：NUM-14 FRIC 的 13:45 再確認寫「本列掃描的是 C3pot.txt 的剛體反力矩，與選窗口無關」。但這一列的值自己寫「限制：這是對今天的判定來源窗口的檢驗；新一批窗口要重跑本程式」，而且 num14_force_residual.py:73-75 從 verdicts.json 取窗口。證據檔 num14_force_residual.json 是 12-08 版（162 個窗口），不含 90 個 G 窗口。我在暫存區只對 90 個 G 窗口跑同一程式：基準重現 90／90（最大差 0.000）；10 %、20 % 門檻：類別變動 0，最大變動 0.000 mm；事後 2 %：最大 0.0058 mm。所以狀態「合格」仍對，但證據檔與理由不對。新原因 (3)：DIV-04 的證據檔 ../biocage-evo/results/method/split/div04_noncomputable_bias_20261218.json 在 evo 沒有 commit。後果：標籤狀態都不變；13 格要核對後改日期；NUM-14 FRIC 要在原處重跑 num14_force_residual.py 並更新數值；DIV-04 證據檔要 commit。 ｜2026-12-17 01:22 複查：不符（不變）。h33 即時計算（只呼叫 result()，不寫檔）：25 格過期（PHY-05 TIED；PHY-06、OBS-01/02/03/05/07/09/10、NUM-14 兩種設定；OBS-06、DIV-04、DIV-05 TIED；PHY-09、NUM-15、NUM-17 FRIC）。新原因：COLLECT 元件 collect_split.py 12-17 00:42 改動，證據 verdict_classes_merged.json 00:25 重寫。標籤本文已有錯數：platform_capabilities.json 的註記寫「通過名單 p036、p110（2 個）」，現行 verdict_classes_merged.json 的 PASS 是 p094、p110（p036 → [數值]/pass-not-reproduced）。CAPABILITY_SCORECARD.md 仍是 12-14 19:37 版。主線的處理（DECISIONS:3696：G56 切換後一次更新，之前不引用計分表）仍有效；後果：任何引用 [觀測] OBS-10 或通過名單的標籤句子都用舊名單。 另：platform_capabilities.json 有 2 處寫「NUMSTAB … 進行中」（已讀完，判不通過）；沒有任何標籤帶 8 圈同輸入重跑的差（0.0143、0.0181、0.0320），也沒有 pass-not-reproduced 類別；NUM-17 的同模型複本項 0.0024 仍是單次動作窗口量的（第 68 題 (a) 維持 U，不改）。 ｜h33 即時計算（不寫檔，只呼叫 result()）：31 格過期；其中 5 格在 19:37 的計分表上已經列為過期（NUM-12、NUM-13、OBS-01 GPUFE，SPD-02、DIV-06 TIED），其餘 26 格是新過期的，包括 DIV-03 TIED/FRIC 與 NUM-15、NUM-17 FRIC（證據 verdicts.json 00:03）、OBS-10（verdict_classes_merged.json 00:13）、OBS-01/02/03/07、NUM-14、PHY-09、NUM-16（METRICS 元件 fric_compare.py 23:54）、PHY-06、GEN-02/03、TIM-01/03（SETTINGS 00:15）。磁碟上的計分表（19:37）只列 6 格過期。數字已經不對：R20 本文寫「12 個必要窗口在 0.3 下算不出」「旗標 5 個：p071、p079、p086、p095、p104」「65／73 = 89.0 %」；verdicts.json 現在是 1 個混合設計（p079）、1 個旗標（p079）。PHY-05 TIED 註記的後伸峰值偏差數字也會變（見 D-20261215-11）。h37 --quick 不查標籤過期，所以沒有擋。後果：任何引用 [多元]／[數值] FRIC 標籤或 R20 的 PI 報告句子都用舊數字。修法：先修 D-20261215-11，再重寫 R20 的數字、重跑 h33 並逐格重新確認或重做。 另：shortcut_consistency.json 00:13 重算，Spearman 0.911 → 0.918、殘差均方根 0.0480 → 0.0473 mm（門檻 0.9／0.05 仍過，方向變好），PHY-05 註記仍寫 0.911／0.048。有實際錯誤的是 R20 與 verdicts.json 的數字不一致（這部分是 不符）；其他格是過期待重新確認。",
+   "checked": "2026-12-21 02:21"
   },
   {
    "id": "D-20261215-14",
@@ -9317,11 +9320,13 @@
     "../biocage-evo/ops/collect_split.py (pass_scope_note)",
     "../biocage-evo/results/method/split/verdict_classes_merged.json pass_scope_note",
     "../biocage-evo/ops/slipout_sheet.py",
-    "../biocage-evo/ops/slipout_sheet.py:156"
+    "../biocage-evo/ops/slipout_sheet.py:156",
+    "../biocage-evo/ops/slipout_sheet.py:117-118",
+    "../biocage-evo/ops/slipout_sheet.py:154"
    ],
-   "status": "符合",
-   "evidence": "2026-12-18 14:55 複查（evo 03a9ac8、平台 7903d3d4；DECISIONS:3752-3762）：不符 -> 符合。slipout_sheet.py:156 給每個有 8 圈紀錄的列加 repeated_motion.parent（「one-step-release production parent … rerun from the process-G parent, CYC8G」）；現存表 25 列有 8 圈來源，25 列都有這句。OBS-10 TIED／FRIC 14:50 註記寫明 8 圈母流程；NUM-17 FRIC 原本就有。pass_scope_note 不變。重跑部分：CYC8G 第 1 段 p094、p110、p086 在跑，p036 等核心。 ｜2026-12-18 14:32 複查：未實作 -> 不符。(b) 的重跑部分已開始：CYC8G 預先註冊（evo c220788）、第 1 段 3/4 個 A 已啟動（見 D-20261218-15）。揭露部分：verdict_classes_merged.json 的 pass_scope_note 已寫「8 圈運算從一步放開的正式母流程起算」（80c8983）。但 slipout_sheet.json 的 repeated_motion 欄（9 個設計有紀錄，例如 p094「CYC8DT (window step 0.005)」）沒有母流程註記；我用現行 slipout_sheet.py 在暫存區重建，仍沒有。決策原文「every report states this」。標籤方面：NUM-17 FRIC 的值有寫「這兩個重跑用的是一步放開的母流程」；OBS-10（通過名單）沒有。後果：數字不變；滑脫總表缺一句揭露。與 D-20261218-20 一起修。 ｜未到期：G56 第 2 階段還在跑。現在 p094、p110、p036 的單次動作窗口與 8 圈都來自一步放開的母流程，兩者一致。但「每份報告都寫明」目前沒有任何輸出帶這句：pass_scope_note 只寫 8 圈規則與來源 cyc8m03_summary.json，slipout_sheet 的 repeated_motion 也沒有母流程註記。G56 切換那一步要同時加這句（判定檔與 PI 報告），否則換了窗口來源的通過設計，其 8 圈仍是舊母流程而沒有揭露。",
-   "checked": "2026-12-18 14:55",
+   "status": "不符",
+   "evidence": "2026-12-21 02:21 複查（evo 6305f53、平台 bea3fa74；DECISIONS:3763-3772）：符合 -> 不符。第 68 題 (b)「每份報告都寫明 8 圈從哪個母流程起算」在滑脫總表又不成立。slipout_sheet.py:117-118、:154 的 repeated_motion 只讀 CYC8M03／CYC8DT；:156 對每個有紀錄的列寫 parent「one-step-release production parent」。12-21 02:06 判定鏈重建後（slipout_sheet.json _meta.generated 2026-12-21 02:06），5 個類別由製程 G 紀錄決定的設計，表上的 8 圈欄與類別依據不一致：p066 tied_class DESIGN/cyclic-ratcheting，repeated_motion 卻是 CYC8M03 沒算完、0 圈、parent 一步放開（決定類別的 CYC8G2 A：完整、持續累積、後方 0.588 -> 0.940 毫米）；p146 lowerbound，表上 CYC8M03 2 圈 0.693／0.887、標籤「+0.19 mm in 2 cycles」（決定的 CYC8G2 A：3 圈、任意方向 1.210、後方 1.240）；p086、p100、p142 lowerbound，表上寫「no repeated-motion run (only designs that passed the single motion were run)」——不對，CYC8G 的 p086 A 已跑，第 1 圈前屈 1.128 毫米。tied_class 149／149 與類別檔一致（只有 8 圈欄不一致）。另外（低）：p036 列顯示 CYC8M03 紀錄（後方 0.516…0.639），類別依據是 cycles_8_fix（CYC8P036 A，最大 0.593）；兩者都是一步放開母流程，parent 句正確，且「表仍讀正式紀錄」已隨 D-20261217-16 簽核，所以不列入不符。 ｜2026-12-18 14:55 複查（evo 03a9ac8、平台 7903d3d4；DECISIONS:3752-3762）：不符 -> 符合。slipout_sheet.py:156 給每個有 8 圈紀錄的列加 repeated_motion.parent（「one-step-release production parent … rerun from the process-G parent, CYC8G」）；現存表 25 列有 8 圈來源，25 列都有這句。OBS-10 TIED／FRIC 14:50 註記寫明 8 圈母流程；NUM-17 FRIC 原本就有。pass_scope_note 不變。重跑部分：CYC8G 第 1 段 p094、p110、p086 在跑，p036 等核心。 ｜2026-12-18 14:32 複查：未實作 -> 不符。(b) 的重跑部分已開始：CYC8G 預先註冊（evo c220788）、第 1 段 3/4 個 A 已啟動（見 D-20261218-15）。揭露部分：verdict_classes_merged.json 的 pass_scope_note 已寫「8 圈運算從一步放開的正式母流程起算」（80c8983）。但 slipout_sheet.json 的 repeated_motion 欄（9 個設計有紀錄，例如 p094「CYC8DT (window step 0.005)」）沒有母流程註記；我用現行 slipout_sheet.py 在暫存區重建，仍沒有。決策原文「every report states this」。標籤方面：NUM-17 FRIC 的值有寫「這兩個重跑用的是一步放開的母流程」；OBS-10（通過名單）沒有。後果：數字不變；滑脫總表缺一句揭露。與 D-20261218-20 一起修。 ｜未到期：G56 第 2 階段還在跑。現在 p094、p110、p036 的單次動作窗口與 8 圈都來自一步放開的母流程，兩者一致。但「每份報告都寫明」目前沒有任何輸出帶這句：pass_scope_note 只寫 8 圈規則與來源 cyc8m03_summary.json，slipout_sheet 的 repeated_motion 也沒有母流程註記。G56 切換那一步要同時加這句（判定檔與 PI 報告），否則換了窗口來源的通過設計，其 8 圈仍是舊母流程而沒有揭露。",
+   "checked": "2026-12-21 02:21",
    "source": "verdict",
    "check": "llm"
   },
@@ -9472,9 +9477,9 @@
     "../biocage-evo/ops/fric_compare.py:356",
     "../biocage-evo/results/method/fric/G56_PREREGISTRATION.md:48"
    ],
-   "status": "實作時自選",
-   "evidence": "(a) 註冊 :48：少於 40 個算得出 →「算不出」，「算得出的仍可接上」。程式 :227 少於 40 就一個都不換。今天 45 個，沒有影響；方向保守。(b) G 窗口不再寫 mu035 欄位（:356 只給 MU03_SETS）。滑脫總表重建後，86 個窗口的 change_vs_mu035_mm 會變成空值。G 窗口沒有同流程的 0.35 結果，所以合理，但 DECISIONS 沒寫。請 PI 簽核。",
-   "checked": "2026-12-18 14:32",
+   "status": "符合",
+   "evidence": "2026-12-21 02:21 複查（evo 6305f53、平台 bea3fa74；DECISIONS:3763-3772）：實作時自選 -> 符合。PI 2026-12-18 23:5x 簽核（「69 照建議」，DECISIONS:3766；PI_PENDING:690-694）。fric_compare.py 自 6bf53a9（12-18 13:36）沒有再改（mtime 12:57），verdicts.json 13:00 沒有再寫，所以簽核的就是現行程式。 ｜(a) 註冊 :48：少於 40 個算得出 →「算不出」，「算得出的仍可接上」。程式 :227 少於 40 就一個都不換。今天 45 個，沒有影響；方向保守。(b) G 窗口不再寫 mu035 欄位（:356 只給 MU03_SETS）。滑脫總表重建後，86 個窗口的 change_vs_mu035_mm 會變成空值。G 窗口沒有同流程的 0.35 結果，所以合理，但 DECISIONS 沒寫。請 PI 簽核。",
+   "checked": "2026-12-21 02:21",
    "source": "verdict",
    "check": "llm"
   },
@@ -9584,11 +9589,12 @@
    "quote": "（CYC8G 預先註冊 :12-16 選 4 個設計；PI 68 (b)「換到製程 G 後仍是通過的設計」）",
    "code": [
     "../biocage-evo/results/method/e10/CYC8G_PREREGISTRATION.md:12-16",
-    "../biocage-evo/results/method/split/verdict_classes_merged.json"
+    "../biocage-evo/results/method/split/verdict_classes_merged.json",
+    "../biocage-evo/ops/cyc8g_read.py:21-22"
    ],
-   "status": "實作時自選",
-   "evidence": "有 10 個 G56 切換後摩擦仍通過的設計，類別來自一步放開母流程的 8 圈紀錄，沒有排進 CYC8G：p063、p065、p077、p139（DESIGN/cyclic-displacement-limit-lowerbound）、p105（DESIGN/cyclic-displacement-limit）、p067、p111、p124（DESIGN/cyclic-ratcheting）、p066、p146（[數值]/cycles-not-computable，未定）。主線把「仍通過」讀成「通過名單＋只因 8 圈沒跑或沒重現而不在名單的設計」。註冊沒有寫這 10 個被排除、也沒寫理由；這 10 個的類別說明也沒有寫母流程（pass_scope_note 只管通過的設計）。p066、p146 是未定，不是不合格，最可能受影響。請 PI 簽核範圍。",
-   "checked": "2026-12-18 14:32",
+   "status": "符合",
+   "evidence": "2026-12-21 02:21 複查（evo 6305f53、平台 bea3fa74；DECISIONS:3763-3772）：實作時自選 -> 符合。PI 2026-12-18 23:5x 簽核（「69 照建議」，DECISIONS:3766；PI_PENDING:690-694）。CYC8G 範圍 = cyc8g_read.py:21 的 4 個設計；8 個已用正式母流程判不合格的設計沒有重跑。p066、p146 另由 CYC8G2 處理（D-20261218-21）。 ｜有 10 個 G56 切換後摩擦仍通過的設計，類別來自一步放開母流程的 8 圈紀錄，沒有排進 CYC8G：p063、p065、p077、p139（DESIGN/cyclic-displacement-limit-lowerbound）、p105（DESIGN/cyclic-displacement-limit）、p067、p111、p124（DESIGN/cyclic-ratcheting）、p066、p146（[數值]/cycles-not-computable，未定）。主線把「仍通過」讀成「通過名單＋只因 8 圈沒跑或沒重現而不在名單的設計」。註冊沒有寫這 10 個被排除、也沒寫理由；這 10 個的類別說明也沒有寫母流程（pass_scope_note 只管通過的設計）。p066、p146 是未定，不是不合格，最可能受影響。請 PI 簽核範圍。",
+   "checked": "2026-12-21 02:21",
    "source": "verdict",
    "check": "llm"
   },
@@ -9599,11 +9605,14 @@
    "code": [
     "../biocage-evo/ops/collect_split.py:395",
     "../biocage-evo/ops/collect_split.py:414",
-    "../biocage-evo/ops/collect_split.py:428-437"
+    "../biocage-evo/ops/collect_split.py:428-437",
+    "../biocage-evo/ops/collect_split.py:220",
+    "../biocage-evo/ops/collect_split.py:417",
+    "../biocage-evo/ops/collect_split.py:425-427"
    ],
-   "status": "實作時自選",
-   "evidence": "use_g8 為真時跳過正式母流程的 8 圈規則與 NUMSTAB 路線。合成測試（gate2 True，p036「通過」）：p036 [數值]/pass-not-reproduced -> PASS，不管 CYC8P036 的結果。註冊 :52 寫「G56 之後正式母流程的 8 圈不再代表判定用的母流程」，方向一致。但 DECISIONS:3720 把 p036 綁在 CYC8P036；兩個決定的先後由主線決定。請 PI 確認：CYC8G 通過就讓 p036 回到通過，不必等 CYC8P036。",
-   "checked": "2026-12-18 14:32",
+   "status": "符合",
+   "evidence": "2026-12-21 02:21 複查（evo 6305f53、平台 bea3fa74；DECISIONS:3763-3772）：實作時自選 -> 符合。PI 2026-12-18 23:5x 簽核（「69 照建議」，DECISIONS:3766；PI_PENDING:690-694）。簽核文字是有條件的（「CYC8G 有判定時由它決定 p036」）；讀前更正把無法判定、作廢排除。程式：collect_split.py:220 只收不是無法判定／作廢的判定；:398 use_g8；:417 NUMSTAB／CYC8P036 路線在 use_g8 時跳過；:431-440 由 CYC8G 判定。暫存區合成測試（現行 collect_split.py，其他輸入照現存檔）：CYC8G p036「通過」-> PASS、cycles_8_G 通過、不寫 cycles_8_fix；CYC8G p036「不重現」-> [數值]/pass-not-reproduced（雖然 CYC8P036 通過）；現存的「無法判定」-> CYC8P036 路線決定（PASS、cycles_8_fix）。CYC8G 還沒有判定期間的讀法另列 D-20261221-2（實作時自選）。 ｜use_g8 為真時跳過正式母流程的 8 圈規則與 NUMSTAB 路線。合成測試（gate2 True，p036「通過」）：p036 [數值]/pass-not-reproduced -> PASS，不管 CYC8P036 的結果。註冊 :52 寫「G56 之後正式母流程的 8 圈不再代表判定用的母流程」，方向一致。但 DECISIONS:3720 把 p036 綁在 CYC8P036；兩個決定的先後由主線決定。請 PI 確認：CYC8G 通過就讓 p036 回到通過，不必等 CYC8P036。",
+   "checked": "2026-12-21 02:21",
    "source": "verdict",
    "check": "llm"
   },
@@ -9617,9 +9626,9 @@
     "../biocage-evo/ops/collect_split.py:407-408",
     "../biocage-evo/ops/collect_split.py:428-431"
    ],
-   "status": "實作時自選",
-   "evidence": "2026-12-18 14:55 複查：(a)(b) 已按讀前更正改程式，(c) 仍留 PI 簽核，狀態維持實作時自選。我把 cyc8g_read.py 的判定段抽出來，用假的 A／B 紀錄執行（不讀真結果、不寫檔）：A 沒算完而有峰值 1.2 -> 超過位移限值（下界）；A 完整 ratcheting 且峰值 1.2 -> 超過位移限值；A 完整穩定但 max_inplane 缺 -> 位移未讀；A 沒算完、峰值都 ≤ 1.0 -> 算不出；A 合格而 B 沒跑 -> 無法判定；A、B 都合格 -> 通過；B 峰值 1.1 -> 超過位移限值（下界）；閘門 2 不過 -> 作廢。與讀前更正（FE-802 順序，排在算不出與持續累積之前）一致。collect_split.py:221 位移未讀 -> [觀測]/cycles-displacement-not-read（合成測試確認）。剩 (c)：A 的紀錄寫在 cycles_8_G。 ｜(a) A 沒算完但已算出一個超過 1.0 毫米的峰值：讀數程式先查「完整」，給「算不出」-> [數值]/cycles-not-computable（未定）。既有 FE-802 規則（collect_split.py:222-223，PI 2026-12-14「收斂問題…直接貼不合格標籤」）會給 DESIGN/cyclic-displacement-limit-lowerbound（不合格）。註冊 :47 與 :48「既有規則」對這種情況說法不一致。(b) max_inplane_mm 缺席：讀數程式給「超過位移限值」（不合格）；既有規則（:407-408）給 [觀測]/cycles-displacement-not-read（未定）。(c) A 的紀錄寫在新欄位 cycles_8_G，cycles_8 仍是正式紀錄（與已簽核的 D-20261217-16 同一種做法）。三點都不會讓設計進入通過名單。建議在讀任何結果之前，(a) 改成跟 FE-802 一致。請 PI 簽核。",
-   "checked": "2026-12-18 14:55",
+   "status": "符合",
+   "evidence": "2026-12-21 02:21 複查（evo 6305f53、平台 bea3fa74；DECISIONS:3763-3772）：實作時自選 -> 符合。PI 2026-12-18 23:5x 簽核（「69 照建議」，DECISIONS:3766；PI_PENDING:690-694）。(c) 製程 G 紀錄放在 cycles_8_G（collect_split.py:433）；現存 comp_by_design_merged.json 中 p066、p086、p100、p142、p146 都有 cycles_8_G，cycles_8 仍是正式紀錄（p066、p146 為 CYC8M03，p086 組沒有）。(a)(b) 照讀前更正：cyc8g_read.py:74 先判已算出峰值 > 1.0（p086、p146 走這條），:76 持續累積（p066）。 ｜2026-12-18 14:55 複查：(a)(b) 已按讀前更正改程式，(c) 仍留 PI 簽核，狀態維持實作時自選。我把 cyc8g_read.py 的判定段抽出來，用假的 A／B 紀錄執行（不讀真結果、不寫檔）：A 沒算完而有峰值 1.2 -> 超過位移限值（下界）；A 完整 ratcheting 且峰值 1.2 -> 超過位移限值；A 完整穩定但 max_inplane 缺 -> 位移未讀；A 沒算完、峰值都 ≤ 1.0 -> 算不出；A 合格而 B 沒跑 -> 無法判定；A、B 都合格 -> 通過；B 峰值 1.1 -> 超過位移限值（下界）；閘門 2 不過 -> 作廢。與讀前更正（FE-802 順序，排在算不出與持續累積之前）一致。collect_split.py:221 位移未讀 -> [觀測]/cycles-displacement-not-read（合成測試確認）。剩 (c)：A 的紀錄寫在 cycles_8_G。 ｜(a) A 沒算完但已算出一個超過 1.0 毫米的峰值：讀數程式先查「完整」，給「算不出」-> [數值]/cycles-not-computable（未定）。既有 FE-802 規則（collect_split.py:222-223，PI 2026-12-14「收斂問題…直接貼不合格標籤」）會給 DESIGN/cyclic-displacement-limit-lowerbound（不合格）。註冊 :47 與 :48「既有規則」對這種情況說法不一致。(b) max_inplane_mm 缺席：讀數程式給「超過位移限值」（不合格）；既有規則（:407-408）給 [觀測]/cycles-displacement-not-read（未定）。(c) A 的紀錄寫在新欄位 cycles_8_G，cycles_8 仍是正式紀錄（與已簽核的 D-20261217-16 同一種做法）。三點都不會讓設計進入通過名單。建議在讀任何結果之前，(a) 改成跟 FE-802 一致。請 PI 簽核。",
+   "checked": "2026-12-21 02:21",
    "source": "verdict",
    "check": "llm"
   },
@@ -9636,6 +9645,129 @@
    "status": "符合",
    "evidence": "2026-12-18 14:55 複查（evo 03a9ac8、平台 7903d3d4；DECISIONS:3752-3762）：不符 -> 符合。verdict_chain.sh 第 7 步跑 slipout_sheet.py；判定鏈 14:48 rc=0（verdict_chain.log）。slipout_sheet.json _meta.generated 2026-12-18 14:48。我比對：149 列中摩擦判定與 verdicts.json 不同 0 個、窗口後方讀值不同 0 個；和我 14:2x 在暫存區用同一程式重建的表逐欄相同（除新增的 repeated_motion.parent 欄）。verdict_classes_merged.json 與 6bf53a9 相同，PASS p094、p110。 ｜slipout_sheet.json 是 12-17 01:26 版，G56 切換之前；verdict_chain.sh 不跑 slipout_sheet.py。我用現行 slipout_sheet.py 在暫存區重建（不寫 repo），對現存檔比較：45 個設計的列改變。摩擦判定 4 個 grey -> pass（p086、p100、p112、p142）；tied_class 3 個 GREY -> [觀測]/cycles-not-run（p086、p100、p142）；90 個窗口的 posterior_mm 與 u_h_at_rom_mm 改成 G 窗口的值（例如 p086 後伸 0.4601 -> 0.4436）；insertion_process 45 個 production -> process G；change_vs_mu035_mm 86 個變成空值；p079 後伸 mu 0.35 -> 0.3；observation_tags 45 列、hypotheses mechanism 33 列、redesign 24 列的文字改變。後果：任何引用滑脫總表的報告，45 個設計的摩擦讀值與 4 個判定是切換前的數字。其他讀 verdicts.json 而沒有在判定鏈重跑的輸出：precision_budget.json（12-08）只用 verdicts.json 列出「離線 U 以內的讀值」清單，U 本身來自複本與時間步分量，不受影響；e08 summary.json（11-19）讀判定窗口，G56 之前就已經舊了，我沒有查有沒有標籤引用它；h37 R23 WARN 已指出 verdicts.json 比估計器驗證報告新。修法：重跑 slipout_sheet.py，並把它加進 verdict_chain.sh（或 h37 加一條新鮮度檢查）。",
    "checked": "2026-12-18 14:55",
+   "source": "verdict",
+   "check": "llm"
+  },
+  {
+   "id": "D-20261218-21",
+   "decisions_line": 3764,
+   "quote": "甲: p066 and p146 (friction pass under process G, 8 cycles not computable from the production parent) also rerun their 8 cycles from the process-G parent with the CYC8G method. Separate pre-registration evo results/method/e10/CYC8G2_PREREGISTRATION.md (12fbe19, written 23:51, committed 23:53).",
+   "code": [
+    "../biocage-evo/results/method/e10/CYC8G2_PREREGISTRATION.md",
+    "../biocage-evo/ops/cyc8g_read.py:21-23",
+    "../biocage-evo/ops/cyc8g_lane.sh:9-25",
+    "../biocage-evo/ops/resume_all.sh:610-613",
+    "../biocage-evo/results/method/e10/cyc8g/build.json"
+   ],
+   "status": "符合",
+   "evidence": "時間順序：預先註冊 commit 12fbe19 12-18 23:53:43；程式 commit d44c239 12-19 00:01:19；p066 A 的 launch.json 00:01:30（GPU 5、6 核心），p146 A 00:33:57（GPU 6、6 核心），都在兩個 commit 之後。A／B 建構 case.feb 逐位元相同（cmp）。每個 run 的 attempts 檔都是 1；cbuild_fric、BIOCAGE_STICK_MEMORY 1（launch.json）。cyc8g_read.py --study cyc8g2 與 CYC8G 用同一段判定程式（:69-92），只換設計清單與輸出檔名（:21-23、:98）。設計清單與註冊相同（p066、p146）。 閘門 1：cyc8g/build.json 的 p066、p146 都是 gate1 true（params_diff 只有 5 個類別鍵、h24 OK、A／B 相同）；我直接比對 pilot_cyc8g56GNdt/<p>_params.json 與 pilot_g56G/<p>_params.json：只差 physio_windows、window_cycles、window_drive_mode、window_dt、window_max_ups；A 與 r1 參數檔相同。",
+   "checked": "2026-12-21 02:21",
+   "source": "verdict",
+   "check": "llm"
+  },
+  {
+   "id": "D-20261218-22",
+   "decisions_line": 3765,
+   "quote": "Code (evo d44c239, before any read): ops/cyc8g_read.py --study cyc8g2 writes results/method/e10/cyc8g2.json with the same gate 2 and verdict order; ops/collect_split.py reads cyc8g.json and cyc8g2.json, each only when its own gate 2 passed. Property test twin G8_ONE_FILE (test_x6_cycle_gate.py).",
+   "code": [
+    "../biocage-evo/ops/collect_split.py:217-220",
+    "tests/property/test_x6_cycle_gate.py:365",
+    "tests/property/test_x6_cycle_gate.py:388-398"
+   ],
+   "status": "符合",
+   "evidence": "collect_split.py:218-220 逐檔讀，各自要 gate2.ok，cyc8g2 的判定帶「PI 2026-12-18 第 69 題甲」。暫存區合成測試：cyc8g2.json gate2 改成 False -> 只有 p066、p146 回到 [數值]/cycles-not-computable，CYC8G 的 p086 組不受影響；cyc8g.json gate2 False -> 只有 p086、p100、p142 回到 [觀測]/cycles-not-run，p066、p146 不受影響。test_x6_cycle_gate.py 跑 24 個：23 過，1 個失敗是 live-data 檢查（見 D-20261221-6），G8_ONE_FILE 相關的性質測試通過。",
+   "checked": "2026-12-21 02:21",
+   "source": "verdict",
+   "check": "llm"
+  },
+  {
+   "id": "D-20261221-1",
+   "decisions_line": 3769,
+   "quote": "CYC8P036 (...postflight 通過): p036 small window step, 6 vs 4 threads: both complete and steady, max difference 0.0124 mm (any direction) and 0.0079 mm (posterior), less than U 0.031 -> 通過. p036 leaves [數值]/pass-not-reproduced -> PASS (record from the one-step-release parent).",
+   "code": [
+    "../biocage-evo/results/method/e10/cyc8p036.json",
+    "../biocage-evo/ops/collect_split.py:417-427",
+    "../biocage-evo/results/method/split/comp_by_design_merged.json (p036 cycles_8_fix)"
+   ],
+   "status": "符合",
+   "evidence": "cyc8p036.json（02:04）：gate2 ok（後方差 4.3e-5）；A、B 都完整、steady、8 個後伸峰值；共同後方峰值 8 個最大差 0.0079，共同任意方向峰值 16 個最大差 0.0124，都 ≤ 0.031；B 最大 0.597 ≤ 1.0；verdict 通過、confirmed True。collect_split.py:425-427：confirmed、A steady、0.593 ≤ 1.0 -> 留在 PASS，寫 cycles_8_fix（pilot_cyc8m03rNdt/p036 run A）。與已簽核的 D-20261217-16 規則相同。postflight --check CYC8P036_CONCLUSION_AUDIT.md：通過（不通過 0、無法驗證 0）。",
+   "checked": "2026-12-21 02:21",
+   "source": "verdict",
+   "check": "llm"
+  },
+  {
+   "id": "D-20261221-2",
+   "decisions_line": 3769,
+   "quote": "（Per D-20261218-18 the CYC8G verdict replaces this once it exists.——CYC8G 還沒有判定的期間，由 CYC8P036 讓 p036 回到通過名單）",
+   "code": [
+    "../biocage-evo/ops/collect_split.py:220",
+    "../biocage-evo/ops/collect_split.py:417",
+    "../biocage-evo/ops/collect_split.py:425-427"
+   ],
+   "status": "實作時自選",
+   "evidence": "PI 簽核的 -18 只寫「CYC8G 有判定時由它決定 p036，CYC8P036 只記錄」（PI_PENDING:693）；第 68 題 (a) 寫「CYC8P036 兩次差 ≤ U 就回到通過」（PI_PENDING:681）。兩段都沒有寫 CYC8G 是「無法判定」（run B 還在跑）時怎麼辦。程式選：CYC8G 無法判定 -> 不收（:220）-> use_g8 假 -> CYC8P036 路線決定 -> p036 PASS（8 圈紀錄來自一步放開的母流程）。另一種讀法（「CYC8P036 只記錄」不分時期）會讓 p036 停在 [數值]/pass-not-reproduced，直到 CYC8G run B 讀出。後果（若 PI 選另一種讀法）：通過名單 3 -> 2（p036 移出）；計數 pass 3／open 9 -> pass 2／open 10。DECISIONS:3769 有寫清楚這個讀法。請 PI 簽核：通過名單 3 個是暫定的（p036、p094、p110 都等 CYC8G run B）。",
+   "checked": "2026-12-21 02:21",
+   "source": "verdict",
+   "check": "llm"
+  },
+  {
+   "id": "D-20261221-3",
+   "decisions_line": 3770,
+   "quote": "CYC8G2 (...通過 audit; study verdict 不通過): p066 complete but ratcheting (extension posterior 0.588 -> 0.940 mm, last change 0.109 mm) -> DESIGN/cyclic-ratcheting. p146 stopped in cycle 4; the cycle-3 extension peak is 1.210 mm -> DESIGN/cyclic-displacement-limit-lowerbound.",
+   "code": [
+    "../biocage-evo/ops/cyc8g_read.py:74-76",
+    "../biocage-evo/results/method/e10/cyc8g2.json",
+    "../biocage-evo/ops/collect_split.py:431-440"
+   ],
+   "status": "符合",
+   "evidence": "cyc8g2.json（02:02）：gate2 ok（p052 4.4e-5、p110 4.2e-5，max_inplane 差 0）。p066 A：完整、8 峰、後方 0.5881…0.8311、0.9399，最後兩個變化 0.0535、0.1087 > 0.03，比值 > 0.7 -> ratcheting；任意方向峰值最大 0.923 ≤ 1.0，所以 :74 不觸發，:76 持續累積 ✓。p146 A：t_end 10.10、3 個後伸峰、第 3 圈後伸峰值任意方向 1.2100（t_state 9.0018，離 9.0 秒 0.0018 ≤ 0.05）-> :74 沒算完 = 超過位移限值（下界）✓（FE-802 順序，讀前更正）。類別檔：p066 DESIGN/cyclic-ratcheting、p146 DESIGN/cyclic-displacement-limit-lowerbound，reason 寫「製程 G 母流程，CYC8G」＋「PI 2026-12-18 第 69 題甲」。postflight --check CYC8G2_CONCLUSION_AUDIT.md 通過。",
+   "checked": "2026-12-21 02:21",
+   "source": "verdict",
+   "check": "llm"
+  },
+  {
+   "id": "D-20261221-4",
+   "decisions_line": 3771,
+   "quote": "CYC8G stage 1 (CYC8G_CONCLUSION_AUDIT.md, 無法判定 until run B): run A of p094, p110, p036 complete, steady, max 0.659 / 0.612 / 0.524 mm -> run B (4 threads) started 12-21 02:05-02:06 on GPU 3, 5, 6. p086 first flexion peak 1.128 mm, run stopped at t 4.99 -> DESIGN/cyclic-displacement-limit-lowerbound for p086, p100, p142 (same deck). （CYC8G 註冊：第 2 段只為 A 8 圈合格的設計跑 B）",
+   "code": [
+    "../biocage-evo/ops/resume_all.sh:614-617",
+    "../biocage-evo/ops/cyc8g_read.py:74-79",
+    "../biocage-evo/ops/collect_split.py:398",
+    "../biocage-evo/results/method/e10/cyc8g.json"
+   ],
+   "status": "符合",
+   "evidence": "第 2 段規則：cyc8g.json 中「run A meets the 8-cycle gate; run B not run」的正好是 p094、p110、p036（A 完整、steady、最大 0.659／0.612／0.524 ≤ 1.0；後方最後兩個變化 p094 0.0204／0.0204、p110 0.0071／0.0088、p036 0.0001／-0.0031）。resume_all.sh:614-617 的 B 清單是手寫的 p094、p110、p036，與讀數相同；p086、p066、p146 沒有 r1_gpu* 目錄、沒有 B 的 lane 記錄 ✓。B 的 launch.json：p094r1 02:05:12、p110r1 02:05:42、p036r1 02:06:13，都在 cyc8g.json（02:01:18）之後；4 核心；attempts 1；啟動的 case.feb 與 A 相同（sha256 前 16 位 bcdbf9355a7c0e9f、1c76afe49114bdf1、d57192f77b392943）。p086：A 沒算完（t_end 4.99、0 個後伸峰），第 1 圈前屈峰值 1.1278（t_state 4.0001）-> 下界不合格；collect_split.py:398 相同設計合併套到 p100、p142（都是 G56 切換過）✓。低：B 清單是手寫，不是由 cyc8g.json 推出；resume_all.sh 不在 gate_files。postflight --check CYC8G_CONCLUSION_AUDIT.md 通過（判定「無法判定」）。",
+   "checked": "2026-12-21 02:21",
+   "source": "verdict",
+   "check": "llm"
+  },
+  {
+   "id": "D-20261221-5",
+   "decisions_line": 3772,
+   "quote": "Class changes: p036 open -> PASS; p066 open -> fail; p086, p100, p142 open -> fail; p146 open -> fail. Pass list: p036, p094, p110 (p094 / p110 / p036 final status waits for CYC8G run B). Counts: pass 3, grey 10, open 9, fail 127.",
+   "code": [
+    "../biocage-evo/results/method/split/verdict_classes_merged.json",
+    "../biocage-evo/results/method/split/comp_by_design_merged.json",
+    "../biocage-evo/ops/verdict_chain.sh:17-20"
+   ],
+   "status": "符合",
+   "evidence": "暫存區用現行 collect_split.py 重跑（輸入照現存檔）：verdict_classes_merged.json、comp_by_design_merged.json、verdict_lists_merged.json 與 repo 中的檔逐位元相同；輸出 pass 3、open 9、fail 127、grey 10（共 149）。對 6305f53^ 的 comp 檔：類別只改 6 個（p036 [數值]/pass-not-reproduced -> PASS；p066 [數值]/cycles-not-computable -> DESIGN/cyclic-ratcheting；p086、p100、p142 [觀測]/cycles-not-run -> DESIGN/cyclic-displacement-limit-lowerbound；p146 [數值]/cycles-not-computable -> lowerbound）；其他設計 0 個欄位改變。compression_under_friction.json 的 holds 0 個改變（只有 p036 in_pass_list）。mu_req_field.csv 改 6 列（p036、p066、p086、p100、p142、p146），都是類別欄。verdict_chain.log：12-21 02:05 START、02:06 DONE rc=0。滑脫總表 tied_class 149／149 與類別檔一致。低：類別檔 02:06 寫成，三份結論稽核 02:07-02:10 寫成並通過，DECISIONS 條目與 commit 在 02:11；結論在稽核通過之後才寫進 DECISIONS。 低：CYC8G2_CONCLUSION_AUDIT.md 與 DECISIONS:3770 的研究判定寫「不通過」；註冊的研究層規則只寫「研究完成，通過個數直接報，不設門檻」，所以「不通過」只是用語（2 個設計都不合格），不改任何類別。",
+   "checked": "2026-12-21 02:21",
+   "source": "verdict",
+   "check": "llm"
+  },
+  {
+   "id": "D-20261221-6",
+   "decisions_line": 3754,
+   "quote": "（collect_split.py CYC8G rule ... Property tests in test_x6_cycle_gate.py；D-20261218-19 (c) 製程 G 紀錄放在 cycles_8_G）",
+   "code": [
+    "tests/property/test_x6_cycle_gate.py:62-75",
+    "tests/property/test_x6_cycle_gate.py:78-84",
+    "human_study/qa/property_tests.json (2026-12-20 23:36)"
+   ],
+   "status": "不符",
+   "evidence": "live-data 測試 test_merged_pass_list_applies_the_8_cycle_condition（FE-799）的 check_cycles 只讀 cycles_8，不讀 cycles_8_G。對現存 comp_by_design_merged.json（02:06）失敗 5 個：p066（ratcheting 類別，cycles_8 是 CYC8M03 沒算完）、p086、p100、p142（lowerbound，沒有 cycles_8）、p146（lowerbound，CYC8M03 沒有 > 1.0 的峰值）。這 5 個的類別照已簽核的規則是對的（由 cycles_8_G 決定）。我執行 tests/property/run.py tests/property/test_x6_cycle_gate.py：1 failed、23 passed（只跑一個檔，不寫 property_tests.json）。property_tests.json 是 12-20 23:36（0 failed），早於 02:06 判定鏈，所以「0 failed」已不代表現存資料。後果：類別與數字都不變；預期下一次 h37 全模式 R24 會變 FAIL（我沒有跑全套；R24 不是發射閘門：h37 launch 只查 R7、R9、R13）；將來由 cycles_8_G 判 PASS 的設計，這個測試會拿錯的紀錄檢查。修法：check_cycles 在有 cycles_8_G 時改核對 cycles_8_G。",
+   "checked": "2026-12-21 02:21",
    "source": "verdict",
    "check": "llm"
   }

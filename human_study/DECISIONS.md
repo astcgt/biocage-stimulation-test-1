@@ -3771,3 +3771,11 @@ PI (verbatim, 2026-12-14, after the report that the same restart file gave a nor
 - CYC8G stage 1 (CYC8G_CONCLUSION_AUDIT.md, 無法判定 until run B): run A of p094, p110, p036 complete, steady, max 0.659 / 0.612 / 0.524 mm -> run B (4 threads) started 12-21 02:05-02:06 on GPU 3, 5, 6. p086 first flexion peak 1.128 mm, run stopped at t 4.99 -> DESIGN/cyclic-displacement-limit-lowerbound for p086, p100, p142 (same deck).
 - Class changes: p036 open -> PASS; p066 open -> fail; p086, p100, p142 open -> fail; p146 open -> fail. Pass list: p036, p094, p110 (p094 / p110 / p036 final status waits for CYC8G run B). Counts: pass 3, grey 10, open 9, fail 127.
 
+## 2026-12-21 02:5x QA audit 2026-12-21 (audit `qa/audits/QA_AUDIT_2026-12-21.md`) and its fixes
+- The auditor reran collect_split.py: the three class files are bit-for-bit the same; only the 6 class changes of 02:06; counts pass 3, grey 10, open 9, fail 127. D-20261218-18 (CYC8G decides p036) and the stage-2 rule (run B only for p094, p110, p036) match.
+- 不符, fixed:
+  - D-20261217-20 (reopened): the slip-out sheet showed the production-parent 8-cycle record for the 5 designs whose class now comes from the process-G record. evo ops/slipout_sheet.py now takes the record that decided the class: cycles_8_G (CYC8G / CYC8G2 run A, parent "process-G parent"; with its verdict and max any-direction peak), else cycles_8_fix (CYC8P036), else CYC8DT / CYC8M03. The hold-out check keeps its SLIPSHEET input set (unchanged). Rows changed: p036, p066, p086, p100, p142, p146; repeated_motion count 9 -> 10.
+  - D-20261215-13 (reopened): 13 label cells stale after the chain rerun. Each re-checked against its file and re-dated with the reason (platform_capabilities.json); DIV-04 recomputed (div04_noncomputable_bias_20261221.json: open 9 / 149, no category over its limit). h33: 0 stale; [觀測] TIED back to 有條件合格.
+  - D-20261221-6: the FE-799 live-data check (tests/property/test_x6_cycle_gate.py) read only cycles_8. It now checks a design with cycles_8_G against the process-G verdict; a witness test checks that a mismatch is reported. Property tests 349 passed, 0 failed.
+- 實作時自選 for PI sign-off: D-20261221-2 (pending item 70): while CYC8G is 無法判定 (run B running), p036 is PASS through the CYC8P036 path (one-step-release parent). Reports call the pass list of 3 provisional until CYC8G run B.
+

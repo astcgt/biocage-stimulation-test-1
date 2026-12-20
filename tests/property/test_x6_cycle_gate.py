@@ -59,10 +59,22 @@ def test_cycle_gate_property_catches_the_original_bug(tmp_path):
         with Box(tmp_path) as root: assert_catches(prop_cycle_gate, GATE_OFF, root, state)
 
 
+G8_CLASS = {'通過': 'PASS', '算不出': '[數值]/cycles-not-computable', '持續累積': 'DESIGN/cyclic-ratcheting', '超過位移限值': 'DESIGN/cyclic-displacement-limit',
+            '超過位移限值（下界）': 'DESIGN/cyclic-displacement-limit-lowerbound', '不重現': '[數值]/pass-not-reproduced', '位移未讀': '[觀測]/cycles-displacement-not-read'}
+
+
 def check_cycles(comp):
     """Problems in comp_by_design_merged.json (empty list = every class agrees with the design's 8-cycle record)."""
     bad = []
     for p, c in comp.items():
+        g = c.get('cycles_8_G')
+        if g:   # CYC8G / CYC8G2 (PI pending items 68 b and 69; QA D-20261221-6): the process-G record decides the class of a G56-switched design
+            want = G8_CLASS.get(g.get('verdict'))
+            if c.get('class') != want: bad.append(f'{p}: class {c.get("class")} but the process-G 8-cycle verdict {g.get("verdict")} gives {want}')
+            if g.get('verdict') == '持續累積' and g.get('state') != 'ratcheting': bad.append(f'{p}: ratcheting verdict, state {g.get("state")}')
+            if want and 'displacement-limit' in want and not (g.get('max_inplane_mm') or 0) > 1.0: bad.append(f'{p}: displacement-limit class without a peak over 1.0 mm, record {g}')
+            if want == 'PASS' and not (g.get('max_inplane_mm') is not None and g['max_inplane_mm'] <= 1.0): bad.append(f'{p}: PASS with process-G peak {g.get("max_inplane_mm")} mm')
+            continue
         r = c.get('cycles_8') or {}
         if c.get('class') == 'PASS' and not (r.get('complete') and r.get('state') in ('steady', 'settling')): bad.append(f'{p}: PASS with 8-cycle record {r or None}')
         if c.get('class') == 'DESIGN/cyclic-ratcheting' and not (r.get('complete') and r.get('state') == 'ratcheting'): bad.append(f'{p}: ratcheting class, record {r}')
@@ -396,3 +408,12 @@ def test_process_g_cycles_decide_switched_designs(tmp_path, verdict, switched, g
 def test_cyc8g_property_catches_the_missing_rule(tmp_path):
     with Box(tmp_path) as root: assert_catches(prop_cyc8g, G8_OFF, root, '持續累積', True, True, 'steady')
     with Box(tmp_path) as root: assert_catches(prop_cyc8g, G8_ONE_FILE, root, '持續累積', True, True, 'steady', 'cyc8g2.json')
+
+
+@pytest.mark.fe('FE-799')
+def test_merged_cycle_check_reads_the_process_g_record():
+    """QA D-20261221-6: a class that disagrees with its process-G 8-cycle record (cycles_8_G) is reported; a class that agrees is not."""
+    g = dict(verdict='持續累積', state='ratcheting', max_inplane_mm=0.92)
+    assert check_cycles({'p066': {'class': 'PASS', 'cycles_8_G': g}}), 'a PASS over a ratcheting process-G record went unreported'
+    assert not check_cycles({'p066': {'class': 'DESIGN/cyclic-ratcheting', 'cycles_8_G': g, 'cycles_8': dict(complete=False)}})
+    assert check_cycles({'p146': {'class': 'DESIGN/cyclic-displacement-limit-lowerbound', 'cycles_8_G': dict(verdict='超過位移限值（下界）', max_inplane_mm=0.9)}})

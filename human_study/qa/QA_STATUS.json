@@ -1,11 +1,11 @@
 {
- "time": "2026-12-14 22:16",
+ "time": "2026-12-21 02:50",
  "overall": "WARN",
  "checks": [
   {
    "id": "R1-case-dir",
    "status": "PASS",
-   "message": "581 friction rows; windows without finished log + xplt: 0 []"
+   "message": "682 friction rows; windows without finished log + xplt: 0 []"
   },
   {
    "id": "R1-ambiguous",
@@ -30,7 +30,7 @@
   {
    "id": "R3-faces",
    "status": "PASS",
-   "message": "skipped (--quick); 567 e07 window files"
+   "message": "skipped (--quick); 678 e07 window files"
   },
   {
    "id": "R5-counts",
@@ -60,7 +60,7 @@
   {
    "id": "R12-file-index",
    "status": "PASS",
-   "message": "799 paths in FILE_INDEX.md; missing []"
+   "message": "840 paths in FILE_INDEX.md; missing []"
   },
   {
    "id": "R14-patch7-logs",
@@ -80,17 +80,17 @@
   {
    "id": "R17-relG-fallback",
    "status": "PASS",
-   "message": "17 physio_relG_pl cases, 24 finished windows checked; 2 fallback windows in the verdicts; problems: []"
+   "message": "17 physio_relG_pl cases, 24 finished windows checked; 0 fallback windows in the verdicts; problems: []"
   },
   {
    "id": "R19-route-E",
    "status": "PASS",
-   "message": "route-E classes: 162 cases, 311 finished windows checked (class = base + window_drive_mode, source run, params, deck hash, restart.feb no joint + relative Ry, evidence, lib/env, stderr); problems: []"
+   "message": "route-E classes: 241 cases, 439 finished windows checked (class = base + window_drive_mode, source run, params, deck hash, restart.feb no joint + relative Ry, evidence, lib/env, stderr); problems: []"
   },
   {
    "id": "R20-replicate-agreement",
    "status": "PASS",
-   "message": "sets ['physio_fric5r', 'physio_relGr', 'pilot_mu03r', 'pilot_mu03Gr']: 9 deck groups, 31 windows with >= 2 computed replicates, 0 disagree (> 0.031 mm or mixed evaluation point), worst spread 0.012415672940065736 mm"
+   "message": "sets ['physio_fric5r', 'physio_relGr', 'pilot_mu03r', 'pilot_mu03Gr', 'pilot_g56Gr', 'pilot_g56Grdt']: 9 deck groups, 32 windows with >= 2 computed replicates, 0 disagree (> 0.031 mm or mixed evaluation point), worst spread 0.012415672940065736 mm"
   },
   {
    "id": "R21-estimator-separation",
@@ -100,12 +100,12 @@
   {
    "id": "R25-solver-plugin",
    "status": "PASS",
-   "message": "live plugin + 181 launch records on /raid (181 with the plugin field; required from 2026-12-09 23:30); problems: []"
+   "message": "live plugin + 374 launch records on /raid (374 with the plugin field; required from 2026-12-09 23:30); problems: []"
   },
   {
    "id": "R23-estimator-validation",
-   "status": "PASS",
-   "message": "validation_2026-12-14.json: grouped True (nominal 0.9, 132 groups); input tables newer than the report: []"
+   "status": "WARN",
+   "message": "validation_2026-12-18.json: grouped True (nominal 0.9, 132 groups); input tables newer than the report: ['mu_req_field.csv']"
   },
   {
    "id": "R18-agent-prompts",
@@ -115,12 +115,12 @@
   {
    "id": "R10-register",
    "status": "PASS",
-   "message": "583 register items; unmapped []; 不符 ['D-20261214-45'] (hook mode: reported, not blocking)"
+   "message": "652 register items; unmapped []; 不符 ['D-20261215-13', 'D-20261217-20', 'D-20261221-6'] (hook mode: reported, not blocking)"
   },
   {
    "id": "R10-llm-audit-due",
    "status": "WARN",
-   "message": "LLM audit required: last 2026-12-14 19:52; gate files changed since: ['../biocage-evo/ops/cyc8dtr_read.py', '../biocage-evo/ops/slipout_sheet.py']; decision entries since: []"
+   "message": "LLM audit required: last 2026-12-21 02:21; gate files changed since: ['../biocage-evo/ops/slipout_sheet.py']; decision entries since: []"
   }
  ],
  "counts": {
@@ -146,14 +146,15 @@
   "designs": 149
  },
  "register": {
-  "last_llm_audit": "2026-12-14 19:52",
-  "n_items": 583,
+  "last_llm_audit": "2026-12-21 02:21",
+  "n_items": 652,
   "unmapped": [],
   "mismatch": [
-   "D-20261214-45"
+   "D-20261215-13",
+   "D-20261217-20",
+   "D-20261221-6"
   ],
   "gate_files_changed": [
-   "../biocage-evo/ops/cyc8dtr_read.py",
    "../biocage-evo/ops/slipout_sheet.py"
   ],
   "new_decisions": []
