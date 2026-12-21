@@ -1,4 +1,4 @@
-# QA status 2026-12-22 04:41 — WARN
+# QA status 2026-12-22 04:46 — WARN
 
 h37_qa_check.py (layer A, deterministic). PASS = check held; FAIL = drift found, fix before any number is reported; WARN = information or an audit is due. Layer B (meaning of the decisions) = qa-auditor agent, register human_study/qa/QA_SPEC.json.
 

@@ -281,6 +281,7 @@ def test_slipout_sheet_rule_passes_today_and_catches_the_program_that_read_the_s
         if old is None: pytest.skip('git cannot give the pre-fix program')
         f = tmp_path / 'slipout_sheet_before_fix.py'; f.write_text(old, encoding='utf-8')
         got = h37.r26_slipout_sheet(str(f)); last = h37.R[-1]
+        assert got is not None, f'the pre-fix program could not be run against today\'s inputs: {last[2]}'
         comp = json.load(open(os.path.join(E, 'results', 'method', 'split', 'comp_by_design_merged.json')))
         with_g = sorted(p for p, c in comp.items() if c.get('cycles_8_G') or c.get('cycles_8_fix'))
         assert last[0] == 'R26-slipout-sheet' and last[1] == 'FAIL', f'the pre-fix program was not reported: {last[:2]}'
