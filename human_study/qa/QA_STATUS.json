@@ -1,5 +1,5 @@
 {
- "time": "2026-12-22 05:28",
+ "time": "2026-12-22 05:49",
  "overall": "WARN",
  "checks": [
   {
@@ -60,7 +60,7 @@
   {
    "id": "R12-file-index",
    "status": "PASS",
-   "message": "843 paths in FILE_INDEX.md; missing []"
+   "message": "850 paths in FILE_INDEX.md; missing []"
   },
   {
    "id": "R14-patch7-logs",
@@ -125,7 +125,7 @@
   {
    "id": "R10-llm-audit-due",
    "status": "WARN",
-   "message": "LLM audit required: last 2026-12-21 02:53; gate files changed since: []; decision entries since: ['2026-12-22 04:2x', '2026-12-22 04:2x', '2026-12-22 05:1x', '2026-12-22 05:27']"
+   "message": "LLM audit required: last 2026-12-21 02:53; gate files changed since: ['../biocage-evo/ops/fric_compare.py']; decision entries since: ['2026-12-22 04:2x', '2026-12-22 04:2x', '2026-12-22 05:1x', '2026-12-22 05:27', '2026-12-22 05:47']"
   }
  ],
  "counts": {
@@ -155,12 +155,15 @@
   "n_items": 652,
   "unmapped": [],
   "mismatch": [],
-  "gate_files_changed": [],
+  "gate_files_changed": [
+   "../biocage-evo/ops/fric_compare.py"
+  ],
   "new_decisions": [
    "2026-12-22 04:2x",
    "2026-12-22 04:2x",
    "2026-12-22 05:1x",
-   "2026-12-22 05:27"
+   "2026-12-22 05:27",
+   "2026-12-22 05:47"
   ]
  },
  "mode": "quick"
