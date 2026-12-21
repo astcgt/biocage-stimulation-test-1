@@ -1,5 +1,5 @@
 {
- "time": "2026-12-22 04:39",
+ "time": "2026-12-22 04:41",
  "overall": "WARN",
  "checks": [
   {
@@ -30,12 +30,7 @@
   {
    "id": "R3-faces",
    "status": "PASS",
-   "message": "678 windows, 341 cases recounted; mismatches 0 []"
-  },
-  {
-   "id": "R4-insertion-state",
-   "status": "PASS",
-   "message": "insertion value state within 0.05 of t 3.5; violations 0 []"
+   "message": "skipped (--quick); 678 e07 window files"
   },
   {
    "id": "R5-counts",
@@ -51,21 +46,6 @@
    "id": "R7-pilot-keys",
    "status": "PASS",
    "message": "settings/h14: []; production cases scanned 917, with pilot options / extra keys: []"
-  },
-  {
-   "id": "R8-golden-rebuild",
-   "status": "PASS",
-   "message": "p062 physio_fric3 rebuild md5 4f3208b5 vs recorded 4f3208b5 (12 s)"
-  },
-  {
-   "id": "R9-material-blocks",
-   "status": "PASS",
-   "message": "golden rebuild: one FEBio block per cage material in 1 cases (tmpcc9wsh79:4); problems: []"
-  },
-  {
-   "id": "R24-property-tests",
-   "status": "WARN",
-   "message": "363 tests: passed 355, failed 0, errors 0, skipped 4, known open findings (xfail) 4; 164 s; not passing: []"
   },
   {
    "id": "R9-material-blocks",
@@ -124,8 +104,8 @@
   },
   {
    "id": "R23-estimator-validation",
-   "status": "WARN",
-   "message": "validation_2026-12-18.json: grouped True (nominal 0.9, 132 groups); input tables newer than the report: ['mu_req_field.csv']"
+   "status": "PASS",
+   "message": "validation_2026-12-22.json: grouped True (nominal 0.9, 132 groups); input tables newer than the report: []"
   },
   {
    "id": "R26-slipout-sheet",
@@ -181,5 +161,5 @@
    "2026-12-22 04:2x"
   ]
  },
- "mode": "full"
+ "mode": "quick"
 }

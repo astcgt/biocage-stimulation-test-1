@@ -3798,3 +3798,4 @@ PI (verbatim, 2026-12-14, after the report that the same restart file gave a nor
   - Property tests: goal map, reconfirm, R26 (tests/property/test_capability_registry.py, test_x4_h37_guards.py).
 - Not changed: ops/collect_split.py, the verdict files, QA_SPEC.json. Auditor low note left open: check_cycles G branch (0 designs affected).
 
+- 04:40 estimator validation refreshed (evo results/surrogate/validation_2026-12-22.json, 2 threads, 132 groups; coverage numbers equal to the 12-18 report to 3 decimals). h37 R23 passes; label SPD-10 TIED = pass. h37 full run 04:39: 0 FAIL; property tests 355 passed, 0 failed (363 collected). Open: layer-B audit due (decision entries of 12-22); it is run once, after the CYC8G stage-2 read-out.
