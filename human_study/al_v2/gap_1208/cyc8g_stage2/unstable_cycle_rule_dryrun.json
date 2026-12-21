@@ -31,5 +31,20 @@
    10
   ]
  },
- "p121_reason": "黏死窗口不穩定（window(s) ['AR_right']: spurious states dropped and the mome…），但真實摩擦的 8 圈運算已算出的峰值中任何方向平移超過 1.0 毫米（PI 2026-12-14 第 45 題 (a)；PI 2026-12-14「會碰到這種收斂問題的設計都是不合格的設計，那就不需要解決，直接貼不合格標籤」）：p121 CYC8M03 第 1 圈屈曲峰值 1.17 mm（8 圈母流程：process G (GN)）"
+ "p121_reason": "黏死窗口不穩定（window(s) ['AR_right']: spurious states dropped and the mome…），但真實摩擦的 8 圈運算已算出的峰值中任何方向平移超過 1.0 毫米（PI 2026-12-14 第 45 題 (a)；PI 2026-12-14「會碰到這種收斂問題的設計都是不合格的設計，那就不需要解決，直接貼不合格標籤」）：p121 CYC8M03 第 1 圈屈曲峰值 1.17 mm（8 圈母流程：process G (GN)）",
+ "downstream_checks_on_the_dry_outputs": {
+  "date": "2026-12-22 05:5x",
+  "check_merged (class invariants, tests/property/test_a4_split_classes.py)": [],
+  "check_cycles (8-cycle condition, tests/property/test_x6_cycle_gate.py)": [],
+  "buggy-twin anchors of the 9 test files that read collect_split.py, against the patched source": "all found once (no import failure)",
+  "mu_req_field.py in the dry tree (on copies)": "only the p121 row changes (verdict_class)",
+  "slip-out sheet rebuilt in memory against the dry tree": {
+   "rows_that_differ": [
+    "p121"
+   ],
+   "field": "screening/tied_class",
+   "holdout_entries_that_differ": []
+  },
+  "live files": "untouched (size and time of mu_req_field.csv / .json compared before and after)"
+ }
 }
