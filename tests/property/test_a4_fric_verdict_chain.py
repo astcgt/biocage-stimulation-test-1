@@ -445,3 +445,50 @@ def test_result_file_check_catches_the_original_bugs():
     assert check_verdict_file(absent, rows) and check_verdict_file(rom_all, rows)
     assert check_verdict_file(vacuous, [row('flexion'), row('extension', fric_reached=False, rom_reached=False, rom_error='No such file')])
     assert check_verdict_file(good, [row('flexion', rom_error='x'), row('extension', rom_error='x')])                     # FE-232: every row rom_error
+
+
+# ---- F13FRIC (pre-registration biocage-evo results/method/fric/F13FRIC_PREREGISTRATION.md, 2026-12-22): small-step whitelist ------------------
+# The windows listed by ops/f13fric_read.py scan (f13fric.json, small_step_windows) enter the whitelist only when the registered step check
+# MU03_DT_STEP reads 通過; without the file, or with another step verdict, the whitelist is what it was before.
+_F13_BLOCK = "        if os.path.exists(f13):\n            for x in json.load(open(f13)).get('small_step_windows', []): wl[(x['design'], x['window'])] = 'pilot_mu03Grdt'\n"
+F13_BRANCH_OFF = mutant(_F13_BLOCK, "        if False: pass\n")                                             # twin: the scan is not read
+_F13_END = "    else: wl = {}                                                     # registered rule: only after 通過\n    return wl\n"
+F13_NO_GUARD = mutant(_F13_END, _F13_END.replace("    return wl\n", "    if os.path.exists(f13):\n        for x in json.load(open(f13)).get('small_step_windows', []): wl[(x['design'], x['window'])] = 'pilot_mu03Grdt'\n    return wl\n")).replace(
+    "    wl = {}\n    j = json.load", "    wl = {}; f13 = os.path.join(OUT, 'f13fric.json')\n    j = json.load", 1)   # twin: the scan is read whatever the step check says
+
+
+def small_step_whitelist(src, out):
+    """The production function _small_step_whitelist of the given source, run on the read-out files in `out`."""
+    node = next(n for n in ast.parse(src).body if isinstance(n, ast.FunctionDef) and n.name == '_small_step_whitelist')
+    ns = dict(os=os, json=json, OUT=out); exec(compile(ast.Module(body=[node], type_ignores=[]), FC, 'exec'), ns)
+    return ns['_small_step_whitelist']()
+
+
+def prop_f13fric_whitelist(src, root, step_verdict, scan):
+    """scan: None (no f13fric.json) or a list of (design, window). Before F13FRIC the whitelist held p104 (pilot 2), the computable extension
+    windows of MU03_DT_EXT and the new windows of MU03_DT_STEP; that part must not change."""
+    out = os.path.join(root, 'fric'); os.makedirs(out, exist_ok=True)
+    json.dump({'verdict': 'computable'}, open(os.path.join(out, 'mu03_dt_pilot2_p104.json'), 'w'))
+    json.dump({'classes': {'computable': ['p064', 'p121']}}, open(os.path.join(out, 'mu03_dt_ext.json'), 'w'))
+    json.dump({'verdict': step_verdict, 'new_windows': [dict(design='p086', window='flexion', class_small='算得出'), dict(design='p079', window='extension', class_small='讀值不可用')]},
+              open(os.path.join(out, 'mu03_dt_step.json'), 'w'))
+    if scan is not None: json.dump(dict(small_step_windows=[dict(design=p, window=w) for p, w in scan]), open(os.path.join(out, 'f13fric.json'), 'w'), ensure_ascii=False)
+    wl = small_step_whitelist(src, out)
+    old = {('p104', 'extension'): 'pilot_mu03Grdt', ('p064', 'extension'): 'pilot_mu03Grdt', ('p121', 'extension'): 'pilot_mu03Grdt', ('p086', 'flexion'): 'pilot_mu03rdt5'} if step_verdict == '通過' else {}
+    want = {**old, **({(p, w): 'pilot_mu03Grdt' for p, w in (scan or [])} if step_verdict == '通過' else {})}
+    assert wl == want, f'step check {step_verdict}, scan {scan}: whitelist {wl}, rule gives {want}'
+
+
+@given(step_verdict=st.sampled_from(['通過', '不通過', '算不出']), scan=st.one_of(st.none(), st.lists(st.tuples(st.sampled_from(['p048', 'p115', 'p003', 'p027']), st.sampled_from(['flexion', 'extension'])), max_size=4, unique=True)))
+@settings(max_examples=30)
+def test_f13fric_small_step_windows_enter_the_whitelist_only_after_the_step_check(tmp_path, step_verdict, scan):
+    import tempfile, shutil
+    root = tempfile.mkdtemp(dir=str(tmp_path))
+    try: prop_f13fric_whitelist(SRC, root, step_verdict, scan)
+    finally: shutil.rmtree(root, ignore_errors=True)
+
+
+def test_f13fric_whitelist_property_catches_its_twins(tmp_path):
+    for k, (src, sv) in enumerate(((F13_BRANCH_OFF, '通過'), (F13_NO_GUARD, '不通過'))):
+        root = os.path.join(str(tmp_path), f'twin{k}'); os.makedirs(root)
+        assert_catches(prop_f13fric_whitelist, src, root, sv, [('p048', 'extension')])
