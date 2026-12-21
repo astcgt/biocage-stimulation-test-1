@@ -29,6 +29,7 @@ PI 2026-11-04 指示：要有保證測試品質的 agent 定期檢查模擬方�
 | R18 agent-prompts：本機代理設定檔必須等於 h52 從 `human_study/agent_prompts/`（核心＋補丁）產生的內容 | 代理設定寫死過時範圍、各檔各自漂移（2026-11-11 提示詞稽核） |
 | R24 property-tests（只在完整模式）：`tests/property/` 的屬性測試全部通過；有測試失敗、測試檔無法載入、一個測試都沒收集到、沒有任何測試通過、有測試沒被計入任何一欄，或「預期失敗」的測試意外通過（代表問題已修，要把標記拿掉）→ FAIL；有「新發現」（嚴格預期失敗）→ WARN | PI 2026-12-07：修過的每一個錯誤都要留下測試。登記表 `human_study/qa/FIXED_ERRORS.json`；每個測試都先拿「當初的錯誤版本」試過，確認會失敗 |
 | R25 solver-plugin：現在磁碟上的顯示卡線性求解外掛（`febio_cudss/libfebio_cudss.so`，經 `febio_cudss.xml` 載入）必須是驗證版（2026-10-20 建置，指紋 820de7ad…）；2026-12-09 23:30 以後寫的起跑紀錄（launch*.json，只掃還在 /raid 的集合）必須帶 `solver_plugin` 欄，而且外掛指紋相同、預設求解器是 cudss → 否則 FAIL | PI 2026-12-09：起跑紀錄加記外掛的指紋；屬性測試 `tests/property/test_x5_solver_plugin.py` |
+| R26 slipout-sheet：用現行的 `../biocage-evo/ops/slipout_sheet.py` 在記憶體裡重建滑出總表（不寫檔），和存檔的 JSON、留出資料檔、CSV 逐列比；有一列不同 → FAIL；內容相同但三個檔沒有全部 commit → WARN | 滑出總表兩次落後於判定（QA D-20261218-20：類別改了沒重建；D-20261217-20 於 2026-12-21 重開：重建用的程式讀了被取代的 8 圈紀錄），CSV 一次漏 commit；屬性測試 `tests/property/test_x4_h37_guards.py`（修正前的程式會被報出 6 列） |
 
 A 層只報告，不改 DECISIONS、標籤或結果檔。
 

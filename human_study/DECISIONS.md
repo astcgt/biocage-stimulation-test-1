@@ -3779,3 +3779,22 @@ PI (verbatim, 2026-12-14, after the report that the same restart file gave a nor
   - D-20261221-6: the FE-799 live-data check (tests/property/test_x6_cycle_gate.py) read only cycles_8. It now checks a design with cycles_8_G against the process-G verdict; a witness test checks that a mismatch is reported. Property tests 349 passed, 0 failed.
 - 實作時自選 for PI sign-off: D-20261221-2 (pending item 70): while CYC8G is 無法判定 (run B running), p036 is PASS through the CYC8P036 path (one-step-release parent). Reports call the pass list of 3 provisional until CYC8G run B.
 
+## 2026-12-22 04:2x PI pending item 70 (PI: "70 照建議")
+- 甲: while the CYC8G verdict is 無法判定 (run B of p094, p110, p036 still running), p036 stays on the pass list through the CYC8P036 path. Every report states that the pass list of 3 (p036, p094, p110) is provisional until the CYC8G run B read-out. No code change (ops/collect_split.py unchanged). When CYC8G has a verdict it decides p036 (D-20261218-18).
+- Signed off (was 實作時自選): D-20261221-2.
+
+## 2026-12-22 04:2x Capability-label review and harness changes (PI 2026-12-22: 「優化或創建harness」, 「審查目前能力標籤完成進度，是否有需要增加新的能力標籤？」)
+- Progress (h33, scorecard section 1a): required cells of the primary capabilities: TIED 36 (合格 27, 有條件合格 7, 未評 1, 不合格 1); FRIC 32 after this review (合格 18, 有條件合格 8, 未評 4, 不合格 2; before: 30 cells, 未評 2). Blocking cells: PHY-05 TIED, PHY-09 FRIC, OBS-10 FRIC, DIV-03 TIED / FRIC, DIV-07 FRIC, and the two new ones. The 11 cells in scorecard section 3 (evidence older than a component) are all fail, diagnostic, deferred or GPUFE cells; no pass / partial cell is stale. GPUFE cells belong to the gpufe work line and were not touched.
+- DIV-03 and DIV-07 recounted from the current verdict file (chain of 2026-12-21 02:06): with a verdict 140 / 149 = 94.0 % (threshold 95 % = 142 designs; 2 short); 8 cycles complete 10 / 28 = 35.7 %. Both stay 不合格.
+- New capability label: none needed. Method: each item of the PI's 2026-12-13 goal list (registry key `goals`, G1-G10) was matched to the seven label questions; every item has a host question. What was missing were checks and components. Added (授權自行決定 under PI 2026-12-14「全部依照建議」, for PI sign-off as pending item 71):
+  - Required, FRIC: OBS-12 (answer coverage of the slip-out questions; partial) and PHY-10 (does the 8-cycle rule stand for more motions; not run). No top-row verdict changed: [物理] FRIC and [觀測] FRIC were 未評 before.
+  - Diagnostic: SPD-09 (machine time of the friction tier), SPD-10 (interval coverage of the ranking estimator).
+  - Scope restriction R26 (covers PHY-10): pass = steady within 8 cycles; no statement beyond 8 cycles.
+  - Components SLIPSHEET, CYCREAD, CHAIN, EST. DIV-07 and NUM-17 now also depend on CYCREAD.
+- Harness (scripts, no agents; each one for an error that happened):
+  - h33: section 1a (progress count), section 7 (goal map; a goal without a hosting check is a registry error), `reconfirm` (clock date, earlier note kept). Errors behind it: on 2026-12-21 a typed 02:40 was older than the 02:42 evidence file; earlier notes were replaced.
+  - h37 R26-slipout-sheet: rebuilds the sheet in memory and compares it with the stored JSON, hold-out file and CSV; WARN when they are not committed. Checked against the program before evo 841e1f4: FAIL with the 6 rows of QA D-20261217-20.
+  - evo ops/cyc8g_stage2_finish.sh (done markers in al_v2/gap_1208/cyc8g_stage2/): `read` waits for the three run B lanes and reads once (tmux biocage_cyc8g_finish, in resume_all.sh); `post` runs only after the conclusion audit passes postflight, then chain, class diff, estimator validation (h37 R23), scorecard, h37.
+  - Property tests: goal map, reconfirm, R26 (tests/property/test_capability_registry.py, test_x4_h37_guards.py).
+- Not changed: ops/collect_split.py, the verdict files, QA_SPEC.json. Auditor low note left open: check_cycles G branch (0 designs affected).
+

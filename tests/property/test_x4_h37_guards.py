@@ -261,3 +261,29 @@ def test_every_verdict_set_is_scanned_whatever_its_name():
     assert any('pilot' in s for s in used), 'no pilot-named verdict set today: the name-independence was not exercised'
     old = {k: v for k, v in h37.ROUTE_E.items() if 'pilot_mu03' not in k}                       # R19 before 2026-11-21: pilot names skipped
     assert check_set_coverage(verd, sets, scanned_sets(old, h37.LAW_CLASSES, h37.FALLBACK_CLASSES, r7_sets()))[0], 'the check accepts the pre-fix guard list'
+
+
+# ====================================================================================================================================
+# R26 (2026-12-22)  the stored slip-out sheet equals a rebuild with the current program (QA D-20261218-20, D-20261217-20 reopened 2026-12-21)
+# ====================================================================================================================================
+@pytest.mark.data
+@pytest.mark.fe('GUARD-H37-R26')
+def test_slipout_sheet_rule_passes_today_and_catches_the_program_that_read_the_superseded_cycle_record(tmp_path):
+    """Live data. The stored sheet must equal a rebuild; the program as it was before evo commit 841e1f4 (it showed the production-parent
+    8-cycle record for designs whose class comes from the process-G record) must be reported with the designs that carry a process-G record."""
+    sheet = os.path.join(E, 'results', 'method', 'slipout', 'slipout_sheet.json')
+    if not os.path.exists(sheet): pytest.skip('no slip-out sheet')
+    keep = list(h37.R)
+    try:
+        now = h37.r26_slipout_sheet()
+        assert now is not None and not (now['json'] or now['holdout'] or now['csv']), f'the stored slip-out sheet differs from a rebuild: {now}'
+        old = git_source(E, '841e1f4^', 'ops/slipout_sheet.py')
+        if old is None: pytest.skip('git cannot give the pre-fix program')
+        f = tmp_path / 'slipout_sheet_before_fix.py'; f.write_text(old, encoding='utf-8')
+        got = h37.r26_slipout_sheet(str(f)); last = h37.R[-1]
+        comp = json.load(open(os.path.join(E, 'results', 'method', 'split', 'comp_by_design_merged.json')))
+        with_g = sorted(p for p, c in comp.items() if c.get('cycles_8_G') or c.get('cycles_8_fix'))
+        assert last[0] == 'R26-slipout-sheet' and last[1] == 'FAIL', f'the pre-fix program was not reported: {last[:2]}'
+        assert with_g and set(with_g) <= set(got['json']), f'designs with a process-G or fix-step record {with_g}; reported {got["json"]}'
+    finally:
+        h37.R[:] = keep

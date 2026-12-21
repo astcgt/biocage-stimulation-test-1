@@ -514,6 +514,32 @@ def r21_surrogate_separation():
     rep('R21-estimator-separation', not (miss or hits), f'usable windows without an existing run directory: {len(miss)} {miss[:5]}; verdict programs that mention estimator outputs: {hits}', warn=True)
 
 
+def r26_slipout_sheet(script=None):
+    """QA D-20261218-20 and D-20261217-20 (reopened 2026-12-21): the slip-out sheet lagged behind the verdicts twice (not rebuilt after a class change; rebuilt
+    by a program that read the superseded 8-cycle record), and its CSV was once left out of the commit. The rule rebuilds the rows in memory with the current
+    program and inputs (nothing is written) and compares them with the stored JSON, the hold-out file and the CSV. FAIL = a stored file differs from the
+    rebuild; WARN = the files agree but are not all tracked and clean in git. `script` = another copy of the program (the test of this rule uses the old one)."""
+    import runpy, csv
+    evo = os.path.join(os.path.dirname(P), 'biocage-evo'); out = os.path.join(evo, 'results/method/slipout'); names = ('slipout_sheet.json', 'forecast_holdout.json', 'slipout_sheet.csv')
+    if not all(os.path.exists(os.path.join(out, n)) for n in names): rep('R26-slipout-sheet', True, 'no slip-out sheet (nothing to check)', warn=True); return None
+    try:
+        g = runpy.run_path(script or os.path.join(evo, 'ops/slipout_sheet.py'), run_name='h37_rebuild'); g['build'].__globals__.update(E=evo, OUT=out); rows, ho = g['build']()
+    except Exception as e:
+        rep('R26-slipout-sheet', False, f'the sheet cannot be rebuilt: {e!r}'); return None
+    rows = json.loads(json.dumps(rows, ensure_ascii=False)); ho = json.loads(json.dumps(ho))
+    cur = {r['design']: r for r in json.load(open(os.path.join(out, names[0])))['rows']}; hcur = json.load(open(os.path.join(out, names[1])))['designs']
+    diff = sorted({r['design'] for r in rows if cur.get(r['design']) != r} | (set(cur) - {r['design'] for r in rows}))
+    hdiff = sorted(k for k in set(ho) | set(hcur) if ho.get(k) != hcur.get(k))
+    crow = {r['design']: r for r in csv.DictReader(open(os.path.join(out, names[2]), newline=''))}; txt = lambda x: '' if x is None else str(x)
+    cdiff = sorted({r['design'] for r in rows if r['design'] not in crow or any(crow[r['design']].get(k) != txt(r['repeated_motion'].get(q)) for k, q in (('cyc_source', 'source'), ('cyc_state', 'state'), ('cyc_complete', 'complete')))}
+                   | (set(crow) - {r['design'] for r in rows}))
+    st = subprocess.run(['git', '-C', evo, 'status', '--porcelain', '--'] + [f'results/method/slipout/{n}' for n in names], capture_output=True, text=True).stdout.split('\n')
+    dirty = [x.strip() for x in st if x.strip()]; ok = not (diff or hdiff or cdiff)
+    rep('R26-slipout-sheet', ok and not dirty, f'{len(rows)} rows rebuilt with the current program; rows that differ from the stored sheet: {diff[:12]}; hold-out entries that differ: {hdiff[:12]}; '
+        f'CSV rows that differ (8-cycle source / state / complete): {cdiff[:12]}; not tracked or not committed: {dirty}', warn=ok)
+    return dict(json=diff, holdout=hdiff, csv=cdiff, dirty=dirty)
+
+
 def r23_surrogate_validation():
     """PI 2026-11-18: the estimator may steer only with a grouped validation report that is newer than its input tables. Warning-level."""
     evo = os.path.join(os.path.dirname(P), 'biocage-evo'); fs = sorted(glob.glob(os.path.join(evo, 'results/surrogate/validation_????-??-??.json')))
@@ -604,7 +630,7 @@ if __name__ == '__main__':
     quick = '--quick' in sys.argv
     r1_case_dirs(); r2_no_pass_by_absence(); r3_faces(quick); counts = r5_counts(); r6_retracted(); r7_pilot_keys()
     if not quick: r8_golden(); r24_property_tests()
-    r9_blocks(production_samples()); r11_constants(); r12_file_index(); r14_patch7_logs(); r15_fric5(); r17_relG_fallback(); r19_route_e(); r20_replicate_agreement(); r21_surrogate_separation(); r25_solver_plugin(); r23_surrogate_validation(); r18_agent_prompts()
+    r9_blocks(production_samples()); r11_constants(); r12_file_index(); r14_patch7_logs(); r15_fric5(); r17_relG_fallback(); r19_route_e(); r20_replicate_agreement(); r21_surrogate_separation(); r25_solver_plugin(); r23_surrogate_validation(); r26_slipout_sheet(); r18_agent_prompts()
     reg = r10_register()
     worst = write_status(dict(counts=counts, register=reg, mode='quick' if quick else 'full'))
     for c, s, m in R: print(f'{s:4s} {c}: {m[:300]}')

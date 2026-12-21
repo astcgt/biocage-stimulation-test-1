@@ -65,7 +65,8 @@
 | `scripts/5_compute/h36_nas_archive.sh` | 完成組搬 NAS 並留 symlink |
 | `scripts/6_active_learning/h28_physio_prerun.py` | 批次建 case＋preflight＋排隊；用法 `h28 <workers> physio_rot al_v2/<class> <prefix> <ids> <prev|-> '<EXTRA json>'` |
 | `scripts/6_active_learning/h22_active_learning.py` | 主動學習取樣（設計參數） |
-| `scripts/8_audit/h33_capability_audit.py` | 由 platform_capabilities.json 產生計分表、過期判定 |
+| `scripts/8_audit/h33_capability_audit.py` | 由 platform_capabilities.json 產生計分表、過期判定；2026-12-22 起另有完成進度（第 1a 節）、平台目標對照（第 7 節）、`reconfirm` 子指令 |
+| `../biocage-evo/ops/cyc8g_stage2_finish.sh`, `human_study/al_v2/gap_1208/cyc8g_stage2/` | CYC8G 重跑 (run B) 結束後的固定後續步驟（read：等三條跑道結束後讀值；post：結論稽核通過後才跑判定鏈、類別差異、預測模型驗證、計分表、h37）；資料夾放完成標記與紀錄，做過的步驟不重做 |
 | `scripts/8_audit/h34_window_scan.py` | 視窗狀態掃描 |
 | `scripts/8_audit/h45_mu_face_scan.py`, `scripts/8_audit/h46_mu_figs.py` | 黏死篩選摩擦下限：逐窗口單面需求與張力掃描（只讀結果）；poster 圖與不足圖 |
 | `scripts/8_audit/h44_multiagent_loop_fig.py` | 多代理對抗迴圈 4:3 圖（角色間誰交什麼、誰挑戰誰、誰決定） |

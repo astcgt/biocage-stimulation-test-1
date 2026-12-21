@@ -1,5 +1,5 @@
 {
- "time": "2026-12-21 02:54",
+ "time": "2026-12-22 04:39",
  "overall": "WARN",
  "checks": [
   {
@@ -30,7 +30,12 @@
   {
    "id": "R3-faces",
    "status": "PASS",
-   "message": "skipped (--quick); 678 e07 window files"
+   "message": "678 windows, 341 cases recounted; mismatches 0 []"
+  },
+  {
+   "id": "R4-insertion-state",
+   "status": "PASS",
+   "message": "insertion value state within 0.05 of t 3.5; violations 0 []"
   },
   {
    "id": "R5-counts",
@@ -48,6 +53,21 @@
    "message": "settings/h14: []; production cases scanned 917, with pilot options / extra keys: []"
   },
   {
+   "id": "R8-golden-rebuild",
+   "status": "PASS",
+   "message": "p062 physio_fric3 rebuild md5 4f3208b5 vs recorded 4f3208b5 (12 s)"
+  },
+  {
+   "id": "R9-material-blocks",
+   "status": "PASS",
+   "message": "golden rebuild: one FEBio block per cage material in 1 cases (tmpcc9wsh79:4); problems: []"
+  },
+  {
+   "id": "R24-property-tests",
+   "status": "WARN",
+   "message": "363 tests: passed 355, failed 0, errors 0, skipped 4, known open findings (xfail) 4; 164 s; not passing: []"
+  },
+  {
    "id": "R9-material-blocks",
    "status": "PASS",
    "message": "production: one FEBio block per cage material in 4 cases (p002:3, p036:4, p039:2, p102:2); problems: []"
@@ -60,7 +80,7 @@
   {
    "id": "R12-file-index",
    "status": "PASS",
-   "message": "840 paths in FILE_INDEX.md; missing []"
+   "message": "843 paths in FILE_INDEX.md; missing []"
   },
   {
    "id": "R14-patch7-logs",
@@ -108,6 +128,11 @@
    "message": "validation_2026-12-18.json: grouped True (nominal 0.9, 132 groups); input tables newer than the report: ['mu_req_field.csv']"
   },
   {
+   "id": "R26-slipout-sheet",
+   "status": "PASS",
+   "message": "149 rows rebuilt with the current program; rows that differ from the stored sheet: []; hold-out entries that differ: []; CSV rows that differ (8-cycle source / state / complete): []; not tracked or not committed: []"
+  },
+  {
    "id": "R18-agent-prompts",
    "status": "PASS",
    "message": "agent files vs human_study/agent_prompts: in sync"
@@ -119,8 +144,8 @@
   },
   {
    "id": "R10-llm-audit-due",
-   "status": "PASS",
-   "message": "LLM audit current: last 2026-12-21 02:53; gate files changed since: []; decision entries since: []"
+   "status": "WARN",
+   "message": "LLM audit required: last 2026-12-21 02:53; gate files changed since: []; decision entries since: ['2026-12-22 04:2x', '2026-12-22 04:2x']"
   }
  ],
  "counts": {
@@ -151,7 +176,10 @@
   "unmapped": [],
   "mismatch": [],
   "gate_files_changed": [],
-  "new_decisions": []
+  "new_decisions": [
+   "2026-12-22 04:2x",
+   "2026-12-22 04:2x"
+  ]
  },
- "mode": "quick"
+ "mode": "full"
 }

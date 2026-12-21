@@ -16,6 +16,12 @@ Verdict of a facet for one config = worst over its required checks:
 usage: python scripts/8_audit/h33_capability_audit.py              # validate, write human_study/CAPABILITY_SCORECARD.md, print summary
        python scripts/8_audit/h33_capability_audit.py impact <component id | file path> [...]   # checks to re-run after a change
        python scripts/8_audit/h33_capability_audit.py --check      # validate the registry only (exit 1 on errors)
+       python scripts/8_audit/h33_capability_audit.py reconfirm <check id> <config> "<note>"   # re-date one cell after checking its numbers
+Goals (2026-12-22): registry key 'goals' lists the questions the PI wants the platform to answer (PI 2026-12-13), each with the checks
+  that host it. A goal without a hosting check is a registry ERROR: add a check under an existing capability, or put a new capability
+  label on the PI's pending list. Scorecard section 7 shows each goal with the verdicts of its hosts; section 1a counts the required cells.
+reconfirm (2026-12-22): stamps the system clock (never a typed time: a typed 02:40 was older than the 02:42 evidence file on 2026-12-21)
+  and keeps the earlier note behind the new one (earlier notes were overwritten by hand before).
 """
 import os, sys, json, time
 from dataclasses import dataclass, field
@@ -161,6 +167,7 @@ class Registry:
                      for k, v in d['capabilities'].items()}
         self.checks = {}
         self.errors, self.warnings = [], []
+        self.goals = d.get('goals', {}).get('items', [])
         for c in d['checks']:
             if c['id'] in self.checks: self.errors.append(f"duplicate check id {c['id']}"); continue
             ck = Check(c['id'], c['cap'], c['facet'], c['name'], c['required'], c['configs'], c['depends'], c['status'], c)
@@ -194,6 +201,25 @@ class Registry:
         for cap in self.caps.values():
             for f in cap.facets.values():
                 if not any(c.required for c in f.checks): W.append(f"{cap.id}.{f.id}: no required check")
+        seen = set()
+        for g in self.goals:
+            if g.get('id') in seen: E.append(f"goal {g.get('id')}: duplicate id")
+            seen.add(g.get('id'))
+            E += [f"goal {g.get('id')}: host {h} is not a check" for h in g.get('hosts', []) if h not in self.checks]
+            if not [h for h in g.get('hosts', []) if h in self.checks] and not g.get('not_a_check'):
+                E.append(f"goal {g.get('id')}: no hosting check (add a check under an existing capability, or propose a new label to the PI)")
+            if g.get('not_a_check') and g.get('hosts'): E.append(f"goal {g.get('id')}: not_a_check and hosts are both set")
+
+    def progress(self):
+        """Required cells per primary capability and active config: {(cap id, config): {verdict: count}}."""
+        out = {}
+        for cap in self.caps.values():
+            if cap.priority != 'primary': continue
+            for g in self.configs:
+                if self.configs[g].get('suspended'): continue
+                vs = [c.verdict(g, self) for f in cap.facets.values() for c in f.checks if c.required and g in c.configs]
+                if vs: out[(cap.id, g)] = {v: vs.count(v) for v in ORDER if vs.count(v)}
+        return out
 
     def impact(self, target):
         a = os.path.normpath(os.path.join(P, target)) if target not in self.components else None
@@ -225,6 +251,14 @@ def render(reg):
         if cap.priority != 'primary': continue
         for f in cap.facets.values():
             L.append(f"| {cap.label} {f.name} | " + ' | '.join(f.verdict(g, reg) for g in cfgs) + ' |')
+    pr = reg.progress(); act = [g for g in cfgs if not reg.configs[g].get('suspended')]
+    L += ['', '## 1a. 完成進度（必要檢查的格數；主要能力、未暫停的配置）', '', '| 能力 | 配置 | 必要檢查 | ' + ' | '.join(ORDER) + ' | 還沒合格的檢查 |', '|---|---|---|' + '---|' * (len(ORDER) + 1)]
+    for (cid, g), cnt in pr.items():
+        cap = reg.caps[cid]; rest = [c.id for f in cap.facets.values() for c in f.checks if c.required and g in c.configs and c.verdict(g, reg) != '合格']
+        L.append(f"| {cap.label} | {g} | {sum(cnt.values())} | " + ' | '.join(str(cnt.get(v, 0)) for v in ORDER) + f" | {', '.join(rest) or '—'} |")
+    for g in act:
+        tot = {v: sum(cnt.get(v, 0) for (c, gg), cnt in pr.items() if gg == g) for v in ORDER}; n = sum(tot.values())
+        L.append(f"| **合計** | {g} | {n} | " + ' | '.join(f"{tot[v]}" for v in ORDER) + f" | 合格 {tot['合格']}／{n}，合格或有條件合格 {tot['合格'] + tot['有條件合格']}／{n} |")
     L += ['', '## 2. 擋住合格的必要檢查', '', '| 檢查 | 能力 | 配置 | 判定 | 狀態 | 參照 |', '|---|---|---|---|---|---|']
     for ck in reg.checks.values():
         if not ck.required or reg.caps[ck.cap].priority != 'primary': continue
@@ -251,11 +285,17 @@ def render(reg):
             L.append('')
     L += ['## 6. 登錄檔檢查', ''] + [f"- 錯誤：{e}" for e in reg.errors] + [f"- 警告：{w}" for w in reg.warnings]
     if not (reg.errors or reg.warnings): L.append('- 無')
+    if reg.goals:
+        L += ['', '## 7. 平台目標對照（負責人列的問題 ↔ 承接它的檢查；沒有檢查承接的目標是登錄檔錯誤）', '', '| 目標 | 問題 | 承接的檢查與目前判定 | 目前能回答到哪裡 |', '|---|---|---|---|']
+        for g in reg.goals:
+            hs = '；'.join(f"{h} " + '、'.join(f"{c}:{reg.checks[h].verdict(c, reg)}" for c in reg.checks[h].configs if not reg.configs[c].get('suspended'))
+                           for h in g.get('hosts', []) if h in reg.checks) or f"（不是檢查：{g.get('not_a_check')}）"
+            L.append(f"| {g['id']} | {g['text']}（{g.get('source', '')}） | {hs} | {g.get('answer', '')} |")
     return '\n'.join(L) + '\n'
 
 
 def main(argv):
-    reg = Registry()
+    reg = Registry(REG)
     if argv[:1] == ['impact']:
         for t in argv[1:]:
             comps, cks = reg.impact(t)
@@ -263,6 +303,14 @@ def main(argv):
             for ck in cks: print(f"  re-run {ck.id:7s} {reg.caps[ck.cap].label}{'' if ck.required else '(診斷)'} {ck.name}  [{','.join(ck.configs)}]")
             print(f"  capabilities affected: {sorted({reg.caps[c.cap].label for c in cks})}")
         return 0
+    if argv[:1] == ['reconfirm']:
+        if len(argv) != 4 or argv[1] not in reg.checks or argv[2] not in reg.checks[argv[1]].configs or not argv[3].strip():
+            print('usage: reconfirm <check id> <config> "<note: what was checked against which file>"'); return 2
+        d = json.load(open(REG, encoding='utf-8')); ck = next(c for c in d['checks'] if c['id'] == argv[1]); st = ck['status'].setdefault(argv[2], {'state': 'not_run'})
+        old = st.get('reconfirmed'); now = time.strftime('%Y-%m-%dT%H:%M')
+        st['reconfirmed'] = {'date': now, 'note': f"{time.strftime('%Y-%m-%d %H:%M')}：{argv[3].strip()}" + (f" ｜前一次註記（{old.get('date')}）：{old.get('note', '')}" if old else '')}
+        open(REG, 'w', encoding='utf-8').write(json.dumps(d, indent=1, ensure_ascii=False) + '\n')
+        new = Registry(REG); r = new.checks[argv[1]].result(argv[2], new); print(f"{argv[1]} [{argv[2]}] reconfirmed {now}; state now {r[0]}" + (f"; still newer: {r[1]}" if r[1] else '')); return 0
     for e in reg.errors: print('ERROR', e)
     for w in reg.warnings: print('warn ', w)
     if argv[:1] == ['--check']: return 1 if reg.errors else 0

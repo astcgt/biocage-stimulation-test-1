@@ -134,6 +134,81 @@ def test_todays_registry_has_no_structural_error():
         assert r.covers, f'{r.id} covers no check'
 
 
+# ---- goals (2026-12-22): every question the PI wants answered is hosted by a check ---------------------------------------------------
+def mini_registry(path, goals, status=None):
+    import json
+    d = {'configs': {'TIED': {'name': 't'}}, 'components': {}, 'restrictions': {},
+         'capabilities': {'NUM': {'label': '[數值]', 'name': 'n', 'priority': 'primary', 'question': 'q', 'facets': {'f': {'name': 'f', 'question': 'q'}}}},
+         'checks': [{'id': 'X-01', 'cap': 'NUM', 'facet': 'f', 'required': True, 'configs': ['TIED'], 'name': 'c', 'method': 'm', 'threshold': 't', 'depends': [],
+                     'status': {'TIED': status or {'state': 'pass', 'date': iso(0)}}}], 'goals': {'items': goals}}
+    open(path, 'w', encoding='utf-8').write(json.dumps(d, indent=1, ensure_ascii=False) + '\n'); return path
+
+
+def prop_goal_needs_a_host(goal_errors, tmp, hosts, not_a_check):
+    """A goal is accepted exactly when it names at least one existing check, or is declared not to be a check (and then names none)."""
+    g = {'id': 'G1', 'text': 'question', 'hosts': hosts}
+    if not_a_check: g['not_a_check'] = 'priority statement'
+    errs = goal_errors(mini_registry(os.path.join(tmp, 'reg.json'), [g]))
+    ok = (bool(hosts) and all(h == 'X-01' for h in hosts) and not not_a_check) or (not hosts and not_a_check)
+    assert bool(errs) == (not ok), f'hosts {hosts}, not_a_check {not_a_check}: errors {errs}'
+
+
+@pytest.mark.fe('GUARD-H33-GOALS')
+@h_settings(max_examples=30, deadline=None)
+@given(hosts=st.lists(st.sampled_from(['X-01', 'X-99']), max_size=3), not_a_check=st.booleans())
+def test_a_goal_without_a_hosting_check_is_a_registry_error(tmp_path_factory, hosts, not_a_check):
+    tmp = str(tmp_path_factory.mktemp('goals'))
+    real = lambda path: [e for e in h33.Registry(path).errors if e.startswith('goal')]
+    prop_goal_needs_a_host(real, tmp, hosts, not_a_check)
+
+
+def test_goal_property_catches_a_registry_that_ignores_goals(tmp_path):
+    assert_catches(prop_goal_needs_a_host, lambda path: [], str(tmp_path), [], False)          # before 2026-12-22: no goal list, a question nobody hosts went unseen
+    assert_catches(prop_goal_needs_a_host, lambda path: [], str(tmp_path), ['X-99'], False)
+
+
+@pytest.mark.fe('GUARD-H33-GOALS')
+def test_scorecard_shows_each_goal_with_its_hosts_and_the_progress_count(tmp_path):
+    reg = h33.Registry(mini_registry(str(tmp_path / 'reg.json'), [{'id': 'G1', 'text': 'how far does it slip', 'hosts': ['X-01'], 'answer': 'a'}]))
+    txt = h33.render(reg)
+    assert '| G1 | how far does it slip' in txt and 'X-01 TIED:合格' in txt
+    assert reg.progress() == {('NUM', 'TIED'): {'合格': 1}} and '| [數值] | TIED | 1 | 1 | 0 | 0 | 0 | — |' in txt
+
+
+# ---- reconfirm (2026-12-22): the date comes from the clock and the earlier note is kept ---------------------------------------------
+def prop_reconfirm(reconfirm, tmp):
+    """After a reconfirm the cell carries a date not older than the call, the new note, and the earlier note; state and evidence date do not move."""
+    import json, time
+    old = {'state': 'pass', 'date': iso(0), 'reconfirmed': {'date': iso(5), 'note': 'EARLIER NOTE'}}
+    path = mini_registry(os.path.join(tmp, 'reg.json'), [], dict(old)); t0 = time.strftime('%Y-%m-%dT%H:%M')
+    reconfirm(path, 'X-01', 'TIED', 'numbers checked against file F')
+    st_ = json.load(open(path, encoding='utf-8'))['checks'][0]['status']['TIED']
+    assert st_['state'] == 'pass' and st_['date'] == iso(0), 'state or evidence date moved'
+    assert st_['reconfirmed']['date'] >= t0, f"date {st_['reconfirmed']['date']} is older than the call {t0}"
+    assert 'numbers checked against file F' in st_['reconfirmed']['note'] and 'EARLIER NOTE' in st_['reconfirmed']['note'], 'the earlier note was dropped'
+
+
+def _h33_reconfirm(path, cid, cfg, note):
+    keep = h33.REG; h33.REG = path
+    try: assert h33.main(['reconfirm', cid, cfg, note]) == 0
+    finally: h33.REG = keep
+
+
+@pytest.mark.fe('GUARD-H33-RECONFIRM')
+def test_reconfirm_stamps_the_clock_and_keeps_the_earlier_note(tmp_path):
+    prop_reconfirm(_h33_reconfirm, str(tmp_path))
+
+
+def test_reconfirm_property_catches_a_typed_date_and_a_replaced_note(tmp_path):
+    import json
+    def by_hand(path, cid, cfg, note, date=iso(6), keep=False):          # 2026-12-21: 02:40 typed while the evidence file was written at 02:42; old notes replaced
+        d = json.load(open(path, encoding='utf-8')); st_ = d['checks'][0]['status'][cfg]
+        st_['reconfirmed'] = {'date': date, 'note': note + (st_['reconfirmed']['note'] if keep else '')}; open(path, 'w', encoding='utf-8').write(json.dumps(d))
+    assert_catches(prop_reconfirm, lambda *a: by_hand(*a, keep=True), str(tmp_path))                                  # typed (old) date
+    import time
+    assert_catches(prop_reconfirm, lambda *a: by_hand(*a, date=time.strftime('%Y-%m-%dT%H:%M')), str(tmp_path))      # note replaced
+
+
 # ---- R21 (2026-12-08): the designs named as "flag uncertain" are the designs the data put inside the measured mesh band -------------
 def prop_band_designs_are_named(text, shear, band, line=3.0):
     """Every design whose shear read-out lies within the measured relative mesh spread of the flag line is named in the usage limit,
