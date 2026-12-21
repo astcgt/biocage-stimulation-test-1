@@ -328,3 +328,89 @@ def test_merged_file_check_catches_the_original_bugs():
     obs = {'p066': dict(rec('[觀測]/friction-window', 'open'), gates=gate('open', open_reason='flexion stopped at 1.3 deg (negative jacobians); window(s) flexion did not reach'))}   # FE-214
     unst = {'p027': dict(rec('PASS', 'pass'), unstable_windows=['extension'])}                                                 # FE-202
     for wrong in (split, unpooled, missed, absent, obs, unst): assert check_merged(wrong, cl(wrong)), wrong
+
+
+# ---- window replacement with provenance (PI pending item 72, 2026-12-22 「72 照建議」 = option 甲) ------------------------------------------------
+# A tied window slot of one design takes the stored read-out of a named independent window (results/method/split/window_replacements.json; today
+# p131 extension -> the independent window of the coverage run TIEDCOV). The rule text lives in human_study/al_v2/gap_1208/cyc8g_stage2/
+# apply_window_replacement_rule.py until it is applied to the live collect_split.py; from then on SRC carries it.
+import runpy
+from _harness import P
+_WR = runpy.run_path(os.path.join(P, 'human_study', 'al_v2', 'gap_1208', 'cyc8g_stage2', 'apply_window_replacement_rule.py'))
+WR_SRC = SRC if _WR['MARK'] in SRC else _WR['patch'](SRC)
+
+
+def _wr_twin(old, new):
+    assert WR_SRC.count(old) == 1, f'the window-replacement rule no longer contains {old!r}: rewrite this twin'
+    return WR_SRC.replace(old, new)
+
+
+WR_OFF = _wr_twin("for _p, _ws in (json.load(open(_fwr)) if os.path.exists(_fwr) else {}).items():", "for _p, _ws in {}.items():")        # twin: the file is not read
+WR_STALE_OK = _wr_twin("        if not (fresh(_f4, 'e04') and fresh(_f5, 'e05')): sys.exit(", "        if False: sys.exit(")                 # twin: a stale read-out is taken
+WR_DUP_OK = _wr_twin("    if _p in dup: sys.exit(", "    if False: sys.exit(")                                                               # twin: a pooled design is not refused
+WR_ANY_CASE = _wr_twin("        if _wn not in WIN or pid(_case) != _p or not valid(_case): sys.exit(", "        if False: sys.exit(")           # twin: the window of another design is accepted
+WR_CASE = 'tied_cov_split/p131_gpu6/w_extension'
+
+
+def put_replacement(root, design, wn, reached, peak, case=WR_CASE, mtime=None):
+    """window_replacements.json with one slot, and the two stored read-outs it names (layout of methods/e04 / e05 result files)."""
+    ev = os.path.join(root, 'evo'); d = os.path.join(ev, 'results', 'method', 'slipout', 'tiedcov'); os.makedirs(d, exist_ok=True)
+    chk = dict(n_rows=10, n_invalid=0, monotonic=True, complete=True); rel = lambda m: f'results/method/slipout/tiedcov/x__{wn}.{m}.json'
+    json.dump(dict(case='x', windows={wn: dict(target_reached=reached, M_at_target=1500.0 if reached else 900.0, mu_squeeze=0.014, one_face_slip_bound_mm=0.1,
+                                               cage_translation_tied_mm=[0.0, 0.0, 0.0], window_check=chk)}), open(os.path.join(ev, rel('e04')), 'w'))
+    json.dump(dict(sustained=0.02, windows={wn: dict(peak=peak, reached=reached, window_check=chk)}), open(os.path.join(ev, rel('e05')), 'w'))
+    if mtime is not None:
+        for m in ('e04', 'e05'): os.utime(os.path.join(ev, rel(m)), (mtime, mtime))
+    out = os.path.join(ev, 'results', 'method', 'split'); os.makedirs(out, exist_ok=True)
+    json.dump({'_note': 'test', design: {wn: dict(case=case, e04=rel('e04'), e05=rel('e05'), decision='test')}}, open(os.path.join(out, 'window_replacements.json'), 'w'))
+
+
+def prop_window_replacement(src, root, listed, reached, peak):
+    """p131: the extension window of its own run is unstable, the other five are fine; friction passed, 8 cycles steady. Without a listed slot the
+    design stays [數值]/unstable-window. With the slot the class follows the replacement read-out alone: at the target and within the peak limit ->
+    PASS; over the peak limit -> compression fail (a lower bound when the target was not reached); below the target -> open, but not 'unstable'.
+    The record names the source and the decision."""
+    wins = GOOD(); wins['extension'] = dict(reached=False, peak=0.4, n_invalid=2, monotonic=False, complete=False)
+    put_run(root, 'physio_rot_split2', 'p131_gpu3', PRM, sus=0.02, wins=wins); put_friction(root, {'p131': 'pass'}); put_cycles(root, {'p131': 'steady'})
+    if listed: put_replacement(root, 'p131', 'extension', reached, peak)
+    c = run_collect_split(root, src)['p131']; got = (c['verdict'], c['class'])
+    if not listed:
+        assert got == ('open', '[數值]/unstable-window') and 'window_replacements' not in c, f'no listed slot: {got}'; return
+    assert c['windows']['extension']['source'] == WR_CASE and c.get('window_replacements', {}).get('extension', {}).get('source') == WR_CASE, f'the record does not name the replacement: {c["windows"]["extension"].get("source")}, {c.get("window_replacements")}'
+    assert not c.get('unstable_windows'), f'the replaced slot is still listed unstable: {c.get("unstable_windows")}'
+    if peak > K.PEAK: want = ('fail', 'DESIGN/compression-peak' + ('' if reached else '-lowerbound'))
+    elif reached: want = ('pass', 'PASS')
+    else: want = None
+    if want: assert got == want, f'replacement reached={reached} peak={peak}: {got}, rule gives {want}'
+    else: assert got[0] == 'open' and got[1] != '[數值]/unstable-window', f'replacement below the target: {got}'
+
+
+@given(listed=st.booleans(), reached=st.booleans(), peak=st.one_of(st.floats(0.0, 0.6, allow_nan=False), st.sampled_from([0.0613, 0.25, 0.2500001])))
+@settings(max_examples=30)
+def test_listed_slot_takes_the_named_independent_window(tmp_path, listed, reached, peak):
+    with Box(tmp_path) as root: prop_window_replacement(WR_SRC, root, listed, reached, peak)
+
+
+def prop_window_replacement_refusals(src, root, kind):
+    """The program stops and writes nothing when the listed read-out is older than its read program ('stale'), when the design shares its evidence
+    with another id ('dup'), or when the named window belongs to another design ('other')."""
+    wins = GOOD(); wins['extension'] = dict(reached=False, peak=0.4, n_invalid=2, monotonic=False, complete=False)
+    put_run(root, 'physio_rot_split2', 'p131_gpu3', PRM, sus=0.02, wins=wins)
+    if kind == 'dup': put_run(root, 'physio_rot_split2', 'p132_gpu3', PRM, sus=0.02, wins=GOOD())
+    put_read_programs(root, mtime=1000.0)
+    put_replacement(root, 'p131', 'extension', True, 0.06, case='tied_cov_split/p140_gpu6/w_extension' if kind == 'other' else WR_CASE, mtime=500.0 if kind == 'stale' else None)
+    try: run_collect_split(root, src); stopped = False
+    except SystemExit: stopped = True
+    assert stopped, f'{kind}: the program went on with a replacement it must refuse'
+    assert not os.path.exists(os.path.join(root, 'evo', 'results', 'method', 'split', 'comp_by_design_merged.json')), 'a merged file was written before the stop'
+
+
+@pytest.mark.parametrize('kind', ['stale', 'dup', 'other'])
+def test_window_replacement_is_refused_when_its_evidence_is_not_sound(tmp_path, kind):
+    with Box(tmp_path) as root: prop_window_replacement_refusals(WR_SRC, root, kind)
+
+
+def test_window_replacement_properties_catch_their_twins(tmp_path):
+    with Box(tmp_path) as root: assert_catches(prop_window_replacement, WR_OFF, root, True, True, 0.0613)
+    for src, kind in ((WR_STALE_OK, 'stale'), (WR_DUP_OK, 'dup'), (WR_ANY_CASE, 'other')):
+        with Box(tmp_path) as root: assert_catches(prop_window_replacement_refusals, src, root, kind)

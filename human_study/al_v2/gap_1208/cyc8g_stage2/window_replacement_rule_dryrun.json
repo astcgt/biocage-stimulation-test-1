@@ -1,0 +1,53 @@
+{
+ "date": "2026-12-22",
+ "what": "dry run of the window-replacement rule (PI pending item 72, option 甲) in the temporary copy of the evo tree that already holds the F13 step 1 rule (live files untouched)",
+ "class_changes_against_the_step_1_outputs": {
+  "p131": [
+   "[數值]/unstable-window",
+   "[數值]/cycles-not-computable"
+  ]
+ },
+ "other_designs_whose_record_changed": [],
+ "list_sizes": {
+  "both": [
+   3,
+   3
+  ],
+  "comp_pass_slip_open": [
+   0,
+   0
+  ],
+  "open": [
+   8,
+   8
+  ],
+  "fail": [
+   128,
+   128
+  ],
+  "grey": [
+   10,
+   10
+  ]
+ },
+ "p131": {
+  "tied_screening": "pass",
+  "dislocation_friction": "pass",
+  "extension_source": "tied_cov_split/p131_gpu6/w_extension",
+  "extension_peak_compression": 0.0613,
+  "extension_mu_squeeze": [
+   0.01556,
+   0.01413
+  ],
+  "class_reason": "8-cycle record of the superseded production parent (CYC8M03, stopped at t 9.52, 3 extension peaks, max 0.807 mm): not computable; the process-G 8 cycles (CYC8G3) decide"
+ },
+ "best_by_design_entries_that_differ_from_live": [
+  "p131"
+ ],
+ "checks_on_the_dry_outputs": {
+  "check_merged": [],
+  "check_cycles": [],
+  "twin anchors of the 9 test files that read collect_split.py, against the source with both rules": "all found once"
+ },
+ "live files": "untouched (size and time of the merged files and of ops/collect_split.py compared before and after)"
+}
