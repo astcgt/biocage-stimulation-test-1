@@ -1,0 +1,35 @@
+{
+ "date": "2026-12-22",
+ "what": "dry run of F13 step 1 in a temporary copy of the evo tree (live files untouched)",
+ "baseline_identical_to_live": true,
+ "class_changes": {
+  "p121": [
+   "[數值]/unstable-window",
+   "DESIGN/cyclic-displacement-limit-lowerbound"
+  ]
+ },
+ "other_changed_designs": [],
+ "list_sizes": {
+  "both": [
+   3,
+   3
+  ],
+  "comp_pass_slip_open": [
+   0,
+   0
+  ],
+  "open": [
+   9,
+   8
+  ],
+  "fail": [
+   127,
+   128
+  ],
+  "grey": [
+   10,
+   10
+  ]
+ },
+ "p121_reason": "黏死窗口不穩定（window(s) ['AR_right']: spurious states dropped and the mome…），但真實摩擦的 8 圈運算已算出的峰值中任何方向平移超過 1.0 毫米（PI 2026-12-14 第 45 題 (a)；PI 2026-12-14「會碰到這種收斂問題的設計都是不合格的設計，那就不需要解決，直接貼不合格標籤」）：p121 CYC8M03 第 1 圈屈曲峰值 1.17 mm（8 圈母流程：process G (GN)）"
+}

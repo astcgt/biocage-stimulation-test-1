@@ -417,3 +417,61 @@ def test_merged_cycle_check_reads_the_process_g_record():
     assert check_cycles({'p066': {'class': 'PASS', 'cycles_8_G': g}}), 'a PASS over a ratcheting process-G record went unreported'
     assert not check_cycles({'p066': {'class': 'DESIGN/cyclic-ratcheting', 'cycles_8_G': g, 'cycles_8': dict(complete=False)}})
     assert check_cycles({'p146': {'class': 'DESIGN/cyclic-displacement-limit-lowerbound', 'cycles_8_G': dict(verdict='超過位移限值（下界）', max_inplane_mm=0.9)}})
+
+
+# ---- F13 step 1 (2026-12-22): an unstable tied window does not keep a design open when the real-friction 8 cycles already prove the fail ------
+# PI rule 2026-12-14 (designs that fail need no convergence fix). The rule text lives in human_study/al_v2/gap_1208/cyc8g_stage2/apply_unstable_cycle_rule.py
+# until it is applied to the live collect_split.py with the CYC8G stage-2 chain run; from then on SRC itself carries it (marker 'F13 step 1').
+import runpy
+from _harness import P
+_RULE = runpy.run_path(os.path.join(P, 'human_study', 'al_v2', 'gap_1208', 'cyc8g_stage2', 'apply_unstable_cycle_rule.py'))
+UNST_SRC = SRC if _RULE['MARK'] in SRC else _RULE['patch'](SRC)
+_UNST_IF = "    if c['class'] == '[數值]/unstable-window' and not g56_switched(p) and any(x.get('over_limit_peaks') for x in recs.values()):"
+assert UNST_SRC.count(_UNST_IF) == 1, 'the F13 step 1 rule changed its text: rewrite these twins'
+UNST_OFF = UNST_SRC.replace(_UNST_IF, "    if False:")                                                # twin: the rule is missing (state before 2026-12-22)
+UNST_ANY_PARENT = UNST_SRC.replace(_UNST_IF, _UNST_IF.replace(" and not g56_switched(p)", ""))         # twin: a superseded production-parent record fails a switched design
+UNST_ANY_CLASS = UNST_SRC.replace(_UNST_IF, _UNST_IF.replace("c['class'] == '[數值]/unstable-window' and ", ""))   # twin: the rule reaches designs it was not written for
+
+
+def _unstable_tree(root, wins, friction, switched, inplane, dt_state):
+    put_run(root, 'physio_rot_split2', 'p121_gpu3', PRM, sus=0.10, wins=wins); put_friction(root, {'p121': friction})
+    if switched:
+        f = os.path.join(root, 'evo', 'results', 'method', 'fric', 'verdicts.json'); v = json.load(open(f))
+        v['p121']['windows'] = {w: dict(set='pilot_g56Gr', g56=dict(source='pilot_g56Gr/p121')) for w in ('flexion', 'extension')}; json.dump(v, open(f, 'w'))
+    put_cycles_raw(root, {'p121': series(3, False, inplane=inplane, dt_state=dt_state, over_at=(0, 'flexion'))})
+
+
+def prop_unstable_window_cycle_peak(src, root, unstable, inplane, dt_state, switched, friction='pass'):
+    """A design whose tied extension window is unstable. Its stopped 8-cycle series (own insertion process) has one peak of `inplane` mm computed
+    `dt_state` s from the nominal peak time. Above 1.0 mm and computed (within 0.05 s), not G56-switched: DESIGN/cyclic-displacement-limit-lowerbound.
+    Otherwise the design stays [數值]/unstable-window (the p131 case: all computed peaks within the limit). With every tied window stable
+    (unstable False) the rule does not act: the class is the one the source without the rule gives on the same tree.
+    A design without a friction record cannot be G56-switched (the switch is a field of that record)."""
+    switched = switched and friction is not None
+    wins = GOOD()
+    if unstable: wins['extension'] = dict(reached=False, peak=0.4, n_invalid=2, monotonic=False, complete=False)
+    _unstable_tree(root, wins, friction, switched, inplane, dt_state)
+    c = run_collect_split(root, src)['p121']
+    if not unstable:
+        with Box(os.path.dirname(root)) as r2:
+            _unstable_tree(r2, GOOD(), friction, switched, inplane, dt_state); b = run_collect_split(r2, UNST_OFF)['p121']
+        assert (c['verdict'], c['class']) == (b['verdict'], b['class']), f'all tied windows stable: {c["verdict"]} {c["class"]}, the source without the rule gives {b["verdict"]} {b["class"]}'
+        return
+    over = inplane > 1.0 and abs(dt_state) <= 0.05
+    want = ('fail', 'DESIGN/cyclic-displacement-limit-lowerbound') if over and not switched else ('open', '[數值]/unstable-window')
+    assert (c['verdict'], c['class']) == want, f'unstable tied window, 8-cycle peak {inplane} mm at +{dt_state} s, switched={switched}: {c["verdict"]} {c["class"]}, rule gives {want}'
+    if want[0] == 'fail': assert '1.0' in c['reason'] and 'CYC8M03' in c['reason'], c['reason']
+
+
+@given(unstable=st.booleans(), inplane=st.one_of(st.floats(0.0, 4.0, allow_nan=False), st.sampled_from([1.0, 1.0000001, 1.17, 0.81])),
+       dt_state=st.sampled_from([0.0, 0.05, 0.2]), switched=st.booleans(), friction=st.sampled_from(['pass', 'fail', 'grey', 'open', None]))
+@settings(max_examples=40)
+def test_unstable_tied_window_with_a_computed_cycle_peak_over_1mm_fails(tmp_path, unstable, inplane, dt_state, switched, friction):
+    with Box(tmp_path) as root: prop_unstable_window_cycle_peak(UNST_SRC, root, unstable, inplane, dt_state, switched, friction)
+
+
+def test_unstable_window_cycle_property_catches_its_twins(tmp_path):
+    with Box(tmp_path) as root: assert_catches(prop_unstable_window_cycle_peak, UNST_OFF, root, True, 1.17, 0.0, False)          # p121 today
+    with Box(tmp_path) as root: assert_catches(prop_unstable_window_cycle_peak, UNST_ANY_PARENT, root, True, 1.17, 0.0, True)    # a switched design
+    with Box(tmp_path) as root: prop_unstable_window_cycle_peak(UNST_SRC, root, True, 0.81, 0.0, False)                           # p131 today: stays open
+    with Box(tmp_path) as root: assert_catches(prop_unstable_window_cycle_peak, UNST_ANY_CLASS, root, False, 1.17, 0.0, False, 'fail')   # a friction fail keeps its own class
