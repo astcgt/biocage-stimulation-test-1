@@ -543,6 +543,20 @@ def r26_slipout_sheet(script=None):
     return dict(json=diff, holdout=hdiff, csv=cdiff, dirty=dirty)
 
 
+def r27_label_stale():
+    """QA D-20261215-13 (reopened three times, last 2026-12-23): after a verdict-chain rerun or a component edit, capability cells went stale and only the
+    cells someone remembered were checked again. Warning-level: lists every pass / partial cell whose component or evidence file is newer than its label,
+    so every run of this script (commit hook, post step of a read-out) shows the list. The cure is per cell: run the check again, or check its numbers
+    against the files and stamp it with `h33_capability_audit.py reconfirm`."""
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import h33_capability_audit as h33
+        reg = h33.Registry(h33.REG); st = [f'{cid} [{cfg}]' for cid, c in reg.checks.items() for cfg in c.configs if (c.result(cfg, reg) or ('',))[0] == 'stale']
+    except Exception as e:
+        rep('R27-label-stale', False, f'the capability registry cannot be read: {e!r}'); return None
+    rep('R27-label-stale', not st, f'{len(st)} capability cells are stale (pass / partial label older than a component or an evidence file): {st[:30]}', warn=True)
+    return st
+
+
 def r23_surrogate_validation():
     """PI 2026-11-18: the estimator may steer only with a grouped validation report that is newer than its input tables. Warning-level."""
     evo = os.path.join(os.path.dirname(P), 'biocage-evo'); fs = sorted(glob.glob(os.path.join(evo, 'results/surrogate/validation_????-??-??.json')))
@@ -633,7 +647,7 @@ if __name__ == '__main__':
     quick = '--quick' in sys.argv
     r1_case_dirs(); r2_no_pass_by_absence(); r3_faces(quick); counts = r5_counts(); r6_retracted(); r7_pilot_keys()
     if not quick: r8_golden(); r24_property_tests()
-    r9_blocks(production_samples()); r11_constants(); r12_file_index(); r14_patch7_logs(); r15_fric5(); r17_relG_fallback(); r19_route_e(); r20_replicate_agreement(); r21_surrogate_separation(); r25_solver_plugin(); r23_surrogate_validation(); r26_slipout_sheet(); r18_agent_prompts()
+    r9_blocks(production_samples()); r11_constants(); r12_file_index(); r14_patch7_logs(); r15_fric5(); r17_relG_fallback(); r19_route_e(); r20_replicate_agreement(); r21_surrogate_separation(); r25_solver_plugin(); r23_surrogate_validation(); r26_slipout_sheet(); r27_label_stale(); r18_agent_prompts()
     reg = r10_register()
     worst = write_status(dict(counts=counts, register=reg, mode='quick' if quick else 'full'))
     for c, s, m in R: print(f'{s:4s} {c}: {m[:300]}')

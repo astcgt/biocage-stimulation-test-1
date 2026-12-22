@@ -1,5 +1,5 @@
 {
- "time": "2026-12-22 05:49",
+ "time": "2026-12-23 04:06",
  "overall": "WARN",
  "checks": [
   {
@@ -35,7 +35,7 @@
   {
    "id": "R5-counts",
    "status": "PASS",
-   "message": "classes {'friction-check-exceeded': (5, 5), 'interface-shear': (52, 48), 'radial-mix': (28, 26), 'friction-computability': (0, 0)} (all / among tied passes); stale document counts: []"
+   "message": "classes {'friction-check-exceeded': (5, 5), 'interface-shear': (52, 49), 'radial-mix': (28, 26), 'friction-computability': (0, 0)} (all / among tied passes); stale document counts: []"
   },
   {
    "id": "R6-retracted",
@@ -60,7 +60,7 @@
   {
    "id": "R12-file-index",
    "status": "PASS",
-   "message": "850 paths in FILE_INDEX.md; missing []"
+   "message": "922 paths in FILE_INDEX.md; missing []"
   },
   {
    "id": "R14-patch7-logs",
@@ -85,7 +85,7 @@
   {
    "id": "R19-route-E",
    "status": "PASS",
-   "message": "route-E classes: 241 cases, 439 finished windows checked (class = base + window_drive_mode, source run, params, deck hash, restart.feb no joint + relative Ry, evidence, lib/env, stderr); problems: []"
+   "message": "route-E classes: 245 cases, 441 finished windows checked (class = base + window_drive_mode, source run, params, deck hash, restart.feb no joint + relative Ry, evidence, lib/env, stderr); problems: []"
   },
   {
    "id": "R20-replicate-agreement",
@@ -100,17 +100,22 @@
   {
    "id": "R25-solver-plugin",
    "status": "PASS",
-   "message": "live plugin + 374 launch records on /raid (374 with the plugin field; required from 2026-12-09 23:30); problems: []"
+   "message": "live plugin + 382 launch records on /raid (382 with the plugin field; required from 2026-12-09 23:30); problems: []"
   },
   {
    "id": "R23-estimator-validation",
    "status": "PASS",
-   "message": "validation_2026-12-22.json: grouped True (nominal 0.9, 132 groups); input tables newer than the report: []"
+   "message": "validation_2026-12-23.json: grouped True (nominal 0.9, 132 groups); input tables newer than the report: []"
   },
   {
    "id": "R26-slipout-sheet",
+   "status": "WARN",
+   "message": "149 rows rebuilt with the current program; rows that differ from the stored sheet: []; hold-out entries that differ: []; CSV rows that differ (8-cycle source / state / complete): []; not tracked or not committed: ['M results/method/slipout/slipout_sheet.json']"
+  },
+  {
+   "id": "R27-label-stale",
    "status": "PASS",
-   "message": "149 rows rebuilt with the current program; rows that differ from the stored sheet: []; hold-out entries that differ: []; CSV rows that differ (8-cycle source / state / complete): []; not tracked or not committed: []"
+   "message": "0 capability cells are stale (pass / partial label older than a component or an evidence file): []"
   },
   {
    "id": "R18-agent-prompts",
@@ -120,12 +125,12 @@
   {
    "id": "R10-register",
    "status": "PASS",
-   "message": "652 register items; unmapped []; 不符 []"
+   "message": "681 register items; unmapped []; 不符 ['D-20261215-13', 'D-20261217-20', 'D-20261223-18'] (hook mode: reported, not blocking)"
   },
   {
    "id": "R10-llm-audit-due",
    "status": "WARN",
-   "message": "LLM audit required: last 2026-12-21 02:53; gate files changed since: ['../biocage-evo/ops/fric_compare.py']; decision entries since: ['2026-12-22 04:2x', '2026-12-22 04:2x', '2026-12-22 05:1x', '2026-12-22 05:27', '2026-12-22 05:47']"
+   "message": "LLM audit required: last 2026-12-23 03:40; gate files changed since: ['scripts/5_compute/h63_new_design_runner.py', '../biocage-evo/ops/slipout_sheet.py']; decision entries since: []"
   }
  ],
  "counts": {
@@ -136,7 +141,7 @@
    ],
    "interface-shear": [
     52,
-    48
+    49
    ],
    "radial-mix": [
     28,
@@ -147,24 +152,23 @@
     0
    ]
   },
-  "tied_passes": 68,
+  "tied_passes": 69,
   "designs": 149
  },
  "register": {
-  "last_llm_audit": "2026-12-21 02:53",
-  "n_items": 652,
+  "last_llm_audit": "2026-12-23 03:40",
+  "n_items": 681,
   "unmapped": [],
-  "mismatch": [],
-  "gate_files_changed": [
-   "../biocage-evo/ops/fric_compare.py"
+  "mismatch": [
+   "D-20261215-13",
+   "D-20261217-20",
+   "D-20261223-18"
   ],
-  "new_decisions": [
-   "2026-12-22 04:2x",
-   "2026-12-22 04:2x",
-   "2026-12-22 05:1x",
-   "2026-12-22 05:27",
-   "2026-12-22 05:47"
-  ]
+  "gate_files_changed": [
+   "scripts/5_compute/h63_new_design_runner.py",
+   "../biocage-evo/ops/slipout_sheet.py"
+  ],
+  "new_decisions": []
  },
  "mode": "quick"
 }

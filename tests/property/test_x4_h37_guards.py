@@ -288,3 +288,68 @@ def test_slipout_sheet_rule_passes_today_and_catches_the_program_that_read_the_s
         assert with_g and set(with_g) <= set(got['json']), f'designs with a process-G or fix-step record {with_g}; reported {got["json"]}'
     finally:
         h37.R[:] = keep
+
+
+# ====================================================================================================================================
+# QA D-20261217-20 (reopened 2026-12-23)  the 8-cycle parent in the slip-out sheet is the insertion process of the run that gave the record
+# ====================================================================================================================================
+def sheet_rows(script):
+    import runpy
+    g = runpy.run_path(script, run_name='parent_check'); g['build'].__globals__.update(E=E, OUT=os.path.join(E, 'results', 'method', 'slipout'))
+    return g['build']()[0]
+
+
+def parent_mismatches(rows):
+    """Designs whose stated 8-cycle parent differs from the insertion process in the input record (case.json) of the run folder that gave
+    the record. Returns (mismatches, rows checked per process). R26 cannot see this error: it only compares the stored sheet with a rebuild."""
+    c8 = json.load(open(os.path.join(E, 'results', 'method', 'e10', 'cyc8m03_summary.json')))['designs']
+    fdt = os.path.join(E, 'results', 'method', 'e10', 'cyc8dt_summary.json'); cdt = json.load(open(fdt))['designs'] if os.path.exists(fdt) else {}
+    bad, n = [], {True: 0, False: 0}      # n: rows checked per insertion process (True = process G)
+    for r in rows:
+        m = r.get('repeated_motion') or {}; src = m.get('source') or ''; p = r['design']
+        if src.startswith('CYC8M03'): cands = [os.path.dirname(os.path.join(P, c8[p]['window']))]
+        elif src.startswith('CYC8DT'): cands = sorted(glob.glob(os.path.join(HS, 'al_v2', cdt[p]['set'], p + '_gpu*'))) + [os.path.join(HS, 'al_v2', cdt[p]['set'], p)]
+        else: continue
+        cj = next((os.path.join(d, 'case.json') for d in cands if os.path.exists(os.path.join(d, 'case.json'))), None)
+        if cj is None: continue
+        is_g = (json.load(open(cj)).get('params') or {}).get('insertion_process') == 'G'; n[is_g] += 1
+        if is_g != str(m.get('parent') or '').startswith('process-G'): bad.append(p)
+    return sorted(bad), n
+
+
+@pytest.mark.data
+@pytest.mark.fe('GUARD-SHEET-PARENT')
+def test_sheet_states_the_insertion_process_of_the_run_that_gave_each_cycle_record(tmp_path):
+    """Live data. Every row with a CYC8M03 / CYC8DT record: parent text = insertion process of that run folder. The program as it was at
+    evo commit 811ff5c (it wrote the production parent for every such row) must be caught with p121, whose class comes from that record."""
+    script = os.path.join(E, 'ops', 'slipout_sheet.py')
+    if not os.path.exists(os.path.join(E, 'results', 'method', 'e10', 'cyc8m03_summary.json')): pytest.skip('no 8-cycle summary')
+    bad, n = parent_mismatches(sheet_rows(script))
+    if min(n.values()) < 3: pytest.skip(f'too few run folders of the 8-cycle records are readable here (process G {n[True]}, production {n[False]})')
+    assert not bad, f'8-cycle parent text differs from the run input for {bad} (rows checked: process G {n[True]}, production {n[False]})'
+    stored = json.load(open(os.path.join(E, 'results', 'method', 'slipout', 'slipout_sheet.json')))['rows']
+    assert not parent_mismatches(stored)[0], f'the stored sheet states a wrong 8-cycle parent: {parent_mismatches(stored)[0]}'
+    old = git_source(E, '811ff5c', 'ops/slipout_sheet.py')
+    if old is None: pytest.skip('git cannot give the pre-fix program')
+    f = tmp_path / 'slipout_sheet_811ff5c.py'; f.write_text(old, encoding='utf-8')
+    obad, _ = parent_mismatches(sheet_rows(str(f)))
+    assert 'p121' in obad and len(obad) >= 5, f'the pre-fix program was not caught: {obad}'
+
+
+# ====================================================================================================================================
+# R27 (2026-12-23)  stale capability cells are listed at every run (QA D-20261215-13, third reopening: 24 cells were stale and unlisted)
+# ====================================================================================================================================
+@pytest.mark.fe('GUARD-H37-R27')
+def test_stale_capability_cells_are_reported(monkeypatch):
+    """The rule's list = the registry's own stale cells; a registry whose every cell is stale gives WARN with every cell, an unreadable one FAIL."""
+    sys.path.insert(0, os.path.join(P, 'scripts', '8_audit')); import h33_capability_audit as h33
+    reg = h33.Registry(h33.REG); want = [f'{cid} [{cfg}]' for cid, c in reg.checks.items() for cfg in c.configs if (c.result(cfg, reg) or ('',))[0] == 'stale']
+    keep = list(h37.R)
+    try:
+        got = h37.r27_label_stale(); assert got == want and h37.R[-1][1] == ('WARN' if want else 'PASS'), (got, want, h37.R[-1][:2])
+        monkeypatch.setattr(h33.Check, 'result', lambda self, cfg, reg: ('stale', ['X']) if cfg in self.configs else None)
+        allc = h37.r27_label_stale(); assert h37.R[-1][1] == 'WARN' and len(allc) == sum(len(c.configs) for c in reg.checks.values()) > 50, h37.R[-1]
+        monkeypatch.setattr(h33, 'Registry', lambda *a: (_ for _ in ()).throw(ValueError('broken registry')))
+        assert h37.r27_label_stale() is None and h37.R[-1][1] == 'FAIL', h37.R[-1]
+    finally:
+        h37.R[:] = keep
