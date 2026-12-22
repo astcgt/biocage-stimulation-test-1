@@ -533,7 +533,10 @@ def r26_slipout_sheet(script=None):
     crow = {r['design']: r for r in csv.DictReader(open(os.path.join(out, names[2]), newline=''))}; txt = lambda x: '' if x is None else str(x)
     cdiff = sorted({r['design'] for r in rows if r['design'] not in crow or any(crow[r['design']].get(k) != txt(r['repeated_motion'].get(q)) for k, q in (('cyc_source', 'source'), ('cyc_state', 'state'), ('cyc_complete', 'complete')))}
                    | (set(crow) - {r['design'] for r in rows}))
-    st = subprocess.run(['git', '-C', evo, 'status', '--porcelain', '--'] + [f'results/method/slipout/{n}' for n in names], capture_output=True, text=True).stdout.split('\n')
+    # 2026-12-23: inside the commit hook of THIS repository git exports GIT_INDEX_FILE (a commit with explicit paths uses a temporary index); a git call
+    # for the other repository that inherits it compares that repository with the wrong index and reports its files as deleted and untracked.
+    genv = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
+    st = subprocess.run(['git', '-C', evo, 'status', '--porcelain', '--'] + [f'results/method/slipout/{n}' for n in names], capture_output=True, text=True, env=genv).stdout.split('\n')
     dirty = [x.strip() for x in st if x.strip()]; ok = not (diff or hdiff or cdiff)
     rep('R26-slipout-sheet', ok and not dirty, f'{len(rows)} rows rebuilt with the current program; rows that differ from the stored sheet: {diff[:12]}; hold-out entries that differ: {hdiff[:12]}; '
         f'CSV rows that differ (8-cycle source / state / complete): {cdiff[:12]}; not tracked or not committed: {dirty}', warn=ok)
