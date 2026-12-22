@@ -374,7 +374,7 @@ def test_fix_step_property_catches_its_twins(tmp_path):
 # ---- CYC8G (pre-registration biocage-evo results/method/e10/CYC8G_PREREGISTRATION.md, PI pending item 68 b, written 2026-12-18 before any run) ----
 G8_OFF = mutant("    gq8 = [q for q in dup.get(p, [p]) if q in cyc8g] if g56_switched(p) else []; use_g8 = bool(gq8)",
                 "    gq8 = []; use_g8 = False")   # twin: the process-G 8-cycle verdict is ignored (the production-parent record keeps deciding)
-G8_ONE_FILE = mutant("for _f8 in ('cyc8g.json', 'cyc8g2.json'):", "for _f8 in ('cyc8g.json',):")   # twin: the CYC8G2 read-out (p066, p146) is ignored
+G8_ONE_FILE = mutant("for _f8 in ('cyc8g.json', 'cyc8g2.json', 'cyc8g3.json'):", "for _f8 in ('cyc8g.json',):")   # twin: the CYC8G2 (p066, p146) and CYC8G3 (p131) read-outs are ignored
 G8_WANT = {'通過': ('pass', 'PASS'), '算不出': ('open', '[數值]/cycles-not-computable'), '持續累積': ('fail', 'DESIGN/cyclic-ratcheting'),
            '超過位移限值': ('fail', 'DESIGN/cyclic-displacement-limit'), '超過位移限值（下界）': ('fail', 'DESIGN/cyclic-displacement-limit-lowerbound'),
            '不重現': ('open', '[數值]/pass-not-reproduced'), '位移未讀': ('open', '[觀測]/cycles-displacement-not-read')}
@@ -398,7 +398,7 @@ def prop_cyc8g(src, root, verdict, switched, gate2_ok, prod_state, fname='cyc8g.
 
 
 @given(verdict=st.sampled_from(sorted(G8_WANT) + ['無法判定', '作廢']), switched=st.booleans(), gate2_ok=st.booleans(), prod_state=st.sampled_from(['steady', 'ratcheting']),
-       fname=st.sampled_from(['cyc8g.json', 'cyc8g2.json']))
+       fname=st.sampled_from(['cyc8g.json', 'cyc8g2.json', 'cyc8g3.json']))
 @settings(max_examples=40)
 def test_process_g_cycles_decide_switched_designs(tmp_path, verdict, switched, gate2_ok, prod_state, fname):
     """cyc8g2.json = CYC8G2 (PI pending item 69 甲: p066, p146, same method; each read-out file carries its own gate 2)."""
@@ -408,6 +408,7 @@ def test_process_g_cycles_decide_switched_designs(tmp_path, verdict, switched, g
 def test_cyc8g_property_catches_the_missing_rule(tmp_path):
     with Box(tmp_path) as root: assert_catches(prop_cyc8g, G8_OFF, root, '持續累積', True, True, 'steady')
     with Box(tmp_path) as root: assert_catches(prop_cyc8g, G8_ONE_FILE, root, '持續累積', True, True, 'steady', 'cyc8g2.json')
+    with Box(tmp_path) as root: assert_catches(prop_cyc8g, G8_ONE_FILE, root, '持續累積', True, True, 'steady', 'cyc8g3.json')
 
 
 @pytest.mark.fe('FE-799')
