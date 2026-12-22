@@ -337,7 +337,8 @@ def test_merged_file_check_catches_the_original_bugs():
 import runpy
 from _harness import P
 _WR = runpy.run_path(os.path.join(P, 'human_study', 'al_v2', 'gap_1208', 'cyc8g_stage2', 'apply_window_replacement_rule.py'))
-WR_SRC = SRC if _WR['MARK'] in SRC else _WR['patch'](SRC)
+assert _WR['MARK'] in SRC, 'the window-replacement rule (live since 2026-12-23) is missing from collect_split.py'
+WR_SRC = SRC
 
 
 def _wr_twin(old, new):

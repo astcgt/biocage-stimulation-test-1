@@ -425,7 +425,8 @@ def test_merged_cycle_check_reads_the_process_g_record():
 import runpy
 from _harness import P
 _RULE = runpy.run_path(os.path.join(P, 'human_study', 'al_v2', 'gap_1208', 'cyc8g_stage2', 'apply_unstable_cycle_rule.py'))
-UNST_SRC = SRC if _RULE['MARK'] in SRC else _RULE['patch'](SRC)
+assert _RULE['MARK'] in SRC, 'the F13 step 1 rule (live since 2026-12-23) is missing from collect_split.py'
+UNST_SRC = SRC
 _UNST_IF = "    if c['class'] == '[數值]/unstable-window' and not g56_switched(p) and any(x.get('over_limit_peaks') for x in recs.values()):"
 assert UNST_SRC.count(_UNST_IF) == 1, 'the F13 step 1 rule changed its text: rewrite these twins'
 UNST_OFF = UNST_SRC.replace(_UNST_IF, "    if False:")                                                # twin: the rule is missing (state before 2026-12-22)
