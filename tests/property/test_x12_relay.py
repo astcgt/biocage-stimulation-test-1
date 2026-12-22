@@ -102,6 +102,31 @@ def test_log_states_are_cut_at_the_time_limit_and_joined_in_order(tmp_path):
     assert times[:4] == [4.0, 4.5, 5.0, 5.5] and max(times) == 9.5 and len(times) == 4 + 12
 
 
+def _c3(tmp_path, rows):
+    p = tmp_path / 'C3pot.txt'
+    p.write_text(''.join('*Step  = %d\n*Time  = %r\n*Data  = x;y;z;thx;thy;thz\n2,0,0,0,0,%r,0\n' % (i + 1, t, th) for i, (t, th) in enumerate(rows)))
+    return str(p)
+
+
+def test_rotation_gate_reads_every_logged_state_and_needs_no_state_at_a_round_time(tmp_path):
+    """Amendment 1 of the pre-registration: the stepping is adaptive, so no logged state sits on t 6.0, 9.5 or 9.75."""
+    neutral = -0.0083; redef = [(5.5, 0.0), (6.0, 0.8), (6.5, 0.0), (7.0, -1.0), (7.5, 0.0), (9.5, 0.0)]
+    curve = lambda t: float(__import__('numpy').interp(t, [p[0] for p in redef], [p[1] for p in redef]))
+    ts = [5.5 + 0.0137 * k for k in range(1, 311)]                                   # 5.5137 .. 9.747: never a round time
+    good = _c3(tmp_path, [(t, neutral + RD.ROT * curve(t)) for t in ts])
+    e, n = RD.rot_law(good, neutral, redef, 5.5, 9.5); assert n > 0 and e <= RD.ROT_TOL
+    e, n = RD.rot_law(good, neutral, redef, 9.5, RD.T_END); assert n > 0 and e <= RD.ROT_TOL
+    # the original curve goes on cycling after 9.5: a leg that followed it must be caught in the hold
+    orig = redef[:-1] + [(9.5, 0.0), (10.0, 0.8)]
+    bad = _c3(tmp_path, [(t, neutral + RD.ROT * float(__import__('numpy').interp(t, [p[0] for p in orig], [p[1] for p in orig]))) for t in ts])
+    e, n = RD.rot_law(bad, neutral, redef, 9.5, RD.T_END); assert n > 0 and e > 1000 * RD.ROT_TOL
+    e, n = RD.rot_law(bad, neutral, redef, 5.5, 9.5); assert e <= RD.ROT_TOL            # the cycles themselves are the same on both curves
+    # one state off by 2e-6 rad in the cycles is caught; an empty interval gives no number (the gate then fails on n = 0)
+    off = _c3(tmp_path, [(t, neutral + RD.ROT * curve(t) + (2e-6 if i == 40 else 0.0)) for i, t in enumerate(ts)])
+    assert RD.rot_law(off, neutral, redef, 5.5, 9.5)[0] > RD.ROT_TOL
+    assert RD.rot_law(good, neutral, redef, 20.0, 21.0) == (None, 0)
+
+
 def test_built_trial_case_passed_its_gates():
     f = os.path.join(RB.PLAT, RB.CD, 'relay_legs.json')
     if not os.path.isfile(f): pytest.skip('the trial case is not built yet')
