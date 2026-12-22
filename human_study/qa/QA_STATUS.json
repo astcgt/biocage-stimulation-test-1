@@ -1,6 +1,6 @@
 {
- "time": "2026-12-23 04:06",
- "overall": "WARN",
+ "time": "2026-12-23 04:33",
+ "overall": "PASS",
  "checks": [
   {
    "id": "R1-case-dir",
@@ -60,7 +60,7 @@
   {
    "id": "R12-file-index",
    "status": "PASS",
-   "message": "922 paths in FILE_INDEX.md; missing []"
+   "message": "938 paths in FILE_INDEX.md; missing []"
   },
   {
    "id": "R14-patch7-logs",
@@ -85,7 +85,7 @@
   {
    "id": "R19-route-E",
    "status": "PASS",
-   "message": "route-E classes: 245 cases, 441 finished windows checked (class = base + window_drive_mode, source run, params, deck hash, restart.feb no joint + relative Ry, evidence, lib/env, stderr); problems: []"
+   "message": "route-E classes: 248 cases, 443 finished windows checked (class = base + window_drive_mode, source run, params, deck hash, restart.feb no joint + relative Ry, evidence, lib/env, stderr); problems: []"
   },
   {
    "id": "R20-replicate-agreement",
@@ -109,8 +109,8 @@
   },
   {
    "id": "R26-slipout-sheet",
-   "status": "WARN",
-   "message": "149 rows rebuilt with the current program; rows that differ from the stored sheet: []; hold-out entries that differ: []; CSV rows that differ (8-cycle source / state / complete): []; not tracked or not committed: ['M results/method/slipout/slipout_sheet.json']"
+   "status": "PASS",
+   "message": "149 rows rebuilt with the current program; rows that differ from the stored sheet: []; hold-out entries that differ: []; CSV rows that differ (8-cycle source / state / complete): []; not tracked or not committed: []"
   },
   {
    "id": "R27-label-stale",
@@ -125,12 +125,12 @@
   {
    "id": "R10-register",
    "status": "PASS",
-   "message": "681 register items; unmapped []; 不符 ['D-20261215-13', 'D-20261217-20', 'D-20261223-18'] (hook mode: reported, not blocking)"
+   "message": "687 register items; unmapped []; 不符 []"
   },
   {
    "id": "R10-llm-audit-due",
-   "status": "WARN",
-   "message": "LLM audit required: last 2026-12-23 03:40; gate files changed since: ['scripts/5_compute/h63_new_design_runner.py', '../biocage-evo/ops/slipout_sheet.py']; decision entries since: []"
+   "status": "PASS",
+   "message": "LLM audit current: last 2026-12-23 04:27; gate files changed since: []; decision entries since: []"
   }
  ],
  "counts": {
@@ -156,18 +156,11 @@
   "designs": 149
  },
  "register": {
-  "last_llm_audit": "2026-12-23 03:40",
-  "n_items": 681,
+  "last_llm_audit": "2026-12-23 04:27",
+  "n_items": 687,
   "unmapped": [],
-  "mismatch": [
-   "D-20261215-13",
-   "D-20261217-20",
-   "D-20261223-18"
-  ],
-  "gate_files_changed": [
-   "scripts/5_compute/h63_new_design_runner.py",
-   "../biocage-evo/ops/slipout_sheet.py"
-  ],
+  "mismatch": [],
+  "gate_files_changed": [],
   "new_decisions": []
  },
  "mode": "quick"
