@@ -10,6 +10,7 @@
 # wrapper counts its <cores> argument (same patterns as h51 busy_threads, bash wrappers skipped) and a febio4 counts its OMP threads
 # only if no h18 / h47 wrapper is its ancestor (h55 ASTM, hand runs); (2) a passing check is repeated after CONFIRM s (default 30,
 # lock held) and admits only if it still passes (10:20 gap was 16 s). wait_quota.sh --count prints the current count and exits.
+# 2026-12-23: the count also includes the threads of running gpusched jobs that are not this project's hold_* placeholders (see count()).
 # usage: wait_quota.sh <threads to add> [limit=32]   |   wait_quota.sh --count
 N=$1; LIM=${2:-32}; LEASE=${WAIT_QUOTA_LEASE:-240}; CONFIRM=${WAIT_QUOTA_CONFIRM:-30}
 R=${TMPDIR:-/tmp}/wait_quota_$(id -u); mkdir -p $R
@@ -42,6 +43,22 @@ count() {
     read t0 n < "$f" || continue
     if [ $((now - ${t0:-0})) -ge $LEASE ]; then rm -f "$f"; else used=$((used + ${n:-0})); fi
   done
+  # 2026-12-23 (PI: bridge to the shared scheduler): jobs of OTHER work that gpusched runs also use the 32 cores. Add the declared threads of its
+  # running records, except this project's own placeholders (name hold_*, scripts/5_compute/gpusched_hold.sh: their lanes are counted above).
+  # A record counts only while its process is alive; any read error counts as 0 (a broken record must not block the lanes).
+  g=$(python3 -I - "${GPUSCHED_STATE:-$HOME/.local/state/gpusched}/run" 2>/dev/null <<'PY'
+import glob, json, os, sys
+n = 0
+for f in glob.glob(os.path.join(sys.argv[1], '*.json')):
+    try:
+        d = json.load(open(f))
+        if str(d.get('name', '')).startswith('hold_'): continue
+        os.kill(int(d['pid']), 0); n += int(d.get('threads') or 0)
+    except Exception: pass
+print(n)
+PY
+)
+  [[ "$g" =~ ^[0-9]+$ ]] && used=$((used + g))
   echo $used
 }
 [ "$1" = --count ] && { count; exit 0; }

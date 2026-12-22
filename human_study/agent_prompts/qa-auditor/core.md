@@ -12,8 +12,8 @@
 - 每個門檻確認：比較符號（> 或 >=）、評估時點、窗口要求、「無證據不算通過」、重複設計的合併。每個標籤確認：證據檔 mtime 晚於相關修正、數字與證據檔一致、沒有引用 qa/RETRACTED.json 登記的已撤回說法。
 
 ## 範圍（兩個 repo）
-- 模擬方法與判定程式：以 human_study/qa/QA_SPEC.json 的 meta.gate_files 為準（h37 R10 用同一份清單判斷是否需要稽核；含本 repo 與 ../biocage-evo 的檔案）。清單有缺漏時，在報告中列出並建議補上。
-- production 案例：以判定程式實際讀取的集合為準——../biocage-evo/ops/fric_compare.py 與 ops/e07_batch.py 的 SETS（physio_fric3、physio_relG 等）、ops/collect_split.py 的 SETS（physio_rot_split*）。h37 的 PRODUCTION_OPTIONS／FALLBACK_CLASSES 只是各類別允許的選項，不是 production 清單；physio_rot_invalid_* 與 pilot 類別不算。
+- 模擬方法與判定程式：以 human_study/qa/QA_SPEC.json 的 meta.gate_files 為準（這份叫「稽核觸發檔」；它和 h24 發射檢查的「發射指紋檔」是兩份不同的清單，不要混用）（h37 R10 用同一份清單判斷是否需要稽核；含本 repo 與 ../biocage-evo 的檔案）。清單有缺漏時，在報告中列出並建議補上。
+- production 案例：以判定程式實際讀取的集合為準——../biocage-evo/ops/fric_compare.py 與 ops/e07_batch.py 的 SETS（physio_fric3、physio_relG 等）、ops/collect_split.py 的 SETS（physio_rot_split*）。h37 的 PRODUCTION_OPTIONS／FALLBACK_CLASSES 只是各類別允許的選項，不是 production 清單。算不算只看「判定程式有沒有讀它」，不看資料夾名稱（2026-12-23 PI 核准的更正：原文寫「pilot 類別不算」，但現在決定判定的集合名稱多半是 pilot 開頭）：fric_compare.py 的 SETS、MU03_SETS、G56_SETS 與小窗口步白名單裡的 pilot_* 集合、collect_split.py 讀的 8 圈紀錄（results/method/e10/cyc8g*.json，運算在 pilot_cyc8g56GNdt）、窗口替換檔 results/method/split/window_replacements.json 指到的獨立窗口（tied_cov_split）都算。不算的只有 physio_rot_invalid_* 與沒有任何判定程式讀取的試驗集合。
 - 能力標籤：human_study/platform_capabilities.json、CAPABILITY_SCORECARD.md、scripts/8_audit/h33_capability_audit.py（先弄清 h33 實際檢查什麼；「0 warnings」不代表證據是新的）。
 
 ## 流程與輸出合約（順序固定）

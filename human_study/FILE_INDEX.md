@@ -85,6 +85,7 @@
 | `scripts/8_audit/h61_bone_strain_check.py`, `human_study/qa/bone_strain_check.json` | 停算窗口最後一個收斂狀態的骨頭變形量（體積比、主應變）對照紀錄檔中的翻轉值（NUM-06；PI 2026-11-22 的提問） |
 | `scripts/8_audit/h62_weak_spots.py`, `human_study/qa/weak_spots.json`, `human_study/WEAK_SPOTS.md` | 弱點登記表（PI 2026-11-22）：每次停算記錄先讓步的材料、位置（貼哪一面、第幾層、方位、座標）、動作與轉角、被波及的骨頭位置，附一行明確標籤；停算不作設計判定（使用限制 R18） |
 | `scripts/5_compute/wait_quota.sh` | 等帳號 CPU 配額（32 核心）有空再啟動；各通道腳本在每次啟動前呼叫 |
+| `scripts/5_compute/gpusched_hold.sh` | 2026-12-23 共用排程器（gpusched）的佔位：只佔執行緒名額、不做運算，tmux 跑道結束就釋放；讓帳本看得到跑道在用的核心。`wait_quota.sh` 也會把 gpusched 其他工作的執行緒算進來 |
 | `human_study/WINDOW_SCAN_2026-11-21.md` | h34 重掃 916 窗口（含重啟集合） |
 | `scripts/8_audit/h38_project_status.py`, `human_study/PROJECT_STATUS.md` | 專案狀態頁（PI 2026-11-18 議題 A7）：只從結果檔產生的白話一頁（設計分類、真實摩擦、估算器驗證、品質保證、計分表、機器、倉庫同步），每個數字附來源檔與時間 |
 | `scripts/common/xplt.py`, `scripts/common/cage_geom.py` | 讀 FEBio xplt、cage 幾何 |
@@ -378,3 +379,5 @@
 | `../biocage-evo/gpufe/verify/v06d_release_separation.py`, `../biocage-evo/results/gpufe_verify/v2/v06d_release_separation_dev_p014.json`, `../biocage-evo/results/gpufe_verify/v2/v20_window_dev_v6c_fine_p014.json` | gpufe V6 development: release step, tolerance effect and increment effect on the slip separated (no verdict) | 2026-12-22 |
 | `../biocage-evo/gpufe/verify/v05e_tangent_gate.py`, `../biocage-evo/results/gpufe_verify/v2/GPUFE_V5E_PREREGISTRATION.md` | gpufe V5, third registration: tangent against the derivative of the residual, instrument checks as a gate inside the program | 2026-12-22 |
 | `../biocage-evo/publish/scan_private.sh` | Scan before a push of the evo repository (gate = what the unpushed commits add; one fixed exemption for the working-directory folder name, PI item 74) | 2026-12-22 |
+| `../biocage-evo/results/gpufe_verify/v2/GPUFE_V5E_CONCLUSION_AUDIT.md`, `../biocage-evo/results/gpufe_verify/v2/v05e_reg_readout.json`, `../biocage-evo/results/gpufe_verify/v2/v05e_regsym_readout.json` | gpufe V5, third registration: audit and read-outs (no verdict: the tied design was not reached) | 2026-12-23 |
+| `../biocage-evo/results/gpufe_verify/v2/GPUFE_V5F_PREREGISTRATION.md`, `../biocage-evo/results/gpufe_verify/v2/GPUFE_V5F_CONCLUSION_AUDIT.md`, `../biocage-evo/results/gpufe_verify/v2/v05f_reg_readout.json`, `../biocage-evo/results/gpufe_verify/v2/v05d_dev_regress_p007.json` | gpufe V5, fourth registration (three more tied designs, none reached; no verdict) and the regression check on p007 | 2026-12-23 |

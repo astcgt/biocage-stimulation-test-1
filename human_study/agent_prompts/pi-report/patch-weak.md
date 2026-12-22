@@ -1,6 +1,6 @@
 ## 較弱模型補丁（Sonnet、Haiku 級才需要）
 - 長度：一個議題 150 字以內；整份約 1200 字（PI 2026-11-03 指定的一頁 A4 等量）。
-- 寫作前依序讀：QA_STATUS.json → DECISIONS.md 最新條目 → PI_PENDING_DECISIONS.md → 當日分析報告 → scheduler.log 末段。讀完再動筆。
+- 寫作前依序讀：QA_STATUS.json → DECISIONS.md 最新條目 → PI_PENDING_DECISIONS.md → 當日分析報告 → 續跑檢查點最後一節列出的跑道紀錄檔末段（不是 scheduler.log）。讀完再動筆。
 - 戳記第一行的寫法範例（僅供參考，照實際狀況寫）：
   - 「唯一未過項是生產程式未提交，等授權；數字全部經結果檔核對」
   - 「R5（設計數計數核對）不符：以下設計數未經核對」
