@@ -18,7 +18,8 @@ from _harness import P, extract, extract_source, assert_catches
 
 H24 = os.path.join(P, 'scripts', '5_compute', 'h24_preflight.py'); H24_SRC = open(H24, encoding='utf-8').read()
 H19 = os.path.join(P, 'scripts', '5_compute', 'h19_scheduler.py')
-NAMES = ['_SHA', 'sha', '_sha', 'fingerprint', 'log', 'mesh_current', 'check', 'valid']
+NAMES = ['_SHA', 'sha', '_sha', 'fingerprint', 'log', 'mesh_current', 'check', 'valid',
+         '_GRAMMAR', 'grammar_mesh', 'grammar_mesh_current', 'MESH_KEYS']      # 2026-12-23: compiled-mesh branch (its own tests: test_x10_compiled_mesh_gate.py)
 MESH_INFO = dict(design='A', d_mm=0.5, gradient='linear', fabrication='fdm', H_mm=0.2)
 MESH_KEY = 'fsu frame A 0.500 linear fdm 0.2 0.2'              # the arguments the check passes to the mesh script for MESH_INFO
 
@@ -83,7 +84,7 @@ class Pre:
             d = cd + '_gpu2' if m == 'ckpt_other_gpu' else cd; os.makedirs(d, exist_ok=True); open(os.path.join(d, 'case.dmp'), 'w').write('checkpoint')
             if m != 'ckpt_unknown': open(os.path.join(d, 'launched_feb.sha256'), 'w').write(built if m == 'ckpt_same' else 'f' * 64)
         inj = dict(P=p, SETTINGS=self.files['settings'], H14=self.files['h14'], H12=self.files['h12'], FEBIO=j('no_solver_here'), LIB=self.files['lib'],
-                   Q=j('human_study/queue'), FAILED=j('human_study/queue/failed'), LOG=j('human_study/preflight.log'), CUBE_CACHE=j('human_study/cube.json'),
+                   Q=j('human_study/queue'), FAILED=j('human_study/queue/failed'), LOG=j('human_study/preflight.log'), CUBE_CACHE=j('human_study/cube.json'), GEOM_COMPILE=j('no_compiler_here'),
                    cube_ok=lambda: (True, 'stand-in'))
         self.ns = ns = extract_source(src, NAMES, inject=inj, filename=H24)._ns; ns.update(inj)
         self.real_mesh_current = ns['mesh_current']; ns['mesh_current'] = lambda npz, prm: m != 'mesh_old'

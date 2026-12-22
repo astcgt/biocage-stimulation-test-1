@@ -25,7 +25,10 @@ usage: python scripts/5_compute/h63_new_design_runner.py plan   <design.json> [-
        python scripts/5_compute/h63_new_design_runner.py build  <design.json> [--set NAME] [--slim] [--make-mesh]
        python scripts/5_compute/h63_new_design_runner.py build-tied <design.json> --set r2_tied_prerun --stage tied_prerun
        python scripts/5_compute/h63_new_design_runner.py build-tied <design.json> --set r2_tied_split --stage tied_split [--prerun r2_tied_prerun] [--prev SET]
-       python scripts/5_compute/h63_new_design_runner.py launch <design.json> [--set NAME]      (stub: prints, launches nothing)
+       python scripts/5_compute/h63_new_design_runner.py launch <design.json> --set NAME [--stage tied_prerun --split SET] [--gpu N]
+                    PRINT ONLY (PI 2026-12-11 item 43 U3): checks that the cases are ready (registered classes, built deck, passing and current
+                    h24 preflight, no run files) and prints the one project-lane command for them. It starts nothing. Exit 3 = ready, 1 = not ready.
+                    The lane is started by the caller (round driver ../biocage-evo/ops/r2_round.py pump, or by hand) with exactly that command.
   --set NAME   set directory human_study/al_v2/NAME (default dryrun_b10); build only writes into a set this runner created
   --slim       after hashing, delete the two w_*/case.feb copies h30 writes (15 MB each); the case dir is then NOT launchable
   --make-mesh  create a missing family mesh with h12 in the shared cache human_study/al/meshes, as h22 does (h22:83-86)
@@ -267,7 +270,7 @@ def plan(D, cases, off, set_name, S, show=True):
     a(f"design    {D['design']}   source: {D.get('source', 'not given')}")
     a(f"geometry  {g['kind']}: " + (f"design-A family {g['family']}" if g['kind'] == 'family' else f"Design-Grammar spec {g.get('spec')} on the lattice of family {g.get('base_family')}") +
       f"; genes E_hard {D['genes']['E_hard']} MPa, E_soft {D['genes']['E_soft']} MPa, theta {D['genes']['theta']}")
-    if g['kind'] == 'compiled': a('          BLOCKED at the launch gate: h24_preflight.py:86-96 mesh_current() rebuilds the mesh with h12 from the stored info and has no branch for a compiled mesh (info.gradient "grammar") -> h24 cannot pass; see the report of `build`')
+    if g['kind'] == 'compiled': a('          launch gate: h24_preflight.py grammar_mesh_current() builds the family mesh with the current h12, compiles the stored specification again with the current geom_compile.py and compares the arrays (2026-12-23)')
     a(f"heights   " + '; '.join(f"{c['height_mm']:g} mm = {c['role']}" for c in cases) + ('   [NOT the G1 recipe]' if off else '   [PI 2026-11-18 item G1, PI_PENDING_DECISIONS.md:47]'))
     a(f"sets      insertion set {AL}/{set_name}/ (class content = {INSERTION_CLASS}: process G, PI 2026-11-22 item 16(a); mu {S['classes'][INSERTION_CLASS]['mu']}, PI 2026-11-20 decision 9)")
     a(f"          window set    {AL}/{win_set}/ (class content = {WINDOW_CLASS}: + route E, full Newton, PI 2026-11-22 item 12)   names: PI 2026-12-11 U1 for round 2 (pilot_mu03_r2G / pilot_mu03_r2GrN)")
@@ -469,7 +472,6 @@ def tied_amplitudes(h28, pid, prerun_set, prev_set=None):
 
 def build_tied(D, cases, set_name, S, stage, prerun_set, prev_set, design_path):
     if any(not c['pid'] for c in cases): sys.exit('build-tied needs case_ids for every height in design.json (U2)')
-    if D['geometry']['kind'] != 'family': sys.exit('build-tied: compiled (Design-Grammar) meshes are not supported (h24 cannot rebuild them yet)')
     if set_name in TIED_ROUND2_SETS and TIED_ROUND2_SETS[set_name] != stage: sys.exit(f'--set {set_name} is a {TIED_ROUND2_SETS[set_name]} set, not {stage}')
     if stage == 'tied_prerun' and prev_set: sys.exit('--prev belongs to the tied_split stage (retarget pass)')
     sd = os.path.join(P, AL, set_name)
@@ -498,11 +500,19 @@ def build_tied(D, cases, set_name, S, stage, prerun_set, prev_set, design_path):
         r = dict(pid=c['pid'], height_mm=c['height_mm'], role=c['role'], case_dir=cdr, params=prf, cage_npz=c['family_mesh']); rep['cases'].append(r)
         print(time.strftime('%H:%M:%S'), c['pid'], f"d {c['height_mm']:g} mm  {stage}", flush=True)
         if not os.path.exists(os.path.join(P, c['family_mesh'])): r['stopped'] = f"family mesh {c['family_mesh']} is not in the cache (build the frictional stage with --make-mesh, or h12)"; continue
+        cage = c['family_mesh']
+        if D['geometry']['kind'] == 'compiled':      # same compile step as build(): the design's specification on the family mesh of this height (2026-12-23; h24 checks it by rebuild)
+            g = D['geometry']; cage = f"{AL}/{set_name}/meshes/{c['pid']}_grammar.npz"; r['cage_npz'] = cage
+            spec = json.load(open(g['spec'] if os.path.isabs(g['spec']) else os.path.join(P, g['spec']))); spec['base_mesh'] = c['family_mesh']
+            sp = os.path.join(sd, c['pid'] + '_grammar_spec.json'); json.dump(spec, open(sp, 'w'), indent=1); os.makedirs(os.path.join(sd, 'meshes'), exist_ok=True)
+            q = subprocess.run([sys.executable, GEOM_COMPILE, sp, os.path.join(P, cage), os.path.join(sd, c['pid'] + '_grammar_report.json')], cwd=EV, capture_output=True, text=True)
+            r['compile'] = dict(returncode=q.returncode, stdout=q.stdout.strip()[-600:], stderr=q.stderr.strip()[-300:], spec=rel(sp))
+            if q.returncode: r['stopped'] = 'geom_compile refused the specification (exit %d)' % q.returncode; continue
         rot = None
         if stage == 'tied_split':
             rot, r['amplitudes'] = tied_amplitudes(h28, c['pid'], prerun_set, prev_set)
             if rot is None: r['stopped'] = r['amplitudes']['refused']; continue
-        prm = compose_tied(S, stage, tmpl, c['family_mesh'], c['height_mm'], D['genes'], rot); json.dump(prm, open(os.path.join(P, prf), 'w'), indent=1)
+        prm = compose_tied(S, stage, tmpl, cage, c['height_mm'], D['genes'], rot); json.dump(prm, open(os.path.join(P, prf), 'w'), indent=1)
         q = subprocess.run([sys.executable, H14, prf, cdr], cwd=P, capture_output=True, text=True); r['h14'] = dict(returncode=q.returncode, seconds=round(time.time() - t0, 1))
         if q.returncode: r['h14']['stderr'] = q.stderr.strip()[-600:]; r['stopped'] = 'h14 failed'; continue
         r['sha256'] = {os.path.relpath(f, cd): sha(f) for f in [os.path.join(cd, 'case.feb')] + sorted(glob.glob(os.path.join(cd, 'w_*', '*.feb')))}
@@ -542,17 +552,33 @@ def build_tied(D, cases, set_name, S, stage, prerun_set, prev_set, design_path):
     return 0 if rep['summary']['ready_to_launch'] else 1
 
 
-def launch(D, cases, off, set_name, S):
-    """STUB (2026-12-07). Launching is out of scope until the owner confirms the GPU scheduler: the account is moving from the project
-    scheduler (h19_scheduler.py) to the shared scheduler gpusched. This function calls neither, and starts no FEBio."""
-    cmds, _, _ = commands(D, cases, set_name, S)
-    print('LAUNCH IS A STUB - nothing was started. The commands a launch would issue for the insertion runs:')
-    for c in cmds:
-        print(f"# {c['pid']}  d {c['height_mm']:g} mm   resources {json.dumps(c['launch']['resources'])}")
-        for x in c['launch']['lane_form']: print('  [lane form, pilot_mu03/drive_mu03r_e.sh:12-14]  ' + x)
-        print('Not launched: this command only prints. Launch with a project lane (PI 2026-12-11 item 43 U3 = pending item 21 甲: tmux + wait_quota.sh + h18), '
-          'after a passing h24 preflight on every case dir. Round-2 designs get the tied screening first (U4): build-tied, lane form in its report.')
-    return 3
+def launch(D, cases, off, set_name, S, stage=None, split_set='r2_tied_split', gpu=None, design_path=None):
+    """PRINT ONLY (PI 2026-12-11 item 43 U3: `launch` stays a print-only command and names the lane form). 2026-12-23: it also checks that
+    the cases are ready and prints the ONE command of the project lane (tmux + wait_quota.sh + h18, pending item 21): the lane program
+    ../biocage-evo/ops/r2_lane.sh (one start per step, wait_quota.sh before every FEBio start) under the starter ../biocage-evo/ops/r2_start.sh
+    (tmux session + placeholder in the shared scheduler, account rule of 2026-12-23). This function starts nothing.
+    Ready = the set and (friction) its window set are registered settings classes; every case dir has a passing h24 preflight that is still
+    current (h24_preflight.valid) and no run files. A tied_split stage has no command here: the tied lane builds and runs it after its prerun."""
+    if stage == 'tied_split': sys.exit('launch --stage tied_split: the tied lane builds the split decks from the finished prerun and runs them; launch --stage tied_prerun')
+    sys.path[:0] = [os.path.join(P, 'scripts/5_compute')]
+    import h24_preflight
+    tied = stage == 'tied_prerun'; ids = [c['pid'] for c in cases]; need = [set_name] + ([split_set] if tied else [set_name + 'rN']); problems = []
+    if any(not p for p in ids): sys.exit('launch needs case_ids for every height in design.json')
+    for n in need:
+        if f'{AL}/{n}/' not in S['classes']: problems.append(f'settings class {AL}/{n}/ is not registered in human_study/current_settings.json')
+    for p in ids:
+        cd = os.path.join(P, AL, set_name, p)
+        if not os.path.exists(os.path.join(cd, 'case.feb')): problems.append(f'{p}: no built deck in {AL}/{set_name} (build' + ('-tied' if tied else '') + ' first)'); continue
+        if glob.glob(cd + '_gpu*') or glob.glob(os.path.join(cd, 'started_at*')): problems.append(f'{p}: has run files (one start per case)'); continue
+        if not h24_preflight.valid(cd): problems.append(f'{p}: no passing, current h24 preflight (build again: the launch fingerprint files changed, or the gate failed)')
+    threads = TIED_CORES if tied else CORES; sess = f"r2{'t' if tied else 'f'}_{set_name}_{ids[0]}"
+    lane = (['bash', os.path.join(EV, 'ops/r2_lane.sh'), 'tied', str(gpu if gpu is not None else '<GPU>'), set_name, split_set, os.path.abspath(design_path)] if tied
+            else ['bash', os.path.join(EV, 'ops/r2_lane.sh'), 'fric', str(gpu if gpu is not None else '<GPU>'), set_name]) + ids
+    cmd = ['bash', os.path.join(EV, 'ops/r2_start.sh'), sess, str(threads), 'febio'] + lane
+    print(f"design {D['design']}   set {AL}/{set_name}   cases {' '.join(ids)}   {'tied screening (prerun, then split)' if tied else 'insertion + windows (friction)'}   {threads} threads, 1 GPU with >= {GPU_NEED_MIB} MiB free")
+    print('lane command:  ' + ' '.join(cmd)); print(f'log:           {AL}/{set_name}_r2_lanes.log')
+    for x in problems: print('NOT READY: ' + x)
+    print('Nothing started: this command only prints (item 43 U3).'); return 1 if problems else 3
 
 
 if __name__ == '__main__':
@@ -560,13 +586,16 @@ if __name__ == '__main__':
     # files byte for byte: human_study/al_v2/dryrun_b10/accept_p061_runner_report.json; new design smoke_A passed R17 + h24 at both heights and ran:
     # human_study/al_v2/gap_1208/smoke_1211/). Lock removed after PI 2026-12-11 「43 照建議」. 2026-12-12: tied stage (U4) built and accepted
     # (human_study/al_v2/gap_1208/tied_1212/: physio_v3/p062, physio_rot_split2/p062, physio_rot_split4/p036 rebuilt identical).
-    # NOT covered: compiled (Design-Grammar) meshes (h24 cannot rebuild them yet), the 8-cycle stage, launching (`launch` only prints).
+    # 2026-12-23: compiled (Design-Grammar) meshes pass the launch gate by rebuild (h24 grammar_mesh_current) and are built for the tied stage too;
+    # `launch` checks readiness and prints the one lane command (print only, item 43 U3). NOT covered: the 8-cycle stage, a small-step window class (U6).
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0], formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('cmd', choices=('plan', 'build', 'build-tied', 'launch')); ap.add_argument('design'); ap.add_argument('--set', default='dryrun_b10')
     ap.add_argument('--slim', action='store_true'); ap.add_argument('--make-mesh', action='store_true')
     ap.add_argument('--stage', choices=tuple(TIED_STAGES), help='build-tied: tied_prerun or tied_split')
     ap.add_argument('--prerun', default='r2_tied_prerun', help='build-tied --stage tied_split: the set that holds the finished prerun runs')
     ap.add_argument('--prev', default=None, help='build-tied --stage tied_split: previous split set for a retarget pass (as physio_rot_split3 / split4)')
+    ap.add_argument('--split', default='r2_tied_split', help='launch --stage tied_prerun: the set the tied lane builds the split decks in')
+    ap.add_argument('--gpu', type=int, default=None, help='launch: the card written into the printed lane command')
     a = ap.parse_args()
     if not re.match(r'^[A-Za-z0-9_]+$', a.set): sys.exit('--set: letters, digits and _ only')
     S_ = settings(); D_, cases_, off_ = load_design(a.design, a.set)
@@ -577,4 +606,6 @@ if __name__ == '__main__':
         for x in (a.prerun, a.prev or 'x'):
             if not re.match(r'^[A-Za-z0-9_]+$', x): sys.exit('--prerun / --prev: letters, digits and _ only')
         sys.exit(build_tied(D_, cases_, a.set, S_, a.stage, a.prerun, a.prev, a.design))
-    else: sys.exit(launch(D_, cases_, off_, a.set, S_))
+    else:
+        if not re.match(r'^[A-Za-z0-9_]+$', a.split): sys.exit('--split: letters, digits and _ only')
+        sys.exit(launch(D_, cases_, off_, a.set, S_, a.stage, a.split, a.gpu, a.design))
