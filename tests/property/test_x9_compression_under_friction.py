@@ -119,3 +119,75 @@ def test_unstable_tied_window_does_not_hide_a_friction_compression_fail(tmp_path
 @pytest.mark.fe('FE-802')
 def test_unstable_window_rule_catches_the_original_bug(tmp_path):
     with Box(tmp_path) as root: assert_catches(prop_unstable_window_with_friction_compression, UNSTABLE_RULE_OFF, root, False, False)
+
+
+# ---- the gate itself (ops/fric_compression.py holds_of; rule of 2026-12-23, ../biocage-evo/results/method/fric/CUFONE_PREREGISTRATION.md, pending
+# ---- item 90). The limits are upper limits: one value over its limit decides 'not holding', also when the other window has no read-out.
+# ---- Before the rule a missing window gave 'no answer' whatever the available values were (p027: sustained 17.4 %, flexion peak 36.0 %, open).
+import sys as _sys
+from _harness import E as _E
+_sys.path.insert(0, os.path.join(_E, 'ops'))
+import fric_compression as FC
+
+SUS_L, PEAK_L = FC.SUS, FC.PEAK
+under_s = st.floats(0.0, SUS_L, allow_nan=False); over_s = st.floats(SUS_L, 1.0, allow_nan=False, exclude_min=True)
+under_p = st.floats(0.0, PEAK_L, allow_nan=False); over_p = st.floats(PEAK_L, 1.0, allow_nan=False, exclude_min=True)
+
+
+def old_gate(sustained, peaks):
+    """The statement before 2026-12-23 (twin for the catch tests)."""
+    pk = [x for x in peaks if x is not None]
+    return None if (sustained is None or len(pk) < 2) else bool(sustained <= SUS_L and max(pk) <= PEAK_L)
+
+
+def test_limits_are_the_registered_ones():
+    assert (SUS_L, PEAK_L) == (0.15, 0.25)
+
+
+@given(s=under_s, a=under_p, b=under_p)
+def test_holds_when_everything_is_read_and_within_limits(s, a, b):
+    assert FC.holds_of(s, [a, b]) is True
+
+
+@given(s=st.one_of(st.none(), under_s, over_s), a=over_p, b=st.one_of(st.none(), under_p, over_p))
+def test_one_peak_over_its_limit_is_not_holding_whatever_else_is_missing(s, a, b):
+    assert FC.holds_of(s, [a, b]) is False and FC.holds_of(s, [b, a]) is False
+
+
+@given(s=over_s, a=st.one_of(st.none(), under_p), b=st.one_of(st.none(), under_p))
+def test_sustained_over_its_limit_is_not_holding_whatever_else_is_missing(s, a, b):
+    assert FC.holds_of(s, [a, b]) is False
+
+
+@given(s=st.one_of(st.none(), under_s), a=st.one_of(st.none(), under_p), b=st.one_of(st.none(), under_p))
+def test_nothing_over_a_limit_and_something_missing_is_no_answer(s, a, b):
+    missing = s is None or a is None or b is None
+    assert FC.holds_of(s, [a, b]) is (None if missing else True)
+
+
+def test_a_value_equal_to_its_limit_is_not_over():
+    assert FC.holds_of(SUS_L, [PEAK_L, PEAK_L]) is True and FC.holds_of(SUS_L, [PEAK_L, None]) is None
+
+
+def test_a_missing_value_is_not_read_as_zero_and_one_window_is_not_two():
+    assert FC.holds_of(None, [0.1, 0.1]) is None and FC.holds_of(0.1, [0.1]) is None and FC.holds_of(0.1, []) is None and FC.holds_of(None, []) is None
+
+
+def test_the_stored_case_of_p027_and_of_p074():
+    assert FC.holds_of(0.1743819635102108, [0.3599898487769399]) is False          # p027: flexion only, both values over
+    assert FC.holds_of(0.020360228300280118, [0.02191886657676081, None]) is None    # p074: nothing over, flexion peak missing
+
+
+def test_new_rule_differs_from_the_old_statement_only_where_a_value_is_over_and_a_read_out_is_missing():
+    vals = [None, 0.0, 0.10, SUS_L, 0.16, PEAK_L, 0.26, 0.40]
+    for s in vals:
+        for a in vals:
+            for b in vals:
+                new, old = FC.holds_of(s, [a, b]), old_gate(s, [a, b])
+                over = (s is not None and s > SUS_L) or any(x is not None and x > PEAK_L for x in (a, b)); missing = s is None or a is None or b is None
+                if new is not old: assert over and missing and old is None and new is False, (s, a, b, old, new)
+                if over and missing: assert new is False and old is None
+
+
+def test_the_old_statement_fails_the_new_property():
+    assert old_gate(0.1743819635102108, [0.3599898487769399]) is None               # the twin gives no answer where the rule says 'not holding'
