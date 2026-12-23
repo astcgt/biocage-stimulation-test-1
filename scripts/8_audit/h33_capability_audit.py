@@ -295,6 +295,9 @@ def render(reg):
 
 
 def main(argv):
+    # 2026-12-24: an unknown argument used to fall through to the default mode, which rewrites the scorecard (a '--help' did that on 2026-12-23)
+    if argv and argv[0] not in ('impact', 'reconfirm', '--check'):
+        print(f"unknown argument {argv[0]!r}: nothing done. usage: no argument (write the scorecard) | --check | impact <path>... | reconfirm <check id> <config> \"<note>\""); return 2
     reg = Registry(REG)
     if argv[:1] == ['impact']:
         for t in argv[1:]:
