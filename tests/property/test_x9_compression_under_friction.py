@@ -6,7 +6,8 @@ Fixed error behind these properties:
           median 5.1 points). p039 stayed on the pass list with a flexion peak of 28.6 % under real friction (tied read-out 17.5 %).
 
 Rule: a design that passes the tied screening and the friction check stays PASS only when its record in results/method/fric/compression_under_friction.json
-says holds = True. holds = False -> DESIGN/compression-under-friction (fail). holds = None (a read-out is missing) or no record ->
+says holds = True. holds = False -> DESIGN/compression-under-friction (fail). holds = None (nothing is over a limit and a read-out is missing;
+since 2026-12-23 one value over its limit gives False also with a read-out missing, see the tests of holds_of at the end) or no record ->
 [觀測]/friction-compression-not-read (open: no pass by absence). Identical designs are pooled: one member that does not hold fails the group; else one
 member that holds is enough. The production statements run in the sandbox of test_a4_split_classes.py; the buggy twin is the production
 source with the gate switched off.
