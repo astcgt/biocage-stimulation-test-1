@@ -424,7 +424,11 @@ ROUTE_E = {'human_study/al_v2/physio_fric5r/': dict(base='human_study/al_v2/phys
            'human_study/al_v2/pilot_mu03rN/': dict(base='human_study/al_v2/physio_fric5/', src_set='pilot_mu03', src_params='human_study/al_v2/pilot_mu03', extra=('restart_env', 'window_min_residual', 'window_drive_mode', 'restart_source', 'window_max_ups'), plus=dict(mu=0.3, window_max_ups=0)),
            'human_study/al_v2/pilot_mu03GrN/': dict(base='human_study/al_v2/physio_relG/', src_set='pilot_mu03G', src_params='human_study/al_v2/pilot_mu03G', extra=('window_drive_mode', 'restart_source', 'window_max_ups'), plus=dict(mu=0.3, window_max_ups=0)),
            # 2026-12-11 (PI pending item 43 U1): the round-2 window set = a copy of pilot_mu03GrN, insertion set pilot_mu03_r2G (copy of pilot_mu03G)
-           'human_study/al_v2/pilot_mu03_r2GrN/': dict(base='human_study/al_v2/physio_relG/', src_set='pilot_mu03_r2G', src_params='human_study/al_v2/pilot_mu03_r2G', extra=('window_drive_mode', 'restart_source', 'window_max_ups'), plus=dict(mu=0.3, window_max_ups=0)),
+           # 2026-12-24 (PI pending item 89 (b), option A, decided 2026-12-23): both round-2 friction classes name the marker BIOCAGE_WINDOWS_BY_RESTART in
+           # restart_env (read by no solver; the round-2 lane leaves it out of the insertion environment, so h31 runs no window inside the insertion folder).
+           # The pin states the decided class in full: restart_env is EXACTLY these two names with these values; any other content fails as before.
+           'human_study/al_v2/pilot_mu03_r2GrN/': dict(base='human_study/al_v2/physio_relG/', src_set='pilot_mu03_r2G', src_params='human_study/al_v2/pilot_mu03_r2G', extra=('window_drive_mode', 'restart_source', 'window_max_ups'),
+                                                       plus=dict(mu=0.3, window_max_ups=0, restart_env={'BIOCAGE_STICK_MEMORY': '1', 'BIOCAGE_WINDOWS_BY_RESTART': '1'})),
            # 2026-12-17 (property test FE-715 found them unscanned): since MU03_DT_STEP / pending item 39 b (2026-12-15) the small-step window sets
            # fill whitelisted mu 0.3 verdict slots (ops/fric_compare.py SMALL_STEP_SETS) - same checkpoints, window step 0.005
            'human_study/al_v2/pilot_mu03rdt5/': dict(base='human_study/al_v2/physio_fric5/', src_set='pilot_mu03', src_params='human_study/al_v2/pilot_mu03', extra=('restart_env', 'window_min_residual', 'window_drive_mode', 'restart_source', 'window_dt'), plus=dict(mu=0.3, window_dt=0.005)),
@@ -434,6 +438,11 @@ ROUTE_E = {'human_study/al_v2/physio_fric5r/': dict(base='human_study/al_v2/phys
            'human_study/al_v2/pilot_g56Gr/': dict(base='human_study/al_v2/physio_relG/', src_set='pilot_g56G', src_params='human_study/al_v2/pilot_g56G', extra=('window_drive_mode', 'restart_source', 'window_max_ups'), plus=dict(mu=0.3, window_max_ups=0)),
            'human_study/al_v2/pilot_g56Grdt/': dict(base='human_study/al_v2/physio_relG/', src_set=('pilot_g56G', 'pilot_rel49G'), src_params='human_study/al_v2/pilot_g56G', extra=('window_drive_mode', 'restart_source', 'window_dt'), plus=dict(mu=0.3, window_dt=0.005)),
            'human_study/al_v2/pilot_rel49Gr/': dict(base='human_study/al_v2/physio_relG/', src_set='pilot_rel49G', src_params='human_study/al_v2/pilot_rel49G', extra=('window_drive_mode', 'restart_source', 'window_max_ups'), plus=dict(mu=0.3, window_max_ups=0))}
+def route_e_want(classes, cfg):
+    """The settings class a route-E row of ROUTE_E demands: its base law class + the relative window drive + the row's own 'plus' keys (whole values)."""
+    return dict(classes[cfg['base']], window_drive_mode='rigid_relative', **cfg.get('plus', {}))
+
+
 def r19_route_e():
     """Route E (PI 2026-11-11 decision 1a): physio_fric5r / physio_relGr = the stick-law windows restarted from the SAME checkpoints (physio_fric3
     insertion run dirs / physio_relG run dirs) with the window drive as a RELATIVE prescribed rotation of the C3 pot (h30 window_drive_mode
@@ -445,7 +454,7 @@ def r19_route_e():
     for cls, cfg in ROUTE_E.items():
         v = S['classes'].get(cls)
         if v is None: continue
-        want = dict(S['classes'][cfg['base']], window_drive_mode='rigid_relative', **cfg.get('plus', {}))
+        want = route_e_want(S['classes'], cfg)
         if v != want: bad.append(f"class {cls} != {cfg['base']} + window_drive_mode rigid_relative{' + ' + str(cfg['plus']) if cfg.get('plus') else ''}: {sorted(k for k in set(v) | set(want) if v.get(k) != want.get(k))}")
         for pj in sorted(glob.glob(os.path.join(P, cls, 'p*_params.json'))):
             prm = json.load(open(pj)); cd = pj[:-len('_params.json')]; rel = os.path.relpath(cd, P); src = prm.get('restart_source') or ''; sp = os.path.join(P, src)
