@@ -65,6 +65,7 @@ HEIGHTS = (('reference', 0.8), ('loosened', 0.5))            # PI 2026-11-18 ite
 INSERTION_CLASS = AL + '/pilot_mu03G/'                       # the registered settings class that holds process G (PI 2026-11-22 item 16(a)) AND mu 0.3 (PI 2026-11-20 decision 9); made by pilot_mu03/build_e.py:3 as "physio_relG params + mu 0.3"
 WINDOW_CLASS = AL + '/pilot_mu03GrN/'                        # the same + route E + full Newton (PI 2026-11-22 item 12): h37_qa_check.py:423, ../biocage-evo/ops/mu03rN_lane.sh:12
 H51_KEY_ORDER = ('restart_env', 'window_drive_mode', 'window_min_residual', 'window_max_ups')   # the keys of H51_KEYS in ../biocage-evo/ops/mu03rN_lane.sh:7 (values come from WINDOW_CLASS)
+SKIP_MARK = 'BIOCAGE_WINDOWS_BY_RESTART'                      # a name inside restart_env that no solver reads (PI 2026-12-23, pending item 89 (b)): h31_split_run.py stops after the insertion when the lane does not export it; see set_classes()
 MESHES = 'human_study/al/meshes'                             # shared cage-mesh cache (h22_active_learning.py:36)
 CORES = 6                                                    # threads per FEBio run of the process-G lanes (../biocage-evo/ops/relG_drive.py:19; pilot_mu03/drive_mu03r_e.sh:12-14)
 QUOTA = 32                                                   # account core quota (h51_relG_fallback.py:32; wait_quota.sh)
@@ -74,7 +75,7 @@ OWNER_MARK = 'H63_SET.json'                                  # written into a se
 DECIDED = [   # PI 2026-12-11 「43 照建議」 (human_study/PI_PENDING_DECISIONS.md item 43; DECISIONS 2026-12-11 11:4x)
     ('U1 set names and settings classes',
      'Round 2: insertion set pilot_mu03_r2G, window set pilot_mu03_r2GrN (= --set pilot_mu03_r2G; the window set is <set>rN). Their classes in '
-     'human_study/current_settings.json are copies of pilot_mu03G / pilot_mu03GrN. The names keep the three name-based rules working (h37 R7 "pilot", '
+     'human_study/current_settings.json are copies of pilot_mu03G / pilot_mu03GrN, apart from the one name BIOCAGE_WINDOWS_BY_RESTART that restart_env of both may carry (PI 2026-12-23, pending item 89 (b); set_classes() stops on any other difference). The names keep the three name-based rules working (h37 R7 "pilot", '
      'replicate_agreement "mu03", obs01_batch "pilot_mu03" tag); the fixed set lists of CHAIN still need one line each per new set.'),
     ('U2 case ids (pNNN) of new designs',
      'p150 and up, handed out only by ../biocage-evo/ops/alloc_case_ids.py from a proposal file into ../biocage-evo/results/round2/case_ids.json '
@@ -159,10 +160,11 @@ def template(S):
 def mesh_rel(letter, grad, fab, d): return f'{MESHES}/cage_{letter}_{grad}_{fab}_d{d:.3f}.npz'      # naming of h22_active_learning.py:75-76
 
 
-def compose(S, tmpl, cage_npz, d, genes):
+def compose(S, tmpl, cage_npz, d, genes, cls=None):
     """params of one process-G mu 0.3 insertion case = settings 'common' + the registered class + the template keys + mesh, height, genes
-    (the same content h50_relG_batch.py:52-57 and pilot_mu03/build_e.py:13 reach by copying an older params file)."""
-    prm = dict(S['common']); prm.update(S['classes'][INSERTION_CLASS]); prm.update(tmpl)
+    (the same content h50_relG_batch.py:52-57 and pilot_mu03/build_e.py:13 reach by copying an older params file).
+    cls = the class content to use (set_classes()); None = INSERTION_CLASS (the composer self-test stays on that class)."""
+    prm = dict(S['common']); prm.update(S['classes'][INSERTION_CLASS] if cls is None else cls); prm.update(tmpl)
     prm.update(cage_npz=cage_npz, d=d, E_hard=genes['E_hard'], E_soft=genes['E_soft'], theta=genes['theta'])
     prm['insertion_process'] = 'G'                      # provenance key (PI 2026-11-10; h50_relG_batch.py:56)
     return prm
@@ -178,12 +180,36 @@ def composer_selftest(S, tmpl, ref):
     return dict(reference_set=INSERTION_CLASS, n_files=len(ref), n_identical=len(ref) - len(diff), differing=diff)
 
 
-def window_keys(S):
+def only_mark_differs(own, base):
+    """[] when the class content `own` equals `base` apart from the one name SKIP_MARK inside restart_env; else the keys that differ"""
+    oe = dict(own.get('restart_env') or {}); be = dict(base.get('restart_env') or {}); oe.pop(SKIP_MARK, None)
+    bad = sorted(k for k in set(own) | set(base) if k != 'restart_env' and (k not in own or k not in base or own[k] != base[k]))
+    return bad + (['restart_env'] if oe != be else [])
+
+
+def set_classes(S, set_name):
+    """(insertion class name, its content, window class name, its content) that the cases of a set are composed from.
+    A round-2 friction set whose own classes <set>/ and <set>rN/ are registered uses THOSE (h24 compares a case with the class found by its path, and
+    h31 / h47 read restart_env from the built case). The runner stops unless each of the two equals its base class (INSERTION_CLASS, WINDOW_CLASS) apart
+    from the one name SKIP_MARK inside restart_env, and unless the two carry SKIP_MARK alike (both without it, or both with the same value). So a
+    round-2 class cannot drift from the registered process-G mu 0.3 recipe in any other key. Every other set: the base classes, as before."""
+    C = S['classes']; ni, nw = f'{AL}/{set_name}/', f'{AL}/{set_name}rN/'
+    if set_name not in ROUND2_SETS or set_name in TIED_ROUND2_SETS or ni not in C or nw not in C: return INSERTION_CLASS, C[INSERTION_CLASS], WINDOW_CLASS, C[WINDOW_CLASS]
+    for n, base in ((ni, INSERTION_CLASS), (nw, WINDOW_CLASS)):
+        bad = only_mark_differs(C[n], C[base])
+        if bad: sys.exit(f'settings class {n} differs from {base} in {bad}: a round-2 class may differ from its base class only by the name {SKIP_MARK} inside restart_env')
+    mi, mw = ((C[n].get('restart_env') or {}).get(SKIP_MARK) for n in (ni, nw))
+    if mi != mw: sys.exit(f'{SKIP_MARK} must stand in restart_env of BOTH {ni} and {nw} with one value, or in neither: {mi!r} / {mw!r}')
+    return ni, C[ni], nw, C[nw]
+
+
+def window_keys(S, set_name=None):
     """H51_KEYS string for h51 generic mode: the keys of mu03rN_lane.sh:7 with the values of the registered window class; the
-    insertion class + these keys must BE the window class (else the two records disagree and the runner stops)."""
-    ins, win = S['classes'][INSERTION_CLASS], S['classes'][WINDOW_CLASS]
+    insertion class + these keys must BE the window class (else the two records disagree and the runner stops).
+    set_name given: the classes of that set (set_classes()); None: INSERTION_CLASS / WINDOW_CLASS."""
+    ni, ins, nw, win = set_classes(S, set_name) if set_name else (INSERTION_CLASS, S['classes'][INSERTION_CLASS], WINDOW_CLASS, S['classes'][WINDOW_CLASS])
     keys = {k: win[k] for k in H51_KEY_ORDER}
-    if dict(ins, **keys) != win: sys.exit(f'{WINDOW_CLASS} is not {INSERTION_CLASS} + {list(H51_KEY_ORDER)}: ' + str(sorted(k for k in set(win) | set(ins) if dict(ins, **keys).get(k) != win.get(k))))
+    if dict(ins, **keys) != win: sys.exit(f'{nw} is not {ni} + {list(H51_KEY_ORDER)}: ' + str(sorted(k for k in set(win) | set(ins) if dict(ins, **keys).get(k) != win.get(k))))
     return '|'.join(f'{k}={json.dumps(v)}' for k, v in keys.items()), keys
 
 
@@ -236,8 +262,9 @@ def load_design(path, set_name):
 
 def commands(D, cases, set_name, S):
     """the exact command lines of every stage, per case (cwd = platform repo unless stated)"""
-    ins = S['classes'][INSERTION_CLASS]; env = ' '.join(f'{k}={v}' for k, v in (ins.get('restart_env') or {}).items())
-    h51k, _ = window_keys(S); win_set = set_name + 'rN'; fam = (D['geometry'].get('family') or D['geometry'].get('base_family')).split('_'); out = []
+    _, ins, _, _ = set_classes(S, set_name); ienv = {k: v for k, v in (ins.get('restart_env') or {}).items() if k != SKIP_MARK}   # the insertion step never gets SKIP_MARK (that is how h31 skips its own windows)
+    env = ' '.join(f'{k}={v}' for k, v in ienv.items())
+    h51k, _ = window_keys(S, set_name); win_set = set_name + 'rN'; fam = (D['geometry'].get('family') or D['geometry'].get('base_family')).split('_'); out = []
     for c in cases:
         p = c['pid'] or '<pNNN>'; cd = f'{AL}/{set_name}/{p}'; b = []
         if not os.path.exists(os.path.join(P, c['family_mesh'])):
@@ -248,7 +275,7 @@ def commands(D, cases, set_name, S):
               f'python -c "import sys; sys.path.insert(0, \'scripts/8_audit\'); import h59_design_field_check as h; print(h.one(\'{cd}\'))"    # R17 on this deck (the h59 command line scans only its fixed SETS)',
               f'python scripts/5_compute/h24_preflight.py {cd}']
         job = f'{env} BIOCAGE_FEBIO=$PWD/{FEBIO_FRIC} python scripts/5_compute/h18_run_gpu_case.py {{GPU}} {cd} {CORES}'
-        launch = dict(resources=dict(gpus=1, cpu_threads=CORES, gpu_memory_free_MiB=GPU_NEED_MIB, host_ram='not declared (project lanes, U3)', febio=FEBIO_FRIC, env=ins.get('restart_env')),
+        launch = dict(resources=dict(gpus=1, cpu_threads=CORES, gpu_memory_free_MiB=GPU_NEED_MIB, host_ram='not declared (project lanes, U3)', febio=FEBIO_FRIC, env=ienv or None),
                       lane_form=[f'bash scripts/5_compute/wait_quota.sh {CORES}', job.replace('{GPU}', '<GPU>')],
                       gpusched_form_NOT_USED=f"gpusched add --res gpu --vram {GPU_NEED_MIB} --ram <not declared> --threads {CORES} --name {set_name}_{p}_ins --cmd '{job}' --done '<not defined>'")
         wins = ' '.join(f'{p}:{w}' for w in ins['physio_windows'])
@@ -272,8 +299,10 @@ def plan(D, cases, off, set_name, S, show=True):
       f"; genes E_hard {D['genes']['E_hard']} MPa, E_soft {D['genes']['E_soft']} MPa, theta {D['genes']['theta']}")
     if g['kind'] == 'compiled': a('          launch gate: h24_preflight.py grammar_mesh_current() builds the family mesh with the current h12, compiles the stored specification again with the current geom_compile.py and compares the arrays (2026-12-23)')
     a(f"heights   " + '; '.join(f"{c['height_mm']:g} mm = {c['role']}" for c in cases) + ('   [NOT the G1 recipe]' if off else '   [PI 2026-11-18 item G1, PI_PENDING_DECISIONS.md:47]'))
-    a(f"sets      insertion set {AL}/{set_name}/ (class content = {INSERTION_CLASS}: process G, PI 2026-11-22 item 16(a); mu {S['classes'][INSERTION_CLASS]['mu']}, PI 2026-11-20 decision 9)")
-    a(f"          window set    {AL}/{win_set}/ (class content = {WINDOW_CLASS}: + route E, full Newton, PI 2026-11-22 item 12)   names: PI 2026-12-11 U1 for round 2 (pilot_mu03_r2G / pilot_mu03_r2GrN)")
+    ni, ins_c, nw, win_c = set_classes(S, set_name); skip = SKIP_MARK in (ins_c.get('restart_env') or {})
+    same = lambda n, base: '' if n == base else f' = {base}' + (f' + the name {SKIP_MARK} in restart_env' if skip else '')
+    a(f"sets      insertion set {AL}/{set_name}/ (class content = {ni}{same(ni, INSERTION_CLASS)}: process G, PI 2026-11-22 item 16(a); mu {ins_c['mu']}, PI 2026-11-20 decision 9)")
+    a(f"          window set    {AL}/{win_set}/ (class content = {nw}{same(nw, WINDOW_CLASS)}: + route E, full Newton, PI 2026-11-22 item 12)   names: PI 2026-12-11 U1 for round 2 (pilot_mu03_r2G / pilot_mu03_r2GrN)")
     reg = [s for s in (f'{AL}/{set_name}/', f'{AL}/{win_set}/') if s not in S['classes']]
     if reg: a(f"          NOT REGISTERED in human_study/current_settings.json: {reg} -> h24 FAILS on every case of these sets until they are registered (gate file; round 2 is registered, U1)")
     a('cases')
@@ -283,11 +312,12 @@ def plan(D, cases, off, set_name, S, show=True):
     for c in cmds:
         a(f"  # {c['pid']}  d {c['height_mm']:g} mm"); [a('  ' + x) for x in c['build']]
     a(''); a(f'2 LAUNCH insertion, process G (NOT run by this script; `h63 launch` is a stub)   per case: 1 GPU with >= {GPU_NEED_MIB} MiB free (h19_scheduler.py:22) and < 60 % memory used (h50_relG_batch.py:78), {CORES} CPU threads (relG_drive.py:19), account quota {QUOTA} cores; host RAM UNDECIDED (U3)')
-    a(f'  after the insertion h18 -> h31 also runs the two joint-driven windows in the same run dir (U5)')
+    a(f'  after the insertion h18 -> h31 stops (windows_skipped.json): the class names {SKIP_MARK} in restart_env and the lane does not export it (PI 2026-12-23, pending item 89 (b))' if skip else
+      f'  after the insertion h18 -> h31 also runs the two joint-driven windows in the same run dir (U5)')
     for c in cmds:
         a(f"  # {c['pid']}  lane form (pilot_mu03/drive_mu03r_e.sh:12-14)"); [a('  ' + x) for x in c['launch']['lane_form']]
         a(f"  # {c['pid']}  gpusched form: NOT USED (PI 2026-12-11 U3: project lanes). h18 sets CUDA_VISIBLE_DEVICES itself from its first argument (h18_run_gpu_case.py:34)")
-    a(''); a(f'3 WINDOWS flexion + extension, route E + full Newton + mu {S["classes"][WINDOW_CLASS]["mu"]}, from the finished insertion checkpoint (h51 generic mode -> h47 build + run; keys mu03rN_lane.sh:7, call form pilot_mu03/drive_mu03r_e.sh:21-22)')
+    a(''); a(f'3 WINDOWS flexion + extension, route E + full Newton + mu {win_c["mu"]}, from the finished insertion checkpoint (h51 generic mode -> h47 build + run; keys mu03rN_lane.sh:7, call form pilot_mu03/drive_mu03r_e.sh:21-22)')
     a(f'  per case: 2 workers x {CORES} threads on 1 GPU; h51 holds a window until its own gate passes (threads <= {QUOTA}, GPU < 60 % memory: h51_relG_fallback.py:115); a window that stops is not a verdict (U6)')
     for c in cmds:
         a(f"  # {c['pid']}"); [a('  ' + x) for x in c['window']['lane_form']]
@@ -332,10 +362,10 @@ def build(D, cases, off, set_name, S, slim, make_mesh, design_path):
         if glob.glob(cd + '_gpu*') or glob.glob(os.path.join(cd, 'started_at*')) or glob.glob(os.path.join(cd, '*.dmp')) or glob.glob(os.path.join(cd, '*.log')): sys.exit(f'{c["case_dir"]} has run files: refused')
     os.makedirs(sd, exist_ok=True)
     if not os.path.exists(os.path.join(sd, OWNER_MARK)): json.dump(dict(created=time.strftime('%Y-%m-%d %H:%M'), by='h63_new_design_runner.py', level='DRY RUN: built decks only, nothing launched; not a verdict source'), open(os.path.join(sd, OWNER_MARK), 'w'), indent=1)
-    L, cmds, readout = plan(D, cases, off, set_name, S, show=False); g = D['geometry']; t00 = time.time()
+    L, cmds, readout = plan(D, cases, off, set_name, S, show=False); g = D['geometry']; t00 = time.time(); ni, ins_c, nw, _ = set_classes(S, set_name)
     rep = dict(runner='scripts/5_compute/h63_new_design_runner.py', level='DRY RUN - built and checked only; FEBio not started, no GPU used', time=time.strftime('%Y-%m-%d %H:%M'), design=D, design_file=rel(design_path),
-               set=f'{AL}/{set_name}', recipe=dict(heights_mm=[d for _, d in HEIGHTS], heights_are_recipe=not off, insertion_class=INSERTION_CLASS, window_class=WINDOW_CLASS,
-                                                   insertion_class_content=S['classes'][INSERTION_CLASS], window_keys=window_keys(S)[1], template_keys=tmpl),
+               set=f'{AL}/{set_name}', recipe=dict(heights_mm=[d for _, d in HEIGHTS], heights_are_recipe=not off, insertion_class=ni, window_class=nw, base_classes=[INSERTION_CLASS, WINDOW_CLASS],
+                                                   insertion_class_content=ins_c, window_keys=window_keys(S, set_name)[1], template_keys=tmpl),
                gate_files_sha256={rel(f): sha(f) for f in (H12, H14, H30, SETTINGS, h24_preflight.LIB, h24_preflight.__file__, H37, h59.__file__)}, composer_selftest=st, slim=slim, cases=[])
     for c in cases:
         r = dict(pid=c['pid'], height_mm=c['height_mm'], role=c['role'], case_dir=c['case_dir'], params=c['params'], cage_npz=c['cage_npz']); rep['cases'].append(r); cd = os.path.join(P, c['case_dir']); t0 = time.time()
@@ -354,7 +384,7 @@ def build(D, cases, off, set_name, S, slim, make_mesh, design_path):
             r['compile'] = dict(returncode=q.returncode, stdout=q.stdout.strip()[-600:], stderr=q.stderr.strip()[-300:], spec=rel(sp))
             if q.returncode: r['stopped'] = 'geom_compile refused the specification (exit %d)' % q.returncode; continue
         # -- params + deck (h14 as a subprocess from the repo root, as h50_relG_batch.py:58 and pilot_mu03/build_e.py:15)
-        prm = compose(S, tmpl, c['cage_npz'], c['height_mm'], D['genes']); json.dump(prm, open(os.path.join(P, c['params']), 'w'), indent=1)
+        prm = compose(S, tmpl, c['cage_npz'], c['height_mm'], D['genes'], cls=ins_c); json.dump(prm, open(os.path.join(P, c['params']), 'w'), indent=1)
         q = subprocess.run([sys.executable, H14, c['params'], c['case_dir']], cwd=P, capture_output=True, text=True); r['h14'] = dict(returncode=q.returncode, seconds=round(time.time() - t0, 1))
         if q.returncode: r['h14']['stderr'] = q.stderr.strip()[-600:]; r['stopped'] = 'h14 failed'; continue
         r['sha256'] = {os.path.relpath(f, cd): sha(f) for f in [os.path.join(cd, 'case.feb')] + sorted(glob.glob(os.path.join(cd, 'w_*', '*.feb')))}
