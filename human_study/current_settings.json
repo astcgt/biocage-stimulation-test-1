@@ -4917,6 +4917,404 @@
    ],
    "window_dt": 0.025
   },
+  "human_study/al_v2/pilot_ardiagA/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension",
+    "LB_right",
+    "LB_left",
+    "AR_left",
+    "AR_right"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161,
+    "LB_right": 0.0891,
+    "LB_left": 0.0896,
+    "AR_left": 0.1131,
+    "AR_right": 0.1134
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1",
+    "BIOCAGE_WINDOWS_BY_RESTART": "1"
+   },
+   "window_min_residual": 0.0001,
+   "release_all_dofs": true,
+   "min_residual": 0.0001,
+   "follower_in_release": [
+    2.0,
+    2.5
+   ],
+   "all_dynamic": true,
+   "mu": 0.3,
+   "window_drive_mode": "rigid_relative",
+   "window_max_ups": 0,
+   "physio_hold": {
+    "ramp": 0.4,
+    "frac": 0.8,
+    "T": 1.0
+   },
+   "mu_tail": [
+    [
+     3.9,
+     1.0
+    ],
+    [
+     4.9,
+     0.1
+    ]
+   ],
+   "window_dt": 0.025,
+   "facet_contact": {
+    "laugon": 0,
+    "two_pass": 0
+   }
+  },
+  "human_study/al_v2/pilot_ardiagAr/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension",
+    "LB_right",
+    "LB_left",
+    "AR_left",
+    "AR_right"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161,
+    "LB_right": 0.0891,
+    "LB_left": 0.0896,
+    "AR_left": 0.1131,
+    "AR_right": 0.1134
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1",
+    "BIOCAGE_WINDOWS_BY_RESTART": "1"
+   },
+   "window_min_residual": 0.0001,
+   "release_all_dofs": true,
+   "min_residual": 0.0001,
+   "follower_in_release": [
+    2.0,
+    2.5
+   ],
+   "all_dynamic": true,
+   "mu": 0.3,
+   "window_drive_mode": "rigid_relative",
+   "window_max_ups": 0,
+   "physio_hold": {
+    "ramp": 0.4,
+    "frac": 0.8,
+    "T": 1.0
+   },
+   "mu_tail": [
+    [
+     3.9,
+     1.0
+    ],
+    [
+     4.9,
+     0.1
+    ]
+   ],
+   "window_dt": 0.025,
+   "facet_contact": {
+    "laugon": 0,
+    "two_pass": 0
+   }
+  },
+  "human_study/al_v2/pilot_ardiagB/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension",
+    "LB_right",
+    "LB_left",
+    "AR_left",
+    "AR_right"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161,
+    "LB_right": 0.0891,
+    "LB_left": 0.0896,
+    "AR_left": 0.1131,
+    "AR_right": 0.1134
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1",
+    "BIOCAGE_WINDOWS_BY_RESTART": "1"
+   },
+   "window_min_residual": 0.0001,
+   "release_all_dofs": true,
+   "min_residual": 0.0001,
+   "follower_in_release": [
+    2.0,
+    2.5
+   ],
+   "all_dynamic": true,
+   "mu": 0.3,
+   "window_drive_mode": "rigid_relative",
+   "window_max_ups": 0,
+   "physio_hold": {
+    "ramp": 0.4,
+    "frac": 0.8,
+    "T": 1.0
+   },
+   "mu_tail": [
+    [
+     3.9,
+     1.0
+    ],
+    [
+     4.9,
+     0.1
+    ]
+   ],
+   "window_dt": 0.025,
+   "facet_E": 30.0
+  },
+  "human_study/al_v2/pilot_ardiagBr/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension",
+    "LB_right",
+    "LB_left",
+    "AR_left",
+    "AR_right"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161,
+    "LB_right": 0.0891,
+    "LB_left": 0.0896,
+    "AR_left": 0.1131,
+    "AR_right": 0.1134
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1",
+    "BIOCAGE_WINDOWS_BY_RESTART": "1"
+   },
+   "window_min_residual": 0.0001,
+   "release_all_dofs": true,
+   "min_residual": 0.0001,
+   "follower_in_release": [
+    2.0,
+    2.5
+   ],
+   "all_dynamic": true,
+   "mu": 0.3,
+   "window_drive_mode": "rigid_relative",
+   "window_max_ups": 0,
+   "physio_hold": {
+    "ramp": 0.4,
+    "frac": 0.8,
+    "T": 1.0
+   },
+   "mu_tail": [
+    [
+     3.9,
+     1.0
+    ],
+    [
+     4.9,
+     0.1
+    ]
+   ],
+   "window_dt": 0.025,
+   "facet_E": 30.0
+  },
+  "human_study/al_v2/pilot_ardiagC/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension",
+    "LB_right",
+    "LB_left",
+    "AR_left",
+    "AR_right"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161,
+    "LB_right": 0.0891,
+    "LB_left": 0.0896,
+    "AR_left": 0.1131,
+    "AR_right": 0.1134
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1",
+    "BIOCAGE_WINDOWS_BY_RESTART": "1"
+   },
+   "window_min_residual": 0.0001,
+   "release_all_dofs": true,
+   "min_residual": 0.0001,
+   "follower_in_release": [
+    2.0,
+    2.5
+   ],
+   "all_dynamic": true,
+   "mu": 0.3,
+   "window_drive_mode": "rigid_relative",
+   "window_max_ups": 0,
+   "physio_hold": {
+    "ramp": 0.4,
+    "frac": 0.8,
+    "T": 1.0
+   },
+   "mu_tail": [
+    [
+     3.9,
+     1.0
+    ],
+    [
+     4.9,
+     0.1
+    ]
+   ],
+   "window_dt": 0.025,
+   "facet_contact": {
+    "laugon": 0,
+    "two_pass": 0
+   },
+   "facet_E": 30.0
+  },
+  "human_study/al_v2/pilot_ardiagCr/": {
+   "fsu": "human_study/fsu/C34_fsu_refined.feb",
+   "insert_mode": "expand",
+   "shrink": 0.8,
+   "biodisc": false,
+   "release_dtmax": 0.1,
+   "annulus_remnant": false,
+   "insert_dt": 0.01,
+   "contact_type": "elastic",
+   "physio_windows": [
+    "flexion",
+    "extension",
+    "LB_right",
+    "LB_left",
+    "AR_left",
+    "AR_right"
+   ],
+   "nonsym": "all",
+   "physio_split": true,
+   "physio_dynamic": {
+    "density": 1e-06,
+    "rhoi": 0.0
+   },
+   "physio_rot_rad": {
+    "flexion": 0.126,
+    "extension": 0.161,
+    "LB_right": 0.0891,
+    "LB_left": 0.0896,
+    "AR_left": 0.1131,
+    "AR_right": 0.1134
+   },
+   "restart_env": {
+    "BIOCAGE_STICK_MEMORY": "1",
+    "BIOCAGE_WINDOWS_BY_RESTART": "1"
+   },
+   "window_min_residual": 0.0001,
+   "release_all_dofs": true,
+   "min_residual": 0.0001,
+   "follower_in_release": [
+    2.0,
+    2.5
+   ],
+   "all_dynamic": true,
+   "mu": 0.3,
+   "window_drive_mode": "rigid_relative",
+   "window_max_ups": 0,
+   "physio_hold": {
+    "ramp": 0.4,
+    "frac": 0.8,
+    "T": 1.0
+   },
+   "mu_tail": [
+    [
+     3.9,
+     1.0
+    ],
+    [
+     4.9,
+     0.1
+    ]
+   ],
+   "window_dt": 0.025,
+   "facet_contact": {
+    "laugon": 0,
+    "two_pass": 0
+   },
+   "facet_E": 30.0
+  },
   "human_study/al_v2/pilot_relayT/": {
    "fsu": "human_study/fsu/C34_fsu_refined.feb",
    "insert_mode": "expand",

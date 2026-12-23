@@ -23,12 +23,33 @@ Goals (2026-12-22): registry key 'goals' lists the questions the PI wants the pl
 reconfirm (2026-12-22): stamps the system clock (never a typed time: a typed 02:40 was older than the 02:42 evidence file on 2026-12-21)
   and keeps the earlier note behind the new one (earlier notes were overwritten by hand before).
 """
-import os, sys, json, time
+import os, re, sys, json, time
 from dataclasses import dataclass, field
 from datetime import datetime
 
 P = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 REG = os.path.join(P, 'human_study/platform_capabilities.json')
+SHEET = os.path.join(P, '../biocage-evo/results/method/slipout/slipout_sheet.json')
+
+
+def goal_facts(sheet_path=SHEET):
+    """Counts a goal answer may quote, taken from the slip-out sheet when the scorecard is written. 2026-12-24 (QA D-20261224-19): two counts typed
+    into the goal answers by hand went stale (6 for 9, 70 for 73). An answer now names the count as {name}; the number is never stored in the registry."""
+    try: s = json.load(open(sheet_path))
+    except (OSError, ValueError): return {}
+    dt = [r.get('direct_test') or {} for r in s.get('rows') or []]; c = (s.get('_meta') or {}).get('counts') or {}
+    return dict(lower_bound_designs=sum(1 for d in dt if d.get('mu_onset_lower_bound') is not None),
+                direct_value_designs=sum(1 for d in dt if d.get('all_six_resolved')), mu03_designs=c.get('friction_single_motion'))
+
+
+def fill_answer(text, facts):
+    """-> (text with every {name} replaced by its count, [names with no count]). A name with no count stays visible; it is never printed as a number."""
+    miss = []
+    def one(m):
+        v = facts.get(m.group(1))
+        if isinstance(v, bool) or not isinstance(v, int): miss.append(m.group(1)); return f'【無法計數：{m.group(1)}】'
+        return str(v)
+    return re.sub(r'\{(\w+)\}', one, text or ''), miss
 OUT = os.path.join(P, 'human_study/CAPABILITY_SCORECARD.md')
 ORDER = ['合格', '有條件合格', '未評', '不合格']
 RESULT_EXT = ('.json', '.csv', '.npz', '.txt')       # evidence files whose rewrite makes a pass / partial label stale (item 27(g))
@@ -209,6 +230,7 @@ class Registry:
             if not [h for h in g.get('hosts', []) if h in self.checks] and not g.get('not_a_check'):
                 E.append(f"goal {g.get('id')}: no hosting check (add a check under an existing capability, or propose a new label to the PI)")
             if g.get('not_a_check') and g.get('hosts'): E.append(f"goal {g.get('id')}: not_a_check and hosts are both set")
+            E += [f"goal {g.get('id')}: the answer names the count {{{k}}}, which cannot be counted from the slip-out sheet" for k in fill_answer(g.get('answer', ''), goal_facts())[1]]
 
     def progress(self):
         """Required cells per primary capability and active config: {(cap id, config): {verdict: count}}."""
@@ -290,7 +312,7 @@ def render(reg):
         for g in reg.goals:
             hs = '；'.join(f"{h} " + '、'.join(f"{c}:{reg.checks[h].verdict(c, reg)}" for c in reg.checks[h].configs if not reg.configs[c].get('suspended'))
                            for h in g.get('hosts', []) if h in reg.checks) or f"（不是檢查：{g.get('not_a_check')}）"
-            L.append(f"| {g['id']} | {g['text']}（{g.get('source', '')}） | {hs} | {g.get('answer', '')} |")
+            L.append(f"| {g['id']} | {g['text']}（{g.get('source', '')}） | {hs} | {fill_answer(g.get('answer', ''), goal_facts())[0]} |")
     return '\n'.join(L) + '\n'
 
 
