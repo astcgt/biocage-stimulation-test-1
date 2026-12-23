@@ -129,5 +129,33 @@ def test_the_evidence_folder_is_not_a_live_folder(tmp_path):
     assert F2.stale_read_files(m) == []
 
 
-def test_the_live_folders_hold_no_left_over_read_file_now():
+def test_the_live_folders_hold_no_left_over_read_file_before_the_live_step():
+    # The live step itself writes read files of these windows (ops/fric_compare.py reads them anew), so the property holds only until it is made.
+    import json
+    if os.path.exists(F2.F2) and 'live' in json.load(open(F2.F2)): pytest.skip('the live step was made: its own read files stand in the live folders')
     assert F2.stale_read_files() == []
+
+
+def _live_setup(tmp_path, monkeypatch, stale):
+    import json
+    out = tmp_path / 'fric'; out.mkdir(); (out / 'F13FRIC2_GO').write_text('answer and date')
+    f2 = out / 'f13fric2.json'; f2.write_text(json.dumps(dict(reference=dict(gate_R=dict(ok=True), tied_merge_sha256='-', live_compare_sha256='-'))))
+    calls = []
+    monkeypatch.setattr(F2, 'OUT', str(out)); monkeypatch.setattr(F2, 'F2', str(f2)); monkeypatch.setattr(F2, 'stale_read_files', lambda method=None: list(stale))
+    monkeypatch.setattr(F2.subprocess, 'run', lambda *a, **k: calls.append(a) or (_ for _ in ()).throw(AssertionError('the comparison program was started')))
+    return out, f2, calls
+
+
+@pytest.mark.parametrize('n', [1, 47])
+def test_live_step_refuses_while_a_left_over_read_file_stands(tmp_path, monkeypatch, n):
+    out, f2, calls = _live_setup(tmp_path, monkeypatch, ['f%d' % i for i in range(n)]); before = f2.read_bytes()
+    with pytest.raises(SystemExit) as x: F2.live()
+    assert 'reads the windows anew' in str(x.value) and str(n) in str(x.value)
+    assert calls == [] and f2.read_bytes() == before and not (out / 'f13fric2_before').exists()
+
+
+def test_live_step_passes_the_left_over_check_when_no_such_file_stands(tmp_path, monkeypatch):
+    # control of the test above: with no left-over file the same setup is refused by the NEXT condition (the tied merge check), not by this one
+    out, f2, calls = _live_setup(tmp_path, monkeypatch, [])
+    with pytest.raises(SystemExit) as x: F2.live()
+    assert 'reads the windows anew' not in str(x.value) and 'tied merge changed' in str(x.value) and calls == []
