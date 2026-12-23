@@ -93,10 +93,16 @@ def test_a_set_that_is_not_a_round2_friction_set_uses_the_base_classes():
 
 
 def test_the_marker_in_one_class_only_or_with_two_values_stops_the_runner():
-    assert stops(lambda: h63.set_classes(with_mark(S0, classes=(R2I,)), 'pilot_mu03_r2G'))
-    assert stops(lambda: h63.set_classes(with_mark(S0, classes=(R2W,)), 'pilot_mu03_r2G'))
-    assert stops(lambda: h63.set_classes(with_mark(with_mark(S0, classes=(R2I,), value='1'), classes=(R2W,), value='2'), 'pilot_mu03_r2G'))
-    assert not stops(lambda: h63.set_classes(with_mark(S0), 'pilot_mu03_r2G'))
+    SN = without_mark(S0)      # start from a copy WITHOUT the marker: the live settings carry it in both classes since 2026-12-24, and "in one class only" must mean that
+    assert stops(lambda: h63.set_classes(with_mark(SN, classes=(R2I,)), 'pilot_mu03_r2G'))
+    assert stops(lambda: h63.set_classes(with_mark(SN, classes=(R2W,)), 'pilot_mu03_r2G'))
+    assert stops(lambda: h63.set_classes(with_mark(with_mark(SN, classes=(R2I,), value='1'), classes=(R2W,), value='2'), 'pilot_mu03_r2G'))
+    assert not stops(lambda: h63.set_classes(with_mark(SN), 'pilot_mu03_r2G')) and not stops(lambda: h63.set_classes(SN, 'pilot_mu03_r2G'))
+
+
+def test_the_live_settings_pass_the_rule():
+    ni, ins, nw, win = h63.set_classes(S0, 'pilot_mu03_r2G')      # whatever the settings file holds today must be a state the runner accepts
+    assert (ni, nw) == (R2I, R2W) and (ins.get('restart_env') or {}).get(MARK) == (win.get('restart_env') or {}).get(MARK)
 
 
 KEYS_I = sorted(S0['classes'][R2I]); KEYS_W = sorted(S0['classes'][R2W])
