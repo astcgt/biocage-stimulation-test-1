@@ -1,7 +1,7 @@
 {
  "meta": {
   "note": "Register: one entry per PI decision that the code must implement. status in {符合, 不符, 未實作, 實作時自選, PI待決, unmapped}. check = h37 check id or 'llm' (judged by the qa-auditor agent). last_llm_audit is set by the auditor, never by h37.",
-  "last_llm_audit": "2026-12-23 04:27",
+  "last_llm_audit": "2026-12-23 08:21",
   "gate_files": [
    "scripts/3_cage_case/h14_build_case.py",
    "scripts/6_active_learning/h22_active_learning.py",
@@ -60,9 +60,18 @@
    "../biocage-evo/ops/resume_all.sh",
    "../biocage-evo/ops/r2_start.sh",
    "../biocage-evo/ops/r2_lane.sh",
-   "../biocage-evo/ops/r2_round.py"
+   "../biocage-evo/ops/r2_round.py",
+   "../biocage-evo/ops/murampg_build.py",
+   "../biocage-evo/ops/murampg_lane.sh",
+   "../biocage-evo/ops/murampg_start.sh",
+   "../biocage-evo/ops/murampg_read.py",
+   "../biocage-evo/ops/relayt_build.py",
+   "../biocage-evo/ops/relay_run.py",
+   "../biocage-evo/ops/relayt_lane.sh",
+   "../biocage-evo/ops/relayt_read.py",
+   "../biocage-evo/ops/r2_cap_run.sh"
   ],
-  "audit_report": "human_study/qa/audits/QA_AUDIT_2026-12-23.md",
+  "audit_report": "human_study/qa/audits/QA_AUDIT_2026-12-23b.md",
   "note_15_10": "statuses updated by the main session after the 14:50-15:00 label maintenance; register content from the qa-auditor run of 14:41",
   "note_20261105": "second LLM audit (qa-auditor) 2026-11-05 04:13-04:21: PI decisions of 04:10 registered (D-20261105-*); 11 existing items revised; 不符 D-20261104-L1, D-20261104-L5, D-20261105-L3 (label / document text and numbers, no verdict change)",
   "note_recheck": "2026-11-05 04:29: re-check after main-session fixes (DECISIONS 04:24 / 04:25 / 04:28 entries): D-20261104-L1, D-20261104-L5, D-20261105-L3 -> 符合; D-20261105-6 -> 符合; new D-20261105-S4 (NUM-10 pass with threshold exception, PI sign-off), D-20261105-L6 (labels stale after gate-file edits). 不符 0.",
@@ -132,7 +141,9 @@
   "note_20261221": "qa-auditor 2026-12-21 02:21: audit of PI item 69 (DECISIONS 3763-3766) and the 12-21 read-outs (3768-3772); evo d44c239, 6305f53; platform 621bebb6, d44ee4c8, bea3fa74. New: D-20261218-21, -22, D-20261221-1 to -6. Signed off -> 符合: D-20261218-10, -17, -18, -19. Reopened 不符: D-20261217-20 (slip-out sheet 8-cycle block shows the production record for the 5 designs decided by process-G records), D-20261215-13 (13 new stale label cells; scorecard 12-18 14:55). New 不符: D-20261221-6 (FE-799 live-data test reads cycles_8 only; fails on 5 designs). 實作時自選: D-20261221-2 (p036 PASS via CYC8P036 while CYC8G is 無法判定). Classes reproduced byte for byte; only p036, p066, p086, p100, p142, p146 changed. Gate files: ../biocage-evo/ops/resume_all.sh recommended (stage-2 run B list).",
   "note_20261221_recheck": "qa-auditor 2026-12-21 02:53: re-check after evo 841e1f4 and platform dbe22d4f (DECISIONS 3774). D-20261217-20, D-20261215-13, D-20261221-6 -> 符合; D-20261221-2 -> PI待決 (pending item 70). 不符 0. Low: slipout_sheet.csv (same 6 rows) not committed; the sheet now reads comp_by_design_merged.json (fine inside the chain); 13 re-dated cells dropped their older reconfirmed-note chains (kept in git); the G branch of check_cycles is strict for a design that carries cycles_8_G but failed another gate (0 today).",
   "note_20261223": "qa-auditor 2026-12-23 03:40: audit of DECISIONS 3782-3964 (PI items 70, 71, 72; 2026-12-22 23:38 and 2026-12-23 02:17 general answers; 2026-12-23 01:56 resource instruction; CYC8G stage 2; F13 step 1 and window-replacement rules live; F13FRIC and CYC8G3 programs before their reads; h24 family-mesh path). evo 9f11b57 and 811ff5c, platform 78458c48 and ec6ba699; h24_preflight.py uncommitted, sha256 9927c6697d3bdca0; h63_new_design_runner.py uncommitted (changed during the audit, 03:28), sha256 5a1a394bee70ce28. New: D-20261222-1 to -11, D-20261223-1 to -8, -10 to -13, -15 to -18, D-20261222-G1, D-20261223-G2 (29 items). Classes reproduced byte for byte with both program versions (pass 3, grey 10, fail 128, open 8); the two rules separated by counterfactual reruns (p121 / p131 only). New 不符: D-20261223-18 (h63 launch can start a lane with --go; PI 2026-12-11 item 43 U3 says launch stays print-only; uncommitted work of another session, no decision entry yet, nothing launched). Reopened 不符: D-20261215-13 (24 pass / partial label cells stale; top rows [數值] TIED / FRIC and [觀測] TIED now 未評), D-20261217-20 (slip-out sheet: parent text wrong on the 11 rows whose 8-cycle record starts from a process-G insertion). 未實作: D-20261222-3 (PHY-10 follow-up now due). 實作時自選: D-20261222-8, D-20261223-2, -10, -16 (h24 compiled-mesh branch, no decision entry yet). PI待決: D-20261223-G2 (items 79, 80). Signed off -> 符合: D-20261221-2, D-20261214-42, D-20261215-2. First audit with the scope wording of 2026-12-23 (a set counts when a verdict program reads it). Audit-trigger files recommended, not added: ../biocage-evo/results/method/split/window_replacements.json, ../biocage-evo/ops/f13fric_read.py, ../biocage-evo/ops/f13fric_build.py, ../biocage-evo/ops/f13fric_lane.sh, ../biocage-evo/ops/resume_all.sh (second time). The stamp covers h24_preflight.py and h63_new_design_runner.py at the hashes above: R10 will not ask again when their decision entries are written; re-invoke the audit then.",
-  "note_20261223b": "2026-12-23 04:27 窄範圍複查（協調者指定 6 項）：D-20261215-13、D-20261217-20、D-20261223-18 由不符改為符合；D-20261222-3 改為 PI待決；新增 D-20261223-19 至 -22 與 D-20261223-G3；稽核觸發檔加 8 個。這個時間戳記涵蓋的版本（sha256 前 16 位）：h24_preflight.py 9927c6697d3bdca0、h63_new_design_runner.py 8cebeeb3c55e6367、slipout_sheet.py 1c97d58290a4fe91、collect_split.py a6210933cf786241、fric_compare.py fe6d94ca11eea51e、cyc8g_read.py 73ae35537283b57a、window_replacements.json 461d975d7d941e02、f13fric_read.py 63760eaefa833df0、f13fric_build.py ccaf5cd3246b3031、f13fric_lane.sh 9b3ee8268412884a、resume_all.sh 3b72f375f6b82bc0、r2_start.sh aaa5848cb9142544、r2_lane.sh 4975ad47c9fea0bd、r2_round.py 698b417207df81ce。resume_all.sh 只讀了 12-21 之後的差異（7 行）；r2_round.py 只讀了 pump 與 gpufe 兩個函式；f13fric_read.py、f13fric_build.py、f13fric_lane.sh 是 03:40 那次讀的版本（之後沒有改）。"
+  "note_20261223b": "2026-12-23 04:27 窄範圍複查（協調者指定 6 項）：D-20261215-13、D-20261217-20、D-20261223-18 由不符改為符合；D-20261222-3 改為 PI待決；新增 D-20261223-19 至 -22 與 D-20261223-G3；稽核觸發檔加 8 個。這個時間戳記涵蓋的版本（sha256 前 16 位）：h24_preflight.py 9927c6697d3bdca0、h63_new_design_runner.py 8cebeeb3c55e6367、slipout_sheet.py 1c97d58290a4fe91、collect_split.py a6210933cf786241、fric_compare.py fe6d94ca11eea51e、cyc8g_read.py 73ae35537283b57a、window_replacements.json 461d975d7d941e02、f13fric_read.py 63760eaefa833df0、f13fric_build.py ccaf5cd3246b3031、f13fric_lane.sh 9b3ee8268412884a、resume_all.sh 3b72f375f6b82bc0、r2_start.sh aaa5848cb9142544、r2_lane.sh 4975ad47c9fea0bd、r2_round.py 698b417207df81ce。resume_all.sh 只讀了 12-21 之後的差異（7 行）；r2_round.py 只讀了 pump 與 gpufe 兩個函式；f13fric_read.py、f13fric_build.py、f13fric_lane.sh 是 03:40 那次讀的版本（之後沒有改）。",
+  "note_gate_files_20261223c": "qa-auditor 2026-12-23 08:21：稽核觸發檔加 9 個（58 -> 67）：MURAMPG 的建構、跑道、啟動、讀數程式；RELAYT 的建構、執行、跑道、讀數程式；第 2 輪的時間上限 helper。理由：這些檔決定兩個只讀一次的研究的判定，或決定第 2 輪案例會不會被記成算不出。建議之後再加、這次沒有逐行稽核所以沒有加：../biocage-evo/ops/r2_eval.py、r2_score.py、r2_ideation.py、r2_gpufe_lane.sh（第 1 輪讀數之前要稽核）。",
+  "note_20261223c": "qa-auditor 2026-12-23 08:21：稽核 DECISIONS 4015-4169（主線 04:34、04:46、05:14、05:25；gpufe 線 04:54、05:30、06:02、07:12、07:33、07:38；設計演化線 06:05、07:51）。平台開始時 4832a4b0，結束時 6560fa31（稽核進行中多一個 commit 6560fa31：待決檔末尾加第 85 題的執行紀錄與第 87 題；DECISIONS 沒有變）；evo 開始時 fe7e7a3，結束時 e7aaa38（多一個 commit e7aaa38：批次 r1 與 r2_ideation.py 的路徑規則；稽核觸發檔沒有變）。新增 D-20261223-23 至 -48 與 D-20261223-G5 至 -G8（30 條）；更新 7 條（D-20261223-16、-20、-21 因負責人「85 照建議」由實作時自選改為符合；D-20261222-3、D-20261223-19、-G2、-G4 狀態不變、加註）。不符 3：D-20261223-41（第 2 輪置入 120 分鐘上限算的是整個 h18 步驟，含兩個沒有讀數會讀的窗口；寫給負責人的置入時間 37 到 53 分鐘其實是整步，置入本身約 10 與 11 分鐘）、D-20261223-30（MURAMPG 讀數程式沒有閘門 3）、D-20261223-37（RELAYT 讀數程式沒有查第二段的接續檔）。三項都還沒有影響任何已報告的判定數字；兩個讀數程式要在各自唯一一次讀數之前補上，第 2 輪要在第一次 FEBio 啟動之前處理。未實作 3（-24、-31、-46）；實作時自選 6（-26、-32、-33、-45、-47、-G5）；PI待決 3（-48、-G7、-G8）。這個時間戳記涵蓋的版本（sha256 前 16 位）：current_settings.json a2f4fd5767bb0eda、resume_all.sh 65ec421f0532c5aa、r2_lane.sh de613e4bd7630ae1、r2_round.py 51cd934b206a7b56、muramp_read.py b054706403433f45、murampg_build.py c4c9a32ed3708607、murampg_lane.sh bf5309f3dc2ff2ef、murampg_start.sh b88d19abe45960dd、murampg_read.py 687e037303809ed3、relayt_build.py 2b7723bd2290237e、relay_run.py d0e4403282b58dcc、relayt_lane.sh 491f4950a3b62d67、relayt_read.py c0a746d5ef8b6898、r2_cap_run.sh 6ae041a992008a6f。讀的深度：MURAMPG 與 RELAYT 的八個程式、兩份預先註冊、r2_lane.sh、r2_cap_run.sh 全文；resume_all.sh 與 r2_round.py 只讀上次稽核之後的差異（r2_round.py 另讀 check 與讀數步驟）；gpufe 程式只看 newton.py 的三行；r2_eval.py 沒有稽核，r2_score.py 與 r2_ideation.py 只看了引用的幾段。沒有執行任何登記的讀數程式（只用 --test 與匯入函式），沒有啟動或停止任何運算；跑道紀錄的行沒有當成結果。"
  },
  "items": [
   {
@@ -9860,8 +9871,8 @@
     "human_study/DECISIONS.md:3939"
    ],
    "status": "PI待決",
-   "evidence": "2026-12-23 04:27 窄範圍複查（平台 026247e0、65e392e5；evo 5cf0e2b、822e02d；DECISIONS:3966-4000）：未實作 -> PI待決。題目已寫給負責人：待決第 82 題（human_study/PI_PENDING_DECISIONS.md:898-914；這個檔還沒 commit，因為同時有 gpufe 線的題目）。圈數與 72 小時上限的選項（甲：p094、p110 分三段接力到 24 圈，每段一次啟動、上限不變；乙：不加跑；丙：一次跑 24 圈，上限改約 130 小時）等負責人回覆。題目裡的數字我對過 cyc8g.json：p094 run A 0.514 → 0.676、run B 0.532 → 0.678 毫米，最後四圈每圈多 0.015–0.023；p110 最後三圈每圈多 0.007–0.016；p036 最後兩圈變化 ≤ 0.003；穩定的定義在 e10_cycles.py:80-87（最後兩次變化都在雜訊內）。還沒有的：PHY-10 的預先註冊檔（../biocage-evo/results/method/e10/ 只有 CYC8* 的註冊檔）。這不算逾期：沒有任何超過 8 圈的運算。提醒：題目標「先照甲做（授權自行決定）」；照決策原文，任何加跑都要先有自己的預先註冊並 commit，接力小試驗也是運算。 ｜前一次：前半「現在不做」符合：PHY-10 FRIC 狀態 not_run，沒有任何超過 8 圈的運算。後半的觸發條件已發生：通過名單在 12-23 03:18 定案（p036、p094、p110）。還沒有的東西：PHY-10 的預先註冊檔（../biocage-evo/results/method/e10/ 沒有）、給負責人的圈數與 72 小時上限的題目（PI_PENDING_DECISIONS.md 沒有新題，只有第 71 題 (b) 的舊文）。DECISIONS:3939 把它排在第 3 順位、註明「cycles and the 72 h cap go to the PI」。不是錯誤，是到期待辦：下一份匯報要帶這一題。",
-   "checked": "2026-12-23 04:27",
+   "evidence": "2026-12-23 08:21：狀態不變（PI待決）。第 82 題仍標「先照甲做」，負責人還沒有回覆。上次我提的條件（任何加跑之前要有 commit 過的預先註冊）已成立：見 D-20261223-23。小試驗本身是主線自選，見 D-20261223-33；它的讀數程式少一個條件，見 D-20261223-37。 ｜前一次：2026-12-23 04:27 窄範圍複查（平台 026247e0、65e392e5；evo 5cf0e2b、822e02d；DECISIONS:3966-4000）：未實作 -> PI待決。題目已寫給負責人：待決第 82 題（human_study/PI_PENDING_DECISIONS.md:898-914；這個檔還沒 commit，因為同時有 gpufe 線的題目）。圈數與 72 小時上限的選項（甲：p094、p110 分三段接力到 24 圈，每段一次啟動、上限不變；乙：不加跑；丙：一次跑 24 圈，上限改約 130 小時）等負責人回覆。題目裡的數字我對過 cyc8g.json：p094 run A 0.514 → 0.676、run B 0.532 → 0.678 毫米，最後四圈每圈多 0.015–0.023；p110 最後三圈每圈多 0.007–0.016；p036 最後兩圈變化 ≤ 0.003；穩定的定義在 e10_cycles.py:80-87（最後兩次變化都在雜訊內）。還沒有的：PHY-10 的預先註冊檔（../biocage-evo/results/method/e10/ 只有 CYC8* 的註冊檔）。這不算逾期：沒有任何超過 8 圈的運算。提醒：題目標「先照甲做（授權自行決定）」；照決策原文，任何加跑都要先有自己的預先註冊並 commit，接力小試驗也是運算。 ｜前一次：前半「現在不做」符合：PHY-10 FRIC 狀態 not_run，沒有任何超過 8 圈的運算。後半的觸發條件已發生：通過名單在 12-23 03:18 定案（p036、p094、p110）。還沒有的東西：PHY-10 的預先註冊檔（../biocage-evo/results/method/e10/ 沒有）、給負責人的圈數與 72 小時上限的題目（PI_PENDING_DECISIONS.md 沒有新題，只有第 71 題 (b) 的舊文）。DECISIONS:3939 把它排在第 3 順位、註明「cycles and the 72 h cap go to the PI」。不是錯誤，是到期待辦：下一份匯報要帶這一題。",
+   "checked": "2026-12-23 08:21",
    "source": "verdict",
    "check": "llm"
   },
@@ -10220,9 +10231,9 @@
     "scripts/5_compute/h24_preflight.py:82",
     "scripts/5_compute/h24_preflight.py:136-158"
    ],
-   "status": "實作時自選",
-   "evidence": "2026-12-23 04:27 窄範圍複查（平台 026247e0、65e392e5；evo 5cf0e2b、822e02d；DECISIONS:3966-4000）：狀態不變（實作時自選）。現在有決策條目（DECISIONS:3981），檔案已 commit（65e392e5，sha256 前 16 位 9927c6697d3bdca0，與我 03:40 看的版本相同）。規則內容（編譯網格要「家族網格重建相同」加「規格重編後陣列相同」才通過）沒有負責人的原文：2026-12-11 的決定把編譯網格列為「未涵蓋」（DECISIONS:3155），2026-12-23 03:05 的指示只說架設完成。所以仍是實作時自選，等負責人簽核。條目說會列在待決第 83 題。04:32 再看：04:22 寫入的第 83、84 題都是 gpufe 線的題目（第 83 題是 V6 停止條件的下一步），不是第 2 輪的自選項；我在待決檔裡搜「材料基因、r2_round、第 2 輪、round 2」沒有任何一行。所以這些選擇仍然沒有列給負責人，而且條目引用的題號已被別的題目用掉。我問的那一點已回答並看到實際值：pilot_smokeG/p911（建構資料夾）valid() 為真，指紋 7 個鍵（多 geom_compile、cage_npz）；運算副本 p911_gpu4 的 valid() 為假，指紋 5 個鍵（偏嚴）。我在兩個 repo 找過所有 valid() 的呼叫（h18、h19、h47、h48、h50、h51、h63、evo 的各跑道與 r2_round.py:187）：都傳建構資料夾或窗口案例資料夾，沒有傳 _gpuN 副本。未查：編譯設計的窗口案例資料夾（pilot_smokeGrN/p911）在 h47 的檢查怎麼走；p911 的測試正在跑這一步，等它的結果條目。測試 test_x10_compiled_mesh_gate.py 6 個、test_a2_preflight.py 4 個本次重跑通過。 ｜前一次：這個分支由另一個工作段寫，未 commit，DECISIONS 還沒有它的條目，所以我沒有決策原文可以對，只記錄看到的行為：編譯網格的指紋多 geom_compile 與 cage_npz 兩個鍵；網格檢查分兩步（規格指到的家族網格用現行 h12 重建相同，再用現行編譯器重編規格、陣列相同）；沒有存規格的舊編譯網格直接不通過（偏嚴）。一個要請該工作段確認的點：grammar_mesh() 用「<資料夾>_params.json」找參數檔；運算副本（<設計>_gpuN）旁邊沒有這個檔，會被當成「不是編譯網格」，指紋變回 5 個鍵，和建構資料夾存的 7 個鍵不同，valid() 會是 False。這是偏嚴的方向（擋下，不是放行），但編譯網格案例在運算副本上複查時可能被誤擋。它的決策條目寫好後，下一次稽核再判定。今天沒有任何 production 案例用編譯網格。 注意：這次稽核的時間戳記（03:40）蓋過了 h24 現在的版本，h37 R10 不會因為它再提醒（R10 只認帶負責人關鍵字的條目標題與之後的檔案改動）；該工作段的決策條目寫好後，要主動再叫一次稽核。",
-   "checked": "2026-12-23 04:32",
+   "status": "符合",
+   "evidence": "2026-12-23 08:21：實作時自選 -> 符合（負責人簽核）。負責人 2026-12-23 約 06:50「85 照建議」含 (e)：簽核發射關卡對編譯網格的規則，並把第 43 題 (b) 改為已解決（human_study/DECISIONS.md:4158-4160；human_study/PI_PENDING_DECISIONS.md:1025 與 :225 的「已解決 2026-12-23」）。規則內容與程式上次已對過，這次沒有重查程式（h24_preflight.py 不在本次改動的檔案裡）。 ｜前一次：2026-12-23 04:27 窄範圍複查（平台 026247e0、65e392e5；evo 5cf0e2b、822e02d；DECISIONS:3966-4000）：狀態不變（實作時自選）。現在有決策條目（DECISIONS:3981），檔案已 commit（65e392e5，sha256 前 16 位 9927c6697d3bdca0，與我 03:40 看的版本相同）。規則內容（編譯網格要「家族網格重建相同」加「規格重編後陣列相同」才通過）沒有負責人的原文：2026-12-11 的決定把編譯網格列為「未涵蓋」（DECISIONS:3155），2026-12-23 03:05 的指示只說架設完成。所以仍是實作時自選，等負責人簽核。條目說會列在待決第 83 題。04:32 再看：04:22 寫入的第 83、84 題都是 gpufe 線的題目（第 83 題是 V6 停止條件的下一步），不是第 2 輪的自選項；我在待決檔裡搜「材料基因、r2_round、第 2 輪、round 2」沒有任何一行。所以這些選擇仍然沒有列給負責人，而且條目引用的題號已被別的題目用掉。我問的那一點已回答並看到實際值：pilot_smokeG/p911（建構資料夾）valid() 為真，指紋 7 個鍵（多 geom_compile、cage_npz）；運算副本 p911_gpu4 的 valid() 為假，指紋 5 個鍵（偏嚴）。我在兩個 repo 找過所有 valid() 的呼叫（h18、h19、h47、h48、h50、h51、h63、evo 的各跑道與 r2_round.py:187）：都傳建構資料夾或窗口案例資料夾，沒有傳 _gpuN 副本。未查：編譯設計的窗口案例資料夾（pilot_smokeGrN/p911）在 h47 的檢查怎麼走；p911 的測試正在跑這一步，等它的結果條目。測試 test_x10_compiled_mesh_gate.py 6 個、test_a2_preflight.py 4 個本次重跑通過。 ｜前一次：這個分支由另一個工作段寫，未 commit，DECISIONS 還沒有它的條目，所以我沒有決策原文可以對，只記錄看到的行為：編譯網格的指紋多 geom_compile 與 cage_npz 兩個鍵；網格檢查分兩步（規格指到的家族網格用現行 h12 重建相同，再用現行編譯器重編規格、陣列相同）；沒有存規格的舊編譯網格直接不通過（偏嚴）。一個要請該工作段確認的點：grammar_mesh() 用「<資料夾>_params.json」找參數檔；運算副本（<設計>_gpuN）旁邊沒有這個檔，會被當成「不是編譯網格」，指紋變回 5 個鍵，和建構資料夾存的 7 個鍵不同，valid() 會是 False。這是偏嚴的方向（擋下，不是放行），但編譯網格案例在運算副本上複查時可能被誤擋。它的決策條目寫好後，下一次稽核再判定。今天沒有任何 production 案例用編譯網格。 注意：這次稽核的時間戳記（03:40）蓋過了 h24 現在的版本，h37 R10 不會因為它再提醒（R10 只認帶負責人關鍵字的條目標題與之後的檔案改動）；該工作段的決策條目寫好後，要主動再叫一次稽核。",
+   "checked": "2026-12-23 08:21",
    "source": "verdict",
    "check": "llm"
   },
@@ -10276,8 +10287,8 @@
     "human_study/DECISIONS.md:3946"
    ],
    "status": "PI待決",
-   "evidence": "兩題都在待決清單，標「先照甲做」。DECISIONS:3946 寫明 12-23 02:17 的「都依照建議」不涵蓋第 79、80 題。GPUFE_V5F 是 gpufe 線依「做到完成結束」自行開的第四次註冊（DECISIONS:3925 已向負責人標示）。不影響平台現有任何判定（gpufe 受限制 R04）。等負責人回覆。",
-   "checked": "2026-12-23 03:40",
+   "evidence": "2026-12-23 08:21：狀態不變（PI待決）。第 79 題仍標「先照甲做」。第 80 題的標題已改成「甲已試過，後半在上限內沒有結果（2026-12-23 07:12）；要不要給新的上限請您決定」（human_study/PI_PENDING_DECISIONS.md:908；見 D-20261223-G7）。 ｜前一次：兩題都在待決清單，標「先照甲做」。DECISIONS:3946 寫明 12-23 02:17 的「都依照建議」不涵蓋第 79、80 題。GPUFE_V5F 是 gpufe 線依「做到完成結束」自行開的第四次註冊（DECISIONS:3925 已向負責人標示）。不影響平台現有任何判定（gpufe 受限制 R04）。等負責人回覆。",
+   "checked": "2026-12-23 08:21",
    "source": "label",
    "check": "llm"
   },
@@ -10294,8 +10305,8 @@
     "human_study/DECISIONS.md:3980-3986"
    ],
    "status": "未實作",
-   "evidence": "進行中，還沒有完成，所以不能判符合。已有的：程式（evo 822e02d 04:09；r2_round.py 421 行、r2_lane.sh 95 行、r2_start.sh 17 行等）與三個自測檔；I/O 檢查的預先註冊 evo 859ad6d 03:45:29，早於 gpufe 那一段的讀數（03:58）與 FEBio 那一段的第一次啟動（04:05）；註冊檔第 12 行說明 03:21 的 FEBio 讀數檔是開發用。還沒有的：FEBio 那一段（p911，04:05 啟動）的讀數與結論稽核；第 1 輪沒有啟動；編譯設計的黏死篩選沒有跑過；條目說的待決第 83 題沒有這些內容（見 D-20261223-20）。我讀過的：r2_lane.sh 全文、r2_start.sh 全文、r2_round.py 的 pump（:257-285）與 gpufe（:294-300）。r2_round.py 其餘部分、r2_ideation.py、r2_score.py、r2_eval.py、r2_gpufe_lane.sh 沒有稽核。跑道形式（每次 FEBio 啟動前 wait_quota.sh；已啟動而沒有結束紀錄的步驟不重跑；只有「啟動前被拒」才重試，最多 36 次）與已登記跑道的規則一致（r2_lane.sh:41-52、:63-68）。三個低項：(1) 4 執行緒的偏離（註冊寫 6）沒有寫進註冊檔（檔案 03:45:08 之後沒改），只記在 DECISIONS:3985 與跑道紀錄第 2 行（03:59，早於 FEBio 啟動）。(2) h63 launch 印出的指令把保留登記寫成 6 執行緒（:574、:577），實際用 R2_THREADS=4。04:27 共用排程器的佇列裡有一筆 hold_r2f_pilot_smokeG_p911（6 執行緒）在等待，同名的另一筆在執行；另有 gpufe 線的 hold_v02a_reg（4 執行緒）在排隊。已保留 32／32。(3) p911 與 F13FRIC 的 C 跑道共用 GPU 4，gpufe 段與 D 跑道共用 GPU 1；F13FRIC 每個窗口有 6 小時上限（f13fric_lane.sh:21）。04:25 各卡使用率 ≤ 8 %。F13FRIC 讀數時若 C、D 跑道有窗口停在上限，要把共卡與滿載列入考慮。",
-   "checked": "2026-12-23 04:32",
+   "evidence": "2026-12-23 08:21：狀態不變（未實作，進行中）。之後的進展：R2IO 讀完（第一次「未接通」，修正後「部分接通」，human_study/DECISIONS.md:4102-4115）；負責人回「85 照建議」＝(a) 甲，等主線空出核心再啟動（:4158）；第 1 輪設定好，R 臂與 B 臂先跑不用核心的步驟（:4166）。還沒有的：任何第 2 輪的 FEBio 運算。第一次啟動之前要先處理 D-20261223-41（置入時間上限算的是整個步驟）。 ｜前一次：進行中，還沒有完成，所以不能判符合。已有的：程式（evo 822e02d 04:09；r2_round.py 421 行、r2_lane.sh 95 行、r2_start.sh 17 行等）與三個自測檔；I/O 檢查的預先註冊 evo 859ad6d 03:45:29，早於 gpufe 那一段的讀數（03:58）與 FEBio 那一段的第一次啟動（04:05）；註冊檔第 12 行說明 03:21 的 FEBio 讀數檔是開發用。還沒有的：FEBio 那一段（p911，04:05 啟動）的讀數與結論稽核；第 1 輪沒有啟動；編譯設計的黏死篩選沒有跑過；條目說的待決第 83 題沒有這些內容（見 D-20261223-20）。我讀過的：r2_lane.sh 全文、r2_start.sh 全文、r2_round.py 的 pump（:257-285）與 gpufe（:294-300）。r2_round.py 其餘部分、r2_ideation.py、r2_score.py、r2_eval.py、r2_gpufe_lane.sh 沒有稽核。跑道形式（每次 FEBio 啟動前 wait_quota.sh；已啟動而沒有結束紀錄的步驟不重跑；只有「啟動前被拒」才重試，最多 36 次）與已登記跑道的規則一致（r2_lane.sh:41-52、:63-68）。三個低項：(1) 4 執行緒的偏離（註冊寫 6）沒有寫進註冊檔（檔案 03:45:08 之後沒改），只記在 DECISIONS:3985 與跑道紀錄第 2 行（03:59，早於 FEBio 啟動）。(2) h63 launch 印出的指令把保留登記寫成 6 執行緒（:574、:577），實際用 R2_THREADS=4。04:27 共用排程器的佇列裡有一筆 hold_r2f_pilot_smokeG_p911（6 執行緒）在等待，同名的另一筆在執行；另有 gpufe 線的 hold_v02a_reg（4 執行緒）在排隊。已保留 32／32。(3) p911 與 F13FRIC 的 C 跑道共用 GPU 4，gpufe 段與 D 跑道共用 GPU 1；F13FRIC 每個窗口有 6 小時上限（f13fric_lane.sh:21）。04:25 各卡使用率 ≤ 8 %。F13FRIC 讀數時若 C、D 跑道有窗口停在上限，要把共卡與滿載列入考慮。",
+   "checked": "2026-12-23 08:21",
    "source": "human_study/DECISIONS.md",
    "check": "layer-B re-check 2026-12-23"
   },
@@ -10308,9 +10319,9 @@
     "human_study/DECISIONS.md:3984",
     "human_study/PI_PENDING_DECISIONS.md:927 (item 83 = gpufe V6; 950 lines at 04:22:54)"
    ],
-   "status": "實作時自選",
-   "evidence": "負責人的話沒有寫到這些點：「架設好」「確認 I/O」的範圍解讀（每一站有程式與測試；一個設計走完兩種求解器）、第 1 輪不啟動、語法設計的材料基因用基準庫中位數、各角色用的模型、類比提示與亂數種子、晶格的基底家族、三個流程檢查放在 evo 的 r2_round.py check 而不是 h37。全部列為簽核項。條目兩處說已列在待決第 83 題。04:20 我看時檔案只到第 82 題（914 行）。04:32 再看：04:22 寫入的第 83、84 題都是 gpufe 線的題目（第 83 題是 V6 停止條件的下一步），不是第 2 輪的自選項；我在待決檔裡搜「材料基因、r2_round、第 2 輪、round 2」沒有任何一行。所以這些選擇仍然沒有列給負責人，而且條目引用的題號已被別的題目用掉。內容我沒有逐項驗證。",
-   "checked": "2026-12-23 04:32",
+   "status": "符合",
+   "evidence": "2026-12-23 08:21：實作時自選 -> 符合（負責人簽核）。這些選擇現在列在待決第 85 題的 (b)、(c)、(h)（human_study/PI_PENDING_DECISIONS.md:1022-1028），負責人回「85 照建議」（human_study/DECISIONS.md:4158、4160）；DECISIONS:4103 更正了題號（83 → 85）。修訂檔 ../biocage-evo/results/round2/prereg_amendment_2026-12-23a.json 的 signed_choices 記了材料基因（E_hard 625.0、E_soft 5.15、theta 0.34）、角色的等級、22 個類比提示、種子（2000 + 回合數；A 臂用回合數）、基底家族 axial_mix、三個流程檢查的位置；與第 1 輪設定檔 work/round2/r1/config.json 的值相同。上次我說「內容沒有逐項驗證」；這次對的是設定檔與修訂檔之間一致，沒有驗證中位數本身。隔離檢查在 r1 的解讀另列 D-20261223-47。 ｜前一次：負責人的話沒有寫到這些點：「架設好」「確認 I/O」的範圍解讀（每一站有程式與測試；一個設計走完兩種求解器）、第 1 輪不啟動、語法設計的材料基因用基準庫中位數、各角色用的模型、類比提示與亂數種子、晶格的基底家族、三個流程檢查放在 evo 的 r2_round.py check 而不是 h37。全部列為簽核項。條目兩處說已列在待決第 83 題。04:20 我看時檔案只到第 82 題（914 行）。04:32 再看：04:22 寫入的第 83、84 題都是 gpufe 線的題目（第 83 題是 V6 停止條件的下一步），不是第 2 輪的自選項；我在待決檔裡搜「材料基因、r2_round、第 2 輪、round 2」沒有任何一行。所以這些選擇仍然沒有列給負責人，而且條目引用的題號已被別的題目用掉。內容我沒有逐項驗證。",
+   "checked": "2026-12-23 08:21",
    "source": "human_study/DECISIONS.md",
    "check": "layer-B re-check 2026-12-23"
   },
@@ -10324,9 +10335,9 @@
     "../biocage-evo/ops/r2_start.sh:13-16",
     "human_study/DECISIONS.md:3153"
    ],
-   "status": "實作時自選",
-   "evidence": "U3 的原文只約束 h63 的 launch（只印指令）。現在 evo 的 r2_round.py pump --go 會呼叫 launch（回傳 3 才算就緒）、取出印出的那一行、直接執行（:272-276）；gpufe --go 同樣會啟動 gpufe 跑道（:300）。決策原文沒有寫「誰可以執行印出的指令」，也沒有寫可以由程式自動啟動，所以列為簽核項，不是不符。看到的防護：存活跑道數上限、已用核心加本跑道執行緒不超過配額、挑沒有行程的卡（:264-268）；不加 --go 只印計畫；r2_start.sh 拒絕同名的 tmux（:13）並登記保留（:16）。沒有找到 pump_last.json，所以 pump --go 還沒有用過；p911 的跑道照條目是手動用印出的指令啟動（跑道紀錄 04:00）。",
-   "checked": "2026-12-23 04:27",
+   "status": "符合",
+   "evidence": "2026-12-23 08:21：實作時自選 -> 符合（負責人簽核）。待決第 85 題 (d)「誰可以按發射鍵」：負責人回「85 照建議」＝接受 evo 的 r2_round.py pump --go 執行平台印出的指令，不加 --go 時只印計畫（human_study/PI_PENDING_DECISIONS.md:1024；human_study/DECISIONS.md:4160；修訂檔 signed_choices.start_of_lanes）。pump 的程式這次沒有改（上次稽核之後 r2_round.py 的差異不含 pump）。 ｜前一次：U3 的原文只約束 h63 的 launch（只印指令）。現在 evo 的 r2_round.py pump --go 會呼叫 launch（回傳 3 才算就緒）、取出印出的那一行、直接執行（:272-276）；gpufe --go 同樣會啟動 gpufe 跑道（:300）。決策原文沒有寫「誰可以執行印出的指令」，也沒有寫可以由程式自動啟動，所以列為簽核項，不是不符。看到的防護：存活跑道數上限、已用核心加本跑道執行緒不超過配額、挑沒有行程的卡（:264-268）；不加 --go 只印計畫；r2_start.sh 拒絕同名的 tmux（:13）並登記保留（:16）。沒有找到 pump_last.json，所以 pump --go 還沒有用過；p911 的跑道照條目是手動用印出的指令啟動（跑道紀錄 04:00）。",
+   "checked": "2026-12-23 08:21",
    "source": "human_study/DECISIONS.md",
    "check": "layer-B re-check 2026-12-23"
   },
@@ -10367,10 +10378,526 @@
     "human_study/PI_PENDING_DECISIONS.md:927-950"
    ],
    "status": "PI待決",
-   "evidence": "只登記紀錄，沒有稽核 gpufe 程式（範圍同 D-20261222-G1）。這則條目在我 04:27 蓋時間戳記前後寫入，標題沒有負責人關鍵字，h37 不會提醒，所以在這裡補登。待決第 83 題（V6 下一步）、第 84 題（配對盤點把翻譯副本當成預先註冊）等負責人回覆。條目自己報告的偏離（我沒有查證）：V2a 的開發用 FEBio 運算（p014，02:51–03:02，6 執行緒）沒有 h24 引用也沒有保留登記。它的來源輸入檔用主線的 pilot_cyc8g56GNdt/p066、p146（只讀）。",
-   "checked": "2026-12-23 04:32",
+   "evidence": "2026-12-23 08:21：狀態不變（PI待決）。第 83、84 題還在等負責人；04:54 的條目更正了第 83 題的前提（窗口的量測分不出停止條件、切步路徑與重跑差異；human_study/DECISIONS.md:4040）。我沒有稽核 gpufe 程式。 ｜前一次：只登記紀錄，沒有稽核 gpufe 程式（範圍同 D-20261222-G1）。這則條目在我 04:27 蓋時間戳記前後寫入，標題沒有負責人關鍵字，h37 不會提醒，所以在這裡補登。待決第 83 題（V6 下一步）、第 84 題（配對盤點把翻譯副本當成預先註冊）等負責人回覆。條目自己報告的偏離（我沒有查證）：V2a 的開發用 FEBio 運算（p014，02:51–03:02，6 執行緒）沒有 h24 引用也沒有保留登記。它的來源輸入檔用主線的 pilot_cyc8g56GNdt/p066、p146（只讀）。",
+   "checked": "2026-12-23 08:21",
    "source": "human_study/DECISIONS.md",
    "check": "layer-B re-check 2026-12-23"
+  },
+  {
+   "id": "D-20261223-23",
+   "decisions_line": 4023,
+   "quote": "Pending item 82: no run with extra cycles, the relay trial included, starts before its pre-registration is committed (the auditor's condition for D-20261222-3).",
+   "code": [
+    "../biocage-evo/results/method/e10/RELAYT_PREREGISTRATION.md:3",
+    "human_study/al_v2/gap_1208/lane_relayt.log",
+    "human_study/al_v2/pilot_relayT/p094"
+   ],
+   "status": "符合",
+   "evidence": "接力小試驗的預先註冊寫成 05:09，evo 01187db commit 於 05:12:42；修正 1 於 ab73111 05:26:04。跑道紀錄 lane_relayt.log 稽核時是 0 位元組（跑道還在等 MURAMPG START DONE），pilot_relayT/p094 沒有任何 started_at_*、launch_*、resources_* 檔：沒有任何一段起跑。沒有 24 圈的資料夾或程式。條件成立。同一則條目的更正裡 p094 兩次運算的數字我對過：cyc8g/p094.json 與 p094r1.json 的後伸峰值 0.5145／0.5322（第 1 圈）、0.6759／0.6782（第 8 圈），最後四圈每圈 0.0150–0.0204（run A）與 0.0158–0.0228（run B）。",
+   "checked": "2026-12-23 08:21",
+   "check": "llm",
+   "source": "decisions"
+  },
+  {
+   "id": "D-20261223-24",
+   "decisions_line": 4018,
+   "quote": "After the F13FRIC read these 13 cells are checked again from this list. Rule R27 will not list all of them",
+   "code": [
+    "../biocage-evo/ops/f13fric_read.py",
+    "human_study/platform_capabilities.json"
+   ],
+   "status": "未實作",
+   "evidence": "還沒到期：F13FRIC 的 A、C 兩條跑道稽核時還在跑（tmux biocage_f13fric_A、_C 存活；done 檔只有 gpu1_p115 07:39 與 gpu5_p048 07:12），沒有 f13fric.json。讀數後要人工照清單重查 13 格（OBS-01、OBS-02、OBS-03、OBS-07、NUM-14 兩個配置；PHY-05 TIED；PHY-09 FRIC；NUM-17 FRIC）。h37 R27 不會全部列出，所以列為待辦。",
+   "checked": "2026-12-23 08:21",
+   "check": "llm",
+   "source": "labels"
+  },
+  {
+   "id": "D-20261223-25",
+   "decisions_line": 4034,
+   "quote": "Settings: human_study/current_settings.json edited 04:41 (add only): classes pilot_murampG and pilot_murampGr = pilot_g56G keys + route E, full Newton, six windows, hold, mu_tail, window_dt 0.025, the marker name.",
+   "code": [
+    "human_study/current_settings.json:4792-4914",
+    "../biocage-evo/ops/murampg_build.py:19-23",
+    "../biocage-evo/results/method/fric/MURAMPG_PREREGISTRATION.md:16-20",
+    "third_party/FEBio/FEBioMech/FESlidingElasticInterface.cpp:384",
+    "third_party/FEBio/FEBioMech/FESlidingElasticInterface.cpp:390"
+   ],
+   "status": "符合",
+   "evidence": "以解析後內容和平台 9fb2f5d3（上次稽核時的版本）比對：note 與 common 相同，既有類別逐項相同，只多三個類別（pilot_murampG、pilot_murampGr、pilot_relayT），沒有刪除。pilot_murampG 對 pilot_g56G 只差 8 個鍵：physio_windows（六個）、physio_rot_rad（0.126、0.161、0.0891、0.0896、0.1131、0.1134）、window_drive_mode rigid_relative、window_max_ups 0、physio_hold {ramp 0.4, frac 0.8, T 1.0}、mu_tail [[3.9, 1.0], [4.9, 0.1]]、window_dt 0.025、restart_env 多 BIOCAGE_WINDOWS_BY_RESTART。pilot_murampGr 與它完全相同；對 pilot_g56Gr 只差其中 6 個鍵（路線 E 與全牛頓法那兩個鍵 pilot_g56Gr 本來就有）。對 pilot_muramp 只差製程 G 的四個鍵與標記變數。frac 0.8 × 轉角 = 完整活動度（0.8 × 0.126 = 0.1008）。FEBio 原始碼只讀兩個環境變數（BIOCAGE_STICK_MEMORY、BIOCAGE_CAGE_LAUGON）；標記變數不進求解器。",
+   "checked": "2026-12-23 08:21",
+   "check": "llm",
+   "source": "sim"
+  },
+  {
+   "id": "D-20261223-26",
+   "decisions_line": 4028,
+   "quote": "Why (授權自行決定; platform goal of the PI 2026-12-13, question 1; convergence rule of the PI 2026-12-14) … this is a new study with its own pre-registration … Design choices, all written in the pre-registration before any run: six windows, axial rotation included; new insertions; windows run one by one with h47; study verdict by count",
+   "code": [
+    "../biocage-evo/results/method/fric/MURAMPG_PREREGISTRATION.md",
+    "human_study/DECISIONS.md:4028-4033"
+   ],
+   "status": "實作時自選",
+   "evidence": "負責人的話（2026-12-13 的平台目標、2026-12-14 的收斂規則）沒有指定這個研究。主線自己決定的有：(1) 現在做這個研究（三條跑道各 6 執行緒；每個設計一次置入加六個窗口，單一窗口上限 6 小時）；(2) 六個窗口全做，含旋轉；(3) 每個設計重跑置入；(4) 只做一個降係數速率（0.3 到 0.03，每步 0.00675）；(5) 研究判定用計數（有設計值的 2 或 3 個 → 維持；0 → 撤回；1 → 無法判定）；(6) 起滑門檻 0.10 毫米、閘門 2 的容許 0.031 毫米、閘門 4 的 1 %，沿用 MURAMP。預先註冊寫成 04:34，evo 3bada91 commit 於 04:48:44（14 分鐘）；第一條跑道（p094）07:40 才起跑。閘門 1 的建構（04:43–04:45，不跑 FEBio）早於 commit，DECISIONS:4055 已照實記。請負責人簽核。判定鏈不讀這兩個集合（fric_compare.py、collect_split.py、e07_batch.py、slipout_sheet.py、replicate_agreement.py 裡 pilot_murampG 出現 0 次）。",
+   "checked": "2026-12-23 08:21",
+   "check": "llm",
+   "source": "decisions"
+  },
+  {
+   "id": "D-20261223-27",
+   "decisions_line": 4031,
+   "quote": "The build gate proves that the deck differs from the stored insertion deck only in load curves and that no curve differs up to t 3.5",
+   "code": [
+    "../biocage-evo/ops/murampg_build.py:19-23",
+    "../biocage-evo/ops/murampg_build.py:32-45",
+    "../biocage-evo/ops/murampg_build.py:52-60",
+    "tests/property/test_x11_murampg.py:76-92",
+    "../biocage-evo/results/method/fric/MURAMPG_PREREGISTRATION.md:21",
+    "../biocage-evo/results/method/fric/MURAMPG_PREREGISTRATION.md:44"
+   ],
+   "status": "符合",
+   "evidence": "我用自己的比對重做了三個設計（p036、p094、p110 對 pilot_g56G 的 p036_gpu3、p094_gpu5、p110_gpu3）：扣掉載荷曲線後模型檔逐位元相同；有差異的曲線是 17（摩擦）、21、22、23，在 t 3.5（含）之前的值相同；摩擦曲線是 (0,0)(2,0)(2.3,1)(3.9,1)(4.9,0.1)(1000,0.1)；參數檔只差登記的 8 個鍵。p094 的運算副本與窗口案例的模型檔等於建構的模型檔。這些曲線都是 type=\"linear\"，閘門用折點比對是對的。紀錄文字有一處不準（不影響規則）：預先註冊第 21 行寫「新增的曲線（24、25）」，實際新增的是 24、25、26、27 四條（六個窗口），都從 (3.5, 0) 開始，閘門規則本身涵蓋。測試檔 29 個通過（本次重跑）。",
+   "checked": "2026-12-23 08:21",
+   "check": "llm",
+   "source": "sim"
+  },
+  {
+   "id": "D-20261223-28",
+   "decisions_line": 4032,
+   "quote": "The windows are run one by one with h47 (one run each, 6-hour cap), as in MURAMP. To make h31 stop after the process-G insertion without a change of h31, the classes declare a second restart_env name, BIOCAGE_WINDOWS_BY_RESTART, which the insertion step does not export",
+   "code": [
+    "../biocage-evo/ops/murampg_lane.sh:15-37",
+    "../biocage-evo/ops/murampg_lane.sh:39-57",
+    "scripts/5_compute/h31_split_run.py:61-67",
+    "human_study/al_v2/pilot_murampG/p094_gpu1/windows_skipped.json",
+    "human_study/al_v2/pilot_murampG/p094_gpu1/launch.json",
+    "human_study/al_v2/pilot_murampGr/p094/launch.json"
+   ],
+   "status": "符合",
+   "evidence": "跑道：置入用 env -u BIOCAGE_WINDOWS_BY_RESTART 加 BIOCAGE_STICK_MEMORY=1 與 cbuild_fric（:43-44）；沒有 windows_skipped.json 就不跑窗口（:53）；窗口順序 extension flexion LB_right LB_left AR_left AR_right（:57）；timeout 21600 秒（:21）；已起跑而沒有結束紀錄的步驟標記中斷、不重跑（:18、:40）；只有「起跑前被拒」才重試。實際檔案（p094；只看流程，不是結果）：windows_skipped.json 寫明「restart_env declared but not in this process」，env 的標記變數是 null；置入的啟動紀錄與 pilot_g56G/p094_gpu5 相同（febio_sha256 88c24a0d…、lib_sha256 be7b357f…、BIOCAGE_STICK_MEMORY 1、6 核）；窗口的啟動紀錄帶兩個變數、外掛指紋 820de7ad…。既有三個 pilot_g56G 置入的最後狀態都是 t 3.5、正常結束，閘門 2 的時間比對不會因形式而失敗。跑道程式的時間（04:37:14）早於它的 tmux（07:40）。",
+   "checked": "2026-12-23 08:21",
+   "check": "llm",
+   "source": "sim"
+  },
+  {
+   "id": "D-20261223-29",
+   "decisions_line": 4033,
+   "quote": "Study verdict by count: designs with a value 2 or 3 of 3 -> 維持, 0 -> 撤回, 1 -> 無法判定. The read does not change any class or the pass list.",
+   "code": [
+    "../biocage-evo/ops/murampg_read.py:31-34",
+    "../biocage-evo/ops/murampg_read.py:37-55",
+    "../biocage-evo/ops/murampg_read.py:58",
+    "../biocage-evo/ops/murampg_read.py:78-80",
+    "../biocage-evo/ops/muramp_read.py:25",
+    "../biocage-evo/ops/muramp_read.py:63",
+    "../biocage-evo/ops/muramp_read.py:102-108",
+    "../biocage-evo/results/method/fric/MURAMPG_PREREGISTRATION.md:27-31",
+    "../biocage-evo/results/method/fric/MURAMPG_PREREGISTRATION.md:45-47"
+   ],
+   "status": "符合",
+   "evidence": "閘門 2：三個分量的差 ≤ 0.031 毫米（<=，:33），兩次置入都要正常結束，而且兩邊最後狀態的時間相差 < 1e-6（沒有另外要求等於 3.5；既有三個置入的最後狀態都是 3.5）。閘門 4：保持期間轉角變動 > 目標的 1 %（嚴格大於）就不計入（:45）；有解的窗口一定有轉角變動值（muramp_read.py:63），沒有「缺值算通過」。設計值：閘門 2 通過而且六個窗口都計入才給（:49），取最大的起滑係數（:51），到最後係數都沒動的窗口算作低於 0.03（:46、:52；0.03 = 0.3 × 0.1，:90）。判定：n ≥ 2 維持、0 撤回、1 無法判定（:58）。三條跑道沒有都印出 MURAMPG LANE DONE 就拒絕讀（:78-80）。還在跑、被中斷、沒有結束紀錄的窗口讀成 running，不算有解（muramp_read.py:103）。自我測試本次重跑通過。缺的兩件另列：D-20261223-30（閘門 3）、D-20261223-31（只讀一次的保護）。",
+   "checked": "2026-12-23 08:21",
+   "check": "llm",
+   "source": "verdict"
+  },
+  {
+   "id": "D-20261223-30",
+   "decisions_line": 4029,
+   "quote": "（預先註冊；DECISIONS:4029「Design choices, all written in the pre-registration before any run」）閘門 3（曲線有作用）：18 個窗口全部「到 0.03 都不動」→ 視為曲線沒有作用或讀法有錯，整個研究作廢。",
+   "code": [
+    "../biocage-evo/results/method/fric/MURAMPG_PREREGISTRATION.md:46",
+    "../biocage-evo/ops/murampg_read.py:37-58",
+    "../biocage-evo/ops/murampg_read.py:95",
+    "../biocage-evo/ops/murampg_read.py:68",
+    "../biocage-evo/ops/muramp_rule.py:43",
+    "../biocage-evo/ops/muramp_rule.py:54"
+   ],
+   "status": "不符",
+   "evidence": "讀數程式沒有閘門 3。murampg_read.py 裡找不到「gate 3」或「作廢」；第 95 行直接用有設計值的設計數下判定。我只匯入函式、不跑讀數，把 3 個設計 × 6 個 no_onset_to_end 的窗口送進 design_value 與 verdict：三個設計都 all_six = True（mu_min_ramp None、below 0.03），判定印出「維持」。預先註冊第 46 行在這個情況要判「整個研究作廢」。程式自己的自我測試第 68 行把「六個窗口都沒有起滑」當成有設計值。前一個研究的規則程式有這個閘門（muramp_rule.py:43 gate3_void、:54 作廢）。後果：目前沒有任何已報告的數字會變（還沒有讀數；第一條跑道 07:40 才起跑）。會變的是：若 18 個窗口都沒有起滑，murampg.json 的 verdict 會寫「維持」、n_designs_with_value 會寫 3，而註冊的結果是作廢。這個研究只讀一次，所以要在讀數之前補上；跑道已經起跑，補的時候要附有日期的修訂說明（規則沒有變，是程式補齊）。 08:33 補：讀數是手動的。evo 的 ops、roles 與平台 scripts 裡沒有任何跑道、啟動程式或判定鏈呼叫 murampg_read.py（只有屬性測試匯入它）；所以修正的期限是「有人執行讀數之前」，最早是三條跑道都結束之後。",
+   "checked": "2026-12-23 08:21",
+   "check": "llm",
+   "source": "verdict"
+  },
+  {
+   "id": "D-20261223-31",
+   "decisions_line": 4035,
+   "quote": "（預先註冊第 28 行）三條跑道都印出 MURAMPG LANE DONE 才讀，只讀一次，沒有部分讀數。（第 32 行）附帶報告：對採用係數的餘裕、保持開始時的後方平移與既有 0.3 讀值的差、每個窗口的結束方式與耗時、旋轉窗口有解的個數",
+   "code": [
+    "../biocage-evo/results/method/fric/MURAMPG_PREREGISTRATION.md:28",
+    "../biocage-evo/results/method/fric/MURAMPG_PREREGISTRATION.md:32",
+    "../biocage-evo/ops/murampg_read.py:78-96",
+    "../biocage-evo/ops/relayt_read.py:143"
+   ],
+   "status": "未實作",
+   "evidence": "「沒有部分讀數」有程式保護（:78-80）。「只讀一次」沒有：程式不檢查 murampg.json 是否已存在，再跑一次會直接覆寫（同一天寫的 relayt_read.py:143 有這個保護）。附帶報告裡，程式有輸出的是結束方式、保持開始時的後方平移、旋轉窗口有解的個數（:95）；餘裕（0.3 − 設計值）、與既有 0.3 讀值的差、每個窗口的耗時沒有程式，要在結論稽核時另外算。不影響判定。",
+   "checked": "2026-12-23 08:21",
+   "check": "llm",
+   "source": "verdict"
+  },
+  {
+   "id": "D-20261223-32",
+   "decisions_line": 4056,
+   "quote": "Starter correction (evo 607c363, 04:57, before any lane start): … Now a card of an F13FRIC lane is free only when the lane's done file exists. … This changes scheduling, not the method of the pre-registration.",
+   "code": [
+    "../biocage-evo/ops/murampg_start.sh:12",
+    "../biocage-evo/ops/murampg_start.sh:14-24",
+    "../biocage-evo/ops/murampg_start.sh:36-37",
+    "human_study/al_v2/gap_1208/murampg_start.log",
+    "../biocage-evo/results/method/fric/MURAMPG_PREREGISTRATION.md:22"
+   ],
+   "status": "實作時自選",
+   "evidence": "排程的做法。預先註冊第 22 行只寫「用沒有運算程式的卡（順序 3、5、4、1、6；不用 0 與 2）」。程式另外加了：F13FRIC 跑道的卡要等 done 檔（:20）；p131 兩次運算的卡與本研究其他跑道的卡不拿（:17）；等待條件是 p131 run A「已起跑或跑道已結束」（:12；註冊只寫「起跑之後」）；設計順序 p094、p110、p036（:26）。實際：starter 的程式時間 04:57:06 等於它的 tmux 建立時間；07:15 放行（p131 run A 07:13 起跑）；p094 於 07:40 拿到 1 號卡（pilot_f13fric_lane_gpu1_p115.done 07:39 才出現）。每條跑道在共用排程器登記 6 執行緒的保留（:37；稽核時 hold_biocage_murampg_p094 在執行中，帳號已保留 28／32）。預先註冊檔沒有為這個更正加修訂；DECISIONS:4056 有記。只影響排程，請負責人知悉。",
+   "checked": "2026-12-23 08:21",
+   "check": "llm",
+   "source": "peripheral"
+  },
+  {
+   "id": "D-20261223-33",
+   "decisions_line": 4059,
+   "quote": "RELAYT, why (授權自行決定; pending item 82 is marked \"先照甲做\"): … The trial asks one question: does a relay give the result of one continuous run? … Tolerance 0.007 mm = half of the smallest cycle-to-cycle change of p094 (0.015 mm). … no second trial without a new pre-registration.",
+   "code": [
+    "../biocage-evo/results/method/e10/RELAYT_PREREGISTRATION.md",
+    "human_study/PI_PENDING_DECISIONS.md:950-966",
+    "human_study/DECISIONS.md:4059-4066"
+   ],
+   "status": "實作時自選",
+   "evidence": "第 82 題負責人還沒有回覆（題目標「先照甲做」；12-23 02:17 的「都依照建議」早於這一題）。主線自己決定的有：(1) 在回覆之前先做接力小試驗（6 執行緒、一張卡、預估 15.5 小時；T1 上限 12 小時、T2 與 T2b 各 24 小時）；(2) 只做 p094、第 1 到 3 圈、在第 1 與第 2 圈之間交棒一次；(3) 容許值 TOL 0.007 毫米、REP 0.0035 毫米；(4) 三種判定各自的後續（通過 → 寫 24 圈接力的預先註冊；不通過 → 不用接力，題目回到負責人；無法判定 → 照實報告）；(5) 起跑後被外部中斷或停在時間上限的段不重跑，依規則會判「不通過（機制）」。我對過的數字：cyc8g 的 p094 run A 每圈變化 0.0421、0.0233、0.0211、0.0191、0.0150、0.0204、0.0204，最小 0.0150；0.007 是它的 47 %。run A 對 run B 在第 1 到 3 圈差 0.0178、0.0090、0.0066 毫米。請負責人簽核；第 82 題本身見 D-20261222-3（PI待決）。",
+   "checked": "2026-12-23 08:21",
+   "check": "llm",
+   "source": "decisions"
+  },
+  {
+   "id": "D-20261223-34",
+   "decisions_line": 4063,
+   "quote": "Settings: human_study/current_settings.json 05:13, add only: class pilot_relayT = the keys of pilot_cyc8g56GNdt",
+   "code": [
+    "human_study/current_settings.json:4915-4959",
+    "human_study/al_v2/gap_1208/preflight_refresh_0513.log"
+   ],
+   "status": "符合",
+   "evidence": "解析後 pilot_relayT 與 pilot_cyc8g56GNdt 逐鍵相同（差異 0 個）；common 與既有類別不變。設定檔改動後未起跑案例的發射前檢查重做：紀錄檔 11 列全部 True，05:17:04 結束。",
+   "checked": "2026-12-23 08:21",
+   "check": "llm",
+   "source": "sim"
+  },
+  {
+   "id": "D-20261223-35",
+   "decisions_line": 4064,
+   "quote": "Build 05:14 (../biocage-evo/ops/relayt_build.py, no FEBio run): ten gates pass (deck byte-identical to run A, h24 pass, checkpoint is a copy, leg inputs hold only the declared edits, stored checkpoint unchanged). … relay_run.py refuses a leg whose restart input is not the one recorded by the build",
+   "code": [
+    "../biocage-evo/ops/relayt_build.py:21-23",
+    "../biocage-evo/ops/relayt_build.py:44-61",
+    "../biocage-evo/ops/relayt_build.py:78-106",
+    "../biocage-evo/ops/relay_run.py:15-18",
+    "../biocage-evo/ops/relay_run.py:25-35",
+    "../biocage-evo/ops/relayt_lane.sh:20-30",
+    "../biocage-evo/ops/relayt_lane.sh:53-65",
+    "scripts/5_compute/h47_restart_pilot.py:51-63",
+    "human_study/al_v2/pilot_relayT/p094/relay_legs.json",
+    "tests/property/test_x12_relay.py"
+   ],
+   "status": "符合",
+   "evidence": "建好的案例：模型檔與 run A（pilot_cyc8g56GNdt/p094_gpu3）逐位元相同（我另外比對過）；relay_legs.json 十個閘門都是 true；三段輸入檔的 sha256 等於紀錄（T1 d35c981b…，T2 與 T2b ed5487bd…，兩者相同）。T1 只改 time_steps 3200 → 400；T2 改成 850、接續檔 ../w_T1/leg_end.dmp、重新定義曲線 22 的九個點（5.5 到 9.5，文字取自模型檔），其餘相同。啟動指令等於 h47 的指令多一個 -dump=2（:15-18 對 h47:62-63），環境區塊相同；一段只啟動一次（:25）；啟動前核對輸入檔的 sha256（:33-35）。跑道：等 MURAMPG START DONE（:53），不拿 F13FRIC、p131、MURAMPG 還沒結束的卡（:24-26），T1 上限 43200 秒、T2 與 T2b 86400 秒（:59、:61、:64），T2b 只在 T2 沒有任何收斂步而且不是時間上限時才跑（:62）。比較閘門的形式我先對過：現在的執行檔、函式庫、外掛紀錄與 run A 啟動紀錄的三個欄位相等，不會因為格式而作廢。測試檔 228 個通過（本次重跑；條目寫 227，之後修正 1 加了 1 個）。跑道程式的時間（05:15:46）早於它的 tmux（05:16:02）。",
+   "checked": "2026-12-23 08:21",
+   "check": "llm",
+   "source": "sim"
+  },
+  {
+   "id": "D-20261223-36",
+   "decisions_line": 4070,
+   "quote": "Correction: at every logged state, rotation = neutral + 0.126 x curve(t) within 1e-6 rad (tolerance unchanged); leg T1 against the deck curve, the second leg against the redefined curve, the hold (t 9.5 to 9.75) with at least one state. Neutral = the rotation at t 3.5 in the insertion log of run A. … Not changed: the design, the leg inputs, TOL and REP, the verdict rule, what follows each verdict.",
+   "code": [
+    "../biocage-evo/ops/relayt_read.py:30-31",
+    "../biocage-evo/ops/relayt_read.py:34-40",
+    "../biocage-evo/ops/relayt_read.py:67-74",
+    "../biocage-evo/ops/relayt_read.py:143-144",
+    "../biocage-evo/ops/relayt_read.py:156-158",
+    "../biocage-evo/ops/relayt_read.py:171-187",
+    "../biocage-evo/results/method/e10/RELAYT_PREREGISTRATION.md:32-40",
+    "../biocage-evo/results/method/e10/RELAYT_PREREGISTRATION.md:98-105"
+   ],
+   "status": "符合",
+   "evidence": "判定規則逐條對過（:34-40）：機制閘門不過 → 不通過；比較閘門不過 → 無法判定；d 全部 ≤ 0.007 → 通過；d1 ≤ 0.0035 而且 d2、d3 的較大者 > 0.007 → 不通過；其餘無法判定；有讀不到的峰值 → 無法判定。比較符號與預先註冊相同。只讀一次（:143）與跑道沒結束不讀（:144）都有。比較閘門：三個指紋欄位對 run A 的啟動紀錄（:156-158）；read_ref 重現既有紀錄 5e-5 毫米（:173）；基準來源（:174）。轉角閘門（修正 1）：T1 用模型檔曲線、第二段與保持段用重新定義的曲線，每段至少一個狀態，容許 1e-6（:179-187）。我用自己的程式在 run A 的紀錄上重算（不經過讀數程式）：t 3.5 到 9.75 有 7,705 個狀態，對「中立位 + 0.126 × 曲線」的最大偏差 1.29e-9 弧度；最近整數時間的狀態是 5.99845、9.49968、9.74951（都不在 1e-6 內）；run A 的保持段（163 個狀態）離中立位最多 0.0503 弧度。三者與條目相同。修正 1 於 05:26:04 commit，任何一段都還沒起跑。缺的一個條件另列 D-20261223-37。",
+   "checked": "2026-12-23 08:21",
+   "check": "llm",
+   "source": "verdict"
+  },
+  {
+   "id": "D-20261223-37",
+   "decisions_line": 4061,
+   "quote": "（預先註冊第 58 行）機制閘門（不過 → 不通過）：T1 正常結束、沒有丟掉剛度項、存了接續檔、起點接續檔沒被改寫、紀錄檔有靜摩擦記憶的證據行；第二段（T2 或 T2b）同樣條件且算到 t 9.75",
+   "code": [
+    "../biocage-evo/results/method/e10/RELAYT_PREREGISTRATION.md:58",
+    "../biocage-evo/ops/relayt_read.py:149-154",
+    "../biocage-evo/ops/relayt_read.py:7",
+    "../biocage-evo/ops/relayt_lane.sh:50"
+   ],
+   "status": "不符",
+   "evidence": "第二段少一個條件。T1 的五個條件程式都查（legok 四項，:149；加 dump_ok，:152）。第二段只查 legok 與算到 t 9.75（:153-154），沒有查它自己有沒有存接續檔（dump_ok）。程式開頭的說明（:7）寫「the T2 leg the same」。跑道的回傳碼有查 dump_ok（relayt_lane.sh:50），但讀數程式不看回傳碼。後果：目前沒有任何已報告的數字會變（還沒有任何一段起跑）。會變的情況：T2 正常結束、算到 9.75、但沒有寫出接續檔時，程式的機制閘門全過，判定可能是「通過」；照預先註冊應該是「不通過（機制）」。24 圈接力的第 2 段交給第 3 段正是靠這個接續檔。本試驗只讀一次，要在讀數之前補上（第二段也要查 dump_ok）；補的時候附有日期的說明：規則沒有變，是程式補齊。 08:33 補：讀數是手動的。沒有任何跑道、啟動程式或判定鏈呼叫 relayt_read.py（只有屬性測試匯入它）。注意讀數程式有「只讀一次」的保護（:143）：帶著這個缺口讀一次，錯的判定就會被鎖住，所以要在第一次執行之前補。",
+   "checked": "2026-12-23 08:21",
+   "check": "llm",
+   "source": "verdict"
+  },
+  {
+   "id": "D-20261223-38",
+   "decisions_line": 4066,
+   "quote": "No run of the 24-cycle study before the trial is read, its conclusion audit passes, and the 24-cycle pre-registration is committed.",
+   "code": [
+    "human_study/al_v2/",
+    "../biocage-evo/results/method/e10/"
+   ],
+   "status": "符合",
+   "evidence": "稽核時成立：平台 human_study/al_v2 沒有任何 24 圈的集合資料夾，evo 的 results/method/e10 只有 RELAYT 與 CYC8* 的註冊檔，沒有 24 圈的預先註冊或建構程式；小試驗還沒有起跑。這是持續條件，下一次稽核再看。",
+   "checked": "2026-12-23 08:21",
+   "check": "llm",
+   "source": "verdict"
+  },
+  {
+   "id": "D-20261223-39",
+   "decisions_line": 4035,
+   "quote": "Restart list ops/resume_all.sh has the study. （04:46 MURAMPG；05:14 RELAYT：evo 26712ec）",
+   "code": [
+    "../biocage-evo/ops/resume_all.sh:625-630",
+    "../biocage-evo/ops/murampg_start.sh:28-29",
+    "../biocage-evo/ops/relayt_lane.sh:33-34"
+   ],
+   "status": "符合",
+   "evidence": "兩筆新增（上次稽核之後的差異只有這 6 行）。MURAMPG：三條跑道沒有都印出 LANE DONE、而且 starter 的 tmux 不在時，重新啟動 starter（:627）；starter 會跳過已完成或還活著的跑道、沿用存下來的卡號，跑道本身不重跑已起跑的步驟。RELAYT：跑道沒有印出 RELAYT LANE DONE、而且 tmux 不在時重新啟動（:630）；已起跑而沒有結束紀錄的段標記中斷、不重跑。順帶一件：evo 26712ec 把這個檔的權限從 100755 改成 100644。伺服器啟動設定用「bash 加路徑」呼叫它，所以沒有影響；我沒有找到直接執行它的呼叫。",
+   "checked": "2026-12-23 08:21",
+   "check": "llm",
+   "source": "peripheral"
+  },
+  {
+   "id": "D-20261223-40",
+   "decisions_line": 4063,
+   "quote": "（能力標籤 PHY-06，2026-12-23 04:49 與 05:15 的再確認註記）元件 SETTINGS 只新增 MURAMPG 的兩個類別與 RELAYT 的一個類別；沒有材料常數改變；狀態與數值不變",
+   "code": [
+    "human_study/platform_capabilities.json (PHY-06 TIED、FRIC：reconfirmed 2026-12-23T05:15)",
+    "human_study/current_settings.json"
+   ],
+   "status": "符合",
+   "evidence": "兩則註記與我的比對一致：common 不變，既有類別不變，只多三個類別；mu_tail 是試驗操作，不是材料常數。兩格的狀態仍是 partial（證據日 2026-11-21），沒有被升級。設定檔的時間 05:13:28，再確認 05:15，h37 R27 報 0 格過期。依登錄檔，設定檔還連到 GEN-02、GEN-03、TIM-01、TIM-03，四格都是次要能力（暫緩），不計入。註記、兩份預先註冊、標籤登錄檔與計分表對 qa/RETRACTED.json 的 7 筆已撤回說法比對：命中 0。h33 的登錄檔檢查（只驗證、不寫檔）沒有報錯。上次稽核之後標籤登錄檔只改了這兩格的註記。",
+   "checked": "2026-12-23 08:21",
+   "check": "llm",
+   "source": "labels"
+  },
+  {
+   "id": "D-20261223-41",
+   "decisions_line": 4159,
+   "quote": "(f) done before any round-2 run: evo `ops/r2_lane.sh` stops an insertion at 120 min (`R2_INS_CAP_S`, default 7200) through the new `ops/r2_cap_run.sh`; the case is \"not computable (insertion, time limit)\", gets the file TIME_CAP_insertion, and no window is built from it（負責人「85 照建議」；第 85 題 (f)：「置入算不動的設計怎麼處理…加上限 120 分鐘（p913 在共用核心下用了 53 分鐘），超過就停，記『算不出』」）",
+   "code": [
+    "../biocage-evo/ops/r2_lane.sh:27",
+    "../biocage-evo/ops/r2_lane.sh:35-38",
+    "../biocage-evo/ops/r2_lane.sh:67",
+    "../biocage-evo/ops/r2_lane.sh:73",
+    "../biocage-evo/ops/r2_cap_run.sh:8-15",
+    "scripts/5_compute/h31_split_run.py:63",
+    "scripts/5_compute/h31_split_run.py:77-78",
+    "../biocage-evo/ops/r2_round.py:288-312",
+    "../biocage-evo/results/round2/prereg_amendment_2026-12-23a.json:19-30",
+    "../biocage-evo/results/round2/R2IO_timing.json:91",
+    "human_study/DECISIONS.md:4106",
+    "human_study/PI_PENDING_DECISIONS.md:1018",
+    "human_study/PI_PENDING_DECISIONS.md:1026",
+    "../biocage-evo/results/round2/R2IO_PREREGISTRATION.md:38",
+    "../biocage-evo/results/round2/chain_set_lines_prepared.txt"
+   ],
+   "status": "不符",
+   "evidence": "上限計時的不是置入，是整個 h18 步驟：置入，加上同一個行程接著在置入資料夾裡跑的兩個窗口。原因：跑道把置入類別的 restart_env（BIOCAGE_STICK_MEMORY=1）與 cbuild_fric 匯出給 h18（r2_lane.sh:35-38、:67），所以 h31 的略過條件（h31_split_run.py:63）不成立，窗口照跑（工作資料夾是 <運算資料夾>/w_*，:77-78）。第 2 輪的讀數不讀這兩個窗口（r2_round.py:288-312 讀的是窗口集合 pilot_mu03_r2GrN），判定程式的集合清單也沒有置入集合。實測（started_at 到置入紀錄檔結束的檔案時間，對 resources.json 的 wall_s）：p913_gpu4 置入 660 秒、整步 3188.8 秒；p901_gpu3 置入 580 秒、整步 2236.2 秒；兩者都沒有 windows_skipped.json，都有資料夾內兩個窗口的紀錄檔。同類別的 F13FRIC（pilot_mu03G，帳號滿載時）：p027 置入 4054 秒、整步 7960.3 秒（超過 7200）；p003 2999／7151.0；p115 3637／6537.0；p048 3855／5702.9。照現在的程式，p027 這種案例會在置入已經正常結束、t 3.5 接續檔完好的情況下被停掉，寫 TIME_CAP_insertion，記成「算不出（置入，時間上限）」，而且不建窗口（:73）。這和決定的內容（置入算不動的才停）不同。另外，上限若在資料夾內窗口階段到達，r2_cap_run.sh:10 的工作資料夾比對是「完全相等」，比對不到在 w_* 裡的求解器行程；它會不會被 timeout 的群組訊號停掉沒有測過（替身測試沒有涵蓋子資料夾）。會變的數字：(1) 第 1 輪每一臂的「有效」「算不出」個數與兩臂的比較（還沒有任何第 2 輪運算，所以現在沒有已報告的數字要改）；(2) 已經寫給負責人與紀錄的「置入時間」：DECISIONS:4106「FEBio insertion of p913 3188.8 s」、R2IO_timing.json:91 insertion_s 3188.8、第 85 題 (a)「置入 37 到 53 分鐘」與 (f)「p913…用了 53 分鐘」、修訂檔 basis「p901 inserted in about 37 min; p913 in 53 min」與「120 min is about 2.3 times the longest finished insertion」。置入本身是 580 與 660 秒（約 10 與 11 分鐘）；120 分鐘是最長置入的約 10.9 倍、是最長整步的 2.26 倍。R2IO 的判定不變（求解時間只列出、不判定）。負責人簽核的 120 分鐘是根據寫錯的置入時間。第 1 輪第一次 FEBio 啟動之前要先處理：讓上限只算置入（例如像 MURAMPG 那樣讓置入步驟在窗口之前停下），或把定義改成「整步」並規定置入已完成的案例照樣建窗口；兩種都要補一份有日期的修訂，並把數字更正後再請負責人確認。 08:33 補：同一個寫錯的標籤還有一處更早的來源：R2IO 預先註冊第 38 行「FEBio 置入約 37 分」（p901 的整步 2236.2 秒 = 37.3 分；置入本身 580 秒）。啟動的方式：稽核結束時沒有任何第 2 輪的 tmux；evo 的 ops、roles 與 resume_all.sh 裡沒有任何程式會自動呼叫 r2_round.py pump，所以第一次啟動要有人下指令。準備好的集合清單（chain_set_lines_prepared.txt）只把窗口集合 pilot_mu03_r2GrN 加進判定程式（fric_compare.py、e07_batch.py）；置入集合 pilot_mu03_r2G 只進 surrogate_fit.py、h59、h62（不是判定），所以套用之後仍然沒有判定程式讀資料夾內的兩個窗口。",
+   "checked": "2026-12-23 08:21",
+   "check": "llm",
+   "source": "sim"
+  },
+  {
+   "id": "D-20261223-42",
+   "decisions_line": 4159,
+   "quote": "Registration: evo `results/round2/prereg_amendment_2026-12-23a.json` (evo 5df197e, 07:01): same limit for every arm; scoring unchanged and already frozen (not valid, stays in the denominator \"per design proposed\"; a card with such a run is inconclusive); it says that the value was chosen after p911 and p913 were seen (not blind) and that tied screening has no limit.",
+   "code": [
+    "../biocage-evo/results/round2/prereg_amendment_2026-12-23a.json",
+    "../biocage-evo/results/round2/prereg.json",
+    "../biocage-evo/ops/r2_score.py:79-82",
+    "../biocage-evo/ops/r2_score.py:133-142"
+   ],
+   "status": "符合",
+   "evidence": "修訂檔列的五個被修訂檔（prereg.json 與 2026-11-18a、b、c、2026-11-22a）我重算 sha256，五個都等於修訂檔記的值；五個檔在 git 的最後改動是 11-18 與 11-22，凍結之後沒有改。修訂 commit 於 07:01:30；平台沒有 pilot_mu03_r2G、pilot_mu03_r2GrN、r2_tied_prerun、r2_tied_split 的資料夾，所以早於任何第 2 輪運算。計分引的三句與凍結檔一致：definitions.valid 要兩個摩擦窗口都有可用讀值；comparisons.primary 是每個提出的設計；experiment_cards.outcomes 的 inconclusive 含「a run not computable」。計分程式的行為相同（r2_score.py:133 valid、:138-142 分母用 proposed、:80 沒有值 → inconclusive）。修訂檔 basis 與 measured 的文字問題見 D-20261223-41。",
+   "checked": "2026-12-23 08:21",
+   "check": "llm",
+   "source": "verdict"
+  },
+  {
+   "id": "D-20261223-43",
+   "decisions_line": 4160,
+   "quote": "(g) done: batch configurations and role-process records carry a tier label (small / medium / large); the model name of a tier is in the untracked local file `roles/role_runner.local.json`; a tier without a name stops the program (self-test check).",
+   "code": [
+    "../biocage-evo/ops/r2_round.py (init：models=dict(I.ROLE_TIER))",
+    "../biocage-evo/work/round2/r1/config.json",
+    "../biocage-evo/.gitignore:15",
+    "../biocage-evo/roles/run_roles.sh:5",
+    "../biocage-evo/docs/ROUND2_ARCHITECTURE.md:80"
+   ],
+   "status": "符合",
+   "evidence": "第 1 輪設定檔的 models 是 naive medium、tagger small、senior large、mentor large；roles/role_runner.local.json 在 .gitignore:15。第 2 輪今天新增或改動的進版控檔案（work/round2、results/round2、ops/r2_*、操作手冊）我搜過模型名稱：0 個。提醒（這次決定之前就有、不在這次改動內）：evo 還有三個進版控的舊檔帶模型名稱或等級字樣：roles/run_roles.sh:5（MODEL= 一個模型代號）、roles/run_foreman.sh、docs/ROUND2_ARCHITECTURE.md:80。照 (g) 的字面（模型代號只留在不進版控的本機檔），這三個檔要不要一起處理，請該工作線列給負責人。「沒有名稱就停」的自我測試我沒有重跑。",
+   "checked": "2026-12-23 08:21",
+   "check": "llm",
+   "source": "peripheral"
+  },
+  {
+   "id": "D-20261223-44",
+   "decisions_line": 4107,
+   "quote": "Fix made after the finding: evo `ops/r2_round.py` read step gives `<case>/w_<window>` and reads again a record with status read_error or not_finished; new self-test check `read_step_gives_the_window_folder`",
+   "code": [
+    "../biocage-evo/ops/r2_round.py:288-291",
+    "../biocage-evo/ops/r2_round.py:304-314",
+    "../biocage-evo/ops/r2_round.py:396-403",
+    "../biocage-evo/results/round2/R2IO_timing.json",
+    "../biocage-evo/results/round2/R2IO_PREREGISTRATION.md:51-54"
+   ],
+   "status": "符合",
+   "evidence": "讀數步驟現在傳 <窗口案例>/w_<窗口>（:312），狀態是 read_error 或 not_finished 的紀錄會重讀（:311）；自我測試的新檢查用假的案例資料夾確認傳進去的是窗口資料夾（:396-403）。上次稽核之後這個檔的差異共 15 行增、3 行刪，我全讀了：讀數步驟、自我測試、材料基因的 decided_by 文字、models 改成等級代稱。R2IO 的結果條目（DECISIONS:4102-4115）我只登記紀錄：它的判定（第一次「未接通」、修正後「部分接通」）與結論稽核我沒有重做；其中「p913 置入 3188.8 秒」的說法見 D-20261223-41。讀數程式 r2_eval.py、計分 r2_score.py（只看了計分的幾行）、點子鏈 r2_ideation.py（只看了隔離與上限兩段）本次沒有逐行稽核。 08:33 補：沒有判定的一點要講明：R2IO 的總判定在程式修正後由「未接通」改成「部分接通」。原預先註冊（R2IO_PREREGISTRATION.md:51-54）的規則是「有任何一格卡住 → 未接通」；修正後重讀是否在註冊允許的範圍內，我沒有判定（該線有自己的結論稽核與修訂 R2IO_CONCLUSION_AUDIT_AMENDMENT_1.md，我沒有重做）。引用「部分接通」時要同時說第一次讀數是「未接通」。",
+   "checked": "2026-12-23 08:21",
+   "check": "llm",
+   "source": "verdict"
+  },
+  {
+   "id": "D-20261223-45",
+   "decisions_line": 4166,
+   "quote": "Round 1 (batch `r1`), steps that use no FEBio core (授權自行決定 inside option 甲: the reason to wait is the cores; the idea chain needs hours and none of them): `init r1 --round 1` at 07:50 …; `arm-r` done: 7 designs from 18 draws, 11 refused by the compiler's checks; `arm-b` started 07:50 in the background with a role time limit of 4 h in place of 1 h",
+   "code": [
+    "../biocage-evo/work/round2/r1/config.json",
+    "../biocage-evo/work/round2/r1/R/proposals.json",
+    "../biocage-evo/work/round2/r1/markers/init.done",
+    "../biocage-evo/ops/r2_ideation.py:74",
+    "../biocage-evo/work/round2/r1/ARM_B_NOTE.json",
+    "human_study/DECISIONS.md:4163-4167"
+   ],
+   "status": "實作時自選",
+   "evidence": "負責人選的是 (a) 甲「等主線空出核心再啟動」。該工作線自己決定的有：(1) 不用核心的步驟（init、R 臂、B 臂的點子鏈）在核心空出來之前先做；(2) 角色程序的時間上限 4 小時（程式預設 3600 秒，r2_ideation.py:74，由環境變數改）；(3) A 臂留到發射當下才跑；(4) 啟動前做了一次用真角色程式的預演（條目記 6.91 美元）；(5) 已知限制：senior 與 mentor 在 evo 裡工作，第 1 輪的 mentor 讀得到預演的檔。我對過的：設定檔 round 1、seeds 2001（R 臂、B 臂）與 1（A 臂）、四個集合名稱、窗口 extension flexion、高度 0.8／0.5、R 臂 n 7、B 臂 lot_n 7 與 n_naive 14（與 2026-11-18c 的修訂一致）；proposals.json 的 meta 是 built 7、tried 18、refused 11；init.done 記了設定檔的 sha256。稽核進行中的新事實（DECISIONS 還沒有條目）：B 臂 08:04:57 跑完，18 個點子、6 個過標籤上限、4 個設計（想要 7 個）；批次資料夾於 evo e7aaa38（08:11:48）commit。平台沒有任何 r2 集合資料夾，所以沒有發編號、沒有建模型檔、沒有運算。預演找到的缺陷與修正（r2_ideation.py 的 compile_both）我沒有稽核。請負責人簽核。",
+   "checked": "2026-12-23 08:21",
+   "check": "llm",
+   "source": "decisions"
+  },
+  {
+   "id": "D-20261223-46",
+   "decisions_line": 4169,
+   "quote": "Still open before the first FEBio start of round 1: cores …; commit of the batch folder; a layer-B audit of the changed audit-trigger files (R10 due); the set-list lines of the read-out programs before `read` / `score` (not before a run).",
+   "code": [
+    "../biocage-evo/results/round2/chain_set_lines_prepared.txt",
+    "../biocage-evo/work/round2/r1",
+    "../biocage-evo/ops/fric_compare.py:18",
+    "../biocage-evo/ops/fric_compare.py:37"
+   ],
+   "status": "未實作",
+   "evidence": "還沒到期的待辦。批次資料夾在稽核進行中 commit 了（evo e7aaa38，08:11:48）。判定程式的集合清單還沒有加第 2 輪的集合（chain_set_lines_prepared.txt 第 1 行寫「NOT applied」；fric_compare.py:18 的清單裡沒有 pilot_mu03_r2GrN），所以判定鏈現在不會讀第 2 輪。層 B 稽核就是本次；它對第 2 輪的結論是：第一次 FEBio 啟動之前要先處理 D-20261223-41。加集合清單那一步會動到稽核觸發檔，做完要再稽核一次（負責人 2026-12-11 第 43 題 U1）。",
+   "checked": "2026-12-23 08:21",
+   "check": "llm",
+   "source": "verdict"
+  },
+  {
+   "id": "D-20261223-47",
+   "decisions_line": 4160,
+   "quote": "(b), (c), (d), (h) recorded as signed in the same amendment.（第 85 題 (h)：提案來源、實驗卡先於啟動、角色隔離這三項，現在由 evo 的 `r2_round.py check` 執行）——稽核進行中該工作線提問：批次 r1 的隔離紀錄 passed 是 False，這個檢查在凍結的預先註冊與負責人的決定之下該怎麼解讀",
+   "code": [
+    "../biocage-evo/work/round2/r1/B/isolation.json",
+    "../biocage-evo/work/round2/r1/B/cap.json",
+    "../biocage-evo/work/round2/r1/B/lot.json",
+    "../biocage-evo/ops/r2_ideation.py:153",
+    "../biocage-evo/ops/r2_ideation.py:290-304",
+    "../biocage-evo/ops/r2_ideation.py:312",
+    "../biocage-evo/ops/r2_round.py:351-352",
+    "../biocage-evo/ops/r2_round.py:257",
+    "../biocage-evo/docs/ROUND2_RUNBOOK.md:51",
+    "../biocage-evo/docs/ROUND2_RUNBOOK.md:63",
+    "../biocage-evo/docs/ROUND2_ARCHITECTURE.md:201-204",
+    "../biocage-evo/results/round2/prereg_amendment_2026-12-23a.json:59",
+    "human_study/PI_PENDING_DECISIONS.md:1028"
+   ],
+   "status": "實作時自選",
+   "evidence": "我看到的事實：isolation.json（08:04:57）processes 42、ok 39、passed False；被標的是 naive_I-02、naive_I-04、naive_I-18，理由都是「path /+」。三個程序各只有一次工具呼叫：I-02 與 I-04 寫自己資料夾裡的 idea.json，I-18 用一行指令寫檔；「/+」出現在點子的示意圖裡，工具輸入裡沒有別的資料夾外路徑，沒有 ../、~/、HOME、biocage。三個點子在標籤上限之前就離開（cap.json dropped_not_isolated；r2_ideation.py:153），不在 kept（I-01、I-03、I-08、I-10、I-11、I-16）也不在抽籤結果（B-01 到 B-04 來自 I-01、I-03、I-08、I-10）；留下的 6 個點子每個都有 3 列乾淨的紀錄。我用 e7aaa38 的新路徑規則在記憶體裡重讀 r1 的 42 份對話紀錄（不寫檔）：42 份都乾淨，所以舊規則的盲點（換行後的路徑看不到）在 r1 沒有漏掉東西。決策文字：凍結的預先註冊與 2026-11-18a、b、c、2026-11-22a 四份修訂沒有任何一行寫隔離（搜尋 0 筆）；架構文件（ROUND2_ARCHITECTURE.md:201-204）寫目的：naive 與 tagger 的紀錄不得有資料夾外的讀取或網路搜尋；操作手冊第 51 行寫後果：違規的程序在標籤上限之前被剔除；負責人簽的 (h) 只簽了檢查放在哪裡。沒有任何一行寫「批次紀錄是 False 時批次要停」。程式：check 讀 passed（r2_round.py:351-352），而 passed 要求全部程序乾淨（r2_ideation.py:312），連點子已被剔除的程序也算；check 排在讀數與計分之後（操作手冊第 63 行），發射步驟 pump 不呼叫它（r2_round.py:257 起）。我的解讀：隔離是「逐程序剔除」的規則，批次層級的 passed 是實作者加的總結欄，比操作手冊的規則嚴。r1 可以往下走，條件是：(1) 三個點子維持剔除，不補回、不重跑 B 臂、不改寫已存的紀錄（B 臂的結果已經看過，補回等於事後改 B 臂的候選）；(2) check r1 照現在的程式印 FAIL 就讓它印，checks.json 與回合報告寫明原因、三個程序、誤判的依據、對 B 臂的影響（該工作線的重算是至多少一個設計，我沒有重算）；(3) 附上「留在回合裡的點子都來自乾淨的程序」的證據。若要把 check 改成逐點子的意思（抽籤裡每個點子的程序都乾淨才過，被標的程序另外列出），那是在一個批次沒過之後改通過條件：屬於實作時自選，要登記、要有日期的說明（寫明是看過 r1 的紀錄之後改的）、要列給負責人簽核；r2_round.py 是稽核觸發檔，改了 R10 會再到期。會把點子補回、重跑 B 臂、或讓被標程序的點子留在抽籤裡的任何改法，都改到兩臂的比較，要負責人先決定。e7aaa38 已經改的路徑規則（只對之後的批次；絕對路徑的第一段要是這台機器上存在的位置才算，另外多抓換行後的路徑、~/ 與 HOME）也是看過 r1 之後的實作時自選，一併請負責人簽核；它的自我測試我沒有重跑。 08:33 補：「凍結的預先註冊沒有寫隔離」不只是關鍵字搜尋的結果：prereg.json 全文（arms、excluded_from_comparison、definitions、metrics、comparisons、experiment_cards）與 2026-11-18c、2026-11-22a 兩份修訂我讀過全文；B 臂的定義只有「ideation chain naive -> tagger -> senior -> mentor -> Geometry Compiler」與個數，沒有「看不到資料庫」「不得讀取」之類的句子。2026-11-18a、b 兩份用關鍵字搜尋（isolat、naive、blind、access、archive、tool、search、web、folder、context、leak、void、invalid、exclud、dropp），命中的行都與隔離無關。",
+   "checked": "2026-12-23 08:21",
+   "check": "llm",
+   "source": "verdict"
+  },
+  {
+   "id": "D-20261223-48",
+   "decisions_line": 4169,
+   "quote": "（稽核進行中寫入待決檔，DECISIONS 還沒有條目；平台 6560fa31 08:12:59）第 85 題執行紀錄：B 臂第一輪 18 個點子只得到 4 個設計；「預設：B 臂就用這 4 個。您若要補，可以回 85 補 I-18」；新的待決第 87 題：要不要在下一輪加入不同種類的發想者",
+   "code": [
+    "human_study/PI_PENDING_DECISIONS.md:1036-1041",
+    "human_study/PI_PENDING_DECISIONS.md:1043-1051",
+    "../biocage-evo/work/round2/r1/ARM_B_NOTE.json",
+    "../biocage-evo/work/round2/r1/B/cap.json",
+    "../biocage-evo/work/round2/r1/B/lot.json"
+   ],
+   "status": "PI待決",
+   "evidence": "只登記紀錄。兩件事等負責人：(1) 要不要補回被隔離規則誤判的 I-18（題目寫的預設是不補，用 4 個設計；與 D-20261223-47 我的解讀一致：補回要負責人先決定）；(2) 第 87 題，發想者的種類。我對過的數字：cap.json 第二輪 18 個點子、留下 6 個、dropped_not_isolated 3 個；lot.json 候選 4 個、沒有抽籤（drawn False）、kept 4 個、I-11 與 I-16 因為規格的標籤與點子的標籤不同而離開。標籤分布（13、2、1、1、1）、「至少 11 個講同一件事」、mentor 用時 379 秒與預演 2264 秒、網格距離、代價更正（約 32 個案例）我沒有查證。凍結的預先註冊（2026-11-18c）寫 B 臂「<= 7 designs」，4 個不違反；主要比較寫「7 vs 7 per round」，B 臂 4 個對 R 臂 7 個要在回合報告寫明。",
+   "checked": "2026-12-23 08:21",
+   "check": "llm",
+   "source": "decisions"
+  },
+  {
+   "id": "D-20261223-G5",
+   "decisions_line": 4052,
+   "quote": "（gpufe 線 04:54）For the PI's sign-off (self-authorised today): the option value `return_map_law`; \"4 GPU hours\" read as wall clock from 01:05; \"FEBio CPU 2 hours\" read as run time; V2a on p066 and p146 with the verdict on element stress only and a deck copy without its own h24 record; the bound of 1.5 GPU hours for the second half of item 80.",
+   "code": [
+    "human_study/DECISIONS.md:4038-4052",
+    "human_study/DECISIONS.md:4096",
+    "human_study/DECISIONS.md:4125",
+    "human_study/qa/audits/QA_AUDIT_2026-12-23_gpufe_line.md"
+   ],
+   "status": "實作時自選",
+   "evidence": "只登記紀錄，沒有稽核 gpufe 程式（數字已有兩份獨立的窄範圍稽核，我沒有重算）。條目自己列的五項請負責人簽核，照登。另外兩項條目自報、也要讓負責人知道：第 76 題的上限結束之後又啟動了 GPU 9 次（計畫寫 2 次；約 5 到 7 分鐘，DECISIONS:4096、4125）；保留登記 hold_v02a_reg 比 FEBio 啟動晚 10 分鐘（DECISIONS:4049）。不影響平台任何判定（gpufe 受使用限制 R04）。",
+   "checked": "2026-12-23 08:21",
+   "check": "llm",
+   "source": "decisions"
+  },
+  {
+   "id": "D-20261223-G6",
+   "decisions_line": 4080,
+   "quote": "（gpufe 線 05:30 與 06:02）V2a registered result: verdict 通過 by the registered rule … Proviso: only the element stress was compared … item V2 stays `FAILED_PART` (V2b)",
+   "code": [
+    "../biocage-evo/results/gpufe_verify/status.json",
+    "human_study/DECISIONS.md:4078-4100",
+    "human_study/DECISIONS.md:4117-4127",
+    "human_study/qa/audits/QA_AUDIT_2026-12-23_gpufe_v2a.md"
+   ],
+   "status": "符合",
+   "evidence": "只對了狀態檔（沒有稽核 gpufe 程式與數字）：status.json 的 23 個項目是 PASSED 8、FAILED_PART 6、OPEN 6、DEV 1、FAILED 1、NOT_GPUFE 1；V2 是 FAILED_PART；子項 V2a 是 PASSED 並帶但書（只比元素應力）；V6 是 OPEN。與條目及 DECISIONS:4151「8 of 23 items passed in full and 2 sub-items passed」一致。平台的判定、通過名單、能力標籤沒有因為這幾則條目改動（上次稽核之後 platform_capabilities.json 只改了 PHY-06 的註記）。",
+   "checked": "2026-12-23 08:21",
+   "check": "llm",
+   "source": "decisions"
+  },
+  {
+   "id": "D-20261223-G7",
+   "decisions_line": 4131,
+   "quote": "（gpufe 線 07:12）option `diverge_guard` in `gpufe/newton.py` (evo 9b2a8bc, default None = off): with `diverge_guard=G`, the ratio tests and the cycle rule do not accept an iterate whose residual norm is larger than G times the residual norm at the first iterate of the increment. … Item 80 option A, second half, is closed as \"tried inside the bound, no result\". A new attempt needs a new bound from the PI",
+   "code": [
+    "../biocage-evo/gpufe/newton.py:69",
+    "../biocage-evo/gpufe/newton.py:710",
+    "../biocage-evo/gpufe/newton.py:742",
+    "human_study/PI_PENDING_DECISIONS.md:908"
+   ],
+   "status": "PI待決",
+   "evidence": "程式與條目一致：預設 None（:69）；條件是 g 的範數 > G × 增量第一個迭代的殘差範數（normRi 是第一個迭代的 g·g，取平方根；嚴格大於；:710、:742），只在比值測試或循環規則要接受時才擋。效果沒有量到（條目自己寫明）。第 80 題後半「要不要給新的上限」等負責人回覆。不影響平台判定（使用限制 R04）。",
+   "checked": "2026-12-23 08:21",
+   "check": "llm",
+   "source": "decisions"
+  },
+  {
+   "id": "D-20261223-G8",
+   "decisions_line": 4150,
+   "quote": "（gpufe 線 07:33 與 07:38）V10 … not in item 77, no answer and no bound of the PI exists for it, so it was not started. New pending item written at 07:38 …; all other open or failed items wait for a PI decision (items 80, 81, 83, 84 and the new V10 item)",
+   "code": [
+    "human_study/PI_PENDING_DECISIONS.md:997",
+    "human_study/PI_PENDING_DECISIONS.md:933",
+    "human_study/PI_PENDING_DECISIONS.md:968",
+    "human_study/PI_PENDING_DECISIONS.md:987",
+    "human_study/DECISIONS.md:4141-4155"
+   ],
+   "status": "PI待決",
+   "evidence": "只登記紀錄。待決第 81 題（用模型給初始猜測）、第 83 題（V6 下一步）、第 84 題（配對盤點把翻譯副本當成預先註冊）、第 86 題（V10 怎麼做、何時做）都在待決檔，等負責人回覆。條目裡的層 A 戳記我對過一部分：07:44 完整檢查的屬性測試 637 個 = 04:40 的 380 個 + test_x11 的 29 個 + test_x12 的 228 個；我本次重跑這兩個測試檔，個數相同、全部通過。推送、重新複製後的關卡重跑、作業代理改綁核心那幾件我沒有查證。",
+   "checked": "2026-12-23 08:21",
+   "check": "llm",
+   "source": "decisions"
   }
  ]
 }

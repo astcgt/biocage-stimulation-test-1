@@ -62,6 +62,47 @@ def test_study_verdict_counts_designs_with_a_value():
     assert [MR.verdict(n) for n in range(4)] == ['撤回', '無法判定', '維持', '維持']
 
 
+NONE6 = {w: row('no_onset_to_end') for w in MR.WINDOWS}
+
+
+@pytest.mark.fe('MURAMPG-RULE')
+def test_gate3_all_18_windows_without_an_onset_void_the_study():
+    """Registered gate 3: all 18 windows 'no onset down to 0.03' -> the curve had no effect or the read-out is wrong: the study is void.
+    The read program gave 維持 with three design values here (layer-B audit D-20261223-30)."""
+    quiet = MR.design_value(NONE6, True, 0.03); assert quiet['all_six'] and quiet['mu_min_ramp'] is None      # a design value on its own
+    assert MR.study_verdict({p: quiet for p in MR.DESIGNS}) == ('作廢', 3, True)
+    # one window with an onset, in any design and any window, and the study is not void: the count rule decides
+    for p, w in itertools.product(MR.DESIGNS, MR.WINDOWS):
+        one = MR.design_value(dict(NONE6, **{w: row('onset', 0.05)}), True, 0.03)
+        assert MR.study_verdict(dict({q: quiet for q in MR.DESIGNS}, **{p: one})) == ('維持', 3, False), (p, w)
+    # a window that is not resolved is not 'no onset': 17 quiet windows and one stopped window are not void (the design then has no value)
+    for bad in ('stopped_unresolved', 'not_computable_ramp', None):
+        d = MR.design_value(dict(NONE6, AR_left=(row(bad) if bad else None)), True, 0.03)
+        v, n, void = MR.study_verdict(dict({q: quiet for q in MR.DESIGNS}, p094=d)); assert (v, n, void) == ('維持', 2, False), bad
+    full = MR.design_value(SIX, True, 0.03); part = MR.design_value(dict(SIX, flexion=None), True, 0.03)
+    assert [MR.study_verdict(dict(p036=a, p094=b, p110=c))[0] for a, b, c in ((full, full, part), (full, part, part), (part, part, part))] == ['維持', '無法判定', '撤回']
+
+
+@pytest.mark.fe('MURAMPG-RULE')
+def test_side_report_margin_and_stored_read():
+    """Registered side report (not a verdict): margin = 0.3 - design value, or 0.3 - lower bound marked 'at most'; hold-start posterior
+    translation minus the stored mu 0.3 read at the full range of motion, only where a stored read exists."""
+    rows = {w: dict(row('onset', 0.10 + 0.02 * i), posterior_mm_at_hold=0.30 + 0.01 * i, ended='NORMAL') for i, w in enumerate(MR.WINDOWS)}
+    s = MR.side_report(MR.design_value(rows, True, 0.03), dict(extension=0.25), dict(extension=900.0))
+    assert abs(s['margin_to_adopted']['margin'] - 0.10) < 1e-12 and s['margin_to_adopted']['kind'] == '0.3 - design value'
+    i = MR.WINDOWS.index('extension'); assert abs(s['windows']['extension']['hold_minus_stored_mm'] - (0.30 + 0.01 * i - 0.25)) < 1e-12
+    assert s['windows']['extension']['wall_s'] == 900.0 and s['windows']['flexion']['hold_minus_stored_mm'] is None and s['windows']['flexion']['ended'] == 'NORMAL'
+    low = MR.side_report(MR.design_value(dict(rows, AR_left=None), True, 0.03), {}, {}); assert low['margin_to_adopted']['kind'].startswith('at most')
+    assert MR.side_report(MR.design_value(NONE6, True, 0.03), {}, {})['margin_to_adopted']['kind'].startswith('at least')
+    none = MR.side_report(MR.design_value({w: None for w in MR.WINDOWS}, True, 0.03), {}, {}); assert none['margin_to_adopted']['margin'] is None
+
+
+def test_read_is_refused_when_the_study_record_exists():
+    """One read: the program stops before any output when results/method/muramp/murampg.json exists (pre-registration, read-out section)."""
+    src = open(os.path.join(E, 'ops', 'murampg_read.py'), encoding='utf-8').read(); main = src[src.index("if __name__ == '__main__':"):]
+    guard = main.index("murampg.json')): sys.exit("); assert guard < main.index('json.dump(') and guard < main.index('M.read(')
+
+
 @pytest.mark.fe('MURAMPG-GATE2')
 def test_insertion_gate_limits():
     u = [0.1, 0.0, -0.02]

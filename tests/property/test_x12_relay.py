@@ -127,6 +127,27 @@ def test_rotation_gate_reads_every_logged_state_and_needs_no_state_at_a_round_ti
     assert RD.rot_law(good, neutral, redef, 20.0, 21.0) == (None, 0)
 
 
+_REC = dict(normal=True, valid=True, archive_unchanged=True, stick_memory_logged=True, dump_ok=True, time_cap=False)
+
+
+@pytest.mark.parametrize('second', ['T2', 'T2b'])
+@pytest.mark.parametrize('key', ['normal', 'valid', 'archive_unchanged', 'stick_memory_logged', 'dump_ok', 'time_cap', 't_last'])
+def test_second_leg_meets_the_same_conditions_as_the_first(second, key):
+    """Registered mechanism gate: T1 ended normally, dropped no stiffness entry, wrote its checkpoint, left its source checkpoint unchanged and
+    logged the stick-memory line; 'the second leg (T2 or T2b): the same conditions, and computed to t 9.75'. The read program had no check of
+    the second leg's own checkpoint (layer-B audit D-20261223-37): a relay hands a leg over through that file."""
+    good = {'T1': dict(_REC, t_last=5.5), 'T2': None, 'T2b': None}; good[second] = dict(_REC, t_last=RD.T_END)
+    if second == 'T2b': good['T2'] = dict(_REC, normal=False, dump_ok=False, t_last=5.5)       # T2 ended before its first converged step
+    g, l2 = RD.leg_gates(good); assert l2 == second and all(g.values()) and len(g) == 5
+    for leg in ('T1', second):
+        bad = {k: (dict(v) if v else v) for k, v in good.items()}
+        bad[leg][key] = True if key == 'time_cap' else (9.0 if key == 't_last' else False)
+        g, _ = RD.leg_gates(bad)
+        if leg == 'T1' and key == 't_last': assert all(g.values())      # the end time of T1 is not read here (its checkpoint and the rotation gates cover it)
+        else: assert not all(g.values()), (leg, key)
+    assert not all(RD.leg_gates({'T1': good['T1'], 'T2': None, 'T2b': None})[0].values())      # no second leg at all
+
+
 def test_built_trial_case_passed_its_gates():
     f = os.path.join(RB.PLAT, RB.CD, 'relay_legs.json')
     if not os.path.isfile(f): pytest.skip('the trial case is not built yet')
