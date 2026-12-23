@@ -94,3 +94,40 @@ def test_steps_refuse_out_of_order_or_twice():
     live = src[src.index('def live():'):src.index('def final():')]
     for need in ("'live' in o", "gate_R']['ok']", 'F13FRIC2_GO', "tied_merge_sha256", "live_compare_sha256"): assert need in live and live.index(need) < live.index('subprocess.run'), need
     ref = src[src.index('def reference():'):src.index('def live():')]; assert ref.index('os.path.exists(F2)') < ref.index('build_mirror()') and 'f13fric_before' in ref
+
+
+# ---- note 1 of the pre-registration (2026-12-23): the live step reads the F13FRIC windows anew; a per-window read file left by an earlier read is
+# ---- not an input. The chain programs reuse such a file when it exists, so the live step must refuse while one stands in a live result folder.
+SUB = ('fric', 'fric/e07', 'fric/compression_under_friction_cache', 'obs01')
+
+
+def _method(tmp_path, names):
+    m = tmp_path / 'method'
+    for d in SUB: (m / d).mkdir(parents=True)
+    for d, n in names: (m / d / n).write_text('{}')
+    return str(m)
+
+
+@pytest.mark.parametrize('d', SUB)
+@pytest.mark.parametrize('s', F2.F13_SETS)
+@pytest.mark.parametrize('p', F2.DESIGNS)
+def test_a_left_over_read_file_of_an_f13fric_window_is_found(tmp_path, d, s, p):
+    pre = 'FRIC__' if d == 'obs01' else ''
+    m = _method(tmp_path, [(d, f'{pre}{s}__{p}__extension.e04.json')])
+    assert len(F2.stale_read_files(m)) == 1
+
+
+def test_read_files_of_other_sets_and_designs_are_not_counted(tmp_path):
+    m = _method(tmp_path, [('fric', 'pilot_mu03GrN__p131__extension.e04.json'), ('fric', 'pilot_mu03Gr__p048__extension.e04.json'), ('fric/e07', 'physio_fric5__p003__flexion.json'),
+                           ('obs01', 'FRIC__pilot_g56Gr__p027__flexion.e06.json'), ('fric', 'p048__extension.e04.json')])
+    assert F2.stale_read_files(m) == []
+
+
+def test_the_evidence_folder_is_not_a_live_folder(tmp_path):
+    m = _method(tmp_path, []); ev = os.path.join(m, 'fric', 'f13fric_void_1223', 'results', 'method', 'fric'); os.makedirs(ev)
+    open(os.path.join(ev, 'pilot_mu03GrN__p048__extension.e04.json'), 'w').write('{}')
+    assert F2.stale_read_files(m) == []
+
+
+def test_the_live_folders_hold_no_left_over_read_file_now():
+    assert F2.stale_read_files() == []
