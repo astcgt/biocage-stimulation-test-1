@@ -1,7 +1,7 @@
 {
  "meta": {
   "note": "Register: one entry per PI decision that the code must implement. status in {符合, 不符, 未實作, 實作時自選, PI待決, unmapped}. check = h37 check id or 'llm' (judged by the qa-auditor agent). last_llm_audit is set by the auditor, never by h37.",
-  "last_llm_audit": "2026-12-24 02:07",
+  "last_llm_audit": "2026-12-24 02:44",
   "gate_files": [
    "scripts/3_cage_case/h14_build_case.py",
    "scripts/6_active_learning/h22_active_learning.py",
@@ -166,7 +166,8 @@
   "note_gate_files_20261224a": "qa-auditor 2026-12-24 01:24：稽核觸發檔加 2 個（70 -> 72）：../biocage-evo/ops/r2_autopilot.py（sha256 3af28a326d99da11；它會啟動第一輪的跑道）與 scripts/5_compute/run_after_hold.sh（sha256 7d2d008aeb646396；只讀一次的讀數程式現在經它啟動）；兩支都逐行讀過。建議之後再加、這次沒有加：scripts/8_audit/h37_qa_check.py（類別檢查的修改現在不會觸發稽核）；../biocage-evo/ops/ardiag_build.py、ardiag_lane.sh、ardiag_start.sh、ardiag_read.py（待決第 94 題的診斷，讀數之前要稽核；我沒有稽核）；../biocage-evo/ops/r2_eval.py、r2_ideation.py、r2_gpufe_lane.sh（與前幾次相同）。",
   "note_20261224a": "qa-auditor 2026-12-24 01:24：窄範圍稽核 2026-12-24a（只看 2026-12-23 13:10 之後改動的東西）。稽核的版本：平台 13a6dda2、evo 2425e6a；稽核進行中 evo 多了 4abbc4b（01:12:50，待決第 94 題的 ARDIAG 註冊與四支程式，沒有稽核），foreman 在 01:09 改了 ops/resume_all.sh（工作目錄，讀了新增的 9 行，D-20261224-21）。登記之後才看到、沒有稽核的 commit：平台 254c5d73（01:15，ARDIAG 的屬性測試與索引）；evo 11ab67f（01:17，ARDIAG 註冊的修訂）、21c5d9a 與 d39c7e3（01:21，gpufe 結案紀錄的更正）；它們沒有動到稽核觸發檔或 DECISIONS。上次的不符 3 條都改為符合：D-20261223-77、-81、-84。未實作 → 符合：-82、-88、-62。實作時自選 → 符合：-80、-48。加註、狀態不變：-86、-63、-73、-76、-83、-74（實作時自選）；-46、-69、-70（未實作）。新增 26 條：不符 2 條（D-20261224-15：MURAMPG 紀錄兩處把兩個窗口寫成三個；D-20261224-19：能力登記目標表 G1、G2 的兩個數字過期），兩條都不改任何設計的類別、判定或通過名單。登記後的計數：{\"符合\": 634, \"未實作\": 18, \"實作時自選\": 125, \"PI待決\": 7, \"不符\": 2}。逐行讀過的檔的 sha256 前 16 碼：../biocage-evo/ops/r2_autopilot.py 3af28a326d99da11；ops/murampg_read.py 58a5193faaeef9ab；ops/muramp_read.py b054706403433f45；scripts/5_compute/run_after_hold.sh 7d2d008aeb646396；scripts/5_compute/lane_events.sh 9e90d6e199b05cda；tests/property/test_x15_round2_class_marker.py ef2f48c95005e62f；test_x16_route_e_class_pin.py 5aded10ead607059；test_x17_ramp_g_sheet.py ab14717a81542cb3。只讀了 diff 與相關段落的：ops/r2_round.py 8ba40e43968e9ddf、ops/r2_score.py 7e6b2b41f1a4652d、ops/slipout_sheet.py b41681d6156a0334、ops/collect_split.py 81ead91f7a5079f8、ops/fric_compression.py 5ca8312d61312bc1、ops/relayt_read.py 84d4e4925d054b4d、ops/cyc8g_read.py 2e5f84e20c2ba00f、ops/resume_all.sh 22ec70fd07443b14、scripts/5_compute/h63_new_design_runner.py 2853afb6a4da81e2、scripts/8_audit/h37_qa_check.py dfc08fe5c871144b、scripts/8_audit/h33_capability_audit.py ef662fb543781ff2；human_study/current_settings.json 798af70fd6262a88（修改前後整檔比對）。",
   "note_gate_files_20261224b": "qa-auditor 2026-12-24 02:07：稽核觸發檔加 9 個（72 -> 81）：scripts/8_audit/h37_qa_check.py（sha256 dfc08fe5c871144b）；../biocage-evo/ops/ardiag_build.py（1868ba8ac552329d）、ardiag_lane.sh（8b407e3d2114dbb2）、ardiag_start.sh（dec7cd1e2104d0c8）、ardiag_read.py（4d09a36929b342a1）；scripts/5_compute/lane_events.sh（9e90d6e199b05cda）；scripts/5_compute/h23_watchdog.py（1ef4a5f2160b0c67）；scripts/5_compute/h06_run_cpu_batch.py（b711281ed536a809）；scripts/8_audit/h33_capability_audit.py（ca7e75915ecc68b2）。理由見 D-20261224-36。沒有加、仍然建議的：../biocage-evo/ops/r2_eval.py、r2_ideation.py、r2_gpufe_lane.sh；scripts/5_compute/wait_quota.sh。",
-  "note_20261224b": "qa-auditor 2026-12-24 02:07：窄範圍稽核 2026-12-24b（只看 2026-12-24 01:24 之後主線改動的東西，加上這段時間寫的 DECISIONS 條目）。稽核的版本：平台 82b7d3e2、evo bb6ffc1。上次的不符 2 條都改為符合：D-20261224-15、D-20261224-19。加註、狀態不變：D-20261224-18、D-20261224-9（實作時自選）；D-20261223-69、D-20261223-70（未實作）。新增 18 條（D-20261224-22 到 -39）：不符 2 條，都在還沒有啟動的 ARDIAG 診斷上，沒有任何已報告的數字、設計類別、判定或通過名單因此改變：D-20261224-30（註冊寫 running 不會出現；被外力中斷的置入與窗口會被算進「不通過」）、D-20261224-32（嘗試 A 的依據句與 2026-10-23 的紀錄檔不合）。登記後的計數：{\"符合\": 645, \"未實作\": 18, \"實作時自選\": 131, \"PI待決\": 8, \"不符\": 2}。逐行讀過的檔的 sha256 前 16 碼：../biocage-evo/ops/ardiag_build.py 1868ba8ac552329d；ardiag_lane.sh 8b407e3d2114dbb2；ardiag_start.sh dec7cd1e2104d0c8；ardiag_read.py 4d09a36929b342a1；ops/muramp_read.py b054706403433f45；scripts/5_compute/h18_run_gpu_case.py 7e22ebf5b699d468；h47_restart_pilot.py 1b8847cfdcd66db6；h31_split_run.py 898883e6031d0c0b；run_after_hold.sh 7d2d008aeb646396；wait_quota.sh 5fbbf9997036c444；lane_events.sh 9e90d6e199b05cda；tests/property/test_x18_ardiag_rule.py 53dac99f96f77f35；test_x19_goal_counts.py 94105e2d4987adab。只讀了相關段落的：ops/murampg_read.py 58a5193faaeef9ab、ops/f13fric_read.py b120d01cb375bf79、ops/slipout_sheet.py、scripts/5_compute/h24_preflight.py、h23_watchdog.py 1ef4a5f2160b0c67、h06_run_cpu_batch.py b711281ed536a809、scripts/3_cage_case/h14_build_case.py（:590-606）、scripts/8_audit/h33_capability_audit.py ca7e75915ecc68b2、h37_qa_check.py dfc08fe5c871144b（R7、R10）。沒有稽核的：gpufe 線 01:35 條目的內容（只登記）；evo ops/resume_all.sh 在工作目錄裡未提交的 9 行（設計演化線，上次已讀，D-20261224-21）；設計演化線第一輪跑道的現況。 稽核進行中 evo 的 HEAD 由 bb6ffc1 變成 eb6d55e（4062331 01:44 與 5b00af2 01:55：設計演化線第一輪的建構與啟動；eb6d55e 02:14：gpufe 線的三支新程式）：都沒有稽核；81 個稽核觸發檔的檔案時間在 02:16 複查，01:24 之後變動的只有 current_settings.json（01:34:09）與 h33_capability_audit.py（01:35:27），兩個都在本次稽核範圍內；平台 HEAD 仍是 82b7d3e2；DECISIONS.md 仍是 4462 行。"
+  "note_20261224b": "qa-auditor 2026-12-24 02:07：窄範圍稽核 2026-12-24b（只看 2026-12-24 01:24 之後主線改動的東西，加上這段時間寫的 DECISIONS 條目）。稽核的版本：平台 82b7d3e2、evo bb6ffc1。上次的不符 2 條都改為符合：D-20261224-15、D-20261224-19。加註、狀態不變：D-20261224-18、D-20261224-9（實作時自選）；D-20261223-69、D-20261223-70（未實作）。新增 18 條（D-20261224-22 到 -39）：不符 2 條，都在還沒有啟動的 ARDIAG 診斷上，沒有任何已報告的數字、設計類別、判定或通過名單因此改變：D-20261224-30（註冊寫 running 不會出現；被外力中斷的置入與窗口會被算進「不通過」）、D-20261224-32（嘗試 A 的依據句與 2026-10-23 的紀錄檔不合）。登記後的計數：{\"符合\": 645, \"未實作\": 18, \"實作時自選\": 131, \"PI待決\": 8, \"不符\": 2}。逐行讀過的檔的 sha256 前 16 碼：../biocage-evo/ops/ardiag_build.py 1868ba8ac552329d；ardiag_lane.sh 8b407e3d2114dbb2；ardiag_start.sh dec7cd1e2104d0c8；ardiag_read.py 4d09a36929b342a1；ops/muramp_read.py b054706403433f45；scripts/5_compute/h18_run_gpu_case.py 7e22ebf5b699d468；h47_restart_pilot.py 1b8847cfdcd66db6；h31_split_run.py 898883e6031d0c0b；run_after_hold.sh 7d2d008aeb646396；wait_quota.sh 5fbbf9997036c444；lane_events.sh 9e90d6e199b05cda；tests/property/test_x18_ardiag_rule.py 53dac99f96f77f35；test_x19_goal_counts.py 94105e2d4987adab。只讀了相關段落的：ops/murampg_read.py 58a5193faaeef9ab、ops/f13fric_read.py b120d01cb375bf79、ops/slipout_sheet.py、scripts/5_compute/h24_preflight.py、h23_watchdog.py 1ef4a5f2160b0c67、h06_run_cpu_batch.py b711281ed536a809、scripts/3_cage_case/h14_build_case.py（:590-606）、scripts/8_audit/h33_capability_audit.py ca7e75915ecc68b2、h37_qa_check.py dfc08fe5c871144b（R7、R10）。沒有稽核的：gpufe 線 01:35 條目的內容（只登記）；evo ops/resume_all.sh 在工作目錄裡未提交的 9 行（設計演化線，上次已讀，D-20261224-21）；設計演化線第一輪跑道的現況。 稽核進行中 evo 的 HEAD 由 bb6ffc1 變成 eb6d55e（4062331 01:44 與 5b00af2 01:55：設計演化線第一輪的建構與啟動；eb6d55e 02:14：gpufe 線的三支新程式）：都沒有稽核；81 個稽核觸發檔的檔案時間在 02:16 複查，01:24 之後變動的只有 current_settings.json（01:34:09）與 h33_capability_audit.py（01:35:27），兩個都在本次稽核範圍內；平台 HEAD 仍是 82b7d3e2；DECISIONS.md 仍是 4462 行。",
+  "note_20261224b_followup": "qa-auditor 2026-12-24 02:44：稽核 2026-12-24b 的追加複查（只讀 evo cf6a482 與平台 4515ebe7 的 diff）。D-20261224-30、-32 由不符改為符合；-31 由實作時自選改為符合；加註、狀態不變：-34（第 1 點已處理）、-35、-18、-33。新增 5 條：-40（修訂後的程式與修訂 2 相符，符合）、-41（修訂留下的四個小邊角，實作時自選）、-42（gpufe 線由負責人重新開啟，只登記，實作時自選）、-43（設計演化線自己報的 run_gaps 規則，未實作；D-20261223-72 一併由符合改回未實作）、-44（設計演化線 02:21 條目，只登記，實作時自選）。登記後的計數：{\"符合\": 648, \"未實作\": 20, \"實作時自選\": 133, \"PI待決\": 8}。讀過的檔的 sha256 前 16 碼：../biocage-evo/ops/ardiag_read.py c7b811d54aa05dc2；ardiag_build.py 86e5f9956ba84664；ardiag_lane.sh 8b407e3d2114dbb2 與 ardiag_start.sh dec7cd1e2104d0c8（沒有變）；tests/property/test_x18_ardiag_rule.py d80f0bf588e5fad9。這個時間戳蓋到的條目裡，沒有稽核內容的：human_study/DECISIONS.md 02:21 與 02:36（設計演化線；02:36 只核對了 run_gaps 一點）、02:25（gpufe 線）；evo eb6d55e、226851f、cc7c785（含過渡期的清點程式 ops/r2_tied_table.py；建議該線更正 run_gaps 時把它加進稽核觸發檔，這次沒有加，因為我沒有讀它）、eefe9c6；平台 b37e2684（R04 的措辭）、aa4f2d2b、fac4032d。稽核當時 ARDIAG 仍然沒有啟動。"
  },
  "items": [
   {
@@ -11423,11 +11424,14 @@
     "../biocage-evo/ops/r2_score.py:97-98",
     "../biocage-evo/ops/r2_score.py:123-131",
     "../biocage-evo/ops/r2_score.py:134-135",
-    "scripts/5_compute/h63_new_design_runner.py:579-580"
+    "scripts/5_compute/h63_new_design_runner.py:579-580",
+    "../biocage-evo/ops/r2_round.py:381-382",
+    "../biocage-evo/ops/r2_lane.sh:124-127",
+    "human_study/DECISIONS.md:4503"
    ],
-   "status": "符合",
-   "evidence": "2026-12-23 13:10：狀態由 未實作 改為 符合。上次列的三條路都擋住了（evo 1a751ff），我用暫存資料夾直接呼叫函式確認，沒有執行 r2_round.py selftest。(1) 黏死第一段正常結束、第二段沒有輸入檔 → run_gaps 回「tied split deck not built」（r2_round.py:346-348）；第一段錯誤結束 → 不是缺口（是設計的結果）。(2) r2_score.py 的 cards（:97-98）與 arms（:134-135）第一行就呼叫 refuse_on_gaps（:123-131）：我把 run_gaps 換成回一個缺口的替身，兩個都以「refused: 1 case(s) …」結束；換成沒有缺口，兩個都繼續往下（我在下一個函式放了會丟例外的替身，確認它們沒有在拒絕之前寫任何東西）。(3) 一個高度已起跑、另一個被拒絕：lane_state 回 partly（:240-250；被拒絕的資料夾留著或已移除都一樣），pump 對這種設計印出手動啟動跑道的指令（:265-269；平台 h63 的 launch 只印不啟動，:579 在列出 NOT READY 之前就印 lane command）；score 的訊息已改（:366）。沒有測的：pump 對真的批次（該線自己也寫了）。同一類的小缺口還有一個，另立 D-20261223-88。 ｜前一次（2026-12-23 11:58，狀態 未實作）：D-20261223-66 的更正沒有補到的三條路。程式與修訂 23c 的字面一致（修訂只列四種狀態）；與修訂自己的原則「沒有起跑的案例不是設計的結果」相比還有缺口。都還沒有發生（沒有第 2 輪案例），沒有數字要改；第 1 輪 score 之前處理，或列給負責人。(1) 黏死的第二段沒有建。run_gaps 的 one() 在集合裡沒有 case.feb 時直接回 None（r2_round.py:328）。第二段（tied split）的輸入檔是跑道在第一段跑完之後才建的（r2_lane.sh:119-122）；建不成時跑道印「split build REFUSED / FAILED … stop」然後 exit 1，跑道在兩步之間被停掉也一樣。我用假資料夾直接呼叫：第一段有結束紀錄、第二段沒有輸入檔 → 缺口 0 個，score 繼續、計分程式被呼叫、寫下 score 記號。計分表的主要指標是「每個提出的設計」裡通過的個數（r2_score.py:138-143），沒有類別的設計算不通過、留在分母。建不成的原因可以是設計本身（第一段沒算完），也可以與設計無關（h63 的自我測試不過、快取不符、跑道被停）。摩擦那一邊同樣的狀態（置入正常、窗口案例沒建）有列為缺口（:341），黏死這一邊沒有。(2) 直接執行 python ops/r2_score.py arms <批次> 或 cards <批次>（r2_score.py:174-175）不經過 run_gaps，照樣寫 arms.json 與 cards_scored.json。操作手冊寫的路徑是 r2_round.py score；這條旁路沒有擋。(3) 驅動程式不會替「一個高度已起跑、另一個高度被拒絕」的設計再啟動跑道。lane_state 用 any()（r2_round.py:244）：只要有一個案例有 started_at 就是 ended，pump 只對 todo 啟動；h63 的 launch 也會因為已起跑的那個案例回 NOT READY（:572）。我直接呼叫：這種設計 lane_state 回 ended，run_gaps 列出那個沒起跑的案例。所以分數會一直被拒絕（安全的方向），但 score 的訊息寫「由下一次跑道啟動（pump）執行」（:355）在這種情形不成立，要有人手動啟動跑道。被 not_started 保留下來的資料夾（裡面有別的檔）也會讓 h63 回 NOT READY。",
-   "checked": "2026-12-23 13:10",
+   "status": "未實作",
+   "evidence": "2026-12-24 02:39：由符合改回未實作（見 D-20261224-43；不在這次指定的範圍，只核對了這一點）。我上次接受「第一段錯誤結束 → 不是缺口」。設計演化線在 human_study/DECISIONS.md:4503 自己指出這條規則是錯的：跑道在第一段錯誤結束之後也會建第二段（r2_lane.sh:124-127；p160、p161 的第一段錯誤結束，第二段輸入檔已建），所以「第一段錯誤結束、第二段沒有輸入檔」是缺口，而 run_gaps（r2_round.py:381）不會列它。還沒有發生後果；該線承諾在 score 之前更正。上次查過的另外兩條路（score 的拒絕、partly 的跑道）我這次沒有重看。 ｜前一次（2026-12-23 13:10，狀態 符合）：2026-12-23 13:10：狀態由 未實作 改為 符合。上次列的三條路都擋住了（evo 1a751ff），我用暫存資料夾直接呼叫函式確認，沒有執行 r2_round.py selftest。(1) 黏死第一段正常結束、第二段沒有輸入檔 → run_gaps 回「tied split deck not built」（r2_round.py:346-348）；第一段錯誤結束 → 不是缺口（是設計的結果）。(2) r2_score.py 的 cards（:97-98）與 arms（:134-135）第一行就呼叫 refuse_on_gaps（:123-131）：我把 run_gaps 換成回一個缺口的替身，兩個都以「refused: 1 case(s) …」結束；換成沒有缺口，兩個都繼續往下（我在下一個函式放了會丟例外的替身，確認它們沒有在拒絕之前寫任何東西）。(3) 一個高度已起跑、另一個被拒絕：lane_state 回 partly（:240-250；被拒絕的資料夾留著或已移除都一樣），pump 對這種設計印出手動啟動跑道的指令（:265-269；平台 h63 的 launch 只印不啟動，:579 在列出 NOT READY 之前就印 lane command）；score 的訊息已改（:366）。沒有測的：pump 對真的批次（該線自己也寫了）。同一類的小缺口還有一個，另立 D-20261223-88。 ｜前一次（2026-12-23 11:58，狀態 未實作）：D-20261223-66 的更正沒有補到的三條路。程式與修訂 23c 的字面一致（修訂只列四種狀態）；與修訂自己的原則「沒有起跑的案例不是設計的結果」相比還有缺口。都還沒有發生（沒有第 2 輪案例），沒有數字要改；第 1 輪 score 之前處理，或列給負責人。(1) 黏死的第二段沒有建。run_gaps 的 one() 在集合裡沒有 case.feb 時直接回 None（r2_round.py:328）。第二段（tied split）的輸入檔是跑道在第一段跑完之後才建的（r2_lane.sh:119-122）；建不成時跑道印「split build REFUSED / FAILED … stop」然後 exit 1，跑道在兩步之間被停掉也一樣。我用假資料夾直接呼叫：第一段有結束紀錄、第二段沒有輸入檔 → 缺口 0 個，score 繼續、計分程式被呼叫、寫下 score 記號。計分表的主要指標是「每個提出的設計」裡通過的個數（r2_score.py:138-143），沒有類別的設計算不通過、留在分母。建不成的原因可以是設計本身（第一段沒算完），也可以與設計無關（h63 的自我測試不過、快取不符、跑道被停）。摩擦那一邊同樣的狀態（置入正常、窗口案例沒建）有列為缺口（:341），黏死這一邊沒有。(2) 直接執行 python ops/r2_score.py arms <批次> 或 cards <批次>（r2_score.py:174-175）不經過 run_gaps，照樣寫 arms.json 與 cards_scored.json。操作手冊寫的路徑是 r2_round.py score；這條旁路沒有擋。(3) 驅動程式不會替「一個高度已起跑、另一個高度被拒絕」的設計再啟動跑道。lane_state 用 any()（r2_round.py:244）：只要有一個案例有 started_at 就是 ended，pump 只對 todo 啟動；h63 的 launch 也會因為已起跑的那個案例回 NOT READY（:572）。我直接呼叫：這種設計 lane_state 回 ended，run_gaps 列出那個沒起跑的案例。所以分數會一直被拒絕（安全的方向），但 score 的訊息寫「由下一次跑道啟動（pump）執行」（:355）在這種情形不成立，要有人手動啟動跑道。被 not_started 保留下來的資料夾（裡面有別的檔）也會讓 h63 回 NOT READY。",
+   "checked": "2026-12-24 02:39",
    "check": "llm",
    "source": "verdict"
   },
@@ -12178,8 +12182,8 @@
     "human_study/DECISIONS.md:3493"
    ],
    "status": "實作時自選",
-   "evidence": "2026-12-24 02:07：狀態不變（請負責人簽核）。標題已更正：human_study/PI_PENDING_DECISIONS.md:1201 現在寫「您還沒有看過這一題；授權自行決定：照甲進行中；要改請說『94 乙』」，:1211 寫明這是主線的讀法、不是負責人選了甲；human_study/DECISIONS.md:4454 同樣。還沒有跟上的一處：預先註冊 ../biocage-evo/results/method/fric/ARDIAG_PREREGISTRATION.md 的「問題與為什麼要問」最後一行把負責人 2026-12-24 的話和「平台待決第 94 題選項甲」並排，沒有寫負責人還沒有看過第 94 題（那一行寫於 01:13，早於上次稽核的結果）。建議在啟動前的同一份修訂裡補一句。負責人的兩句常設的話我對過原文：2026-12-13 的平台目標（human_study/DECISIONS.md:3201）；2026-12-14 的收斂規則（:3493，原文是「需要解決並確定數值穩定與正確」，那一條的開頭與分流談的是判定路徑上的停算（:3493-3494）；用在遞減試驗的旋轉窗口是主線的延伸讀法）。 ｜前一次（2026-12-24 01:24，狀態 實作時自選）：2026-12-24 01:24：負責人沒有看過第 94 題：它寫於 2026-12-24 00:54，負責人的話是 00:33:14，之後主線工作階段沒有負責人的輸入。主線自己的範圍規則（DECISIONS:4401）是總括回答只涵蓋報告裡逐題列出的事，所以這一題照甲進行是依常設授權自行決定，不是負責人的決定；紀錄的最後一句也這樣標（授權自行決定），但待決檔的標題寫「依您 2026-12-24『…』照甲進行」，容易被讀成負責人選了甲。與昨天的 D-20261223-80 是同一種情形。現況：稽核當時沒有任何運算啟動（沒有 biocage_ardiag 工作階段，共用排程器只有 4 筆 biocage 佔位）。稽核進行中，診斷的預先註冊與四支程式已提交（evo 4abbc4b，2026-12-24 01:12:50；註冊寫成時間 01:04）：一個設計（p094）一個窗口（左旋），三個嘗試改小面關節模型，時間上限合計 7.95 個 GPU 小時；它還要在設定檔加六個類別。01:17 又有一筆啟動前的修訂（evo 11ab67f：被拒絕的啟動不算置入失敗；置入終點改用 f13fric_read.py 的 reached 測試）。這些我都沒有稽核（在本次稽核的版本之後），只讀了 11ab67f 對跑道的 diff。設定檔一改，已建好的 68 個第二輪案例的 preflight.json 會變成過期（h24 的指紋含整個設定檔的雜湊，h24_preflight.py:80）；h18 在啟動時會自己重查（h18_run_gpu_case.py:24-26），重查不過就不啟動。設定檔一改，R10 會再要求稽核。它不改任何判定。請負責人看第 94 題；不要可回「94 乙」。",
-   "checked": "2026-12-24 02:07",
+   "evidence": "2026-12-24 02:39：狀態不變（請負責人簽核；不要可回「94 乙」）。上次指出的缺口補上了：註冊「發射前修訂 2」第 (5) 點明寫負責人沒有看過第 94 題、照甲做是主線的讀法、2026-12-14 的規則原本談的是判定路徑上的停算。 ｜前一次（2026-12-24 02:07，狀態 實作時自選）：2026-12-24 02:07：狀態不變（請負責人簽核）。標題已更正：human_study/PI_PENDING_DECISIONS.md:1201 現在寫「您還沒有看過這一題；授權自行決定：照甲進行中；要改請說『94 乙』」，:1211 寫明這是主線的讀法、不是負責人選了甲；human_study/DECISIONS.md:4454 同樣。還沒有跟上的一處：預先註冊 ../biocage-evo/results/method/fric/ARDIAG_PREREGISTRATION.md 的「問題與為什麼要問」最後一行把負責人 2026-12-24 的話和「平台待決第 94 題選項甲」並排，沒有寫負責人還沒有看過第 94 題（那一行寫於 01:13，早於上次稽核的結果）。建議在啟動前的同一份修訂裡補一句。負責人的兩句常設的話我對過原文：2026-12-13 的平台目標（human_study/DECISIONS.md:3201）；2026-12-14 的收斂規則（:3493，原文是「需要解決並確定數值穩定與正確」，那一條的開頭與分流談的是判定路徑上的停算（:3493-3494）；用在遞減試驗的旋轉窗口是主線的延伸讀法）。 ｜前一次（2026-12-24 01:24，狀態 實作時自選）：2026-12-24 01:24：負責人沒有看過第 94 題：它寫於 2026-12-24 00:54，負責人的話是 00:33:14，之後主線工作階段沒有負責人的輸入。主線自己的範圍規則（DECISIONS:4401）是總括回答只涵蓋報告裡逐題列出的事，所以這一題照甲進行是依常設授權自行決定，不是負責人的決定；紀錄的最後一句也這樣標（授權自行決定），但待決檔的標題寫「依您 2026-12-24『…』照甲進行」，容易被讀成負責人選了甲。與昨天的 D-20261223-80 是同一種情形。現況：稽核當時沒有任何運算啟動（沒有 biocage_ardiag 工作階段，共用排程器只有 4 筆 biocage 佔位）。稽核進行中，診斷的預先註冊與四支程式已提交（evo 4abbc4b，2026-12-24 01:12:50；註冊寫成時間 01:04）：一個設計（p094）一個窗口（左旋），三個嘗試改小面關節模型，時間上限合計 7.95 個 GPU 小時；它還要在設定檔加六個類別。01:17 又有一筆啟動前的修訂（evo 11ab67f：被拒絕的啟動不算置入失敗；置入終點改用 f13fric_read.py 的 reached 測試）。這些我都沒有稽核（在本次稽核的版本之後），只讀了 11ab67f 對跑道的 diff。設定檔一改，已建好的 68 個第二輪案例的 preflight.json 會變成過期（h24 的指紋含整個設定檔的雜湊，h24_preflight.py:80）；h18 在啟動時會自己重查（h18_run_gpu_case.py:24-26），重查不過就不啟動。設定檔一改，R10 會再要求稽核。它不改任何判定。請負責人看第 94 題；不要可回「94 乙」。",
+   "checked": "2026-12-24 02:39",
    "check": "llm",
    "source": "decisions"
   },
@@ -12378,11 +12382,14 @@
     "../biocage-evo/ops/ardiag_read.py:32-35",
     "../biocage-evo/ops/ardiag_read.py:73-74",
     "../biocage-evo/ops/muramp_read.py:99",
-    "../biocage-evo/ops/muramp_read.py:103"
+    "../biocage-evo/ops/muramp_read.py:103",
+    "../biocage-evo/ops/ardiag_read.py:31-41",
+    "../biocage-evo/ops/ardiag_read.py:44-65",
+    "human_study/DECISIONS.md:4487"
    ],
-   "status": "不符",
-   "evidence": "2026-12-24 02:07：註冊寫「running 不會出現」，程式卻有一條會讓它出現的路，而且出現時被算成失敗。路徑：跑道或工作階段在運算途中被外力中斷（伺服器重啟、工作階段被關）之後，驅動程式沒有印 ARDIAG ALL DONE，可以再啟動一次；跑道 :50 對已啟動而沒有結束紀錄的窗口印「interrupted, NOT rerun」後照常結束，:20 對置入同樣；驅動程式接著跑完其餘嘗試並印 ARDIAG ALL DONE，讀數就被允許。這時 muramp_read.py:103 給被中斷的窗口狀態 running；ardiag_read.py:34 只看有沒有到保持，所以沒到保持的被中斷窗口 = stalled_before_hold；被中斷的置入有 started_at 而沒有正常結束，:73-74 與 :32 給 insertion_failed。這兩種狀態都算進「不通過」。我用正式的讀數函式在暫存資料夾的替身上試（A = 既有的真實停住窗口，B = 啟動後被中斷的置入，C = 被中斷的窗口）：三個狀態是 stalled_before_hold、insertion_failed、stalled_before_hold，研究判定印「不通過」，而實際只有一個改法被試完。讀數檔有 interrupted 欄，但狀態與判定不用它。會變的已報告數字：沒有（還沒有任何運算）。後果只在運算被外力中斷時出現；出現時「不通過」這個判定詞是錯的。註冊在啟動之後就不能改，所以請在啟動前修：讓被中斷的置入與被中斷的窗口落在不算進「不通過」的狀態，並把註冊那一句改掉（有日期的修訂），屬性測試一起改。 補一點：../biocage-evo/ops/resume_all.sh 會在伺服器重啟後自動把還沒印完成行的跑道重新啟動（接力試驗那一行，:630）；它現在沒有 ARDIAG 的行。以後如果加了，上面這條路就不需要有人動手，會自己發生。",
-   "checked": "2026-12-24 02:07",
+   "status": "符合",
+   "evidence": "2026-12-24 02:39：原不符，現在符合。更正在 evo cf6a482（02:24:58，任何運算之前）。程式現在做的（../biocage-evo/ops/ardiag_read.py）：insertion_state（:31-41）：有上限標記 → insertion_capped；沒有 started_at → not_run；到存檔點 → 往下看窗口；沒有結束紀錄或紀錄檔尾沒有求解器的錯誤結束行／看門程式字樣 → interrupted；兩樣都有才是 insertion_failed。trial_state（:44-65）：窗口啟動過而沒有結束紀錄也沒有上限標記、或有 INTERRUPTED 標記、或讀成 running → interrupted。註冊「發射前修訂 2」第 (1) 點把「running 不會出現」明寫為錯並列出新狀態，與程式相同。我用修訂後的正式讀數函式在暫存資料夾走自己的替身：上次的例子（A 真的停住、B 被中斷的置入、C 被中斷的窗口）現在是 stalled_before_hold、interrupted、interrupted，判定「無法判定」（上次是「不通過」）；置入被外力停掉而留有結束紀錄（紀錄檔沒有錯誤結束行）→ interrupted；置入以求解器的錯誤結束 → insertion_failed；三個嘗試都有真的失敗證據時仍然得到「不通過」（規則沒有被改成達不到）。ardiag_read.py --test 通過；tests/property/test_x18_ardiag_rule.py 7 項全過（測試要求：失敗狀態必須齊備每一項證據；有上限標記、中斷標記或 running 的窗口不會是 stalled_before_hold）。稽核當時仍然沒有任何運算（沒有 started_at、沒有跑道紀錄、沒有 biocage_ardiag 工作階段）。 ｜前一次（2026-12-24 02:07，狀態 不符）：2026-12-24 02:07：註冊寫「running 不會出現」，程式卻有一條會讓它出現的路，而且出現時被算成失敗。路徑：跑道或工作階段在運算途中被外力中斷（伺服器重啟、工作階段被關）之後，驅動程式沒有印 ARDIAG ALL DONE，可以再啟動一次；跑道 :50 對已啟動而沒有結束紀錄的窗口印「interrupted, NOT rerun」後照常結束，:20 對置入同樣；驅動程式接著跑完其餘嘗試並印 ARDIAG ALL DONE，讀數就被允許。這時 muramp_read.py:103 給被中斷的窗口狀態 running；ardiag_read.py:34 只看有沒有到保持，所以沒到保持的被中斷窗口 = stalled_before_hold；被中斷的置入有 started_at 而沒有正常結束，:73-74 與 :32 給 insertion_failed。這兩種狀態都算進「不通過」。我用正式的讀數函式在暫存資料夾的替身上試（A = 既有的真實停住窗口，B = 啟動後被中斷的置入，C = 被中斷的窗口）：三個狀態是 stalled_before_hold、insertion_failed、stalled_before_hold，研究判定印「不通過」，而實際只有一個改法被試完。讀數檔有 interrupted 欄，但狀態與判定不用它。會變的已報告數字：沒有（還沒有任何運算）。後果只在運算被外力中斷時出現；出現時「不通過」這個判定詞是錯的。註冊在啟動之後就不能改，所以請在啟動前修：讓被中斷的置入與被中斷的窗口落在不算進「不通過」的狀態，並把註冊那一句改掉（有日期的修訂），屬性測試一起改。 補一點：../biocage-evo/ops/resume_all.sh 會在伺服器重啟後自動把還沒印完成行的跑道重新啟動（接力試驗那一行，:630）；它現在沒有 ARDIAG 的行。以後如果加了，上面這條路就不需要有人動手，會自己發生。",
+   "checked": "2026-12-24 02:39",
    "check": "llm",
    "source": "sim"
   },
@@ -12396,11 +12403,12 @@
     "../biocage-evo/ops/muramp_read.py:93-96",
     "../biocage-evo/ops/muramp_read.py:104",
     "../biocage-evo/ops/ardiag_read.py:34",
-    "scripts/5_compute/h23_watchdog.py:89-114"
+    "scripts/5_compute/h23_watchdog.py:89-114",
+    "../biocage-evo/ops/ardiag_read.py:62-64"
    ],
-   "status": "實作時自選",
-   "evidence": "2026-12-24 02:07：註冊沒有明寫的一種情形，程式照字面把它算成失敗：窗口還在往前算、但在到達保持之前碰到 2.2 小時上限。跑道 :61-64 留下 TIME_CAP_AR_left；muramp_read.py:96 讀成 STOPPED、:104 給 not_computable_ramp；ardiag_read.py:34 給 stalled_before_hold，算進「不通過」。置入碰到上限卻是 insertion_capped，算「無法判定」；兩種上限的待遇不同，註冊沒有說明原因。被別的程式從外面停掉而留有結束紀錄的窗口（例如 kill_febio.sh、記憶體不足）也走同一條路。我用替身試過：B、C 兩個窗口在上限被停、沒到保持 → 兩個都是 stalled_before_hold，加上 A 真的停住 → 判定印「不通過」。這種情形不罕見：既有的旋轉窗口停住前時間步已縮到約 0.0002，離保持還有 0.074；改了小面之後若每步仍然很小而能算，2.2 小時可能不夠（這是我的推算，沒有運算）。看門程式的停住規則（45 分鐘內模擬時間前進不到 0.005，h23_watchdog.py:89）會在紀錄檔補一行錯誤結束，讀數的 ended 是 ERROR；上限與外力停掉的是 STOPPED；兩者現成可分。請負責人知道這個選擇；建議與 D-20261224-30 同一次修訂處理：只有求解器自己放棄或看門程式判定停住（ERROR）才算 stalled_before_hold，被上限或外力切斷（STOPPED）的不算進「不通過」；或者不改程式，但在註冊寫明「不通過」包含「2.2 小時內沒有到達保持」。",
-   "checked": "2026-12-24 02:07",
+   "status": "符合",
+   "evidence": "2026-12-24 02:39：原實作時自選，現在符合：註冊「發射前修訂 2」第 (1) 點明寫了這個選擇，程式照做。ardiag_read.py:62-64：沒有到達保持時，有上限標記、或結束方式不是求解器的錯誤結束也不是看門程式 → cut_before_hold（不算進「不通過」）；其餘才是 stalled_before_hold。我的替身：兩個窗口在上限被停、一個真的停住 → stalled_before_hold、cut_before_hold、cut_before_hold，判定「無法判定」（上次是「不通過」）；被外力停掉而留有結束紀錄的窗口 → cut_before_hold。到達保持而且已有起滑、之後才碰到上限的窗口仍是 resolved（替身：起滑係數 0.1782，結束方式 STOPPED，判定「通過」），這是第一版註冊就寫明的，沒有變。 ｜前一次（2026-12-24 02:07，狀態 實作時自選）：2026-12-24 02:07：註冊沒有明寫的一種情形，程式照字面把它算成失敗：窗口還在往前算、但在到達保持之前碰到 2.2 小時上限。跑道 :61-64 留下 TIME_CAP_AR_left；muramp_read.py:96 讀成 STOPPED、:104 給 not_computable_ramp；ardiag_read.py:34 給 stalled_before_hold，算進「不通過」。置入碰到上限卻是 insertion_capped，算「無法判定」；兩種上限的待遇不同，註冊沒有說明原因。被別的程式從外面停掉而留有結束紀錄的窗口（例如 kill_febio.sh、記憶體不足）也走同一條路。我用替身試過：B、C 兩個窗口在上限被停、沒到保持 → 兩個都是 stalled_before_hold，加上 A 真的停住 → 判定印「不通過」。這種情形不罕見：既有的旋轉窗口停住前時間步已縮到約 0.0002，離保持還有 0.074；改了小面之後若每步仍然很小而能算，2.2 小時可能不夠（這是我的推算，沒有運算）。看門程式的停住規則（45 分鐘內模擬時間前進不到 0.005，h23_watchdog.py:89）會在紀錄檔補一行錯誤結束，讀數的 ended 是 ERROR；上限與外力停掉的是 STOPPED；兩者現成可分。請負責人知道這個選擇；建議與 D-20261224-30 同一次修訂處理：只有求解器自己放棄或看門程式判定停住（ERROR）才算 stalled_before_hold，被上限或外力切斷（STOPPED）的不算進「不通過」；或者不改程式，但在註冊寫明「不通過」包含「2.2 小時內沒有到達保持」。",
+   "checked": "2026-12-24 02:39",
    "check": "llm",
    "source": "sim"
   },
@@ -12415,11 +12423,14 @@
     "human_study/al_v2/facet_test/p014_laug0_params.json",
     "human_study/al_v2/facet_test/p014_pass1_params.json",
     "human_study/al_v2/facet_test/p014_laug0_gpu4/case.log",
-    "human_study/al_v2/facet_test/p014_pass1_gpu5/case.log"
+    "human_study/al_v2/facet_test/p014_pass1_gpu5/case.log",
+    "third_party/FEBio/FEBioMech/FEContactInterface.cpp:50",
+    "third_party/FEBio/FEBioMech/FESlidingElasticInterface.cpp:301",
+    "human_study/DECISIONS.md:4489"
    ],
-   "status": "不符",
-   "evidence": "2026-12-24 02:07：註冊給嘗試 A 的依據與紀錄檔不合。2026-10-23 試的是兩個分開的案例，各改一樣：human_study/al_v2/facet_test/p014_laug0（facet_contact = {laugon: 0}，模型檔裡兩個小面接觸是 laugon 0、two_pass 1）與 p014_pass1（facet_contact = {two_pass: 0}，模型檔是 laugon 1、two_pass 0）。兩樣一起改的組合（嘗試 A 的做法）當時沒有跑過。另外，兩個案例的紀錄檔（檔案時間 2026-10-23 20:12 與 19:58）裡小面軟骨那一層仍有翻轉警告：p014_laug0_gpu4 有 87 個警告，其中 37 個在 disc_or_facet_mat5；p014_pass1_gpu5 有 9 個，其中 8 個在這一層；全部出現在各自停算的那個時間（t 4.9 與 4.88058，後伸窗口是 4.5 到 5.5），紀錄檔沒有正常結束行。human_study/DECISIONS.md:669-670 的原句是「Facet variants (pure penalty, single pass) removed the inversions but also stall at -1.2 N m」；當時的基準案例有多少個我沒有找到可以比的資料夾，所以「減少」我無法確認，「移除」與紀錄檔不合。同一句也在 ardiag_build.py:17 的註解。會變的已報告數字：沒有。影響的是嘗試 A 的依據與註冊對 A 的事先預測（翻轉警告少於十分之一、到達保持的機會一半）所站的基礎，以及「一次改一樣」的說法（見 D-20261224-33）。不改規則、不改任何判定。請在啟動前用有日期的修訂行把這一句改成紀錄檔看得到的事實。 嘗試 B 的依據我也查了：E 30 確實用過（human_study/al_v2/physio_rot_facet3 的 p002、p062 參數檔 facet_E = 30），註冊對 B 只說「用過的值」，相符。",
-   "checked": "2026-12-24 02:07",
+   "status": "符合",
+   "evidence": "2026-12-24 02:39：原不符，現在符合。註冊「發射前修訂 2」第 (3) 點把依據句更正成紀錄檔看得到的事實（兩個試算各改一樣、組合沒有跑過、兩個紀錄檔軟骨層還有 37／87 與 8／9 個警告、「減少」無法確認），與我上次查到的相同；ardiag_build.py:17 的註解同步改了（只改註解，--test 通過；建好的三個模型檔不受影響）。新的依據是「laugon 0、two_pass 關是 FEBio sliding-elastic 接觸的預設」：我在本機的 FEBio 原始碼看到相符的預設（third_party/FEBio/FEBioMech/FEContactInterface.cpp:50 是罰函數法；FESlidingElasticInterface.cpp:301 是 m_btwo_pass = false）；線上文件我沒有讀。註冊照實寫了對 A 的事先預測基礎變弱、預測原樣保留。human_study/DECISIONS.md:670-671 的舊句沒有改寫，由 :4489 更正。 ｜前一次（2026-12-24 02:07，狀態 不符）：2026-12-24 02:07：註冊給嘗試 A 的依據與紀錄檔不合。2026-10-23 試的是兩個分開的案例，各改一樣：human_study/al_v2/facet_test/p014_laug0（facet_contact = {laugon: 0}，模型檔裡兩個小面接觸是 laugon 0、two_pass 1）與 p014_pass1（facet_contact = {two_pass: 0}，模型檔是 laugon 1、two_pass 0）。兩樣一起改的組合（嘗試 A 的做法）當時沒有跑過。另外，兩個案例的紀錄檔（檔案時間 2026-10-23 20:12 與 19:58）裡小面軟骨那一層仍有翻轉警告：p014_laug0_gpu4 有 87 個警告，其中 37 個在 disc_or_facet_mat5；p014_pass1_gpu5 有 9 個，其中 8 個在這一層；全部出現在各自停算的那個時間（t 4.9 與 4.88058，後伸窗口是 4.5 到 5.5），紀錄檔沒有正常結束行。human_study/DECISIONS.md:669-670 的原句是「Facet variants (pure penalty, single pass) removed the inversions but also stall at -1.2 N m」；當時的基準案例有多少個我沒有找到可以比的資料夾，所以「減少」我無法確認，「移除」與紀錄檔不合。同一句也在 ardiag_build.py:17 的註解。會變的已報告數字：沒有。影響的是嘗試 A 的依據與註冊對 A 的事先預測（翻轉警告少於十分之一、到達保持的機會一半）所站的基礎，以及「一次改一樣」的說法（見 D-20261224-33）。不改規則、不改任何判定。請在啟動前用有日期的修訂行把這一句改成紀錄檔看得到的事實。 嘗試 B 的依據我也查了：E 30 確實用過（human_study/al_v2/physio_rot_facet3 的 p002、p062 參數檔 facet_E = 30），註冊對 B 只說「用過的值」，相符。",
+   "checked": "2026-12-24 02:39",
    "check": "llm",
    "source": "sim"
   },
@@ -12435,8 +12446,8 @@
     "../biocage-evo/ops/ardiag_start.sh:13-16"
    ],
    "status": "實作時自選",
-   "evidence": "2026-12-24 02:07：註冊比第 94 題選項甲的字多做了三件事，請負責人簽核（負責人還沒有看過第 94 題，見 D-20261224-18）。(1)「最多 3 次運算」：註冊是 3 個嘗試，每個嘗試重跑一次置入再跑一個窗口，求解器最多啟動 6 次；合計時間仍在 8 個 GPU 小時之內（7.95）。重跑置入有理由（小面在撐開時受力，重啟檔不能改接觸）。(2)「每次只改一樣東西」：嘗試 A 同時改兩個接觸參數（laugon 與 two_pass），這兩樣在 2026-10-23 是分開試的；嘗試 C 是 A 與 B 一起，共三個值。註冊自己在「問題」寫「一次改一樣」，又以「不是一次改一樣」為由排除軟接觸，前後不一致。(3) 選項甲寫結果只回答「能不能算到保持階段」；註冊的「通過」要求到達保持而且有遞減讀值，比選項甲嚴，另外把「有沒有到達保持」列為附帶報告。第 94 題的執行紀錄（:1213）有寫出三個嘗試的內容與兩個時間上限，選項甲的原句沒有改。",
-   "checked": "2026-12-24 02:07",
+   "evidence": "2026-12-24 02:39：狀態不變（請負責人簽核）。三處不同現在照實列在兩個地方：註冊「發射前修訂 2」第 (6) 點與第 94 題的新增一行（human_study/PI_PENDING_DECISIONS.md，4515ebe7）；嘗試的內容沒有改。 ｜前一次（2026-12-24 02:07，狀態 實作時自選）：2026-12-24 02:07：註冊比第 94 題選項甲的字多做了三件事，請負責人簽核（負責人還沒有看過第 94 題，見 D-20261224-18）。(1)「最多 3 次運算」：註冊是 3 個嘗試，每個嘗試重跑一次置入再跑一個窗口，求解器最多啟動 6 次；合計時間仍在 8 個 GPU 小時之內（7.95）。重跑置入有理由（小面在撐開時受力，重啟檔不能改接觸）。(2)「每次只改一樣東西」：嘗試 A 同時改兩個接觸參數（laugon 與 two_pass），這兩樣在 2026-10-23 是分開試的；嘗試 C 是 A 與 B 一起，共三個值。註冊自己在「問題」寫「一次改一樣」，又以「不是一次改一樣」為由排除軟接觸，前後不一致。(3) 選項甲寫結果只回答「能不能算到保持階段」；註冊的「通過」要求到達保持而且有遞減讀值，比選項甲嚴，另外把「有沒有到達保持」列為附帶報告。第 94 題的執行紀錄（:1213）有寫出三個嘗試的內容與兩個時間上限，選項甲的原句沒有改。",
+   "checked": "2026-12-24 02:39",
    "check": "llm",
    "source": "decisions"
   },
@@ -12453,8 +12464,8 @@
     "scripts/8_audit/h37_qa_check.py:25"
    ],
    "status": "實作時自選",
-   "evidence": "2026-12-24 02:07：讀數程式裡註冊沒有寫到的選擇，請負責人知道。(1) 窗口有效性沒有進規則：h47 在結束紀錄裡寫 valid（矩陣外的剛度項有沒有被丟掉，h47_restart_pilot.py:75-77）與 stick_memory_logged（:79）；ardiag_read.py 只讀 wall_s（:81），resolved 不看這兩欄。嘗試 A、C 改了接觸演算法，這兩欄值得看。RELAYT 的讀數有看（relayt_read.py:140）；MURAMPG 的讀數也沒有看（那 18 個窗口我這次看了 p094 的 5 個，都是 valid True、stick_memory_logged True）。(2) 保持期間的姿勢檢查沒有用：MURAMPG 的閘門 4（轉角變動大於目標的 1 % 就排除，murampg_read.py:51-52）不在 ARDIAG 的 resolved 裡；讀數檔有 theta_drift_rad，可以照報。(3) 「沒有窗口」的測試是窗口資料夾裡有沒有 cage_nodes.txt（ardiag_read.py:77），不是有沒有啟動：已啟動、但第一個輸出狀態之前就結束的窗口會是 not_run（我用替身試過），判定落在「無法判定」，方向保守，名稱不準。(4) 只讀一次的保護不防中途當掉：窗口讀值檔先寫（:78），研究檔最後才寫（:89）；中途出錯時研究檔不存在，可以再讀一次（結果是決定性的，重讀不會變）。(5) 讀數函式 read_study 沒有屬性測試（test_x18 只測兩個純函式與模型檔閘門）；發射前修訂改的正是這一段（started_at 與 reached）。我這次在替身上試過這一段：行為與修訂的說法相同。(6) facet_contact、facet_E 不在 h37 的 PILOT_KEYS（h37_qa_check.py:25）：整個正式類別如果帶了這兩個鍵，R7 的名單檢查不會報；同一集合內個別案例多帶鍵仍會被鍵集合比對抓到。現在沒有正式類別帶這兩個鍵。建議 (1) 併進啟動前的修訂（至少照報這兩欄；valid 為假的窗口不算 resolved）；其餘可以留在結論稽核裡照實寫。",
-   "checked": "2026-12-24 02:07",
+   "evidence": "2026-12-24 02:39：第 (1) 點已處理，其餘不變（主線在 human_study/DECISIONS.md:4488 記為等簽核）。第 (1) 點：resolved 現在要求窗口有效（ardiag_read.py:61；讀數自己對窗口的 stderr 紀錄數被丟掉的剛度項、對求解器紀錄找黏著記憶的證據行，:130-136，與 h47_restart_pilot.py:75、:79 是同一個測試，所以被上限切斷、沒有結束紀錄的窗口也查得到）。這個測試排在「有沒有到達保持」之前，所以真的停住但沒有證據行的窗口是 invalid_window、不算失敗；修訂第 (2) 點有寫「往哪個方向都不算答案」。我的替身：有起滑而丟了剛度項 → invalid_window；有起滑而沒有證據行 → invalid_window；真的停住而沒有證據行 → invalid_window；三種都是「無法判定」。第 (3) 點的名稱也改了：已啟動並結束而沒有節點輸出的窗口現在是 no_output（替身試過）。 ｜前一次（2026-12-24 02:07，狀態 實作時自選）：2026-12-24 02:07：讀數程式裡註冊沒有寫到的選擇，請負責人知道。(1) 窗口有效性沒有進規則：h47 在結束紀錄裡寫 valid（矩陣外的剛度項有沒有被丟掉，h47_restart_pilot.py:75-77）與 stick_memory_logged（:79）；ardiag_read.py 只讀 wall_s（:81），resolved 不看這兩欄。嘗試 A、C 改了接觸演算法，這兩欄值得看。RELAYT 的讀數有看（relayt_read.py:140）；MURAMPG 的讀數也沒有看（那 18 個窗口我這次看了 p094 的 5 個，都是 valid True、stick_memory_logged True）。(2) 保持期間的姿勢檢查沒有用：MURAMPG 的閘門 4（轉角變動大於目標的 1 % 就排除，murampg_read.py:51-52）不在 ARDIAG 的 resolved 裡；讀數檔有 theta_drift_rad，可以照報。(3) 「沒有窗口」的測試是窗口資料夾裡有沒有 cage_nodes.txt（ardiag_read.py:77），不是有沒有啟動：已啟動、但第一個輸出狀態之前就結束的窗口會是 not_run（我用替身試過），判定落在「無法判定」，方向保守，名稱不準。(4) 只讀一次的保護不防中途當掉：窗口讀值檔先寫（:78），研究檔最後才寫（:89）；中途出錯時研究檔不存在，可以再讀一次（結果是決定性的，重讀不會變）。(5) 讀數函式 read_study 沒有屬性測試（test_x18 只測兩個純函式與模型檔閘門）；發射前修訂改的正是這一段（started_at 與 reached）。我這次在替身上試過這一段：行為與修訂的說法相同。(6) facet_contact、facet_E 不在 h37 的 PILOT_KEYS（h37_qa_check.py:25）：整個正式類別如果帶了這兩個鍵，R7 的名單檢查不會報；同一集合內個別案例多帶鍵仍會被鍵集合比對抓到。現在沒有正式類別帶這兩個鍵。建議 (1) 併進啟動前的修訂（至少照報這兩欄；valid 為假的窗口不算 resolved）；其餘可以留在結論稽核裡照實寫。",
+   "checked": "2026-12-24 02:39",
    "check": "llm",
    "source": "sim"
   },
@@ -12468,8 +12479,8 @@
     "../biocage-evo/results/method/fric/ARDIAG_PREREGISTRATION.md"
    ],
    "status": "實作時自選",
-   "evidence": "2026-12-24 02:07：「先查文獻」做到哪裡，紀錄上只有一句。第 94 題 :1212 點名一份文獻（Mengoni 2021 回顧），說約一半的脊椎模型用軟接觸代表小面軟骨；註冊裡的兩句文獻說法（線彈性約 10 MPa；約一半用軟接觸）沒有寫出處。兩個 repo 裡沒有這份文獻的檔或摘錄，「約一半」與「約 10 MPa」我無法驗證。選項甲寫的另一半（FEBio 文件裡扭轉下摩擦接觸的黏滑交替與收斂準則）沒有紀錄；診斷的方向改成小面軟骨翻轉，依據是紀錄檔的元素統計（那個統計我重數過，相符，見 D-20261224-26）。負責人 2026-11-18 的規則是卡住時先查文獻並引用。請負責人知道：三個嘗試的選擇主要靠平台自己 10 月的試算紀錄，不是靠文獻；建議在註冊的修訂或結論稽核裡把出處寫全。",
-   "checked": "2026-12-24 02:07",
+   "evidence": "2026-12-24 02:39：狀態不變（請負責人知道）。出處已補：註冊「發射前修訂 2」第 (4) 點寫出文獻全名與編號（Mengoni，Biomechanics and Modeling in Mechanobiology，PMC7979651）與四段引文（95 篇裡 50 篇用軟接觸；45 篇裡 37 篇線彈性；楊氏模數中位數 10.4 MPa、範圍 10 kPa 到 3.5 GPa；61 篇裡 50 篇無摩擦），並把「薄而軟的夾層最難算」改標為主線自己的理解（來源是論壇，不是文獻）。引文我無法核對（兩個 repo 沒有存檔，我沒有讀線上全文）。FEBio 文件那一半：修訂引用 sliding-elastic 的參數表（預設值），本機原始碼的預設與它相符（見 D-20261224-32）；選項甲原寫的「扭轉下的黏滑交替、收斂準則」仍然沒有查的紀錄。 ｜前一次（2026-12-24 02:07，狀態 實作時自選）：2026-12-24 02:07：「先查文獻」做到哪裡，紀錄上只有一句。第 94 題 :1212 點名一份文獻（Mengoni 2021 回顧），說約一半的脊椎模型用軟接觸代表小面軟骨；註冊裡的兩句文獻說法（線彈性約 10 MPa；約一半用軟接觸）沒有寫出處。兩個 repo 裡沒有這份文獻的檔或摘錄，「約一半」與「約 10 MPa」我無法驗證。選項甲寫的另一半（FEBio 文件裡扭轉下摩擦接觸的黏滑交替與收斂準則）沒有紀錄；診斷的方向改成小面軟骨翻轉，依據是紀錄檔的元素統計（那個統計我重數過，相符，見 D-20261224-26）。負責人 2026-11-18 的規則是卡住時先查文獻並引用。請負責人知道：三個嘗試的選擇主要靠平台自己 10 月的試算紀錄，不是靠文獻；建議在註冊的修訂或結論稽核裡把出處寫全。",
+   "checked": "2026-12-24 02:39",
    "check": "llm",
    "source": "decisions"
   },
@@ -12532,6 +12543,96 @@
    "checked": "2026-12-24 02:07",
    "check": "llm",
    "source": "labels"
+  },
+  {
+   "id": "D-20261224-40",
+   "decisions_line": 4485,
+   "quote": "`stalled_before_hold` and `insertion_failed` now need the evidence of a real stall (end by the solver's error or the watchdog's stall rule, no time cap, an end record) … none of which counts towards 不通過. The sentence of the study verdict is unchanged; 不通過 only became harder to reach.",
+   "code": [
+    "human_study/DECISIONS.md:4485-4495",
+    "../biocage-evo/ops/ardiag_read.py:31-41",
+    "../biocage-evo/ops/ardiag_read.py:44-65",
+    "../biocage-evo/ops/ardiag_read.py:68-73",
+    "../biocage-evo/ops/ardiag_read.py:106-141",
+    "../biocage-evo/results/method/fric/ARDIAG_PREREGISTRATION.md:85-112",
+    "tests/property/test_x18_ardiag_rule.py:29-30",
+    "tests/property/test_x18_ardiag_rule.py:49-66",
+    "tests/property/test_x18_ardiag_rule.py:82-106",
+    "scripts/5_compute/h47_restart_pilot.py:74-79",
+    "scripts/5_compute/h47_restart_pilot.py:26-27",
+    "scripts/5_compute/h47_restart_pilot.py:59-60",
+    "../biocage-evo/ops/ardiag_lane.sh:54"
+   ],
+   "status": "符合",
+   "evidence": "2026-12-24 02:39：稽核的版本：evo cf6a482、平台 4515ebe7（只讀這兩個 commit 的 diff）。修訂後的程式做的事與「發射前修訂 2」寫的相同，條目的敘述也相符。(1) 研究判定函式 study_verdict（:68-73）沒有改：有 resolved → 通過；三個都是 stalled_before_hold 或 insertion_failed → 不通過；其餘 → 無法判定。(2) 兩個失敗狀態要的證據：stalled_before_hold = 置入到存檔點、窗口啟動過、有結束紀錄、沒有上限標記、沒有中斷標記、有節點輸出、不是 running、窗口有效、沒有到達保持、結束方式是求解器的錯誤結束或看門程式；insertion_failed = 沒有上限標記、啟動過、沒到存檔點、有結束紀錄、紀錄檔尾有錯誤結束行或看門程式字樣。(3) 測試的順序（:44-65）：置入狀態 → 窗口沒啟動 → 中斷 → 沒有輸出 → running → 有效性 → 到達保持與否 → 讀數狀態；我沒有找到會把「沒有答案」的情形排到失敗狀態的順序。(4) 四個新狀態都不在失敗清單，所以只會讓「不通過」更難；「通過」多了有效性一個條件，也只會更難；這兩點修訂都有寫。(5) 我用自己的替身走了 12 種組合（暫存資料夾，輸出只寫在那裡，走完已刪）：結果都與修訂的規則相同；第二次讀被拒絕；正式的結果資料夾沒有 ardiag.json。主線說它走了六種組合：我沒有看到它的替身，只能說我的十二種與它寫的結論一致。(6) 新的有效性測試對真的紀錄檔成立：我用 grep 把讀數的兩個測試套在六個已存的製程 G 窗口上（human_study/al_v2/pilot_murampGr 的 p036 四個窗口、p094 兩個窗口；結束紀錄都寫 valid true、stick_memory_logged true）：stderr 紀錄的丟棄計數都是 0，求解器紀錄第 40、41 行各有一行黏著記憶的證據行（cage_C3、cage_C4；寫在紀錄檔開頭，所以被上限切斷的運算也會有）。檔名與位置和讀數讀的相同。所以這個測試不會把正常的窗口都讀成 invalid_window。ARDIAG 的窗口也會寫出這一行：跑道啟動窗口時沒有另外設環境變數（ardiag_lane.sh:54），開關來自參數檔：h47_restart_pilot.py:26-27、:35 把置入的參數檔抄成窗口的參數檔，:59-60 把其中 restart_env 放進求解器的環境；三個已建好的參數檔 human_study/al_v2/pilot_ardiagA、B、C 的 p094_params.json 都有 BIOCAGE_STICK_MEMORY = 1（與 pilot_murampGr 的 launch_AR_left.json 記下的相同）。(7) 屬性測試 7 項全過；兩支程式的 --test 通過。驅動程式與跑道沒有改（ardiag_start.sh、ardiag_lane.sh 的雜湊與上次相同）。條目裡的其他敘述（接力試驗第二段被拒絕 11 分鐘、4 號卡被別的線佔用、保留 28／32 個執行緒）我只對了現況：稽核當時保留 28 個、4 號卡上有別的跑道、ARDIAG 沒有啟動。修訂留下的小邊角見 D-20261224-41。",
+   "checked": "2026-12-24 02:39",
+   "check": "llm",
+   "source": "sim"
+  },
+  {
+   "id": "D-20261224-41",
+   "decisions_line": 4487,
+   "quote": "interrupted（置入或窗口啟動過、沒有結束紀錄，或被外力切斷；不重跑） … 結束方式是求解器自己報錯或看門程式的停滯規則",
+   "code": [
+    "../biocage-evo/ops/ardiag_read.py:58",
+    "../biocage-evo/ops/ardiag_lane.sh:49-50",
+    "../biocage-evo/ops/ardiag_start.sh:12-16",
+    "../biocage-evo/ops/ardiag_read.py:40",
+    "../biocage-evo/ops/ardiag_read.py:63",
+    "scripts/5_compute/h23_watchdog.py:89-114",
+    "../biocage-evo/results/method/fric/ARDIAG_PREREGISTRATION.md:89",
+    "../biocage-evo/results/method/fric/ARDIAG_PREREGISTRATION.md:91"
+   ],
+   "status": "實作時自選",
+   "evidence": "2026-12-24 02:39：引文出自註冊「發射前修訂 2」（ARDIAG_PREREGISTRATION.md:89、:91），不是 DECISIONS；decisions_line 指的是記錄這次修訂的條目。修訂之後還在的小邊角，修訂沒有寫到；都不會造成錯的「通過」，前三點也不會造成錯的「不通過」。(1) 碰到上限的窗口沒有結束紀錄（h47 被 timeout 一起停掉）。驅動程式如果之後被重新啟動，跑道 :50 會給這個窗口加上 INTERRUPTED 標記，讀數 :58 就把它讀成 interrupted。我的替身：有起滑、碰到上限的窗口本來是 resolved、判定「通過」；加上這個標記後是 interrupted、判定「無法判定」。我讀了跑道 :16-50：重啟後置入有結束紀錄而跳過，到 :50 之前沒有任何一行看上限標記。只有驅動程式在印出完成行之前停掉、又被重新啟動才會發生（印出完成行之後 ardiag_start.sh:11 拒絕再啟動）；方向保守（少掉一個真的答案）。(2) 驅動程式決定要不要跑嘗試 C 時只看 normal 與上限標記（ardiag_start.sh:12），不看有效性：A 或 B 的窗口正常算完但無效時，C 不會跑，判定是「無法判定」而 C 沒有試過。我上次在稽核檔寫「不跑 C 的時候判定一定是通過」，修訂之後不再成立。(3) 修訂的文字把 interrupted 寫成「啟動過、沒有結束紀錄」；程式是「沒有結束紀錄而且沒有上限標記」（:58），程式比較合理，文字略寬。正常結束但沒有到存檔點的置入（不該發生）會落在 interrupted。(4) 「求解器的錯誤結束」是結束方式的證據，不是原因的證據：圖形處理器求解外掛出錯、或帳號被節流時看門程式判定停住，都會留下同樣的紀錄，算成 stalled_before_hold 或 insertion_failed。這一點不是修訂造成的，第一版就有，程式也分不出來。如果結果是「不通過」，結論稽核要逐個看三個嘗試的求解器紀錄與 stderr，確認停算的原因在模型而不在機器，才可以說出口。請負責人知道；我的判斷是不需要為這四點再擋啟動。",
+   "checked": "2026-12-24 02:39",
+   "check": "llm",
+   "source": "sim"
+  },
+  {
+   "id": "D-20261224-42",
+   "decisions_line": 4473,
+   "quote": "gpufe line REOPENED by the PI (two typed messages, about 01:50 and 01:58) … PI, verbatim: (1) 「把gpufe優化到有利用價值，盡量優化」 … 這些都嘗試過了嗎？如果沒有，完成到結束 … NOT read into the messages: lifting R04, a change of the capability label.",
+   "code": [
+    "human_study/DECISIONS.md:4473-4483"
+   ],
+   "status": "實作時自選",
+   "evidence": "2026-12-24 02:39：只登記，沒有稽核（不在這次指定的範圍）。負責人打了兩句話重新開啟 gpufe 線；該線把它讀成「清單上每一項都做到結束，並讓 gpufe 對一個具體用途有用」，自己訂了上限（合計 72 個圖形處理器小時、0 號卡上一條 2 執行緒的跑道），並寫明沒有讀成解除使用限制 R04 或改能力標籤。這些是該線的讀法與自訂上限，請負責人簽核。它的程式（evo eb6d55e）、平台 b37e2684 對 R04 措辭的修改、同一時段設計演化線 02:21 的條目，我都沒有讀內容。",
+   "checked": "2026-12-24 02:39",
+   "check": "llm",
+   "source": "peripheral"
+  },
+  {
+   "id": "D-20261224-43",
+   "decisions_line": 4497,
+   "quote": "`run_gaps` in evo `ops/r2_round.py` lists \"tied split deck not built\" only when the first stage ended NORMALLY … The real flow builds the second stage after an error end too.",
+   "code": [
+    "human_study/DECISIONS.md:4497-4504",
+    "../biocage-evo/ops/r2_round.py:363",
+    "../biocage-evo/ops/r2_round.py:381-382",
+    "../biocage-evo/ops/r2_round.py:501",
+    "../biocage-evo/ops/r2_round.py:504",
+    "../biocage-evo/ops/r2_lane.sh:124-127",
+    "human_study/DECISIONS.md:4287"
+   ],
+   "status": "未實作",
+   "evidence": "2026-12-24 02:39：不在這次指定的範圍；因為這個條目自己報了一條稽核觸發檔裡的錯規則，我只核對了這一點，其餘內容沒有稽核。看到的：r2_round.py:381 只有在黏死第一段的紀錄檔尾有正常結束行、而且第二段沒有輸入檔時才列「tied split deck not built」；自我測試 :501、:504 把錯誤結束的第一段當成「結果、不是缺口」。跑道 r2_lane.sh:124-127 卻是只要有案例缺第二段的輸入檔就建，不看第一段怎麼結束。現況的證據：human_study/al_v2/r2_tied_prerun 的 p160_gpu3、p161_gpu3、p174_gpu4 三個第一段都以求解器的錯誤結束（紀錄檔尾有錯誤結束行，有 resources.json 與 C3pot.txt）；p160、p161 的第二段輸入檔已建（r2_tied_split/p160/case.feb、p161/case.feb），p174 的在我第一次查的時候（2026-12-24 02:34 到 02:38 之間）還沒有，02:44 再查已經建好（檔案時間 02:38）：跑道要等同一個設計的每個第一段都結束才建第二段（r2_lane.sh:124-127），那段空檔是跑道還在進行，不是建構被拒絕。空檔期間 run_gaps 不會把 p174 列為缺口，這就是那條規則漏掉的情形。後果：第二段的建構如果被拒絕，score 會把這個設計當成沒有黏死結果，而不是缺口。還沒有發生，也還沒有任何數字：我沒有看到第一輪的 score 結果。該線寫明在 score 之前更正並先做一個唯讀的清點。更正之前不要跑第一輪的 score。登記的更正原文（human_study/DECISIONS.md:4287）寫的就是「正常結束的第一段沒有第二段輸入檔是缺口；沒有正常結束的第一段仍是結果」，程式與這句相同；錯的是這句本身，新的更正已宣布、還沒有做，所以狀態是未實作而不是不符。過渡期的清點程式 ../biocage-evo/ops/r2_tied_table.py（evo cc7c785）我沒有讀。我在 2026-12-23 13:10 把 D-20261223-72 判為符合時，接受了「第一段錯誤結束不是缺口」這個前提；這個前提與跑道的實際做法不合，所以 D-20261223-72 一併改回未實作。",
+   "checked": "2026-12-24 02:39",
+   "check": "llm",
+   "source": "sim"
+  },
+  {
+   "id": "D-20261224-44",
+   "decisions_line": 4464,
+   "quote": "a card promised to the main line was taken by the driver (corrected for every later start) … two sleeping tmux sessions of this line, `r2_keep_for_ardiag_gpu4` and `r2_keep_for_relayt_gpu1`, mark cards 4 and 1 as owned",
+   "code": [
+    "human_study/DECISIONS.md:4464-4470"
+   ],
+   "status": "實作時自選",
+   "evidence": "2026-12-24 02:39：只登記，沒有稽核（不在這次指定的範圍）。設計演化線的 02:21 條目：第一輪在 01:52 由自動程式啟動；4 號卡被它的驅動程式拿去；之後用兩個只睡覺的 tmux 工作階段把 4 號與 1 號卡標成有主。我只對了一個現況：稽核當時這兩個工作階段都在（tmux 清單）。用工作階段名稱佔卡是該線自己選的做法；條目另外列了 D-20261224-12 的三點留給負責人簽核。自動程式與 pump 在真的跑道上的行為，到現在沒有任何一次稽核看過。",
+   "checked": "2026-12-24 02:39",
+   "check": "llm",
+   "source": "peripheral"
   }
  ]
 }
