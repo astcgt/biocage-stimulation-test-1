@@ -97,10 +97,19 @@ def test_side_report_margin_and_stored_read():
     none = MR.side_report(MR.design_value({w: None for w in MR.WINDOWS}, True, 0.03), {}, {}); assert none['margin_to_adopted']['margin'] is None
 
 
-def test_read_is_refused_when_the_study_record_exists():
-    """One read: the program stops before any output when results/method/muramp/murampg.json exists (pre-registration, read-out section)."""
-    src = open(os.path.join(E, 'ops', 'murampg_read.py'), encoding='utf-8').read(); main = src[src.index("if __name__ == '__main__':"):]
-    guard = main.index("murampg.json')): sys.exit("); assert guard < main.index('json.dump(') and guard < main.index('M.read(')
+def test_read_is_refused_when_the_study_record_exists(tmp_path):
+    """One read: the program stops before any output when the study record exists (pre-registration, read-out section).
+    The lane logs come first: without the three end lines nothing is read either."""
+    root = str(tmp_path) + '/'; out = str(tmp_path / 'out'); os.makedirs(out)
+    with pytest.raises(SystemExit) as e: MR.read_study(root, out, os.path.join(out, 'none.json'))
+    assert 'lanes not finished' in str(e.value)
+    for p in MR.DESIGNS: open(root + f'{MR.WSET}_lane_{p}.log', 'w').write(f'12-23 10:00 MURAMPG LANE DONE {p}\n')
+    open(os.path.join(out, 'murampg.json'), 'w').write('{"verdict": "kept"}')
+    with pytest.raises(SystemExit) as e: MR.read_study(root, out, os.path.join(out, 'none.json'))
+    assert 'read once' in str(e.value) and os.listdir(out) == ['murampg.json'] and open(os.path.join(out, 'murampg.json')).read() == '{"verdict": "kept"}'
+    # without the record and without any run folder: every window is 'not run', no design has a value, and the study is not void
+    os.remove(os.path.join(out, 'murampg.json')); r = MR.read_study(root, out, os.path.join(out, 'none.json'))
+    assert (r['verdict'], r['n_designs_with_value'], r['gate3_void']) == ('撤回', 0, False) and all(not d['gate2']['passed'] for d in r['designs'].values())
 
 
 @pytest.mark.fe('MURAMPG-GATE2')
