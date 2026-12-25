@@ -1,0 +1,137 @@
+{
+ "what": "Verdict chain (bash ops/verdict_chain.sh 3) run in a copied tree of biocage-evo (ops/, methods/, common/, config.json, results/method/), platform repository linked beside it; the live tables were not touched. The text files of this folder are excluded from git by the ignore rule; this file holds their content.",
+ "date": "2026-12-26",
+ "runs": [
+  {
+   "n": 1,
+   "time": "03:05 to 03:10",
+   "program": "collect_split.py of evo 6b45fd9 (no hold)",
+   "class_diff": [
+    "131c131",
+    "< p131 [數值]/cycles-not-computable",
+    "---",
+    "> p131 DESIGN/cyclic-displacement-limit-lowerbound",
+    "149a150,151",
+    "> p158 GREY/friction-posterior-0.45-0.55",
+    "> p159 [觀測]/cycles-not-run"
+   ],
+   "differing_tracked_files": [
+    "results/method/fric/compression_under_friction.json",
+    "results/method/fric/shortcut_consistency.json",
+    "results/method/mu_req_field.csv",
+    "results/method/mu_req_field.json",
+    "results/method/obs01/obs01_summary.json",
+    "results/method/slipout/slipout_sheet.csv",
+    "results/method/slipout/slipout_sheet.json",
+    "results/method/split/best_by_design_merged.json",
+    "results/method/split/comp_by_design_merged.json",
+    "results/method/split/verdict_classes_merged.json",
+    "results/method/split/verdict_lists_merged.json"
+   ],
+   "table_summary": [
+    "classes_merged classes [數值]/cycles-not-computable | ['p064', 'p131'] -> ['p064']",
+    "classes_merged classes [觀測]/cycles-not-run | ['p048', 'p115'] -> ['p048', 'p115', 'p159']",
+    "classes_merged classes GREY/friction-posterior-0.45-0.55 | ['p060', 'p061', 'p062', 'p072', 'p076', 'p092', 'p117', 'p122', 'p135', 'p143'] -> ['p060', 'p061', 'p062', 'p072', 'p076', 'p092', 'p117', 'p122', 'p135', 'p143', 'p158']",
+    "classes_merged classes DESIGN/cyclic-displacement-limit-lowerbound | ['p063', 'p065', 'p077', 'p083', 'p086', 'p100', 'p101', 'p120', 'p121', 'p129', 'p139', 'p140', 'p142', 'p146'] -> ['p063', 'p065', 'p077', 'p083', 'p086', 'p100', 'p101', 'p120', 'p121', 'p129', 'p131', 'p139', 'p140', 'p142', 'p146']",
+    "classes_merged friction_grey len 10 11 only live [] only dry ['\"p158\"']",
+    "classes_merged shear_check_exceeded len 52 53 only live [] only dry ['\"p158\"']",
+    "classes_merged shear_ranking len 73 75 only live ['{\"cls\": \"[數值]/cycles-not-computable\", \"complete\": true, \"design\": \"p131\", \"flag\": \"exceeded\", \"shear'] only dry ['{\"cls\": \"[觀測]/cycles-not-run\", \"complete\": true, \"design\": \"p159\", \"flag\": \"within\", \"shear_req_max_', '{\"cls\": \"GREY/friction-posterior-0.45-0.55\", \"complete\": true, \"design\": \"p158\", \"flag\": \"exceeded\",', '{\"cls\": \"DESIGN/cyclic-displacement-limit-lowerbound\", \"complete\": true, \"design\": \"p131\", \"flag\": \"']",
+    "lists_merged open 6 6 only live ['p131'] only dry ['p159']",
+    "lists_merged fail 130 131 only live [] only dry ['p131']",
+    "lists_merged grey 10 11 only live [] only dry ['p158']",
+    "shortcut rows 75 75 type list",
+    "shortcut changed [('p131', None)] new [] gone []",
+    "obs01 /generated | 2026-12-24T00:51 -> 2026-12-26T03:10",
+    "obs01 /e06/TIED/n | 564 -> 576",
+    "obs01 /e06/TIED/exceeded_sustained | 564 -> 576",
+    "obs01 /t19/TIED/posterior_most_minus_mean_posterior_mm/n | 564 -> 576",
+    "obs01 /t19/TIED/hard_fit_rotation_z_deg/p90 | 1.1764695722699994 -> 1.182720375025204",
+    "obs01 /t19/TIED/hard_fit_rotation_z_deg/n | 564 -> 576",
+    "obs01 /t19/TIED/posterior_rim_minus_mean_mm/p90 | 0.09205369240986808 -> 0.09226338209017969",
+    "obs01 /t19/TIED/posterior_rim_minus_mean_mm/n | 564 -> 576",
+    "obs01 /t19/TIED/posterior_rim_minus_mean_mm/median | 0.028098254040418845 -> 0.02824472824596958",
+    "obs01 /t19/TIED/hard_local_max_inplane_mm/p90 | 0.1584407074363153 -> 0.15841590003861475",
+    "obs01 /t19/TIED/hard_local_max_inplane_mm/n | 564 -> 576",
+    "obs01 /t19/TIED/hard_local_max_inplane_mm/median | 0.06665860968138987 -> 0.06645929758457716",
+    "obs01 /t19/TIED/hard_fit_minus_mean_mm/p90 | 0.013319903831953054 -> 0.013284892653073421",
+    "obs01 /t19/TIED/hard_fit_minus_mean_mm/n | 564 -> 576",
+    "obs01 /rows | [{'config': 'TIED', 'design': 'p001', 'window': 'flexion', 'case_dir': 'physio_rot/p001_gpu6', 'eval_point': N -> [{'config': 'TIED', 'design': 'p001', 'window': 'flexion', 'case_dir': 'physio_rot/p001_gpu6', 'eval_point': N",
+    "obs01 /wall_s | 1.3 -> 236.5",
+    "obs01 /windows | 729 -> 741",
+    "obs01 /status/ok | 729 -> 741",
+    "mu_req_field.json _meta False",
+    "obs01 mu_req_meta/n_designs | 149 -> 151",
+    "obs01 mu_req_meta/generated | 2026-12-24 00:51 -> 2026-12-26 03:06",
+    "compression designs equal True ['time']"
+   ]
+  },
+  {
+   "n": 2,
+   "time": "03:16 to 03:17",
+   "program": "first version of the hold (name contains \"_r2\" or starts with \"r2_\"); replaced, it would have held the archive sets physio_rot_r2 and physio_rot_r2_p001try",
+   "note": "no file kept; the class diff read at the time was the one line of p131"
+  },
+  {
+   "n": 3,
+   "time": "03:19",
+   "program": "collect_split.py of evo 0462006 (fixed hold by name prefix)",
+   "class_diff": [
+    "131c131",
+    "< p131 [數值]/cycles-not-computable",
+    "---",
+    "> p131 DESIGN/cyclic-displacement-limit-lowerbound"
+   ],
+   "differing_tracked_files": [
+    "results/method/fric/compression_under_friction.json",
+    "results/method/fric/shortcut_consistency.json",
+    "results/method/mu_req_field.csv",
+    "results/method/mu_req_field.json",
+    "results/method/obs01/obs01_summary.json",
+    "results/method/slipout/slipout_sheet.csv",
+    "results/method/slipout/slipout_sheet.json",
+    "results/method/split/comp_by_design_merged.json",
+    "results/method/split/verdict_classes_merged.json",
+    "results/method/split/verdict_lists_merged.json"
+   ],
+   "table_summary": [
+    "comp_by_design_merged.json 149 149 changed ['p131'] new []",
+    "best_by_design_merged.json 94 94 changed [] new []",
+    "slipout_sheet.json 149 149 changed ['p131'] new []",
+    "compression_under_friction.json 75 75 changed [] new []",
+    "{'both': (3, 3), 'comp_pass_slip_open': (0, 0), 'open': (6, 5), 'fail': (130, 131), 'grey': (10, 10)}",
+    "classes keys changed ['classes', 'shear_ranking'] {'[數值]/cycles-not-computable': (2, 1), 'DESIGN/cyclic-displacement-limit-lowerbound': (14, 15)}",
+    "mu_req 149 149 [('p131', ['verdict_class'])]",
+    "shortcut 75 75 [('p131', None)]",
+    "obs01 keys changed ['generated', 'wall_s']"
+   ]
+  },
+  {
+   "n": 4,
+   "time": "04:12 to 04:13",
+   "program": "collect_split.py of evo 845db58 (the hold switches itself off when a round-2 set is among SETS)",
+   "class_diff": [
+    "131c131",
+    "< p131 [數值]/cycles-not-computable",
+    "---",
+    "> p131 DESIGN/cyclic-displacement-limit-lowerbound"
+   ],
+   "differing_tracked_files": [
+    "results/method/fric/compression_under_friction.json",
+    "results/method/fric/shortcut_consistency.json",
+    "results/method/mu_req_field.csv",
+    "results/method/mu_req_field.json",
+    "results/method/obs01/obs01_summary.json",
+    "results/method/slipout/slipout_sheet.csv",
+    "results/method/slipout/slipout_sheet.json",
+    "results/method/split/comp_by_design_merged.json",
+    "results/method/split/verdict_classes_merged.json",
+    "results/method/split/verdict_lists_merged.json"
+   ],
+   "note": "class list and list of differing tracked files equal run 3"
+  }
+ ],
+ "patch_scripts": {
+  "held_patch.py": "import sys\np = sys.argv[1]; s = open(p).read()\nA = \"sig, feat = {}, {}\\nfor f in sorted(glob.glob(R + '*/p*/case.json')):\\n    if not valid(f) or 'degr' in f: continue        # degr* rescale E_soft on purpose\\n\"\nB = (\"# Run sets held out of the record (2026-12-26): the folders of round 2 of the design evolution. Whether their designs enter this record is PI pending\\n\"\n     \"# item 98 (not decided). Without this line a round-2 replicate of an archive design entered on the archive design's evidence (p158 = p122,\\n\"\n     \"# p159 = p086 = p100 = p142: two new rows and four changed 'duplicates' fields in a chain run of 2026-12-26 in a copied tree). The round-2 mirror\\n\"\n     \"# (ops/r2_chain_mirror.py) must set HELD_PREFIX to () in its copy; the mirror built 2026-12-25 holds the program as it was.\\n\"\n     \"# By the first part of the set name (not by 'r2' anywhere in it: physio_rot_r2 is an archive set).\\n\"\n     \"HELD_PREFIX = ('r2_', 'pilot_mu03_r2')\\n\"\n     \"HELD_SETS = lambda f: f[len(R):].split('/')[0].startswith(HELD_PREFIX)\\n\"\n     \"sig, feat = {}, {}\\nfor f in sorted(glob.glob(R + '*/p*/case.json')):\\n    if HELD_SETS(f) or not valid(f) or 'degr' in f: continue        # degr* rescale E_soft on purpose\\n\")\nC = \"    q = pid(f)\\n    if not q or q in feat or not valid(f): continue\\n\"\nDn = \"    q = pid(f)\\n    if not q or q in feat or HELD_SETS(f) or not valid(f): continue\\n\"\nassert s.count(A) == 1 and s.count(C) == 1, (s.count(A), s.count(C))\nopen(p, 'w').write(s.replace(A, B).replace(C, Dn)); print('patched', p)\n",
+  "held_patch_v2.py": "import sys\np = sys.argv[1]; s = open(p).read()\nA = (\" The round-2 mirror\\n# (ops/r2_chain_mirror.py) must set HELD_PREFIX to () in its copy; the mirror built 2026-12-25 holds the program as it was.\\n\"\n     \"# By the first part of the set name (not by 'r2' anywhere in it: physio_rot_r2 is an archive set).\\n\"\n     \"HELD_PREFIX = ('r2_', 'pilot_mu03_r2')\\n\")\nB = (\"\\n# The hold is in force only while no round-2 set is among SETS. A chain that is told to read round-2 sets (the round-2 mirror adds them to SETS;\\n\"\n     \"# a decision of item 98 would do the same here) scans their folders as every other set, with no further line to change. The first form\\n\"\n     \"# (2026-12-26 03:37, a fixed hold) would have left such a chain with rows of round-2 designs that are not pooled with their archive twins and\\n\"\n     \"# have no design features, without any error (layer-B audit D-20261226-27). The mirror built 2026-12-25 holds the program as it was.\\n\"\n     \"# By the first part of the set name (not by 'r2' anywhere in it: physio_rot_r2 is an archive set).\\n\"\n     \"R2_PREFIX = ('r2_', 'pilot_mu03_r2')\\n\"\n     \"HELD_PREFIX = () if any(s.startswith(R2_PREFIX) for s in SETS) else R2_PREFIX\\n\")\nassert s.count(A) == 1, s.count(A)\nopen(p, 'w').write(s.replace(A, B)); print('patched', p)\n"
+ }
+}
