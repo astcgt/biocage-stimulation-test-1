@@ -1,7 +1,7 @@
 {
  "meta": {
   "note": "Register: one entry per PI decision that the code must implement. status in {符合, 不符, 未實作, 實作時自選, PI待決, unmapped}. check = h37 check id or 'llm' (judged by the qa-auditor agent). last_llm_audit is set by the auditor, never by h37.",
-  "last_llm_audit": "2026-12-25 22:32",
+  "last_llm_audit": "2026-12-26 03:26",
   "gate_files": [
    "scripts/3_cage_case/h14_build_case.py",
    "scripts/6_active_learning/h22_active_learning.py",
@@ -88,7 +88,7 @@
    "../biocage-evo/ops/r2_chain_mirror.py",
    "../biocage-evo/ops/r2_finish.py"
   ],
-  "audit_report": "human_study/qa/audits/QA_AUDIT_2026-12-25a.md",
+  "audit_report": "human_study/qa/audits/QA_AUDIT_2026-12-26a.md",
   "note_15_10": "statuses updated by the main session after the 14:50-15:00 label maintenance; register content from the qa-auditor run of 14:41",
   "note_20261105": "second LLM audit (qa-auditor) 2026-11-05 04:13-04:21: PI decisions of 04:10 registered (D-20261105-*); 11 existing items revised; 不符 D-20261104-L1, D-20261104-L5, D-20261105-L3 (label / document text and numbers, no verdict change)",
   "note_recheck": "2026-11-05 04:29: re-check after main-session fixes (DECISIONS 04:24 / 04:25 / 04:28 entries): D-20261104-L1, D-20261104-L5, D-20261105-L3 -> 符合; D-20261105-6 -> 符合; new D-20261105-S4 (NUM-10 pass with threshold exception, PI sign-off), D-20261105-L6 (labels stale after gate-file edits). 不符 0.",
@@ -174,7 +174,8 @@
   "note_gate_files_20261225a": "qa-auditor 2026-12-25 16:57：稽核觸發檔加 3 個（81 -> 84）：../biocage-evo/ops/r2_retarget.py（sha256 99d8a3ad3d060273；它會啟動補跑的跑道）、r2_chain_mirror.py（59f682130ca52bbc；修補清單、diff 規則、計分讀哪一份表）、r2_finish.py（0384e1ac593ca508；它在關卡檔之後自己取計分）；三支都逐行讀過。之後這三支再改，h37 的 R10 會提醒再稽核（包含更正 D-20261225-9 的那一次修改）。沒有加、仍然建議的：../biocage-evo/ops/r2_eval.py（讀摩擦窗口；沒有稽核）、r2_ideation.py、r2_gpufe_lane.sh；scripts/5_compute/wait_quota.sh。r2_tied_table.py 只讀不寫，沒有加。",
   "note_20261225a": "qa-auditor 2026-12-25 16:57：窄範圍稽核 2026-12-25a（只看設計演化線第二輪批次 r1；由設計演化線的工作階段要求，主線的工作階段不在）。稽核的版本：平台 a7bbfa71（DECISIONS.md 4555 行，sha256 8fa84a0a924db826）、evo 7cd6392，加上 evo 工作目錄裡 foreman 未提交的 ops/resume_all.sh（39470c35d864d8d7；foreman 在 12-25 16:55:40 與 16:58:54 又改了兩次，未提交的 33 行我都讀了，見 D-20261224-21）。第一次登記是 16:57；因為 16:58:54 那次修改，重讀之後在 2026-12-25 17:01 再登記一次。稽核進行中該線提交了三次（evo 6dd583c 之後的 fda2e66、7cd6392；平台 a7bbfa71），我都重讀了；登記前再核對一次 sha256，除了 resume_all.sh 都沒有變。未實作 → 符合：D-20261224-43、D-20261223-72。未實作 → PI待決：D-20261223-46（待決第 98 題）。加註、狀態不變：D-20261223-92（未實作）；D-20261224-12、-21、-42、-44、D-20261223-86、-73、-63（實作時自選，沒有代負責人簽核）。新增 24 條（D-20261225-1 到 -24）：不符 1 條（D-20261225-9：鏡像的 diff 比註冊的規則鬆；diff 還沒有跑過，沒有任何已報告的數字、類別、判定或通過名單因此改變）；未實作 2 條（-15、-18）；實作時自選 8 條；PI待決 2 條（待決第 97、98 題）；符合 11 條。登記後的計數：{\"符合\": 661, \"未實作\": 19, \"實作時自選\": 141, \"PI待決\": 11, \"不符\": 1}。這個時間戳蓋到、但沒有稽核內容的：DECISIONS.md:4525-4539（gpufe 線 2026-12-25 16:23 的條目）與待決第 96 題（只登記，D-20261225-23）；../biocage-evo/ops/r2_eval.py 與 r2_round.py 的 read（讀數工作還在排隊）；鏡像的任何一次完整執行、diff、marks、score（都還沒有發生）；補跑其餘 25 個案例的啟動。計分關卡檔 work/round2/r1/finish/AUDIT_OK 不是稽核員寫的，我沒有寫。時間戳之後才出現、沒有稽核的：evo d9c8775（17:01:55，gpufe 線的三個檔，不是稽核觸發檔）。2026-12-25 17:09 補了七處文字（D-20261225-1、-2、-4、-7、-10、D-20261223-46 與本註記），沒有改任何狀態；補之前再核對一次 sha256，稽核過的檔都沒有變。",
   "note_20261225a_addendum": "2026-12-25 22:02 補記（稽核 2026-12-25a，同一份報告檔文末的「補記」；17:17 到 17:42 與 21:49 起兩段）。複查的東西：evo 9adadf7 對 r2_chain_mirror.py（5c5af4be7c46b0d0）與 r2_finish.py（1a7e7e98a0d895a5）的更正；evo ea5b829 對 r2_retarget.py（a9f1827aea873fcc）的佔位規則；平台 17:16 的條目（DECISIONS.md:4557-4567）；21:58 的條目裡 :4596-4602 與 :4605。這三支稽核觸發檔只讀了改過的地方；其他稽核觸發檔的 sha256 與 17:01 相同（resume_all.sh 39470c35d864d8d7）。結果：D-20261225-9 仍是不符（三點已更正；鏡像少一張表照樣通過；兩張表最上層的內容不比也不列，預演裡已有一次：p013、p037）；D-20261225-15 改為符合；D-20261225-16 不變；新增 D-20261225-25、-28（實作時自選）、-26、-29（符合）、-27（未實作）、-30（實作時自選，只登記）、-31（PI待決，只登記）。**這次的時間戳蓋過、但沒有稽核的**：evo 9868f34 與 1a13ea2（r2_ideation.py、修訂 2026-12-25d）、平台 17:40 的條目（下一輪第一批之前要稽核）；gpufe 線 21:49 的條目與它的提交；21:58 條目的 :4603、:4604、待決第 99 題。計分關卡檔 AUDIT_OK 不是稽核員寫的，沒有寫。登記時 evo 在 1a13ea2、平台在 81fd8979。",
-  "note_20261225a_addendum2": "2026-12-25 22:32 第二次補記（稽核 2026-12-25a，同一份報告檔文末）。複查的東西：evo 1f26340 對 r2_chain_mirror.py（9c4df86b4ea1e054）與 r2_finish.py（45cf336c1f7fa982）的更正；修訂 prereg_amendment_2026-12-25e.json（ad6c2b065d6fa82c）裡 false_fail_candidates 的選擇；第二次差異檢查 results/round2/chain_r1/outside_diff.json（22:10:16，fc92e8059edccb1c）；平台 22:11 的條目（DECISIONS.md:4608-4619）。結果：D-20261225-9 改為符合；新增 D-20261225-32、-34（實作時自選）、-33（符合）；D-20261225-16、-25、-29 的證據更新。登記簿沒有不符。這次的時間戳蓋過、但沒有稽核的：evo 9868f34 與 1a13ea2（r2_ideation.py、修訂 25d）與平台 17:40 的條目（D-20261225-30 只登記），第二輪第一個批次之前要稽核；gpufe 線的提交與它 21:49 的條目。其他稽核觸發檔沒有重讀；fric_compression.py、collect_split.py、r2_score.py、r2_retarget.py、r2_round.py、mu_req_field.py 的 sha256 與上次讀的時候相同。兩支 selftest 沒有執行。真的 score 還沒有發生。"
+  "note_20261225a_addendum2": "2026-12-25 22:32 第二次補記（稽核 2026-12-25a，同一份報告檔文末）。複查的東西：evo 1f26340 對 r2_chain_mirror.py（9c4df86b4ea1e054）與 r2_finish.py（45cf336c1f7fa982）的更正；修訂 prereg_amendment_2026-12-25e.json（ad6c2b065d6fa82c）裡 false_fail_candidates 的選擇；第二次差異檢查 results/round2/chain_r1/outside_diff.json（22:10:16，fc92e8059edccb1c）；平台 22:11 的條目（DECISIONS.md:4608-4619）。結果：D-20261225-9 改為符合；新增 D-20261225-32、-34（實作時自選）、-33（符合）；D-20261225-16、-25、-29 的證據更新。登記簿沒有不符。這次的時間戳蓋過、但沒有稽核的：evo 9868f34 與 1a13ea2（r2_ideation.py、修訂 25d）與平台 17:40 的條目（D-20261225-30 只登記），第二輪第一個批次之前要稽核；gpufe 線的提交與它 21:49 的條目。其他稽核觸發檔沒有重讀；fric_compression.py、collect_split.py、r2_score.py、r2_retarget.py、r2_round.py、mu_req_field.py 的 sha256 與上次讀的時候相同。兩支 selftest 沒有執行。真的 score 還沒有發生。",
+  "note_20261226a": "qa-auditor 2026-12-26 03:26：窄範圍稽核 2026-12-26a（只看主線 2026-12-26 的三次讀數 ARDIAG、RELAYT、CYC8G3 與它們的紀錄；由主線的工作階段要求）。稽核的版本：平台 b5e1aaee（DECISIONS.md 4685 行，sha256 01d6d5d1e2604cb4；RESUME_CHECKPOINT.md 未提交，172be034b121ef68）、evo 6b45fd9。登記前再算一次 15 個檔的 sha256，都沒有變。三個研究的判定都是註冊的規則給的判定（D-20261226-2、-3、-4：符合）；現行判定鏈沒有重跑、不重跑的理由在程式裡成立（D-20261226-10：符合）；CYC8G3 結論稽核的修訂站得住（D-20261226-9：符合）。新增 18 條（D-20261226-1 到 -18）：不符 4 條（-5：CYC8G3 結論稽核第 22 行把註冊對 run B 的寫法寫錯；-6：待決第 82 題「小試驗顯示交棒本身不是問題」；-7：待決第 94 題甲二把嘗試 C 的設定寫成只有軟骨 30 MPa；-8：三個數字的四捨五入 0.094、0.813、0.819）。四條都是句子或三位小數，沒有任何判定、類別、計數、通過名單、下限因此改變。實作時自選 4 條（-11、-12、-17、-18）；PI待決 2 條（-13、-14：待決第 82、94 題）；符合 8 條。加註、狀態不變：D-20261223-69（未實作）、D-20261223-38（符合）、D-20261222-3（PI待決）、D-20261224-18（實作時自選）。登記後的計數：{\"符合\": 674, \"未實作\": 19, \"實作時自選\": 150, \"PI待決\": 14, \"不符\": 4}。這個時間戳蓋到、但沒有稽核內容的：DECISIONS.md:4621-4638、4640-4653、4655-4664、4666-4673（設計演化線 2026-12-25 22:42、23:03 與 gpufe 線 22:56、2026-12-26 02:42 的條目；只登記，D-20261226-17）、待決第 96 題的新增文字、兩條線在 22:32 之後的提交與程式；主線 2026-12-26 03:05 在暫存複本裡跑的判定鏈（只確認正式的九張表沒有變，D-20261226-18）。沒有執行任何讀數程式，三個研究的峰值沒有從節點輸出重算。稽核觸發檔清單沒有改。 2026-12-26 03:34 補：登記後依複查改了五處文字（D-20261226-4、-5、-8、-9、-10、-16 的證據欄），沒有改任何狀態，時間戳不變；改之前再算一次稽核過的檔的 sha256，都沒有變。"
  },
  "items": [
   {
@@ -9902,8 +9903,8 @@
     "human_study/DECISIONS.md:3939"
    ],
    "status": "PI待決",
-   "evidence": "2026-12-23 08:21：狀態不變（PI待決）。第 82 題仍標「先照甲做」，負責人還沒有回覆。上次我提的條件（任何加跑之前要有 commit 過的預先註冊）已成立：見 D-20261223-23。小試驗本身是主線自選，見 D-20261223-33；它的讀數程式少一個條件，見 D-20261223-37。 ｜前一次：2026-12-23 04:27 窄範圍複查（平台 026247e0、65e392e5；evo 5cf0e2b、822e02d；DECISIONS:3966-4000）：未實作 -> PI待決。題目已寫給負責人：待決第 82 題（human_study/PI_PENDING_DECISIONS.md:898-914；這個檔還沒 commit，因為同時有 gpufe 線的題目）。圈數與 72 小時上限的選項（甲：p094、p110 分三段接力到 24 圈，每段一次啟動、上限不變；乙：不加跑；丙：一次跑 24 圈，上限改約 130 小時）等負責人回覆。題目裡的數字我對過 cyc8g.json：p094 run A 0.514 → 0.676、run B 0.532 → 0.678 毫米，最後四圈每圈多 0.015–0.023；p110 最後三圈每圈多 0.007–0.016；p036 最後兩圈變化 ≤ 0.003；穩定的定義在 e10_cycles.py:80-87（最後兩次變化都在雜訊內）。還沒有的：PHY-10 的預先註冊檔（../biocage-evo/results/method/e10/ 只有 CYC8* 的註冊檔）。這不算逾期：沒有任何超過 8 圈的運算。提醒：題目標「先照甲做（授權自行決定）」；照決策原文，任何加跑都要先有自己的預先註冊並 commit，接力小試驗也是運算。 ｜前一次：前半「現在不做」符合：PHY-10 FRIC 狀態 not_run，沒有任何超過 8 圈的運算。後半的觸發條件已發生：通過名單在 12-23 03:18 定案（p036、p094、p110）。還沒有的東西：PHY-10 的預先註冊檔（../biocage-evo/results/method/e10/ 沒有）、給負責人的圈數與 72 小時上限的題目（PI_PENDING_DECISIONS.md 沒有新題，只有第 71 題 (b) 的舊文）。DECISIONS:3939 把它排在第 3 順位、註明「cycles and the 72 h cap go to the PI」。不是錯誤，是到期待辦：下一份匯報要帶這一題。",
-   "checked": "2026-12-23 08:21",
+   "evidence": "2026-12-26 03:26：狀態不變（PI待決）。接力小試驗 2026-12-26 02:44 讀完，註冊的規則給「無法判定」（D-20261226-3）；題目照註冊回到負責人，新一輪選項是甲二、乙、丙（human_study/PI_PENDING_DECISIONS.md:963、985-989）。負責人仍沒有回覆過這一題。丙案的一句說明不符（D-20261226-6）；甲二是主線新加的選項（D-20261226-13）。 ｜前一次（2026-12-23 08:21，狀態 PI待決）：2026-12-23 08:21：狀態不變（PI待決）。第 82 題仍標「先照甲做」，負責人還沒有回覆。上次我提的條件（任何加跑之前要有 commit 過的預先註冊）已成立：見 D-20261223-23。小試驗本身是主線自選，見 D-20261223-33；它的讀數程式少一個條件，見 D-20261223-37。 ｜前一次：2026-12-23 04:27 窄範圍複查（平台 026247e0、65e392e5；evo 5cf0e2b、822e02d；DECISIONS:3966-4000）：未實作 -> PI待決。題目已寫給負責人：待決第 82 題（human_study/PI_PENDING_DECISIONS.md:898-914；這個檔還沒 commit，因為同時有 gpufe 線的題目）。圈數與 72 小時上限的選項（甲：p094、p110 分三段接力到 24 圈，每段一次啟動、上限不變；乙：不加跑；丙：一次跑 24 圈，上限改約 130 小時）等負責人回覆。題目裡的數字我對過 cyc8g.json：p094 run A 0.514 → 0.676、run B 0.532 → 0.678 毫米，最後四圈每圈多 0.015–0.023；p110 最後三圈每圈多 0.007–0.016；p036 最後兩圈變化 ≤ 0.003；穩定的定義在 e10_cycles.py:80-87（最後兩次變化都在雜訊內）。還沒有的：PHY-10 的預先註冊檔（../biocage-evo/results/method/e10/ 只有 CYC8* 的註冊檔）。這不算逾期：沒有任何超過 8 圈的運算。提醒：題目標「先照甲做（授權自行決定）」；照決策原文，任何加跑都要先有自己的預先註冊並 commit，接力小試驗也是運算。 ｜前一次：前半「現在不做」符合：PHY-10 FRIC 狀態 not_run，沒有任何超過 8 圈的運算。後半的觸發條件已發生：通過名單在 12-23 03:18 定案（p036、p094、p110）。還沒有的東西：PHY-10 的預先註冊檔（../biocage-evo/results/method/e10/ 沒有）、給負責人的圈數與 72 小時上限的題目（PI_PENDING_DECISIONS.md 沒有新題，只有第 71 題 (b) 的舊文）。DECISIONS:3939 把它排在第 3 順位、註明「cycles and the 72 h cap go to the PI」。不是錯誤，是到期待辦：下一份匯報要帶這一題。",
+   "checked": "2026-12-26 03:26",
    "source": "verdict",
    "check": "llm"
   },
@@ -10686,8 +10687,8 @@
     "../biocage-evo/results/method/e10/"
    ],
    "status": "符合",
-   "evidence": "稽核時成立：平台 human_study/al_v2 沒有任何 24 圈的集合資料夾，evo 的 results/method/e10 只有 RELAYT 與 CYC8* 的註冊檔，沒有 24 圈的預先註冊或建構程式；小試驗還沒有起跑。這是持續條件，下一次稽核再看。",
-   "checked": "2026-12-23 08:21",
+   "evidence": "2026-12-26 03:26：仍然符合。小試驗已讀（判無法判定）、結論稽核通過；沒有任何 24 圈的資料夾、設定類別、預先註冊或運算；待決第 82 題標題寫「在您回覆前不排 24 圈」。見 D-20261226-13、-15。 ｜前一次（2026-12-23 08:21，狀態 符合）：稽核時成立：平台 human_study/al_v2 沒有任何 24 圈的集合資料夾，evo 的 results/method/e10 只有 RELAYT 與 CYC8* 的註冊檔，沒有 24 圈的預先註冊或建構程式；小試驗還沒有起跑。這是持續條件，下一次稽核再看。",
+   "checked": "2026-12-26 03:26",
    "check": "llm",
    "source": "verdict"
   },
@@ -11203,8 +11204,8 @@
     "../biocage-evo/results/method/fric/f13fric.json"
    ],
    "status": "未實作",
-   "evidence": "2026-12-24 02:07：狀態不變（未實作）。scripts/5_compute/h18_run_gpu_case.py 沒有動（sha256 7e22ebf5b699d468；:58-59 仍讀第一個 .log）。ARDIAG 不用這個欄位，這次我逐行確認：讀數 ../biocage-evo/ops/ardiag_read.py:73-74 與跑道 ardiag_lane.sh:43 都用 f13fric_read.py 的 reached 條件。我把這三個條件用手套在既有的三個製程 G 置入（pilot_murampG 的 p036_gpu4、p094_gpu1、p110_gpu3）：三個都是正常結束行在、最後收斂時間 3.5、case.dmp 在，所以好的置入不會被誤判成失敗。ARDIAG 驅動程式用的 normal 欄是 h47 的（resources_AR_left.json，h47_restart_pilot.py:73-76 以檔名讀窗口自己的 case.log），不是 h18 的。 ｜前一次（2026-12-24 01:24，狀態 未實作）：2026-12-24 01:24：狀態不變（未實作）。沒有動：scripts/5_compute/h18_run_gpu_case.py 最後一次 commit 是 2026-12-14。第一輪與 ARDIAG 都會由 h18 跑置入。我看到的讀法都不靠這個欄位：r2_round.py 的 run_gaps 與 r2_autopilot.py:113 直接讀 case.log 的正常結束行；ardiag_lane.sh 在 evo 4abbc4b 是第 35 行讀正常結束行；evo 11ab67f（01:17，我只讀了這個 commit 對這支檔的 diff）改成呼叫 f13fric_read.py 的 reached 測試（現在的第 43 行）。修正前不要用置入的 normal 欄。 ｜前一次（2026-12-23 11:58，狀態 未實作）：2026-12-23 11:58 補：狀態不變（未實作）。scripts/5_compute/h18_run_gpu_case.py 沒有動（檔案時間 12-09 23:13，sha256 7e22ebf5b699d468，:58-59 仍讀第一個 .log）。f13fric_read.py 已不讀這個欄位（改讀 case.log，:26-29）；已存的 f13fric.json 仍是 normal: false，不重寫、不引用。 ｜說法成立，而且不只四個資料夾。h18:58 讀的是 glob 回傳的第一個 .log；資料夾裡有 case.log 與 h18 自己開的 stderr.log（:54），順序由檔案系統決定。我掃了 al_v2 底下 1,261 個同時有 resources.json 與 case.log 的運算資料夾：13 個的 normal 欄是 false 而求解器紀錄檔有正常結束行、exit 是 0。四個是 F13FRIC 的置入（pilot_mu03G 的 p003_gpu3、p027_gpu4、p048_gpu5、p115_gpu1）；九個在 numconv_hz01（p036、p052、p060、p113、p146 的 gpu1，以及 inplane、layerfix 各兩個）。反方向（欄位 true 而沒有正常結束）0 個。h47 與 relay_run.py 讀的是指定的 case.log，沒有這個問題。誰讀置入的這個欄位：(1) f13fric_read.py:35，所以已提交的 f13fric.json 把四個置入都記成 normal false；這是寫錯的值，判定不用它（判定用 checkpoint，:69-70）。(2) h50_relG_batch.py:66 用它找已完成的置入；physio_relG 沒有受影響的資料夾，現在沒有後果。(3) relayt_build.py:82 讀 run A 的欄位，那個資料夾是 true 而且正確。numconv_hz01 的讀數程式不讀這個欄位。MURAMPG、RELAYT、F13FRIC2、CYC8G3 的讀數都不靠它：murampg_read.py:34-35 與 relayt 的各段紀錄都直接讀 case.log。沒有任何已報告或待出的判定依賴這個欄位。列為未實作而不是不符：沒有決策條文規定這個欄位，但它是稽核觸發檔裡的缺陷，修正前任何程式都不該用置入的 normal 欄。引用 f13fric.json 時不要引用 insertion.normal。",
-   "checked": "2026-12-24 02:07",
+   "evidence": "2026-12-26 03:26：狀態不變（未實作）。scripts/5_compute/h18_run_gpu_case.py 沒有動。新的兩個例子：pilot_cyc8g56GNdt/p131_gpu5 與 p131r1_gpu6 的 resources.json 都寫 normal 為真，而它們的 w_flexion/case.log 最後一行是看門程式寫的錯誤結束行（停在 t 13.8544 與 16.0134）。CYC8G3 結論稽核第 29 行照實寫了這一點；讀數程式 ops/cyc8g_read.py 不用這個欄位（它用算到的時間與峰值個數）。修正前仍然不要用 h18 的 normal 欄判斷多窗口運算有沒有算完。 ｜前一次（2026-12-24 02:07，狀態 未實作）：2026-12-24 02:07：狀態不變（未實作）。scripts/5_compute/h18_run_gpu_case.py 沒有動（sha256 7e22ebf5b699d468；:58-59 仍讀第一個 .log）。ARDIAG 不用這個欄位，這次我逐行確認：讀數 ../biocage-evo/ops/ardiag_read.py:73-74 與跑道 ardiag_lane.sh:43 都用 f13fric_read.py 的 reached 條件。我把這三個條件用手套在既有的三個製程 G 置入（pilot_murampG 的 p036_gpu4、p094_gpu1、p110_gpu3）：三個都是正常結束行在、最後收斂時間 3.5、case.dmp 在，所以好的置入不會被誤判成失敗。ARDIAG 驅動程式用的 normal 欄是 h47 的（resources_AR_left.json，h47_restart_pilot.py:73-76 以檔名讀窗口自己的 case.log），不是 h18 的。 ｜前一次（2026-12-24 01:24，狀態 未實作）：2026-12-24 01:24：狀態不變（未實作）。沒有動：scripts/5_compute/h18_run_gpu_case.py 最後一次 commit 是 2026-12-14。第一輪與 ARDIAG 都會由 h18 跑置入。我看到的讀法都不靠這個欄位：r2_round.py 的 run_gaps 與 r2_autopilot.py:113 直接讀 case.log 的正常結束行；ardiag_lane.sh 在 evo 4abbc4b 是第 35 行讀正常結束行；evo 11ab67f（01:17，我只讀了這個 commit 對這支檔的 diff）改成呼叫 f13fric_read.py 的 reached 測試（現在的第 43 行）。修正前不要用置入的 normal 欄。 ｜前一次（2026-12-23 11:58，狀態 未實作）：2026-12-23 11:58 補：狀態不變（未實作）。scripts/5_compute/h18_run_gpu_case.py 沒有動（檔案時間 12-09 23:13，sha256 7e22ebf5b699d468，:58-59 仍讀第一個 .log）。f13fric_read.py 已不讀這個欄位（改讀 case.log，:26-29）；已存的 f13fric.json 仍是 normal: false，不重寫、不引用。 ｜說法成立，而且不只四個資料夾。h18:58 讀的是 glob 回傳的第一個 .log；資料夾裡有 case.log 與 h18 自己開的 stderr.log（:54），順序由檔案系統決定。我掃了 al_v2 底下 1,261 個同時有 resources.json 與 case.log 的運算資料夾：13 個的 normal 欄是 false 而求解器紀錄檔有正常結束行、exit 是 0。四個是 F13FRIC 的置入（pilot_mu03G 的 p003_gpu3、p027_gpu4、p048_gpu5、p115_gpu1）；九個在 numconv_hz01（p036、p052、p060、p113、p146 的 gpu1，以及 inplane、layerfix 各兩個）。反方向（欄位 true 而沒有正常結束）0 個。h47 與 relay_run.py 讀的是指定的 case.log，沒有這個問題。誰讀置入的這個欄位：(1) f13fric_read.py:35，所以已提交的 f13fric.json 把四個置入都記成 normal false；這是寫錯的值，判定不用它（判定用 checkpoint，:69-70）。(2) h50_relG_batch.py:66 用它找已完成的置入；physio_relG 沒有受影響的資料夾，現在沒有後果。(3) relayt_build.py:82 讀 run A 的欄位，那個資料夾是 true 而且正確。numconv_hz01 的讀數程式不讀這個欄位。MURAMPG、RELAYT、F13FRIC2、CYC8G3 的讀數都不靠它：murampg_read.py:34-35 與 relayt 的各段紀錄都直接讀 case.log。沒有任何已報告或待出的判定依賴這個欄位。列為未實作而不是不符：沒有決策條文規定這個欄位，但它是稽核觸發檔裡的缺陷，修正前任何程式都不該用置入的 normal 欄。引用 f13fric.json 時不要引用 insertion.normal。",
+   "checked": "2026-12-26 03:26",
    "check": "llm",
    "source": "verdict"
   },
@@ -12208,8 +12209,8 @@
     "human_study/DECISIONS.md:3493"
    ],
    "status": "實作時自選",
-   "evidence": "2026-12-24 02:39：狀態不變（請負責人簽核；不要可回「94 乙」）。上次指出的缺口補上了：註冊「發射前修訂 2」第 (5) 點明寫負責人沒有看過第 94 題、照甲做是主線的讀法、2026-12-14 的規則原本談的是判定路徑上的停算。 ｜前一次（2026-12-24 02:07，狀態 實作時自選）：2026-12-24 02:07：狀態不變（請負責人簽核）。標題已更正：human_study/PI_PENDING_DECISIONS.md:1201 現在寫「您還沒有看過這一題；授權自行決定：照甲進行中；要改請說『94 乙』」，:1211 寫明這是主線的讀法、不是負責人選了甲；human_study/DECISIONS.md:4454 同樣。還沒有跟上的一處：預先註冊 ../biocage-evo/results/method/fric/ARDIAG_PREREGISTRATION.md 的「問題與為什麼要問」最後一行把負責人 2026-12-24 的話和「平台待決第 94 題選項甲」並排，沒有寫負責人還沒有看過第 94 題（那一行寫於 01:13，早於上次稽核的結果）。建議在啟動前的同一份修訂裡補一句。負責人的兩句常設的話我對過原文：2026-12-13 的平台目標（human_study/DECISIONS.md:3201）；2026-12-14 的收斂規則（:3493，原文是「需要解決並確定數值穩定與正確」，那一條的開頭與分流談的是判定路徑上的停算（:3493-3494）；用在遞減試驗的旋轉窗口是主線的延伸讀法）。 ｜前一次（2026-12-24 01:24，狀態 實作時自選）：2026-12-24 01:24：負責人沒有看過第 94 題：它寫於 2026-12-24 00:54，負責人的話是 00:33:14，之後主線工作階段沒有負責人的輸入。主線自己的範圍規則（DECISIONS:4401）是總括回答只涵蓋報告裡逐題列出的事，所以這一題照甲進行是依常設授權自行決定，不是負責人的決定；紀錄的最後一句也這樣標（授權自行決定），但待決檔的標題寫「依您 2026-12-24『…』照甲進行」，容易被讀成負責人選了甲。與昨天的 D-20261223-80 是同一種情形。現況：稽核當時沒有任何運算啟動（沒有 biocage_ardiag 工作階段，共用排程器只有 4 筆 biocage 佔位）。稽核進行中，診斷的預先註冊與四支程式已提交（evo 4abbc4b，2026-12-24 01:12:50；註冊寫成時間 01:04）：一個設計（p094）一個窗口（左旋），三個嘗試改小面關節模型，時間上限合計 7.95 個 GPU 小時；它還要在設定檔加六個類別。01:17 又有一筆啟動前的修訂（evo 11ab67f：被拒絕的啟動不算置入失敗；置入終點改用 f13fric_read.py 的 reached 測試）。這些我都沒有稽核（在本次稽核的版本之後），只讀了 11ab67f 對跑道的 diff。設定檔一改，已建好的 68 個第二輪案例的 preflight.json 會變成過期（h24 的指紋含整個設定檔的雜湊，h24_preflight.py:80）；h18 在啟動時會自己重查（h18_run_gpu_case.py:24-26），重查不過就不啟動。設定檔一改，R10 會再要求稽核。它不改任何判定。請負責人看第 94 題；不要可回「94 乙」。",
-   "checked": "2026-12-24 02:39",
+   "evidence": "2026-12-26 03:26：狀態不變（實作時自選，請負責人簽核）。診斷已照甲做完並讀數：判無法判定（D-20261226-2），4.70 個 GPU 小時，在 8 小時之內。負責人仍沒有看過第 94 題，標題照實寫了（human_study/PI_PENDING_DECISIONS.md:1217）。後續的甲二與乙等負責人選（D-20261226-14）；甲二的設定寫錯（D-20261226-7，不符），理由句又一次沒有帶「2026-12-14 的規則用在遞減試驗的旋轉窗口是主線的延伸讀法」這個但書。 ｜前一次（2026-12-24 02:39，狀態 實作時自選）：2026-12-24 02:39：狀態不變（請負責人簽核；不要可回「94 乙」）。上次指出的缺口補上了：註冊「發射前修訂 2」第 (5) 點明寫負責人沒有看過第 94 題、照甲做是主線的讀法、2026-12-14 的規則原本談的是判定路徑上的停算。 ｜前一次（2026-12-24 02:07，狀態 實作時自選）：2026-12-24 02:07：狀態不變（請負責人簽核）。標題已更正：human_study/PI_PENDING_DECISIONS.md:1201 現在寫「您還沒有看過這一題；授權自行決定：照甲進行中；要改請說『94 乙』」，:1211 寫明這是主線的讀法、不是負責人選了甲；human_study/DECISIONS.md:4454 同樣。還沒有跟上的一處：預先註冊 ../biocage-evo/results/method/fric/ARDIAG_PREREGISTRATION.md 的「問題與為什麼要問」最後一行把負責人 2026-12-24 的話和「平台待決第 94 題選項甲」並排，沒有寫負責人還沒有看過第 94 題（那一行寫於 01:13，早於上次稽核的結果）。建議在啟動前的同一份修訂裡補一句。負責人的兩句常設的話我對過原文：2026-12-13 的平台目標（human_study/DECISIONS.md:3201）；2026-12-14 的收斂規則（:3493，原文是「需要解決並確定數值穩定與正確」，那一條的開頭與分流談的是判定路徑上的停算（:3493-3494）；用在遞減試驗的旋轉窗口是主線的延伸讀法）。 ｜前一次（2026-12-24 01:24，狀態 實作時自選）：2026-12-24 01:24：負責人沒有看過第 94 題：它寫於 2026-12-24 00:54，負責人的話是 00:33:14，之後主線工作階段沒有負責人的輸入。主線自己的範圍規則（DECISIONS:4401）是總括回答只涵蓋報告裡逐題列出的事，所以這一題照甲進行是依常設授權自行決定，不是負責人的決定；紀錄的最後一句也這樣標（授權自行決定），但待決檔的標題寫「依您 2026-12-24『…』照甲進行」，容易被讀成負責人選了甲。與昨天的 D-20261223-80 是同一種情形。現況：稽核當時沒有任何運算啟動（沒有 biocage_ardiag 工作階段，共用排程器只有 4 筆 biocage 佔位）。稽核進行中，診斷的預先註冊與四支程式已提交（evo 4abbc4b，2026-12-24 01:12:50；註冊寫成時間 01:04）：一個設計（p094）一個窗口（左旋），三個嘗試改小面關節模型，時間上限合計 7.95 個 GPU 小時；它還要在設定檔加六個類別。01:17 又有一筆啟動前的修訂（evo 11ab67f：被拒絕的啟動不算置入失敗；置入終點改用 f13fric_read.py 的 reached 測試）。這些我都沒有稽核（在本次稽核的版本之後），只讀了 11ab67f 對跑道的 diff。設定檔一改，已建好的 68 個第二輪案例的 preflight.json 會變成過期（h24 的指紋含整個設定檔的雜湊，h24_preflight.py:80）；h18 在啟動時會自己重查（h18_run_gpu_case.py:24-26），重查不過就不啟動。設定檔一改，R10 會再要求稽核。它不改任何判定。請負責人看第 94 題；不要可回「94 乙」。",
+   "checked": "2026-12-26 03:26",
    "check": "llm",
    "source": "decisions"
   },
@@ -13302,6 +13303,341 @@
    "check": "llm",
    "source": "verdict",
    "checked": "2026-12-25 22:32"
+  },
+  {
+   "id": "D-20261226-1",
+   "decisions_line": "4676",
+   "quote": "Gap: this session did not run from 2026-12-24 03:17 to 2026-12-26 02:39. … ARDIAG started 2026-12-24 03:16 on card 4 alone … and ended 08:10. The relay lane ended 12:29. p131 run A ended 2026-12-24 14:05, run B 2026-12-25 01:08. No main-line record was written in between; this entry is the first. The PI typed 「繼續」 on 2026-12-26.",
+   "code": [
+    "human_study/DECISIONS.md:4676",
+    "human_study/al_v2/pilot_ardiag_lane.log",
+    "human_study/al_v2/gap_1208/events.log:4-10",
+    "human_study/al_v2/gap_1208/lane_relayt.log",
+    "human_study/al_v2/gap_1208/lane_cyc8g_p131_A.log",
+    "human_study/al_v2/gap_1208/lane_cyc8g_p131_B.log"
+   ],
+   "status": "符合",
+   "evidence": "跑道紀錄：ARDIAG 12-24 03:16 在 GPU 4 起跑、08:10 印 ARDIAG ALL DONE；接力 12-24 12:29 印 RELAYT LANE DONE；p131 run A 12-24 14:05、run B 12-25 01:08 印 CYC8G LANE DONE。看守程式的事件檔（events.log 第 4 到 10 行）每個結束都有一行，時間相同。03:17 到 02:39 是 47 小時 22 分。負責人的「繼續」：主線工作階段的紀錄裡有一則 2026-12-26 02:39（+0800）的使用者訊息，原文只有這兩個字；條目沒有把別的話算到負責人頭上。沒有核對的：「起跑前卡上沒有行程、h24 對三個案例有效、讀數程式沒變」那半句的前兩項（事後查不到）；讀數程式沒變我核對了（sha256 c7b811d54aa05dc2 = evo cf6a482）。",
+   "check": "llm",
+   "source": "decisions",
+   "checked": "2026-12-26 03:26"
+  },
+  {
+   "id": "D-20261226-2",
+   "decisions_line": "4678",
+   "quote": "ARDIAG (pending item 94 option A; read 02:40; evo 68cad7d): study verdict 無法判定. Trial A (pure penalty, single pass): stalled before the hold at t 3.819 (base 3.826), solver error after the retries, 129 inversion warnings, all in the facet cartilage block. Trial B (facet cartilage E 30 MPa): reached the hold, cut by the 2.2-hour cap at t 4.128, coefficient 0.238, cage moved 0.018 mm, no onset. Trial C (both): reached the hold, solver error at t 4.665, coefficient 0.094, 0.079 mm (onset threshold 0.10), 0 inversion warnings. Insertion gates passed for all three. 4.70 of 8 GPU hours.",
+   "code": [
+    "../biocage-evo/ops/ardiag_read.py:58-65",
+    "../biocage-evo/ops/ardiag_read.py:68-73",
+    "../biocage-evo/ops/ardiag_read.py:110-111",
+    "../biocage-evo/ops/ardiag_lane.sh:54-65",
+    "../biocage-evo/ops/muramp_read.py:90-107",
+    "../biocage-evo/results/method/fric/ardiag.json",
+    "../biocage-evo/results/method/fric/ARDIAG_PREREGISTRATION.md:29-31",
+    "../biocage-evo/results/method/fric/ARDIAG_PREREGISTRATION.md:88-92",
+    "human_study/al_v2/pilot_ardiag_lane.log",
+    "human_study/al_v2/gap_1208/ardiag_read.log",
+    "human_study/watchdog.log"
+   ],
+   "status": "符合",
+   "evidence": "每個嘗試的狀態都由紀錄照註冊（含發射前修訂 2）的規則得出。A 是模型自己卡住，不是外力：pilot_ardiagAr/p094/w_AR_left/case.log 結尾是「Max. nr of retries reached」加「E R R O R T E R M I N A T I O N」，沒有 watchdog 字樣；human_study/watchdog.log 在 12-24 03:31 到 08:10 沒有停掉任何 ARDIAG 運算；沒有 TIME_CAP 標記；h47 結束紀錄 exit 1、wall_s 3171.4；最後收斂時間 3.8187 < 3.9 → stalled_before_hold（ardiag_read.py:62-64）。B 是時間上限：窗口 12-24 04:45:06 起跑，加 7920 秒是 06:57:06；跑道 06:57 印 stopped at the time cap（h47 exit 124），TIME_CAP_AR_left 在，case.log 停在第 377 步中間、沒有結束行；最後收斂時間 4.128 ≥ 3.9、讀數狀態 stopped_unresolved → hold_reached_unresolved。C 是求解器報錯：結尾同樣是重試用完加錯誤結束，wall_s 3550.7，最後收斂時間 4.665、位移 0.0792 < 0.10 → hold_reached_unresolved。三個置入到存檔點（801.8、733.4、755.6 秒），置入對照都過（最大差 2.8e-5、9.7e-6、1.4e-5 毫米，門檻 0.031）。沒有 resolved；不是三個都在失敗狀態 → 無法判定（ardiag_read.py:71-73），正是規則給的。只讀一次：ardiag_read.log 一次呼叫（02:40:21 到 02:40:24），ardiag.json 的時間 02:40:24；程式有拒絕第二次讀的一行（:111）；程式自 evo cf6a482 之後沒有改。三個窗口讀數檔的欄位與 ardiag.json 相同。翻轉警告我自己依元素區塊數：A 129（全在 disc_or_facet_mat5，元素 114409 到 115368）、B 386（軟骨層 329、cage_mix_0.25 57）、C 0、MURAMPG 基準 1173（軟骨層 1122）。GPU 小時 0.223 + 0.881 + 0.204 + 2.2 + 0.210 + 0.986 = 4.70。postflight --check 我重跑：通過（不通過 0、無法驗證 0）。結論稽核沒有把一個設計一個窗口的結果推到別處（第 70 到 78 行的限制齊全）。係數 0.094 寫錯一位，見 D-20261226-8。",
+   "check": "llm",
+   "source": "verdict",
+   "checked": "2026-12-26 03:26"
+  },
+  {
+   "id": "D-20261226-3",
+   "decisions_line": "4679",
+   "quote": "RELAYT (pending item 82 option A; read 02:44; evo f05be95): verdict 無法判定. All 10 mechanism gates and 3 comparison gates pass. Difference to the continuous run in the extension-peak posterior translation: 0.021, 0.007, 0.002 mm (cycles 1 to 3); the difference of cycle 1 is before the hand-over and above the registered repeat threshold 0.0035 mm, so the rule cannot separate an effect of the hand-over. All three are below the read-out uncertainty 0.031 mm. By the registration item 82 goes back to the PI.",
+   "code": [
+    "../biocage-evo/ops/relayt_read.py:34-40",
+    "../biocage-evo/ops/relayt_read.py:147",
+    "../biocage-evo/ops/relayt_read.py:158-159",
+    "../biocage-evo/results/method/e10/relayt.json",
+    "../biocage-evo/results/method/e10/relayt/e10_ref.json",
+    "../biocage-evo/results/method/e10/relayt/e10_trial.json",
+    "../biocage-evo/results/method/e10/RELAYT_PREREGISTRATION.md:20-22",
+    "../biocage-evo/results/method/e10/RELAYT_PREREGISTRATION.md:33-45",
+    "human_study/al_v2/gap_1208/lane_relayt.log",
+    "human_study/al_v2/gap_1208/relayt_read.log"
+   ],
+   "status": "符合",
+   "evidence": "讀的第二段是註冊指名的那一段：T2 正常結束（wall_s 37907.7、t_last 9.75、寫了接續檔），resources_T2b.json 不存在，relayt.json 的 second_leg = T2；註冊寫 T2b 只在 T2 連第一步都沒收斂時才跑。規則：d = 0.021233、0.007458、0.001662 毫米；max(d) > TOL 0.007（d_1 與 d_2 都超過）→ 不是通過；d_1 > REP 0.0035 → 不是不通過 → 無法判定（relayt_read.py:38-40；比較符號 <= 與註冊相同）。10 個機制閘門與 3 個比較閘門在 relayt.json 都是 true。結論稽核的數字（0.5145／0.5357、0.5566／0.5641、0.5799／0.5816；前屈差 0.0001、0.0180、0.0069；中立差 0.0129、0.0063、0.0028；比值 3.03；T1 5.25、T2 10.53 小時）都與 relayt.json 相同；e10_ref.json 與 e10_trial.json 的峰值與它相同；對照讀值與已存的 cyc8g/p094.json 前三圈相同。只讀一次：relayt_read.log 一次呼叫，relayt.json 的時間 02:45:06 等於紀錄的結束時間；程式有拒絕第二次讀的一行（:158）；程式自 evo 9a13ab0 之後只多 2 行（b050c9c 的引數檢查，我讀了 diff）。T2 第一次啟動 12-24 01:47 被 h24 拒絕、01:58 啟動，求解器只啟動一次。註冊對「無法判定」寫的後續（照實報告 d_1、第 82 題回到負責人、不重跑）都照做。postflight --check 我重跑：通過。兩處文字建議見稽核檔「匯報前建議更正」第 1、4 點（d_2 寫成 0.007 正好等於容許差，實際 0.0075；「大小相同」應為同一量級）。沒有從節點輸出重算峰值。",
+   "check": "llm",
+   "source": "verdict",
+   "checked": "2026-12-26 03:26"
+  },
+  {
+   "id": "D-20261226-4",
+   "decisions_line": "4680",
+   "quote": "CYC8G3 (pending item 72 option A; read 02:48; evo 8c40cb6, amendment 6b45fd9): p131 = 超過位移限值（下界）. Gate 2 passed. Run A (6 threads): not complete (t 13.85), ratcheting, extension-peak in-plane 0.647, 0.713, 0.812, 1.002, 2.515 mm. Run B (4 threads): not complete (t 16.01), ratcheting, 0.645, 0.715, 0.815, 1.025, 2.518, 3.178 mm. Cycle 4 is over the line by less than the read-out uncertainty; cycle 5 is over it by 1.5 mm in both runs.",
+   "code": [
+    "../biocage-evo/ops/cyc8g_read.py:59-70",
+    "../biocage-evo/ops/cyc8g_read.py:78",
+    "../biocage-evo/results/method/e10/cyc8g3.json",
+    "../biocage-evo/results/method/e10/cyc8g/p131.json",
+    "../biocage-evo/results/method/e10/cyc8g/p131r1.json",
+    "../biocage-evo/results/method/e10/CYC8G3_PREREGISTRATION.md:15",
+    "../biocage-evo/results/method/e10/CYC8G3_PREREGISTRATION.md:51-56",
+    "human_study/al_v2/gap_1208/cyc8g3_read.log"
+   ],
+   "status": "符合",
+   "evidence": "判定取自註冊指名的運算：A = pilot_cyc8g56GNdt/p131；程式讀 p131_gpu* 裡有 started_at 的資料夾，只有 p131_gpu5（6 執行緒；cyc8g3.json 的 record 欄寫 run A）。run A 的峰值任意方向平移（離峰值時刻 0.05 以內的狀態）第 4 圈 1.0023 > 1.0、第 5 圈 2.5148；比較符號 > 與註冊相同；run A 不完整（5 個後伸峰值、t_end 13.854）→ 註冊判定的第一條給「超過位移限值（下界）」（cyc8g_read.py:78）。閘門 2：p052 差 4.39e-5、p110 4.19e-5 毫米（≤ 5e-5），max_inplane 差 0。條目裡每個任意方向的數字都與 cyc8g3.json 相同，也與 cyc8g/p131.json、p131r1.json 的未捨入值相符（run A 0.811532、1.002333、2.514827；run B 0.814820、1.024703、2.517573）；兩次的共同後伸峰值後方平移差 0.0013、0.0002、0.0060、0.0161、0.0039 毫米，我重算相同，都 ≤ 0.031。三項預測照實記。耗時 30.86 與 46.08 小時（resources.json），沒有 time_limit_hit。每個運算一個資料夾、一次啟動。postflight --check 我重跑：通過。結論稽核第 26、27 行第 3 圈後方平移的兩個值寫錯一位，見 D-20261226-8；第 22 行對註冊的轉述不對，見 D-20261226-5；run B 的用法與結束方式見 D-20261226-11；只讀一次的證據見 D-20261226-12。沒有從節點輸出重算峰值。",
+   "check": "llm",
+   "source": "verdict",
+   "checked": "2026-12-26 03:26"
+  },
+  {
+   "id": "D-20261226-5",
+   "decisions_line": "4680",
+   "quote": "（CYC8G3 結論稽核第 22 行）註冊寫 run B 只在 run A 達到 8 圈關卡時才跑；這次兩條跑道是 2026-12-23 同時排的（B 03:03、A 07:13 啟動），所以 B 也跑了。",
+   "code": [
+    "../biocage-evo/results/method/e10/CYC8G3_CONCLUSION_AUDIT.md:22",
+    "../biocage-evo/results/method/e10/CYC8G3_PREREGISTRATION.md:17-18",
+    "../biocage-evo/results/method/e10/CYC8G3_PREREGISTRATION.md:86-89",
+    "../biocage-evo/ops/cyc8g_read.py:3",
+    "human_study/al_v2/gap_1208/lane_cyc8g_p131_A.log",
+    "human_study/al_v2/gap_1208/lane_cyc8g_p131_B.log"
+   ],
+   "status": "不符",
+   "evidence": "結論稽核對註冊的轉述與註冊不合。註冊第 17 行：「A 與 B 一起排（CYC8G、CYC8G2 是先 A 後 B）：A 先啟動；B 同時排入…B 的結果只有在 A『8 圈合格』時才進判定…A 不合格時 B 只當描述、不進判定。」第 18 行寫了為什麼一起排。所以 (a)「只在 A 達到關卡時才跑」是 CYC8G、CYC8G2 的做法（cyc8g_read.py:3 的說明文字），不是這份註冊；一起排是註冊寫死的，不是偏離。(b)「同時排」本身沒有錯（gap_1208/cyc8g3_start.log：兩條跑道 12-23 03:01 與 03:03 排入；那一行也印了兩個啟動時間）；少的是點名註冊執行紀錄寫的偏離：B 先啟動（12-23 03:03 GPU 6），A 的跑道在 FEBio 啟動前被停掉，07:13 改在 GPU 5 啟動（註冊第 86 到 89 行）。不符在 (a)。要改的句子：CYC8G3_CONCLUSION_AUDIT.md:22，建議改成「註冊寫 A 與 B 一起排，B 的結果只有在 A 8 圈合格時才進判定。實際 B 先啟動（12-23 03:03，GPU 6），A 07:13 啟動（GPU 5），註冊的執行紀錄已寫明。A 不合格，所以 B 只當描述、不進判定。」後果：沒有數字、判定、類別改變；判定只用 run A。",
+   "check": "llm",
+   "source": "verdict",
+   "checked": "2026-12-26 03:26"
+  },
+  {
+   "id": "D-20261226-6",
+   "decisions_line": "4683",
+   "quote": "（待決第 82 題丙案）小試驗顯示交棒本身不是問題，所以丙沒有比甲二多的好處，只多花 p036 的 120 小時。",
+   "code": [
+    "human_study/PI_PENDING_DECISIONS.md:988",
+    "human_study/PI_PENDING_DECISIONS.md:982",
+    "../biocage-evo/results/method/e10/RELAYT_CONCLUSION_AUDIT.md:65-68",
+    "../biocage-evo/results/method/e10/RELAYT_PREREGISTRATION.md:84",
+    "../biocage-evo/results/method/e10/relayt.json"
+   ],
+   "status": "不符",
+   "evidence": "這句話說的比「無法判定」支持的多。註冊的規則給的判定是無法判定（relayt.json）；結論稽核自己的「不能宣稱」寫「不能說『接力與一次跑完相同』或『接力已驗證』」「不能說交棒造成了差，也不能說交棒沒有造成差」（RELAYT_CONCLUSION_AUDIT.md:65-66）。「交棒本身不是問題」正是不能說的那一句；能說的只有機制閘門與比較閘門通過、三個差都小於 0.031 毫米。這句話又是丙案被寫成「沒有比甲二多的好處」的理由，所以影響負責人看到的選項比較。要改的句子：PI_PENDING_DECISIONS.md:988，建議改成「小試驗的機制檢查全過，但『接力算出來和一次跑完相同』沒有判定。丙不靠接力；代價是要改時間上限，並多花 p036 的 120 小時。」同一題第 982 行「一圈比一圈小」：三個數字對，但結論稽核第 68 行寫不能說差會隨圈數變小；建議刪掉或加上「只有一次運算」。後果：沒有數字改變。",
+   "check": "llm",
+   "source": "decisions",
+   "checked": "2026-12-26 03:26"
+  },
+  {
+   "id": "D-20261226-7",
+   "decisions_line": "4683",
+   "quote": "（待決第 94 題甲二）再做一個有上限的註冊，問一個比較窄的問題：「把小面軟骨設成 30 MPa（嘗試 C 的設定）時，左右旋轉是不是決定最少摩擦係數的動作？」…結果標明「小面軟骨 30 MPa 的變體」",
+   "code": [
+    "human_study/PI_PENDING_DECISIONS.md:1241",
+    "human_study/PI_PENDING_DECISIONS.md:1237",
+    "../biocage-evo/results/method/fric/ARDIAG_PREREGISTRATION.md:16-18",
+    "../biocage-evo/results/method/fric/ardiag.json"
+   ],
+   "status": "不符",
+   "evidence": "選項裡的設定與註冊不合。註冊第 16 到 18 行：B = 小面軟骨 E 30 MPa；C = A 與 B 同時，也就是軟骨 30 MPa 加上小面接觸改成純罰函數、單向搜尋。同一題第 1237 行自己寫「嘗試 C（A 加 B）」。只改軟骨 30 MPa 的是嘗試 B；B 在 2.2 小時上限只算到 t 4.128（翻轉警告 386 個），C 0.99 小時算到 t 4.665（0 個），兩個設定的行為差很多。負責人回「94 甲二」時，照現在的字無法知道核准的是哪一個模型變體。要改的句子：PI_PENDING_DECISIONS.md:1241，擇一寫明：「嘗試 C 的設定（小面軟骨 30 MPa，加上小面接觸改純罰函數、單向搜尋）」並把標籤改成「小面軟骨 30 MPa 加小面接觸改法的變體」；或「嘗試 B 的設定（只改小面軟骨 30 MPa）」。後果：沒有數字改變。",
+   "check": "llm",
+   "source": "decisions",
+   "checked": "2026-12-26 03:26"
+  },
+  {
+   "id": "D-20261226-8",
+   "decisions_line": "4678",
+   "quote": "Trial C (both): reached the hold, solver error at t 4.665, coefficient 0.094 …（CYC8G3 結論稽核）run A：…後伸峰值後方平移 0.647、0.724、0.813、1.014、2.522 毫米 … run B：… 0.646、0.724、0.819、1.031、2.526、3.178 毫米",
+   "code": [
+    "../biocage-evo/results/method/fric/ARDIAG_CONCLUSION_AUDIT.md:9",
+    "../biocage-evo/results/method/fric/ARDIAG_CONCLUSION_AUDIT.md:27",
+    "../biocage-evo/results/method/fric/ARDIAG_CONCLUSION_AUDIT.md:38",
+    "../biocage-evo/results/method/fric/ARDIAG_CONCLUSION_AUDIT.md:46",
+    "../biocage-evo/results/method/fric/ARDIAG_CONCLUSION_AUDIT.md:63",
+    "../biocage-evo/results/method/fric/ARDIAG_CONCLUSION_AUDIT.md:71",
+    "human_study/DECISIONS.md:4678",
+    "human_study/PI_PENDING_DECISIONS.md:1237",
+    "../biocage-evo/results/method/e10/CYC8G3_CONCLUSION_AUDIT.md:26",
+    "../biocage-evo/results/method/e10/CYC8G3_CONCLUSION_AUDIT.md:27",
+    "../biocage-evo/results/method/fric/ardiag.json",
+    "../biocage-evo/results/method/e10/cyc8g3.json"
+   ],
+   "status": "不符",
+   "evidence": "三個寫出來的數字與結果檔的四捨五入不合。(1) 嘗試 C 結束時的摩擦係數寫 0.094；ardiag.json 的 mu_end = 0.0934721，應寫 0.093（失敗那一步 t 4.666 對應 0.0932，也不是 0.094）。出現在 ARDIAG_CONCLUSION_AUDIT.md 第 9、27、38、46、63、71 行、DECISIONS.md:4678、PI_PENDING_DECISIONS.md:1237，以及 evo 68cad7d 的提交訊息（提交訊息不能改，在稽核檔加一行更正即可）。(2) CYC8G3_CONCLUSION_AUDIT.md:26 run A 第 3 圈後伸峰值後方平移寫 0.813；cyc8g3.json 是 0.812466，應寫 0.812。(3) 同檔第 27 行 run B 第 3 圈寫 0.819；結果檔 0.818467，應寫 0.818。後果：摩擦係數差 0.0005（無因次），兩個平移各差 0.001 毫米，沒有任何判定、類別、比較因此改變。postflight --check 的 A10 沒有抓到這三個。",
+   "check": "llm",
+   "source": "verdict",
+   "checked": "2026-12-26 03:26"
+  },
+  {
+   "id": "D-20261226-9",
+   "decisions_line": "4681",
+   "quote": "Two errors of mine in the first version of the CYC8G3 audit, corrected by a dated amendment before any push (verdict unchanged): the scale ratio was taken from run B cycle 4 (0.81, the one number inside the checker's range) although the verdict uses run A and rests on cycle 5 (now 48.9, with 0.07 for cycle 4 beside it); the read lag was given as 26 hours (run B), run A's is 37 hours.",
+   "code": [
+    "../biocage-evo/results/method/e10/CYC8G3_CONCLUSION_AUDIT.md:23",
+    "../biocage-evo/results/method/e10/CYC8G3_CONCLUSION_AUDIT.md:54-56",
+    "../biocage-evo/results/method/e10/CYC8G3_CONCLUSION_AUDIT.md:68-75"
+   ],
+   "status": "符合",
+   "evidence": "修訂站得住。git diff 8c40cb6 6b45fd9 只有四處：第 23 行（26 小時改成 run A 37、run B 26）、第 54 行（比值 0.81 改成 48.9，並列第 4 圈的 0.07）、第 56 行多一句、文末的修訂段；判定行沒有動。我重算：48.9 = (2.5148 − 1.0) ÷ 0.031；0.07 = 0.0023 ÷ 0.031；第一版的 0.81 是捨入後的 0.025 ÷ 0.031（用未捨入的 0.0247 是 0.80；這個數字已不在修訂後的正文裡）；run A 12-24 14:05 到 12-26 02:48 是 36.7 小時，run B 是 25.7 小時。「推送之前」是真的：origin/main 的 reflog 在 2026-12-26 03:02:36 由 e9939b7 直接到 6b45fd9，第一版 8c40cb6 沒有單獨推送過。修訂後 postflight --check 通過（我重跑）。兩點請知道：(a) 第 56 行那一句的增補，修訂說明沒有列（它是第 1 點的延伸）；(b) 檢查程式對 48.9 給的是提醒「比值 > 5.0，作者宣告參照已驗證，人工覆核」。我覆核了：U 0.031 由 NUM-17 的預算定義、不由本次資料定；兩次運算的實測差不是 0（0.0002 到 0.016）。參照沒有壞。主線自己指出第一版是挑了唯一落在檢查範圍裡的數字，這一點照實寫了。",
+   "check": "llm",
+   "source": "verdict",
+   "checked": "2026-12-26 03:26"
+  },
+  {
+   "id": "D-20261226-10",
+   "decisions_line": "4682",
+   "quote": "NOT done, and why: the live verdict chain is not rerun, so the class tables still hold p131 as open ([數值]/cycles-not-computable). The design-evolution line's tail program of round 1 (tmux r2fin_r1, no session attends it) compares the nine live result tables with its mirror for every design outside the batch before a score …; a class change of p131 in the live tables would be a difference it cannot put down to round 2, and it would stop with an alert. Checked: `diff` and `score` compare the nine tables only, not the commit … Release condition: the tail program's final score … After the release: `bash ops/verdict_chain.sh`, class diff (expected: p131 alone moves, to DESIGN/cyclic-displacement-limit-lowerbound; fail 130 -> 131, open 6 -> 5), commit of the changed tables in the same step …",
+   "code": [
+    "../biocage-evo/ops/r2_chain_mirror.py:53-55",
+    "../biocage-evo/ops/r2_chain_mirror.py:95-96",
+    "../biocage-evo/ops/r2_chain_mirror.py:219-242",
+    "../biocage-evo/ops/r2_chain_mirror.py:245-258",
+    "../biocage-evo/ops/r2_chain_mirror.py:261-268",
+    "../biocage-evo/ops/r2_finish.py:74-83",
+    "../biocage-evo/ops/r2_finish.py:108-110",
+    "../biocage-evo/ops/r2_finish.py:132-134",
+    "../biocage-evo/ops/collect_split.py:236-240",
+    "../biocage-evo/ops/collect_split.py:459-468",
+    "../biocage-evo/results/method/split/verdict_classes_merged.json",
+    "../biocage-evo/results/round2/chain_r1/outside_diff.json",
+    "../biocage-evo/results/round2/chain_r1/build.json",
+    "../biocage-evo/results/round2/prereg_amendment_2026-12-25c.json",
+    "human_study/al_v2/gap_1208/events_spec.tsv:16-18",
+    "../biocage-evo/ops/cyc8g_stage2_finish.sh:43"
+   ],
+   "status": "符合",
+   "evidence": "類別表的說法是真的：九張現行表的時間是 12-23 12:17 到 12-24 00:51，sha256 與鏡像建立時（build.json，12-25 16:33）記錄的完全相同；results/method/verdict_chain.log 最後一行是 12-24 00:51 CHAIN DONE；verdict_classes_merged.json 裡 p131 在 [數值]/cycles-not-computable；git status results/method 乾淨。稽核結束前我再看一次，九張表都沒有變。不重跑的理由在程式裡是真的：diff_tables（r2_chain_mirror.py:219-242）對批次以外的每個設計逐欄比現行表與鏡像表；有差、不是共用簽章的設計、也不是名次或新增的 hp_ 欄 → NOT EXPLAINED → diff 回 1（:258）→ 收尾程式的工作在 diff 這一步記 rc 1（r2_finish.py:108-110）→ decide 走 alert_stop（:81）→ 寫 ALERT、STOP，不計分（:132-134）。p131 不在批次（36 個案例 p150 到 p185），也不在共用簽章名單（最近一次 outside_diff.json：p086、p100、p122、p142）。鏡像裡沒有 cyc8g3.json（鏡像 12-25 建立），鏡像的 run 不從正式 repo 複製 results/method，所以鏡像的 p131 會留在原類別。「只比九張表、不比 commit」是真的：diff 與 score 沒有 git 比對；只有 build 有（:95-96，表與 commit 不同就拒絕），所以「重跑後同一步提交」的理由也成立。放行條件：t1、t2 與修訂 25c 相同（2026-12-26 16:21、2026-12-30 16:21）；暫時計分之後收尾程式還會等最終讀值並再比一次，所以「暫時計分不放行」是對的；收尾程式現在在等（finish/events.log 最後一行 12-25 17:15）。看守清單有那三個事件，看守程式每一輪重讀清單。沒有無人看管的程式會叫現行判定鏈：叫它的 shell 腳本只有 cyc8g_stage2_finish.sh，它的 chain.done 在（12-23 03:06），沒有工作階段在跑它。計數：現在不合格 130、未定 6、通過 3、灰區 10（合計 149，我由類別表數）；類別對應在 collect_split.py:239-240。「p131 一個設計移動、131 與 5」是預測，還沒有由現行表上的重跑證實。文字上：結論稽核第 30 行與第 72 題寫「正在比對」，收尾程式其實在等，下一次比對在它的判定鏈工作裡；DECISIONS 的寫法才準。 r2_chain_mirror.py 我讀了第 1 到 282 行（build、run、diff、score），marks 與自我測試沒有讀。",
+   "check": "llm",
+   "source": "verdict",
+   "checked": "2026-12-26 03:26"
+  },
+  {
+   "id": "D-20261226-11",
+   "decisions_line": "4680",
+   "quote": "（CYC8G3 結論稽核，邏輯第 3 步）run B 前四圈與 run A 相差都在 0.031 毫米以內，第 4 圈同樣過線（1.025 毫米）→ 過線不是單次運算的偶然；（尺度）兩次運算都一樣（2.515、2.518 毫米）",
+   "code": [
+    "../biocage-evo/results/method/e10/CYC8G3_CONCLUSION_AUDIT.md:47",
+    "../biocage-evo/results/method/e10/CYC8G3_CONCLUSION_AUDIT.md:55",
+    "../biocage-evo/results/method/e10/CYC8G3_CONCLUSION_AUDIT.md:29",
+    "../biocage-evo/results/method/e10/CYC8G3_PREREGISTRATION.md:17",
+    "../biocage-evo/results/method/e10/CYC8G3_PREREGISTRATION.md:77",
+    "human_study/watchdog.log:3481",
+    "human_study/watchdog.log:3494"
+   ],
+   "status": "實作時自選",
+   "evidence": "註冊：A 不合格時 B 只當描述、不進判定；「兩次運算不能估『算不完』或『超過 U』的機會有多大」。判定確實只用 A。但結論稽核把 B 放進推論鏈，當成「不是偶然」的支持；這是主線自己的寫法，請負責人知道。建議改成「run B（描述，不進判定）第 4、5 圈同樣過線」。另一件沒有寫的事實：兩次運算都是被看門程式的停滯規則停掉的（watchdog.log:3481：12-24 14:05:27 run A 停在 t 13.8544；:3494：12-25 01:08:22 run B 停在 t 16.0134；兩個 w_flexion/case.log 的最後一行都帶「watchdog: stalled … for 45 min」）。結論稽核第 29 行只寫「求解器都沒有算到 t 19.5」，DECISIONS 與第 72 題只寫「停在 t 13.85 與 16.01」。規則不看結束方式，判定不變；建議補一句。",
+   "check": "llm",
+   "source": "verdict",
+   "checked": "2026-12-26 03:26"
+  },
+  {
+   "id": "D-20261226-12",
+   "decisions_line": "4677",
+   "quote": "The three reads, each one call through `scripts/5_compute/run_after_hold.sh`, 2 threads … No read was repeated.（檢查點：`cyc8g_read.py --study cyc8g3` (this program has no one-read guard: do not call it)）",
+   "code": [
+    "../biocage-evo/ops/cyc8g_read.py:102",
+    "../biocage-evo/ops/ardiag_read.py:111",
+    "../biocage-evo/ops/relayt_read.py:158",
+    "human_study/al_v2/gap_1208/cyc8g3_read.log",
+    "human_study/al_v2/gap_1208/RESUME_CHECKPOINT.md:1109"
+   ],
+   "status": "實作時自選",
+   "evidence": "ARDIAG 與 RELAYT 的讀數程式有拒絕第二次讀的一行；cyc8g_read.py 沒有，第 102 行直接覆寫輸出。CYC8G3「只讀一次」的證據是間接的，但彼此一致：紀錄檔一次呼叫（02:48:14 到 02:49:30）；cyc8g/gate_p052.json 02:48:25、gate_p110.json 02:48:37、p131.json 02:49:00、p131r1.json 02:49:28、cyc8g3.json 02:49:30，是一次呼叫的順序；鏡像 12-25 的複本裡沒有 p131.json 與 cyc8g3.json，所以 12-25 之前沒有讀過；工作階段 02:39 才回來。正確的說法是「與一次呼叫相符，程式沒有強制」。三次讀都是 2 執行緒、佔位顯示存活後才啟動（三個 .log 的前兩行）。要不要替 cyc8g_read.py 補上相同的拒絕，請負責人或主線決定（改的是稽核觸發檔，R10 會再到期）。",
+   "check": "llm",
+   "source": "verdict",
+   "checked": "2026-12-26 03:26"
+  },
+  {
+   "id": "D-20261226-13",
+   "decisions_line": "4683",
+   "quote": "Both are written as choices for the PI under pending items 94 and 82 with a recommendation each.（待決第 82 題標題）接力小試驗判「無法判定」，照約定本題回到您手上；請回「82 甲二」「82 乙」或「82 丙」；在您回覆前不排 24 圈",
+   "code": [
+    "human_study/PI_PENDING_DECISIONS.md:963",
+    "human_study/PI_PENDING_DECISIONS.md:977",
+    "human_study/PI_PENDING_DECISIONS.md:980-989",
+    "../biocage-evo/results/method/e10/RELAYT_PREREGISTRATION.md:41-45",
+    "../biocage-evo/results/method/e10/cyc8g.json"
+   ],
+   "status": "PI待決",
+   "evidence": "等負責人回「82 甲二」「82 乙」或「82 丙」。標題沒有把任何話算到負責人頭上；「在您回覆前不排 24 圈」與現況相符（沒有 24 圈的資料夾、註冊或設定類別）。結果段的數字與 relayt.json 相同；p094 8 圈累積 0.162（run A）與 0.146（run B）毫米、第 8 圈 0.676／0.678 與 cyc8g.json 相同。匯報前請處理三件：(a) 丙案那一句說的比判定多，見 D-20261226-6（不符）；(b) 這一題 2026-12-23 的原文寫小試驗不通過或無法判定時「回到您手上（乙或丙）」（第 977 行），現在多了一個被建議的甲二（仍用接力，判準改成只看有沒有超過 1.0 毫米），這是主線新加的選項，選項裡應寫明「接力與一次跑完是否相同，小試驗沒有判定」；(c) 標題的「照約定」指的是這一題自己先前的文字與註冊，不是和負責人的約定；負責人沒有回覆過第 82 題（見 D-20261222-3），建議標題寫明。",
+   "check": "llm",
+   "source": "decisions",
+   "checked": "2026-12-26 03:26"
+  },
+  {
+   "id": "D-20261226-14",
+   "decisions_line": "4683",
+   "quote": "Reason: item 82's own text says a 無法判定 returns the item to the PI, and the PI has never seen item 94.（待決第 94 題標題）您還沒有看過這一題；診斷已照甲做完，判「無法判定」；後續請您決定：「94 甲二」或「94 乙」；在您回覆前不再排運算",
+   "code": [
+    "human_study/PI_PENDING_DECISIONS.md:1217",
+    "human_study/PI_PENDING_DECISIONS.md:1233-1244",
+    "../biocage-evo/results/method/fric/ARDIAG_PREREGISTRATION.md:68-69",
+    "../biocage-evo/results/method/fric/ARDIAG_PREREGISTRATION.md:105",
+    "../biocage-evo/results/method/fric/ARDIAG_CONCLUSION_AUDIT.md:71-72",
+    "human_study/DECISIONS.md:3493",
+    "../biocage-evo/results/method/slipout/slipout_sheet.json"
+   ],
+   "status": "PI待決",
+   "evidence": "等負責人回「94 甲二」或「94 乙」。標題正確：「您還沒有看過這一題」是真的（連原來的甲也是主線的讀法，見 D-20261224-18），「在您回覆前不再排運算」與現況相符。結果段的數字與 ardiag.json 相同（0.094 除外，見 D-20261226-8）；三個下限 0.167、0.206、0.208 與滑出總表相同（0.16716、0.20554、0.20815）。匯報前請處理三件：(a) 甲二的設定寫錯，見 D-20261226-7（不符）；(b) 甲二拿「改過小面模型的旋轉讀值」去比「正式模型四個動作的下限」，只用 p094 一個動作校正；註冊第 69 行與結論稽核第 72 行寫的是要用就必須六個動作在同一個模型上重跑。這是主線提的新設計，選項裡應寫明這個差別；(c) 理由句「您 2026-12-14 的規則是收斂問題出現在合格設計上就要解決」：原話（DECISIONS.md:3493）談的是判定路徑上的停算，用在遞減試驗的旋轉窗口是主線的延伸讀法（註冊修訂 2 第 5 點已承認），新的理由句沒有帶這個但書。",
+   "check": "llm",
+   "source": "decisions",
+   "checked": "2026-12-26 03:26"
+  },
+  {
+   "id": "D-20261226-15",
+   "decisions_line": "4683",
+   "quote": "Not launched on my own reading: a follow-up of ARDIAG (a registration on the facet-cartilage variant) and the 24-cycle relay runs.",
+   "code": [
+    "human_study/DECISIONS.md:4683",
+    "human_study/current_settings.json",
+    "human_study/al_v2/"
+   ],
+   "status": "符合",
+   "evidence": "沒有發射任何後續運算：human_study/al_v2/ 在 12-24 08:10 之後新出現或被改動的集合只有設計演化線的（r2_tied_split_b、pilot_mu03_r2G、pilot_mu03_r2GrN 等）；current_settings.json 最後修改 12-24 01:34；../biocage-evo/results/method 在 12-24 03:00 之後沒有新的預先註冊檔。持續條件 D-20261223-38 仍然成立。",
+   "check": "llm",
+   "source": "decisions",
+   "checked": "2026-12-26 03:26"
+  },
+  {
+   "id": "D-20261226-16",
+   "decisions_line": "4675-4685",
+   "quote": "（紀錄）待決第 72 題的結果段；FILE_INDEX.md 的三列；RESUME_CHECKPOINT.md 最後一節「2026-12-26 03:01 Main line: three reads DONE (never repeat them); live verdict chain rerun WAITS for the round-1 final score」",
+   "code": [
+    "human_study/PI_PENDING_DECISIONS.md:742-747",
+    "human_study/FILE_INDEX.md:435-437",
+    "human_study/FILE_INDEX.md:432",
+    "human_study/al_v2/gap_1208/RESUME_CHECKPOINT.md:1108-1116"
+   ],
+   "status": "符合",
+   "evidence": "第 72 題：數字與 cyc8g3.json 相同（run A 0.647、0.713、0.812、1.002、2.515；run B 0.645、0.715、0.815、1.025、2.518、3.178；t 13.85 與 16.01）；「p131 在表裡仍是未定」是真的；「不合格 130 → 131、未定 6 → 5、通過 3、灰區 10」的現值對，重跑後的值是預測。FILE_INDEX 三列的路徑都存在（h37 R12 通過），說明與結果相符。檢查點：四個提交號（68cad7d、f05be95、8c40cb6、6b45fd9）正確，等待步驟與 DECISIONS.md:4682 相同，「cyc8g_read.py 沒有只讀一次的拒絕」照實寫了。小處（不改狀態）：FILE_INDEX.md:432 仍寫 ARDIAG「尚未發射」；檢查點第 1110 行「沒有佔位」在 03:05 到 03:10 不成立（見 D-20261226-18）。檢查點這一節還沒有提交，我讀的是工作目錄的版本（sha256 172be034b121ef68）。 能力標籤：這次沒有標籤被改；platform_capabilities.json 的 DIV-03 與 DIV-07 仍寫 p131 的 CYC8G3「在跑」，計數（141／149、25／28）與現行類別表相符，文字要等判定鏈重跑後更新；照標籤自己寫的門檻（142 個到 95 %），p131 有判定後 DIV-03 可能跨過門檻，這是由標籤文字推的，沒有用 h33 驗證。",
+   "check": "llm",
+   "source": "decisions",
+   "checked": "2026-12-26 03:26"
+  },
+  {
+   "id": "D-20261226-17",
+   "decisions_line": "4621-4673",
+   "quote": "（這次時間戳蓋到、不在範圍）2026-12-25 22:42 Design-evolution line …；2026-12-25 22:56 gpufe line …；2026-12-25 23:03 Design-evolution line: PI's words of 2026-12-25 about 22:53 …；2026-12-26 02:42 gpufe line: PI answered pending item 96 …",
+   "code": [
+    "human_study/DECISIONS.md:4621-4638",
+    "human_study/DECISIONS.md:4640-4653",
+    "human_study/DECISIONS.md:4655-4664",
+    "human_study/DECISIONS.md:4666-4673"
+   ],
+   "status": "實作時自選",
+   "evidence": "只登記，沒有稽核（不在這次指定的範圍）。四個條目我只讀了標題；gpufe 線 02:42 的條目讀了全文但沒有對程式。與負責人的話有關、我順帶看到的：工作階段紀錄裡有 2026-12-25 22:55（+0800）的使用者訊息「自選做法 依照建議／繼續完成到可以很順利提出新穎想法 並由前面的結果主動學習或抽取概念」與 2026-12-26 02:38 的「繼續，照建議，gpufe 交給共用排程器排隊」，與兩個條目標題引的話相符；條目對這些話的讀法、待決第 96 題的新增文字、設計演化線 22:32 之後的提交我都沒有判定。這次的稽核時間戳蓋過這四個條目，不代表它們被稽核過。",
+   "check": "llm",
+   "source": "peripheral",
+   "checked": "2026-12-26 03:26"
+  },
+  {
+   "id": "D-20261226-18",
+   "decisions_line": "4684",
+   "quote": "this entry and the RESUME_CHECKPOINT section are the note for it: the main line holds no card and no lane now.",
+   "code": [
+    "human_study/al_v2/gap_1208/chain_dry_1226.log",
+    "human_study/al_v2/gap_1208/chain_dry_1226.log.cmd",
+    "human_study/al_v2/gap_1208/RESUME_CHECKPOINT.md:1110"
+   ],
+   "status": "實作時自選",
+   "evidence": "條目寫完之後主線做的一件事，沒有紀錄：2026-12-26 03:05:20 到 03:10:25，經 run_after_hold.sh（佔位 hold_biocage_chain_dry，3 執行緒）在暫存資料夾的 evo 複本裡跑了一次 bash ops/verdict_chain.sh 3（rc 0）；複本旁邊的平台 repo 是指回正式 repo 的連結。我沒有讀它的結果，也沒有拿它當證據。我確認的只有：它結束之後，正式 repo 的九張結果表 sha256 與時間都沒有變，git status results/method 乾淨。DECISIONS.md:4684 與檢查點第 1110 行的「沒有卡、沒有跑道、沒有佔位」在寫的當下是對的，在那五分鐘裡不成立；工作階段若在這之後中斷，沒有紀錄會告訴接手的人有這份複本。建議補一行（做了什麼、結果放在哪裡、它不是現行判定鏈的重跑）。",
+   "check": "llm",
+   "source": "ops",
+   "checked": "2026-12-26 03:26"
   }
  ]
 }
