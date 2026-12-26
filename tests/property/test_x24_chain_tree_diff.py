@@ -103,7 +103,7 @@ def test_the_properties_catch_the_buggy_twins(tmp_path):
     old = "STAMP_KEYS = {'time',"
     assert SRC.count(old) == 1, 'chain_tree_diff.py changed its time fields: rewrite this buggy twin'
     with pytest.raises(AssertionError): prop_design_change(SRC.replace(old, "STAMP_KEYS = {'class', 'verdict', 'time',"), str(tmp_path / 't1'))
-    old = "bad = [r['file'] for r in rows if r['state'] not in ('equal', 'time-only', 'tree-path-only')]"
+    old = "bad = [r['file'] for r in rows if r['state'] not in ('equal', 'time-only', 'tree-path-only', 'commit-only')]"
     assert SRC.count(old) == 1, 'chain_tree_diff.py changed its --expect-equal rule: rewrite this buggy twin'
     with pytest.raises(AssertionError): prop_design_change(SRC.replace(old, "bad = [r['file'] for r in rows if r['state'] not in ('equal', 'time-only', 'tree-path-only', 'differs')]"), str(tmp_path / 't2'))
     old = "            if ja == jb: rows.append(dict(file=f, state='time-only')); continue"
@@ -218,6 +218,55 @@ def test_the_simulation_time_property_catches_the_program_before_the_fix(tmp_pat
     with pytest.raises(AssertionError): prop_simulation_time_is_a_value(before, str(tmp_path))
 
 
+def prop_commit_of_the_tree(src, tmp):
+    """first official rerun, 2026-12-26 15:04 (stopped at its gate 4, everything put back): the forecast came from a copied tree that was no git
+    tree, so every new read-out had provenance/git = '' there and the commit hash in the live tree; 1420 files differed in that field alone.
+    The commit a read-out names is not a table value when the same record names its program by content. Anything else in the record still counts."""
+    rd = lambda git, sha='aa11', mu=0.21, dirty=False: {'results/method/fric/set__p150__flexion.e04.json':
+            dict(design='p150', window='flexion', mu_req=mu, provenance=dict(git=git, script_dirty=dirty, script_sha256=sha, case_feb='c0'))}
+    fc = tree(tmp, 'fc', extra=rd('')); live = tree(tmp, 'live', extra=rd('94f82a4d2489'))
+    rc, res, out = run(fc, live, '--expect-forecast', src=src, tmp=tmp)
+    assert rc == 0 and res['states']['commit-only'] == 1 and res['states']['differs'] == 0, f'the commit of the tree alone: rc {rc}, {res["states"]}: {out[-200:]}'
+    for name, other in (('another program', rd('94f82a4d2489', sha='bb22')), ('a changed value', rd('94f82a4d2489', mu=0.22)), ('a changed program file', rd('94f82a4d2489', dirty=True)),
+                        ('no content hash of the program', {k: dict(v, provenance=dict(git='94f82a4d2489')) for k, v in rd('').items()})):
+        a = tree(tmp, 'fc_' + name.replace(' ', '_'), extra=rd('') if name != 'no content hash of the program' else {k: dict(v, provenance=dict(git='')) for k, v in rd('').items()})
+        b = tree(tmp, 'live_' + name.replace(' ', '_'), extra=other)
+        rc, res, out = run(a, b, '--expect-forecast', src=src, tmp=tmp)
+        assert rc == 1 and res['states']['differs'] == 1 and res['states'].get('commit-only', 0) == 0, f'{name}: accepted as the forecast: rc {rc}, {res["states"]}'
+
+
+def test_the_commit_a_read_out_names_is_not_a_table_value(tmp_path): prop_commit_of_the_tree(None, str(tmp_path))
+
+
+def prop_named_difference(src, tmp):
+    """a tracked file of another study (its registration) can be newer than the forecast: accepted only when it is named beforehand"""
+    doc = 'results/method/e10/CYC24_PREREGISTRATION.md'
+    fc = tree(tmp, 'fc', extra={doc: 'registration\n'}); live = tree(tmp, 'live', extra={doc: 'registration\namendment 2\n'})
+    rc, _, out = run(fc, live, '--expect-forecast', src=src, tmp=tmp)
+    assert rc == 1 and '1 files differ' in out, f'a file that differs and is not named was accepted: rc {rc}: {out[-200:]}'
+    rc, _, out = run(fc, live, '--expect-forecast', '--allow-differs', doc, src=src, tmp=tmp)
+    assert rc == 0 and 'named beforehand (--allow-differs)' in out, f'a named file was not accepted: rc {rc}: {out[-200:]}'
+    live2 = tree(tmp, 'live2', extra={doc: 'registration\namendment 2\n'}, csv='design,mu\np001,0.2\np150,0.9\n')           # the name covers that file only
+    rc, _, out = run(fc, live2, '--expect-forecast', '--allow-differs', doc, src=src, tmp=tmp)
+    assert rc == 1 and '1 files differ' in out, f'a changed table was accepted under the name of another file: rc {rc}: {out[-200:]}'
+
+
+def test_a_difference_is_accepted_only_for_a_file_named_beforehand(tmp_path): prop_named_difference(None, str(tmp_path))
+
+
+def test_the_rules_of_the_first_rerun_catch_their_buggy_twins(tmp_path):
+    from _harness import git_source
+    before = git_source(E, '94f82a4', 'ops/chain_tree_diff.py')              # the program of the first official rerun: it stopped on the commit field
+    if before is None: pytest.skip('the commit of the first rerun is not in this clone')
+    with pytest.raises((AssertionError, KeyError)): prop_commit_of_the_tree(before, str(tmp_path / 't1'))
+    old = "    if isinstance(p, dict) and 'git' in p and isinstance(p.get('script_sha256'), str) and p['script_sha256']:"
+    assert SRC.count(old) == 1, 'chain_tree_diff.py changed its commit rule: rewrite this buggy twin'
+    with pytest.raises(AssertionError): prop_commit_of_the_tree(SRC.replace(old, "    if isinstance(p, dict) and 'git' in p:"), str(tmp_path / 't2'))      # takes the field out without a content hash
+    old = "    d = [r['file'] for r in rows if r['state'] == 'differs' and not any(fnmatch.fnmatchcase(r['file'], g) for g in allow_differs)]"
+    assert SRC.count(old) == 1, 'chain_tree_diff.py changed its --allow-differs rule: rewrite this buggy twin'
+    with pytest.raises(AssertionError): prop_named_difference(SRC.replace(old, "    d = [r['file'] for r in rows if r['state'] == 'differs' and not allow_differs]"), str(tmp_path / 't3'))
+
+
 def test_the_official_rerun_program_text_after_the_audit_finding():
     """audit 2026-12-26c, finding D-20261226-114 (text properties of ops/chain98_live.sh; its behaviour is walked in a clone, logs
     human_study/al_v2/gap_1208/chain98_live_walk*_1226.log): a stop from outside is caught or found at the next call, files of another study are
@@ -241,3 +290,7 @@ def test_the_official_rerun_program_text_after_the_audit_finding():
     s_ = t[t.index('on_stop() {'):t.index('child() {')]; n_ = t[t.index('if [ -f "$M/run.started" ]; then'):t.index('say "RUN START')]; g6 = t[t.index('git rev-parse HEAD > "$M/head_before_commit.txt"'):t.index('say "gate 6 met')]
     for part in (s_, n_): assert part.index('|| tables_committed; then after_commit_alert') < part.index('restore;')            # git is asked before anything is put back
     assert g6.count('restore') == 1 and 'if ! tables_committed; then restore;' in g6                                           # after the commit exists, gate 6 puts nothing back
+    # first official rerun (15:04): a tracked file of another study may differ from the forecast; the run must not have changed it; a restore and the commit leave it alone
+    g4 = t[t.index('stage "gate 4 (comparison with the forecast)"'):t.index('say "gate 4 met"')]
+    assert g4.index('d=$(foreign_changed') < g4.index('python3 ops/chain_tree_diff.py') and 'a+=(--allow-only-in-b "$g" --allow-differs "$g")' in g4
+    assert 'while IFS= read -r f; do foreign "$f" || echo "$f"; done > "$M/restore_tracked.txt"' in r and 'foreign "${l:3}" && continue; echo "${l:3}"; done' in t[t.index('run_files() {'):t.index('restore() {')]

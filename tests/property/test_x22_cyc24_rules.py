@@ -12,6 +12,13 @@ Rules behind these properties (pre-registration of 2026-12-26, fixed before any 
                  block a pass) when the mechanism checks that need no end of the leg hold; they are listed and count for nothing when one
                  fails. The 24-cycle series holds gated segments only. No leg after a segment without a gated end is read. A started leg
                  that cannot be read gives 沒有答案 at best.
+  amendment 3    (2026-12-26, after the start of the lanes, before any read; finding D-20261226-119 of the re-read of 14:12: an error in the read
+                 of the gated segments, in the re-read of the stored run A, or anywhere else in the read of one design ended the one read
+                 after its marker was written: no result file, no verdict, a second read refused). The one read never ends without a
+                 result file: an absent input refuses BEFORE the marker; after the marker an error becomes a verdict that is never a pass
+                 (run A cannot be re-read -> 作廢; the gated segments cannot be read -> 沒有答案, or the lower-bound fail when a counted peak
+                 of another leg is over 1.05 mm; any other error -> 沒有答案 for that design, the other design is still read). A started leg
+                 that left some of its three logs and not all is a leg that cannot be read; one that left no log with a state is listed only.
   live rule      the 8-cycle rule of the class table is not changed by this study: ops/cyc8g_read.py fails a design on a computed peak
                  strictly over 1.0 mm, with no margin.
   reproduction   the rule ops/cyc8g_read.py states for run B, applied to segment 1 against run A: complete, same state word, every common
@@ -217,24 +224,33 @@ def seg_peaks(k, v=0.6, upto=8, **over):
 
 
 def leg(k, peaks=None, record='normal', marker=None, gate=True, mech=True, logs=True, started=True, raises=False):
+    # logs: True = the three logs with content, False = none, 'empty' = the three files without a byte, 'partial' = one with content and two empty
     return dict(k=k, peaks=seg_peaks(k) if peaks is None else peaks, record=record, marker=marker, gate=gate, mech=mech, logs=logs, started=started, raises=raises)
 
 
-def route(M, tmp, legs, monkeypatch):
+def route(M, tmp, legs, monkeypatch, fail=()):
     """M.read_design on a stand-in case folder. The files that say what happened to a leg are real (started_at_, resources_, the three
-    marker kinds, the log files); the gate, the mechanism check and the read-out method are stand-ins that answer from `legs`."""
+    marker kinds, the log files); the gate, the mechanism check and the read-out method are stand-ins that answer from `legs`.
+    fail: where an error is injected (amendment 3): 'read_S1' / 'read_24' = the read folder of segment 1 / of the gated segments cannot be made,
+    'runA' = the read-out method fails on the stored run A, 'storedA' = the stored record of run A is not a record."""
     cd = os.path.join(str(tmp), 'case'); src = os.path.join(str(tmp), 'runA'); rt = os.path.join(str(tmp), 'rt'); os.makedirs(os.path.join(cd, 'w_flexion')); os.makedirs(os.path.join(src, 'w_flexion'))
     for l, d in legs.items():
         os.makedirs(os.path.join(cd, 'w_' + l)); open(os.path.join(cd, 'w_' + l, 'case.json'), 'w').write('{}')
         if d['logs']:
-            for g in R.LOGS: open(os.path.join(cd, 'w_' + l, g), 'w').close()
+            for i, g in enumerate(R.LOGS): open(os.path.join(cd, 'w_' + l, g), 'w').write('x' if d['logs'] is True or (d['logs'] == 'partial' and i == 0) else '')
         if d['started']: open(os.path.join(cd, 'started_at_' + l), 'w').write('0')
         if d['record']: json.dump(dict(normal=d['record'] == 'normal', exit=0 if d['record'] == 'normal' else -9), open(os.path.join(cd, 'resources_%s.json' % l), 'w'))
         if d['marker']: open(os.path.join(cd, '%s_%s' % (d['marker'], l)), 'w').write('x')
     for t in ('storedA', 'storedB'): json.dump(dict(_tag=t), open(os.path.join(str(tmp), t + '.json'), 'w'))
+    if 'storedA' in fail: open(os.path.join(str(tmp), 'storedA.json'), 'w').write('{not a record')
     made = {}
+    def e10_main(wd, out):
+        t = os.path.basename(os.path.normpath(wd))
+        if t == 'w_flexion' and 'runA' in fail: raise FileNotFoundError('stand-in: the stored run A is not there')
+        return dict(_tag=t)
     def folder(dst, parts, case_json, schedule, ncyc, t_end, drop_last=()):
         assert case_json and os.path.isfile(case_json), 'no case.json for the read folder'
+        if os.path.basename(dst) in fail: raise ValueError('stand-in: the log of a gated segment is cut inside a line (%s)' % os.path.basename(dst))
         made[os.path.basename(dst)] = dict(parts=[os.path.basename(q)[2:] for q in parts], drop_last=[os.path.basename(q)[2:] for q in drop_last])
     def series(d, n):
         t = d['_tag']
@@ -246,7 +262,7 @@ def route(M, tmp, legs, monkeypatch):
     def mech(p, l, root=None):
         if legs[l]['raises']: raise ValueError('stand-in: the log of leg %s cannot be read' % l)
         return dict(leg=l, ok=legs[l]['mech'], checks={}, rotation=None, end_record=bool(legs[l]['record']))
-    monkeypatch.setitem(sys.modules, 'e10_cycles', types.SimpleNamespace(main=lambda wd, out: dict(_tag=os.path.basename(os.path.normpath(wd)))))
+    monkeypatch.setitem(sys.modules, 'e10_cycles', types.SimpleNamespace(main=e10_main))
     monkeypatch.setattr(M, 'folder', folder); monkeypatch.setattr(M, 'series', series); monkeypatch.setattr(M, 'largest_any_state', lambda *a: None, raising=False)
     monkeypatch.setattr(M, 'gate_leg', lambda p, l, root=None, write=True: dict(leg=l, ok=legs[l]['gate'] and legs[l]['record'] == 'normal', checks={}, rotation=None))
     monkeypatch.setattr(M, 'leg_mechanism', mech, raising=False)
@@ -272,6 +288,8 @@ ROUTES = {    # name: (legs, verdict, counted peaks that must reach the fail rul
     'stopped start with a failed mechanism, complete':    (dict(S1=leg(1), S2=leg(2, seg_peaks(2, upto=3, c10e=1.2), mech=False, **OUT), S2b=leg(2), S3=leg(3)), R.PASS, [], ['S2']),
     'a stopped start that cannot be read, complete':      (dict(S1=leg(1), S2=leg(2, raises=True, **OUT), S2b=leg(2), S3=leg(3)), R.NOANS, [], ['S2']),
     'a stopped start that left no logs, complete':        (dict(S1=leg(1), S2=leg(2, logs=False, **OUT), S2b=leg(2), S3=leg(3)), R.PASS, [], ['S2']),
+    'a stopped start that left three empty logs':         (dict(S1=leg(1), S2=leg(2, logs='empty', **OUT), S2b=leg(2), S3=leg(3)), R.PASS, [], ['S2']),
+    'a stopped start that left one of its three logs':    (dict(S1=leg(1), S2=leg(2, seg_peaks(2, upto=3, c10e=1.2), logs='partial', **OUT), S2b=leg(2), S3=leg(3)), R.NOANS, [], ['S2']),
     'three gated segments':                               (dict(S1=leg(1), S2=leg(2), S3=leg(3)), R.PASS, [], []),
     'three gated segments, a peak in the band':           (dict(S1=leg(1), S2=leg(2), S3=leg(3, seg_peaks(3, c20e=1.0))), R.OPEN, [], []),
     'S3 cut at the cap after two gated segments':         (dict(S1=leg(1), S2=leg(2), S3=leg(3, seg_peaks(3, upto=7, c23f=1.06), **CUT)), R.FAIL_LB, [1.06], []),
@@ -299,7 +317,9 @@ def test_every_started_leg_reaches_the_verdict_by_its_rule(name, tmp_path, monke
     for l, o in r['other_started_legs'].items():
         assert legs[l]['started'] and not (legs[l]['record'] == 'normal' and legs[l]['gate'])
         if o['counted']: assert legs[l]['mech'] and not legs[l]['raises'] and [q['mm'] for q in o['peaks_mm']] == [v for _, v in sorted(legs[l]['peaks'].items())]
-        if legs[l]['record'] != 'normal' and legs[l]['logs'] and not legs[l]['raises']: assert r['_made']['read_partial_' + l]['drop_last'] == [l]      # a leg that did not end normally: its last state may be cut
+        if legs[l]['record'] != 'normal' and legs[l]['logs'] is True and not legs[l]['raises']: assert r['_made']['read_partial_' + l]['drop_last'] == [l]      # a leg that did not end normally: its last state may be cut
+        if legs[l]['logs'] is not True: assert not o['counted'] and not o['peaks_mm'] and 'read_partial_' + l not in r['_made']
+    if name.startswith('a stopped start that left one of its three logs'): assert r['read_errors'] and 'S2' in r['read_errors'][0]
     if name.startswith('S1 without a gated end'): assert 'S2' not in r['other_started_legs'] and 3.0 not in r['peaks_of_stopped_starts_mm'] and r['other_started_legs']['S1']['counted']
     if name.startswith('a stopped start that cannot be read'): assert r['read_errors'] and 'could not be read' in r['verdict_reason']
     assert r['complete'] == all(any(d['k'] == k and d['record'] == 'normal' and d['gate'] for d in legs.values()) for k in (1, 2, 3))
@@ -318,6 +338,105 @@ def test_the_routing_property_catches_the_program_before_amendment_2(tmp_path, m
                               'S2 and S2b stopped from outside, peak in S2b', 'stopped start in the band blocks the pass')):
         d = tmp_path / ('w%d' % i); d.mkdir()
         assert_catches(routing_property, old, d, name, monkeypatch)
+
+
+# ---- amendment 3: an error after the marker of the one read never costs the read ----
+FAILS = ('read_S1', 'read_24', 'runA', 'storedA')
+WANT_ON_FAIL = {     # (route, where the error is) -> verdict
+    ('three gated segments', 'read_24'): 'NOANS', ('three gated segments', 'read_S1'): 'NOANS', ('three gated segments', 'runA'): 'VOID', ('three gated segments', 'storedA'): 'VOID',
+    ('stopped start over the band, complete', 'read_24'): 'FAIL_LB', ('stopped start over the band, complete', 'read_S1'): 'FAIL_LB', ('stopped start over the band, complete', 'runA'): 'VOID',
+    ('S2 cut at the cap, a peak over the band', 'read_24'): 'FAIL_LB', ('S2 cut at the cap, no peak over the band', 'read_24'): 'NOANS',
+    ('three gated segments, a peak in the band', 'read_S1'): 'NOANS',
+}
+
+
+def read_error_property(M, tmp, name, where, monkeypatch):
+    """with an error at `where`, the read of the design still returns a verdict; it is never a pass, and the error is on record"""
+    legs = ROUTES[name][0]; r = route(M, tmp, legs, monkeypatch, fail=(where,))
+    assert r['verdict'] in VERDICTS and r['verdict'] != R.PASS, (name, where, r['verdict'])
+    assert r['read_errors'], (name, where, 'the error is not on record')
+    w = WANT_ON_FAIL.get((name, where))
+    if w: assert r['verdict'] == getattr(R, w), (name, where, r['verdict'], r['verdict_reason'])
+    if where in ('runA', 'storedA'): assert r['verdict'] == R.VOID and r['read_gate']['ok'] is False and r['read_gate'].get('error')
+    if where == 'read_24': assert r['peak_read_outs'] == 0 and r.get('gated_segments_read_error')
+    return r
+
+
+@pytest.mark.parametrize('where', FAILS)
+@pytest.mark.parametrize('name', sorted(ROUTES))
+def test_an_error_in_the_read_of_a_design_gives_a_verdict_that_is_never_a_pass(name, where, tmp_path, monkeypatch):
+    legs = ROUTES[name][0]
+    gated1 = any(d['k'] == 1 and d['record'] == 'normal' and d['gate'] for d in legs.values())
+    if where in ('read_S1', 'read_24') and not gated1: pytest.skip('no gated segment in this route: that read folder is never made')
+    r = read_error_property(R, tmp_path, name, where, monkeypatch)
+    if where == 'read_24':            # the peaks of the other started legs still reach the fail rule
+        for v in ROUTES[name][2]:
+            if v > R.HI: assert r['verdict'] == R.FAIL_LB, (name, r['verdict'])
+
+
+def test_the_read_error_property_catches_the_program_before_amendment_3(tmp_path, monkeypatch):
+    """buggy twin = the read program the lanes were started with (evo 4219e9a): an error in those three places left read_design as an exception"""
+    src = git_source(E, '4219e9a', 'ops/cyc24_read.py')
+    if src is None: pytest.skip('the commit of amendment 2 is not in this clone')
+    f = tmp_path / 'cyc24_read_amend2.py'; f.write_text(src)
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('_twin_cyc24_read_amend2', str(f)); old = importlib.util.module_from_spec(spec); spec.loader.exec_module(old)
+    for i, where in enumerate(FAILS):
+        d = tmp_path / ('w%d' % i); d.mkdir()
+        with pytest.raises((ValueError, FileNotFoundError, json.JSONDecodeError)): read_error_property(old, d, 'three gated segments', where, monkeypatch)
+    d = tmp_path / 'p'; d.mkdir()                                  # there a partial set of logs was read as if it were whole
+    with pytest.raises(AssertionError): routing_property(old, d, 'a stopped start that left one of its three logs', monkeypatch)
+
+
+def one_read_world(M, tmp, monkeypatch, lanes_done=True, missing=None):
+    """the folders the one read (main) looks at, in a temp tree: both lane logs, case folders, stored runs A and stored records"""
+    e = os.path.join(str(tmp), 'evo'); p = os.path.join(str(tmp), 'plat'); monkeypatch.setattr(M, 'E', e); monkeypatch.setattr(M, 'P', p)
+    os.makedirs(os.path.join(e, 'results/method/e10/cyc8g')); os.makedirs(os.path.join(p, M.A, 'gap_1208'))
+    for q, d in M.DESIGNS.items():
+        if lanes_done: open(os.path.join(p, M.A, 'gap_1208', 'lane_cyc24_%s.log' % q), 'w').write('x\nCYC24 LANE DONE %s\n' % q)
+        cd, src, _ = M.paths(q); os.makedirs(os.path.join(src, 'w_flexion')); os.makedirs(cd); open(os.path.join(cd, 'relay_legs.json'), 'w').write('{}')
+        for g in M.LOGS: open(os.path.join(src, 'w_flexion', g), 'w').write('x')
+        for t in ('tagA', 'tagB'): open(os.path.join(e, 'results/method/e10/cyc8g/%s.json' % d[t]), 'w').write('{}')
+    if missing: os.remove(missing(M))
+    return os.path.join(e, 'results/method/e10/cyc24.json'), os.path.join(e, 'results/method/e10/cyc24/read_started')
+
+
+def test_the_one_read_always_leaves_a_result_file_after_its_marker(tmp_path, monkeypatch, capsys):
+    """through main(), marker included (the gap that let D-20261226-119 through: the tests before called read_design only)"""
+    out, mark = one_read_world(R, tmp_path, monkeypatch)
+    good = dict(verdict=R.PASS, verdict_reason='stand-in', read_errors=[])
+    def rd(p, *a, **k):
+        if p == 'p094': raise ValueError('stand-in: an error nobody caught lower down')
+        return dict(good)
+    monkeypatch.setattr(R, 'read_design', rd)
+    R.main(); res = json.load(open(out)); capsys.readouterr()
+    assert os.path.exists(mark) and not os.path.exists(out + '.tmp')
+    assert res['verdicts'] == {'p094': R.NOANS, 'p110': R.PASS}, res['verdicts']                 # the other design is still read
+    d = res['designs']['p094']; assert d['read_stopped'] and 'ValueError' in d['read_errors'][0] and 'never a pass' in d['verdict_reason'] and 'stand-in' in d['traceback']
+    with pytest.raises(SystemExit) as x: R.main()
+    assert 'read once' in str(x.value)                                                           # and the study stays read once
+
+
+@pytest.mark.parametrize('missing', [lambda M: os.path.join(M.paths('p110')[1], 'w_flexion', 'C3pot.txt'), lambda M: M.stored_records('p094')[0],
+                                     lambda M: os.path.join(M.paths('p094')[0], 'relay_legs.json')])
+def test_an_absent_input_refuses_the_one_read_before_the_marker(missing, tmp_path, monkeypatch):
+    out, mark = one_read_world(R, tmp_path, monkeypatch, missing=missing)
+    monkeypatch.setattr(R, 'read_design', lambda *a, **k: (_ for _ in ()).throw(AssertionError('the read was started')))
+    with pytest.raises(SystemExit) as x: R.main()
+    assert 'absent' in str(x.value) and 'marker is not written' in str(x.value) and not os.path.exists(mark) and not os.path.exists(out)
+
+
+def test_a_lane_that_is_not_done_refuses_the_one_read_before_the_marker(tmp_path, monkeypatch):
+    out, mark = one_read_world(R, tmp_path, monkeypatch, lanes_done=False)
+    with pytest.raises(SystemExit) as x: R.main()
+    assert 'CYC24 LANE DONE' in str(x.value) and not os.path.exists(mark) and not os.path.exists(out)
+
+
+def test_the_stand_in_read_and_the_one_read_share_the_guarded_call():
+    src = open(os.path.join(E, 'ops', 'cyc24_read.py')).read(); m = src[src.index('def main():'):src.index('def selftest')]; d = src[src.index('def dry('):]
+    assert 'read_one(' in m and 'read_design(' not in m and 'read_one(' in d and 'read_design(' not in d
+    assert m.index('inputs_missing(p)') < m.index('os.O_CREAT | os.O_EXCL') and m.index("'CYC24 LANE DONE %s' % p in") < m.index('os.O_CREAT | os.O_EXCL')
+    assert 'os.replace(tmp, out)' in m
 
 
 def c3_log(times, values):
