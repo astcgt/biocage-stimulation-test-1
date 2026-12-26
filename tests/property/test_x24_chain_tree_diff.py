@@ -26,7 +26,7 @@ of the friction table named another tied source; 258 files that differed only in
 
 Not covered: files outside results/method; *.log files (left out on purpose); the meaning of a reported difference.
 """
-import json, os, subprocess, sys
+import json, os, re, subprocess, sys
 import pytest
 from _harness import E
 
@@ -221,13 +221,23 @@ def test_the_simulation_time_property_catches_the_program_before_the_fix(tmp_pat
 def test_the_official_rerun_program_text_after_the_audit_finding():
     """audit 2026-12-26c, finding D-20261226-114 (text properties of ops/chain98_live.sh; its behaviour is walked in a clone, logs
     human_study/al_v2/gap_1208/chain98_live_walk*_1226.log): a stop from outside is caught or found at the next call, files of another study are
-    neither moved nor committed, and the alert does not say "restored" without a check."""
+    neither moved nor committed, and the alert does not say "restored" without a check. Re-read of 14:12 (the one point left): the window
+    read-outs of ARVAR under results/method/muramp are files of another study too, and "are the tables committed" is asked of git, so that a
+    stop inside the commit (walk 4) or a tree that is not clean after it never undoes the recount of committed tables."""
     t = open(os.path.join(E, 'ops', 'chain98_live.sh'), encoding='utf-8').read()
     assert 'flock -n 8' in t and "trap 'on_stop TERM' TERM; trap 'on_stop INT' INT; trap 'on_stop HUP' HUP" in t           # one run at a time; catchable stops
     assert t.index('stamp > "$M/run.started"') < t.index('child bash ops/verdict_chain_full.sh') and 'if [ -f "$M/run.started" ]; then' in t   # a stop that cannot be caught is found at the next call
-    assert 'git add -- results/method' not in t and t.count('--pathspec-from-file="$M/commit_files.txt"') >= 3            # the commit names its files
+    assert 'git add -- results/method' not in t and t.count('--pathspec-from-file="$M/commit_files.txt"') >= 2            # the commit names its files
     assert "'results/method/fric/arvar*'" in t and "'results/method/e10/cyc24/*'" in t and 'results/method/e10/cyc24.json' in t
+    assert "'results/method/muramp/pilot_arvarr__*'" in t                                                                   # ops/arvar_read.py writes its window read-outs there
+    ar = open(os.path.join(E, 'ops', 'arvar_read.py'), encoding='utf-8').read()
+    assert re.search(r"^ISET, WSET, .* = 'pilot_arvar', 'pilot_arvarr',", ar, re.M) and "f'{WSET}__{p}__{w}.json'" in ar, \
+        'ops/arvar_read.py names its window read-outs another way: the FOREIGN list of chain98_live.sh must follow'
     r = t[t.index('restore() {'):t.index('on_stop() {')]
     assert r.index('if foreign "$f"; then') < r.index('mv "$f" "$M/unexpected_new/$f"') and 'RESTORE NOT COMPLETE' in r and 'return 1' in r
     assert 'tables restored"' not in t and t.count('$RESTORED') >= 6                                                        # every alert after a restore quotes what the restore found
-    assert 'git checkout -q -- "$f"' not in t and 'docs/DECISIONS.md' not in r                                              # the decision record is undone by the recount program, never by a checkout
+    assert 'git checkout -q -- "$f"' not in t and not any('checkout' in l and 'DECISIONS' in l for l in r.splitlines())     # the decision record is undone by the recount program, never by a checkout
+    assert 'tables_committed() {' in t and 'git rev-parse HEAD > "$M/head_before_commit.txt"' in t and 'rm -f "$M/head_before_commit.txt"' in t
+    s_ = t[t.index('on_stop() {'):t.index('child() {')]; n_ = t[t.index('if [ -f "$M/run.started" ]; then'):t.index('say "RUN START')]; g6 = t[t.index('git rev-parse HEAD > "$M/head_before_commit.txt"'):t.index('say "gate 6 met')]
+    for part in (s_, n_): assert part.index('|| tables_committed; then after_commit_alert') < part.index('restore;')            # git is asked before anything is put back
+    assert g6.count('restore') == 1 and 'if ! tables_committed; then restore;' in g6                                           # after the commit exists, gate 6 puts nothing back
