@@ -1,4 +1,4 @@
-"""Capability registry: the computable-rate cells (DIV-03, DIV-07) quote the count of the current verdict tables.
+"""Capability registry: the cells that count designs without a verdict (DIV-03, DIV-07, DIV-04) follow the current verdict tables.
 
 Standing rule behind these properties: a cell of the registry states what the result files give today. The scorecard marks a pass or partial
 label as out of date when a component or an evidence file is newer; it never marks a fail label (a fail must not look better because it is
@@ -14,7 +14,16 @@ Properties (data tests on the live files; no sandbox, the counting rule is resta
   3. The last count quoted in the DIV-07 cell equals (designs with an 8-cycle record whose class is a repeated-motion verdict or PASS) /
      (designs with an 8-cycle record) of comp_by_design_merged.json, and its state agrees with the threshold in the same way.
 
-Not covered: whether pass or partial is the right state above the threshold (open findings and restrictions decide that; layer B reads it).
+  4. DIV-04 (designs without a verdict are not concentrated in one class): the newest dated count file of ops/div04_bias.py was made from
+     the current list of open designs, and the cell is pass only when that file names no class over the limit.
+     What went wrong (layer-B audit 2026-12-26b, D-20261226-50): the same two chain runs left 7 and then 6 open designs; the limit (2 x the
+     overall share) fell under the share of one class; the cell stayed pass and was reconfirmed four times without a recount.
+
+Not covered (named by the same audit, D-20261226-53): whether pass or partial is the right state above the threshold (open findings and
+restrictions decide that; layer B reads it); the goal text, the scorecard and restriction texts that quote a count; the reading of the method
+that this file restates (the grey zone counts as a verdict, the denominator of DIV-07 is the designs with an 8-cycle record: both are open in
+PI pending item 100, and this test must change with the answer); the 95 % threshold is written here, not read from the registry. The file
+runs in the full layer-A check, not in the quick check of a commit.
 """
 import json
 import os
@@ -64,6 +73,21 @@ def test_div07_cell_quotes_the_current_count_and_state():
     assert last_count(st['value'], r'→\s*(\d+)\s*／\s*(\d+)\s*=') == (len(judged), len(queued)), \
         f'DIV-07 [FRIC] quotes an old count; the merged table gives {len(judged)} / {len(queued)}'
     assert state_agrees(st['state'], len(judged) / len(queued))
+
+
+def test_div04_cell_follows_the_newest_count_of_the_current_open_list():
+    import glob
+    lists = json.load(open(os.path.join(EV, 'verdict_lists_merged.json')))
+    files = sorted(glob.glob(os.path.join(EV, 'div04_noncomputable_bias_????????.json')))
+    assert files, 'no dated count file of ops/div04_bias.py'
+    newest = json.load(open(files[-1]))
+    assert newest['open'] == sorted(lists['open']), \
+        f'{os.path.basename(files[-1])} was made from another open list: run ops/div04_bias.py after the verdict chain and recount the cell'
+    st = cells()['DIV-04']['status']['TIED']
+    assert (st['state'] == 'pass') == (not newest['any_over']) or st['state'] not in ('pass', 'fail'), \
+        f'DIV-04 [TIED] is {st["state"]} while the count names classes over the limit: {newest["any_over"]}'
+    if newest['any_over']: assert st['state'] != 'pass'
+    assert os.path.basename(files[-1])[-13:-5] in st['value'].replace('-', ''), 'the cell does not quote the newest count file'
 
 
 def test_state_rule_catches_the_miss_of_20261223():
