@@ -56,9 +56,14 @@ def unless_stale(derived, source, check, *args):
 # ---- e07_batch: output tag of a window, and the sets it scans --------------------------------------------------------------------
 class NoRun:
     """Stands in for the subprocess module inside the extracted function: records the command, starts nothing."""
-    def __init__(self): self.calls = []
 
-    def run(self, cmd, **kw): self.calls.append(cmd); return types.SimpleNamespace(returncode=0, stderr='')
+    def __init__(self, writes=True, stdout=''): self.calls = []; self.writes = writes; self.stdout = stdout
+
+    def run(self, cmd, **kw):
+        """Like the read method: it writes its result file (the last argument) unless `writes` is off (a cage of one material: no material interface, no file)."""
+        self.calls.append(cmd)
+        if self.writes: open(cmd[-1], 'w').write('{}')
+        return types.SimpleNamespace(returncode=0, stderr='', stdout=self.stdout)
 
 
 def tagger(src, script_function='one'):
@@ -99,6 +104,34 @@ PROD_TAG = tagger(E07_SRC)
 @given(windows=WINDOWS)
 def test_shear_result_files_of_different_sets_never_collide(windows):
     prop_tags_keep_windows_apart(PROD_TAG, windows)
+
+
+def prop_no_interface_leaves_a_marker_and_no_row(src):
+    """2026-12-26 (PI pending item 98 option A): the read method ends with return code 0 and writes NO file for a cage of one material.
+    The batch program then gives no row for that window (a row would point to a file that is absent and the table step would stop) and
+    leaves a `.nofaces` text beside the place of the result, so the window is not counted as an error and not as a shear value."""
+    tmp = tempfile.TemporaryDirectory(); out = tmp.name
+    m = extract_source(src, ['one', 'set_of'], inject={'OUT': out, 'E': '/nonexistent-evo'}, allow_calls=('set_of',))
+    rec = NoRun(writes=False, stdout='x' * 900 + ' no interface faces'); m._ns['subprocess'] = rec
+    r = m.one('/data/al_v2/pilot_mu03_r2GrN/p150/w_flexion'); tag = 'pilot_mu03_r2GrN__p150__flexion'
+    assert len(rec.calls) == 1 and rec.calls[0][-1] == os.path.join(out, tag + '.json')
+    assert r is None, f'a window whose read wrote no file gave the row {r}'
+    assert sorted(os.listdir(out)) == [tag + '.nofaces'], f'files after a read without a material interface: {sorted(os.listdir(out))}'
+    with open(os.path.join(out, tag + '.nofaces')) as f: t = f.read()
+    assert len(t) == 600 and t.endswith('no interface faces'), 'the marker does not hold the last 600 characters of what the read printed'
+    rec.writes = True; r = m.one('/data/al_v2/pilot_mu03_r2GrN/p151/w_flexion')
+    assert r == ('/data/al_v2/pilot_mu03_r2GrN/p151/w_flexion', os.path.join(out, 'pilot_mu03_r2GrN__p151__flexion.json')), 'a read that wrote its file gave no row'
+
+
+NOFACES_LINE = "        if not os.path.exists(o): open(o[:-5] + '.nofaces', 'w').write(r.stdout[-600:]); return None"
+
+
+@pytest.mark.fe('FE-330')
+def test_window_without_material_interface_gives_a_marker_and_no_row():
+    assert E07_SRC.count(NOFACES_LINE) == 1, 'the line for a read that writes no file is not in ops/e07_batch.py (once)'
+    prop_no_interface_leaves_a_marker_and_no_row(E07_SRC)
+    twin = '\n'.join(l for l in E07_SRC.split('\n') if not l.startswith(NOFACES_LINE))                 # the program before 2026-12-26
+    assert_catches(prop_no_interface_leaves_a_marker_and_no_row, twin)
 
 
 @pytest.mark.fe('FE-330')
