@@ -17,13 +17,14 @@ Properties (data tests on the live files; no sandbox, the counting rule is resta
   4. DIV-04 (designs without a verdict are not concentrated in one class): the newest dated count file of ops/div04_bias.py was made from
      the current list of open designs, and the cell is pass only when that file names no class over the limit.
      What went wrong (layer-B audit 2026-12-26b, D-20261226-50): the same two chain runs left 7 and then 6 open designs; the limit (2 x the
-     overall share) fell under the share of one class; the cell stayed pass and was reconfirmed four times without a recount.
+     overall share) fell under the share of one class; the cell stayed pass and was reconfirmed three times without a recount.
 
 Not covered (named by the same audit, D-20261226-53): whether pass or partial is the right state above the threshold (open findings and
 restrictions decide that; layer B reads it); the goal text, the scorecard and restriction texts that quote a count; the reading of the method
 that this file restates (the grey zone counts as a verdict, the denominator of DIV-07 is the designs with an 8-cycle record: both are open in
-PI pending item 100, and this test must change with the answer); the 95 % threshold is written here, not read from the registry. The file
-runs in the full layer-A check, not in the quick check of a commit.
+PI pending item 100, and this test must change with the answer); the 95 % threshold is written here, not read from the registry. For DIV-04
+the count file is trusted (its classes are not recomputed here), and a second chain run on the same day writes a count file of the same
+name, so the file name does not tell the two apart. The file runs in the full layer-A check, not in the quick check of a commit.
 """
 import json
 import os
@@ -84,10 +85,12 @@ def test_div04_cell_follows_the_newest_count_of_the_current_open_list():
     assert newest['open'] == sorted(lists['open']), \
         f'{os.path.basename(files[-1])} was made from another open list: run ops/div04_bias.py after the verdict chain and recount the cell'
     st = cells()['DIV-04']['status']['TIED']
-    assert (st['state'] == 'pass') == (not newest['any_over']) or st['state'] not in ('pass', 'fail'), \
-        f'DIV-04 [TIED] is {st["state"]} while the count names classes over the limit: {newest["any_over"]}'
-    if newest['any_over']: assert st['state'] != 'pass'
-    assert os.path.basename(files[-1])[-13:-5] in st['value'].replace('-', ''), 'the cell does not quote the newest count file'
+    assert (st['state'] == 'fail') == bool(newest['any_over']), \
+        f'DIV-04 [TIED] is {st["state"]} while the newest count names these classes over the limit: {newest["any_over"]}'
+    last = st['value'].split(os.path.basename(files[-1]))
+    assert len(last) > 1, 'the cell does not quote the newest count file'
+    assert f"open {len(newest['open'])}" in last[-1] and f"{newest['limit']:.3f}" in last[-1], \
+        'the segment that quotes the newest count file does not carry its open count and its limit'
 
 
 def test_state_rule_catches_the_miss_of_20261223():
