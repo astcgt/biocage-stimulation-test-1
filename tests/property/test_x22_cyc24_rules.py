@@ -5,6 +5,13 @@ Rules behind these properties (pre-registration of 2026-12-26, fixed before any 
                  outside included) -> 超過位移限值 when the 24 cycles are complete, 超過位移限值（下界） when they are not; not complete -> 沒有答案,
                  never a pass; segment 1 does not reproduce the stored run A -> 不重現; largest peak under 0.95 mm -> 24 圈內通過; otherwise 未定.
                  The band is 1.0 +- 0.05 mm. A value exactly on an edge is inside the band (未定).
+  amendment 2    (2026-12-26, before any start; finding D-20261226-94 of the audit 2026-12-26c: the read program looked only at legs with an
+                 end record, so a segment cut at the 72 h cap with a computed peak over 1.05 mm came out as 沒有答案 and the design kept its
+                 pass). Every started leg of a segment whose earlier segments are gated is read: cut at the time cap, ended without an end
+                 record, stopped from outside (first or second start), or ended without a gated end. Its peaks count (fail rule; they also
+                 block a pass) when the mechanism checks that need no end of the leg hold; they are listed and count for nothing when one
+                 fails. The 24-cycle series holds gated segments only. No leg after a segment without a gated end is read. A started leg
+                 that cannot be read gives 沒有答案 at best.
   live rule      the 8-cycle rule of the class table is not changed by this study: ops/cyc8g_read.py fails a design on a computed peak
                  strictly over 1.0 mm, with no margin.
   reproduction   the rule ops/cyc8g_read.py states for run B, applied to segment 1 against run A: complete, same state word, every common
@@ -67,9 +74,12 @@ def test_lower_bound_when_a_computed_peak_is_over_the_band_and_the_run_is_cut():
     assert R.verdict24(full(), [], True, True)[0] == R.PASS and R.verdict24(with_peak(1.2), [], False, True)[0] == R.FAIL_LB
 
 
-def test_peaks_of_a_start_stopped_from_outside_count_for_the_fail_rule_only():
+def test_peaks_of_a_start_stopped_from_outside_count_for_the_fail_rule_and_block_a_pass():
     assert R.verdict24(full(), [1.0501], True, True)[0] == R.FAIL            # the second start completed; the stopped first start had gone over
-    assert R.verdict24(full(), [1.04, 0.97], True, True)[0] == R.PASS        # they never turn a pass into 未定 and never make a pass
+    assert R.verdict24(full(), [1.04, 0.97], True, True)[0] == R.OPEN        # amendment 2: a counted peak in the band blocks the pass (未定); it never makes a pass
+    assert R.verdict24(full(), [0.9499, 0.2], True, True)[0] == R.PASS and R.verdict24(full(), [0.95], True, True)[0] == R.OPEN
+    assert R.verdict24(with_peak(0.97), [0.2], True, True)[0] == R.OPEN and R.verdict24(full(), [0.97], True, False)[0] == R.NOREP
+    assert R.verdict24(full(), [], True, True, unread=1)[0] == R.NOANS and R.verdict24(full(), [1.2], True, True, unread=1)[0] == R.FAIL_LB   # a leg that could not be read: never a pass
     assert R.verdict24({k: 0.6 for k in KEYS if k[0] <= 8}, [1.3], False, True)[0] == R.FAIL_LB
     assert R.verdict24({}, [0.2], False, True)[0] == R.NOANS
 
@@ -89,7 +99,7 @@ def test_pass_only_from_a_complete_reproduced_run_under_the_band():
     for v, complete, rep, extra, gate in itertools.product(vals, (True, False), (True, False), ([], [0.5], [1.2]), (True, False)):
         out = R.verdict24(with_peak(v, base=0.2), extra, complete, rep, read_gate=gate)[0]
         assert out in VERDICTS
-        if out == R.PASS: assert complete and rep and gate and v < R.LO and all(x <= R.HI for x in extra)
+        if out == R.PASS: assert complete and rep and gate and v < R.LO and all(x < R.LO for x in extra)
         if out in (R.FAIL, R.FAIL_LB): assert gate and (v > R.HI or any(x > R.HI for x in extra)) and (out == R.FAIL) == complete
 
 
@@ -169,7 +179,7 @@ def test_the_one_read_refuses_wrong_arguments_and_a_second_read():
     assert "if os.path.exists(out): sys.exit('results/method/e10/cyc24.json exists: the study is read once')" in src
     assert 'os.O_CREAT | os.O_EXCL' in src and "CYC24 LANE DONE %s' % p in open(lane).read()" in src
     assert "if not a: main()" in src and "unknown argument(s)" in src
-    gate_src = src[src.index('def gate_leg'):src.index('def read_design')]
+    gate_src = src[src.index('def gate_leg'):src.index('def leg_mechanism')]
     assert 'cage_nodes' not in gate_src and 'C4_endplate' not in gate_src and 'e10' not in gate_src       # the lane's gate does not read the cage translation
 
 
@@ -190,3 +200,182 @@ def test_lane_text_shared_card_lock_archive_step_and_killed_marker():
     assert 'ALERT_KILLED_$L' in run and 'it is NOT started again' in run
     assert 'INTERRUPTED_$L' not in run                                                   # a leg that ended while the lane lived never becomes "stopped from outside"
 
+
+
+# ---- amendment 2: which legs the one read looks at (read_design), on a stand-in case folder with a stand-in read-out method ----
+import json, types
+from _harness import git_source, assert_catches
+
+P8 = lambda v=0.5: {(c, w): v for c in range(1, R.NCYC + 1) for w in ('flexion', 'extension')}
+
+
+def seg_peaks(k, v=0.6, upto=8, **over):
+    """the peaks a leg of segment k computed: cycles 8k-7 .. 8k-8+upto at v, with single values replaced (over: c11f=1.2 -> cycle 11 flexion)"""
+    d = {(c, w): v for c in range(8 * k - 7, 8 * k - 8 + upto + 1) for w in ('flexion', 'extension')}
+    for key, val in over.items(): d[(int(key[1:-1]), 'flexion' if key[-1] == 'f' else 'extension')] = val
+    return d
+
+
+def leg(k, peaks=None, record='normal', marker=None, gate=True, mech=True, logs=True, started=True, raises=False):
+    return dict(k=k, peaks=seg_peaks(k) if peaks is None else peaks, record=record, marker=marker, gate=gate, mech=mech, logs=logs, started=started, raises=raises)
+
+
+def route(M, tmp, legs, monkeypatch):
+    """M.read_design on a stand-in case folder. The files that say what happened to a leg are real (started_at_, resources_, the three
+    marker kinds, the log files); the gate, the mechanism check and the read-out method are stand-ins that answer from `legs`."""
+    cd = os.path.join(str(tmp), 'case'); src = os.path.join(str(tmp), 'runA'); rt = os.path.join(str(tmp), 'rt'); os.makedirs(os.path.join(cd, 'w_flexion')); os.makedirs(os.path.join(src, 'w_flexion'))
+    for l, d in legs.items():
+        os.makedirs(os.path.join(cd, 'w_' + l)); open(os.path.join(cd, 'w_' + l, 'case.json'), 'w').write('{}')
+        if d['logs']:
+            for g in R.LOGS: open(os.path.join(cd, 'w_' + l, g), 'w').close()
+        if d['started']: open(os.path.join(cd, 'started_at_' + l), 'w').write('0')
+        if d['record']: json.dump(dict(normal=d['record'] == 'normal', exit=0 if d['record'] == 'normal' else -9), open(os.path.join(cd, 'resources_%s.json' % l), 'w'))
+        if d['marker']: open(os.path.join(cd, '%s_%s' % (d['marker'], l)), 'w').write('x')
+    for t in ('storedA', 'storedB'): json.dump(dict(_tag=t), open(os.path.join(str(tmp), t + '.json'), 'w'))
+    made = {}
+    def folder(dst, parts, case_json, schedule, ncyc, t_end, drop_last=()):
+        assert case_json and os.path.isfile(case_json), 'no case.json for the read folder'
+        made[os.path.basename(dst)] = dict(parts=[os.path.basename(q)[2:] for q in parts], drop_last=[os.path.basename(q)[2:] for q in drop_last])
+    def series(d, n):
+        t = d['_tag']
+        if t in ('w_flexion', 'storedA', 'storedB'): return dict(post=[0.5] * 8, state='steady', complete=True, pk=P8(0.6), max_inplane=0.6, t_end=19.5)
+        pk = {}
+        for l in made[t]['parts']: pk.update(legs[l]['peaks'])
+        if t == 'read_S1': pk = {q: v for q, v in pk.items() if q[0] <= 8}
+        ncy = len({c for c, _ in pk}); return dict(post=[0.5] * ncy, state='steady', complete=ncy == n, pk=pk, max_inplane=max(pk.values(), default=None), t_end=3.5 + 2 * ncy)
+    def mech(p, l, root=None):
+        if legs[l]['raises']: raise ValueError('stand-in: the log of leg %s cannot be read' % l)
+        return dict(leg=l, ok=legs[l]['mech'], checks={}, rotation=None, end_record=bool(legs[l]['record']))
+    monkeypatch.setitem(sys.modules, 'e10_cycles', types.SimpleNamespace(main=lambda wd, out: dict(_tag=os.path.basename(os.path.normpath(wd)))))
+    monkeypatch.setattr(M, 'folder', folder); monkeypatch.setattr(M, 'series', series); monkeypatch.setattr(M, 'largest_any_state', lambda *a: None, raising=False)
+    monkeypatch.setattr(M, 'gate_leg', lambda p, l, root=None, write=True: dict(leg=l, ok=legs[l]['gate'] and legs[l]['record'] == 'normal', checks={}, rotation=None))
+    monkeypatch.setattr(M, 'leg_mechanism', mech, raising=False)
+    r = M.read_design('p094', cd, src, os.path.join(str(tmp), 'storedA.json'), os.path.join(str(tmp), 'storedB.json'), rt, str(tmp))
+    r['_made'] = made; return r
+
+
+CUT = dict(record=None, marker='TIME_CAP'); NOREC = dict(record=None, marker='ENDED_NO_RECORD'); OUT = dict(record=None, marker='INTERRUPTED')
+ROUTES = {    # name: (legs, verdict, counted peaks that must reach the fail rule, legs that must be listed and NOT counted)
+    'S1 cut at the cap, a peak over the band':            (dict(S1=leg(1, seg_peaks(1, upto=3, c3f=1.2), **CUT)), R.FAIL_LB, [1.2], []),
+    'S2 cut at the cap, a peak over the band':            (dict(S1=leg(1), S2=leg(2, seg_peaks(2, upto=4, c11e=1.2), **CUT)), R.FAIL_LB, [1.2], []),
+    'S2 ended without a record, a peak over the band':    (dict(S1=leg(1), S2=leg(2, seg_peaks(2, upto=5, c12f=1.0501), **NOREC)), R.FAIL_LB, [1.0501], []),
+    'S2 and S2b stopped from outside, peak in S2b':       (dict(S1=leg(1), S2=leg(2, seg_peaks(2, upto=2), **OUT), S2b=leg(2, seg_peaks(2, upto=6, c14e=1.3), **OUT)), R.FAIL_LB, [1.3], []),
+    'S2 cut at the cap, no peak over the band':           (dict(S1=leg(1), S2=leg(2, seg_peaks(2, 0.7, upto=4), **CUT)), R.NOANS, [0.7], []),
+    'S2 ended by a signal with a record, peak over':      (dict(S1=leg(1), S2=leg(2, seg_peaks(2, upto=4, c10e=1.2), record='killed', gate=False)), R.FAIL_LB, [1.2], []),
+    'S2 ended by a signal with a record, no peak over':   (dict(S1=leg(1), S2=leg(2, seg_peaks(2, upto=4), record='killed', gate=False)), R.NOANS, [0.6], []),
+    'S2 mechanism check fails, its peak over the band':   (dict(S1=leg(1), S2=leg(2, seg_peaks(2, c10e=1.2), gate=False, mech=False)), R.NOANS, [], ['S2']),
+    'S2 gate fails for its end only, peak over':          (dict(S1=leg(1), S2=leg(2, seg_peaks(2, c10e=1.2), gate=False)), R.FAIL_LB, [1.2], []),
+    'S1 without a gated end: a later leg is never read':  (dict(S1=leg(1, gate=False), S2=leg(2, seg_peaks(2, c10e=3.0))), R.NOANS, [0.6], []),
+    'stopped start in the band blocks the pass':          (dict(S1=leg(1), S2=leg(2, seg_peaks(2, upto=3, c10e=0.97), **OUT), S2b=leg(2), S3=leg(3)), R.OPEN, [0.97], []),
+    'stopped start under the band, complete':             (dict(S1=leg(1), S2=leg(2, seg_peaks(2, upto=3), **OUT), S2b=leg(2), S3=leg(3)), R.PASS, [0.6], []),
+    'stopped start over the band, complete':              (dict(S1=leg(1), S2=leg(2, seg_peaks(2, upto=3, c10e=1.2), **OUT), S2b=leg(2), S3=leg(3)), R.FAIL, [1.2], []),
+    'stopped start with a failed mechanism, complete':    (dict(S1=leg(1), S2=leg(2, seg_peaks(2, upto=3, c10e=1.2), mech=False, **OUT), S2b=leg(2), S3=leg(3)), R.PASS, [], ['S2']),
+    'a stopped start that cannot be read, complete':      (dict(S1=leg(1), S2=leg(2, raises=True, **OUT), S2b=leg(2), S3=leg(3)), R.NOANS, [], ['S2']),
+    'a stopped start that left no logs, complete':        (dict(S1=leg(1), S2=leg(2, logs=False, **OUT), S2b=leg(2), S3=leg(3)), R.PASS, [], ['S2']),
+    'three gated segments':                               (dict(S1=leg(1), S2=leg(2), S3=leg(3)), R.PASS, [], []),
+    'three gated segments, a peak in the band':           (dict(S1=leg(1), S2=leg(2), S3=leg(3, seg_peaks(3, c20e=1.0))), R.OPEN, [], []),
+    'S3 cut at the cap after two gated segments':         (dict(S1=leg(1), S2=leg(2), S3=leg(3, seg_peaks(3, upto=7, c23f=1.06), **CUT)), R.FAIL_LB, [1.06], []),
+}
+
+
+def routing_property(M, tmp, name, monkeypatch):
+    legs, want, counted, not_counted = ROUTES[name]; r = route(M, tmp, legs, monkeypatch)
+    assert r['verdict'] == want, (name, r['verdict'], r['verdict_reason'])
+    got = r['peaks_of_stopped_starts_mm']
+    for v in counted: assert v in got, (name, 'a computed peak did not reach the fail rule', v, got)
+    oth = r.get('other_started_legs', {})
+    for l in not_counted: assert l in oth and oth[l]['counted'] is False, (name, l, oth.get(l))
+    gated = [l for l, d in legs.items() if d['record'] == 'normal' and d['gate']]
+    if want != R.PASS: assert r['verdict'] not in (R.PASS,)
+    for t, m in r['_made'].items():                       # no read folder holds a leg that comes after a segment without a gated end
+        for i, l in enumerate(m['parts'][:-1]): assert l in gated, (name, t, m)
+    if 'read_24' in r['_made']: assert all(l in gated for l in r['_made']['read_24']['parts']), (name, r['_made']['read_24'])      # the 24-cycle series holds gated segments only
+    return r
+
+
+@pytest.mark.parametrize('name', sorted(ROUTES))
+def test_every_started_leg_reaches_the_verdict_by_its_rule(name, tmp_path, monkeypatch):
+    r = routing_property(R, tmp_path, name, monkeypatch); legs = ROUTES[name][0]
+    for l, o in r['other_started_legs'].items():
+        assert legs[l]['started'] and not (legs[l]['record'] == 'normal' and legs[l]['gate'])
+        if o['counted']: assert legs[l]['mech'] and not legs[l]['raises'] and [q['mm'] for q in o['peaks_mm']] == [v for _, v in sorted(legs[l]['peaks'].items())]
+        if legs[l]['record'] != 'normal' and legs[l]['logs'] and not legs[l]['raises']: assert r['_made']['read_partial_' + l]['drop_last'] == [l]      # a leg that did not end normally: its last state may be cut
+    if name.startswith('S1 without a gated end'): assert 'S2' not in r['other_started_legs'] and 3.0 not in r['peaks_of_stopped_starts_mm'] and r['other_started_legs']['S1']['counted']
+    if name.startswith('a stopped start that cannot be read'): assert r['read_errors'] and 'could not be read' in r['verdict_reason']
+    assert r['complete'] == all(any(d['k'] == k and d['record'] == 'normal' and d['gate'] for d in legs.values()) for k in (1, 2, 3))
+
+
+def test_the_routing_property_catches_the_program_before_amendment_2(tmp_path, monkeypatch):
+    """buggy twin = the read program of the registration commit (evo 4a77e59): only legs with an end record, and the first start of a segment
+    when it was stopped from outside, were read"""
+    src = git_source(E, '4a77e59', 'ops/cyc24_read.py')
+    if src is None: pytest.skip('the registration commit is not in this clone')
+    assert "if used[1]:" in src and "l = 'S%d' % k" in src
+    f = tmp_path / 'cyc24_read_before.py'; f.write_text(src)
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('_twin_cyc24_read_before', str(f)); old = importlib.util.module_from_spec(spec); spec.loader.exec_module(old)
+    for i, name in enumerate(('S1 cut at the cap, a peak over the band', 'S2 cut at the cap, a peak over the band', 'S2 ended without a record, a peak over the band',
+                              'S2 and S2b stopped from outside, peak in S2b', 'stopped start in the band blocks the pass')):
+        d = tmp_path / ('w%d' % i); d.mkdir()
+        assert_catches(routing_property, old, d, name, monkeypatch)
+
+
+def c3_log(times, values):
+    return ''.join('*Step  = %d\n*Time  = %.9g\n*Data  = x;y;z;Rx;Ry;Rz\n2,0,0,0,0,%.12g,0\n' % (i + 1, t, v) for i, (t, v) in enumerate(zip(times, values)))
+
+
+def mech_world(tmp, record=None, drops=False, stick=True, same_archive=True, same_bin=True, off_state=None, cut_last=False):
+    """a stand-in tree for leg_mechanism (the real function, the real rotation law of ops/relayt_read.py): leg S2 of p094"""
+    root = str(tmp); cd, src, _ = R.paths('p094', root); wd = os.path.join(cd, 'w_S2'); os.makedirs(wd); os.makedirs(src)
+    neutral = 0.0123; pts = [(19.5 + 0.5 * i, (0.0, 0.8, 0.0, -1.0)[i % 4]) for i in range(33)]; la = dict(febio_sha256='a', lib_sha256='b', solver_plugin='c')
+    json.dump(la, open(os.path.join(src, 'launch.json'), 'w')); open(os.path.join(src, 'C3pot.txt'), 'w').write(c3_log([3.4, 3.5], [0.001, neutral]))
+    h = os.path.join(cd, 'handover_S1.dmp'); open(h, 'w').write('the file the leg started from')
+    json.dump(dict(legs=dict(S2=dict(t0=19.5, t1=35.5, archive='../handover_S1.dmp', curve_points=['%r,%r' % q for q in pts]))), open(os.path.join(cd, 'relay_legs.json'), 'w'))
+    json.dump(dict(la if same_bin else dict(la, lib_sha256='other'), archive_sha256=R.sha(h)), open(os.path.join(cd, 'launch_S2.json'), 'w'))
+    if not same_archive: open(h, 'w').write('changed after the start')
+    ts = [19.5 + 0.05 * i for i in range(1, 101)]; import numpy as np
+    th = [neutral + R.ROT * float(np.interp(t, [q[0] for q in pts], [q[1] for q in pts])) for t in ts]
+    if off_state is not None: th[off_state] += 1e-4
+    txt = c3_log(ts, th)
+    if cut_last: txt = txt[:txt.rindex('2,0,0,0,0,') + 14]                    # the stop cut the last line: its rotation value is not whole
+    open(os.path.join(wd, 'C3pot.txt'), 'w').write(txt)
+    open(os.path.join(cd, 'stderr_S2.log'), 'w').write('CRSSparseMatrix::add: out of profile\n' if drops else '')
+    open(os.path.join(wd, 'case.log'), 'w').write(' BIOCAGE patch 7: stick_memory = %d\n converged at time : 20\n' % (1 if stick else 0))
+    if record is not None: json.dump(record, open(os.path.join(cd, 'resources_S2.json'), 'w'))
+    return root
+
+
+@pytest.mark.parametrize('kw, ok, failing', [
+    (dict(), True, None), (dict(cut_last=True), True, None),
+    (dict(drops=True), False, 'no dropped stiffness entry'), (dict(stick=False), False, 'stick-memory line in the log'),
+    (dict(same_archive=False), False, 'the file the leg started from is unchanged'), (dict(same_bin=False), False, 'ran with the binary, library and solver plug-in of run A'),
+    (dict(off_state=40), False, 'C3 rotation follows the curve of the segment at every logged state (1e-6 rad)'),
+    (dict(off_state=99, cut_last=True), True, None),                         # the state the stop cut is not judged
+    (dict(record=dict(normal=False, valid=True, archive_unchanged=True, stick_memory_logged=True)), True, None),
+    (dict(record=dict(normal=False, valid=False, archive_unchanged=True, stick_memory_logged=True)), False, 'no dropped stiffness entry'),
+    (dict(record=dict(normal=True, valid=True, archive_unchanged=True, stick_memory_logged=True), off_state=99), False, 'C3 rotation follows the curve of the segment at every logged state (1e-6 rad)'),
+])
+def test_mechanism_checks_of_a_leg_without_an_end(kw, ok, failing, tmp_path):
+    m = R.leg_mechanism('p094', 'S2', mech_world(tmp_path, **kw))
+    assert m['ok'] is ok, m['checks']
+    assert not (set(m['checks']) & set(R.END_ONLY))                          # none of the checks that only say "the leg did not reach its end"
+    assert [k for k, v in m['checks'].items() if not v] == ([failing] if failing else [])
+    assert m['rotation']['n_states'] == (99 if (kw.get('cut_last') or (kw.get('record') or {}).get('normal') is False or 'record' not in kw) else 100)
+
+
+def test_the_gate_names_the_end_only_checks_and_the_lane_calls_are_unchanged():
+    src = open(os.path.join(E, 'ops', 'cyc24_read.py')).read(); g = src[src.index('def gate_leg'):src.index('def leg_mechanism')]
+    for k in R.END_ONLY: assert "c['%s']" % k in g
+    before = git_source(E, '4a77e59', 'ops/cyc24_read.py')
+    if before is None: pytest.skip('the registration commit is not in this clone')
+    cut = lambda t, a, b: t[t.index(a):t.index(b)]
+    assert cut(src, 'def prestart', 'def gate_leg') == cut(before, 'def prestart', 'def gate_leg')                    # what the lane runs before a leg
+    assert cut(src, 'def gate_leg', 'def leg_mechanism') == cut(before, 'def gate_leg', 'def read_design')            # what the lane runs after a leg
+
+
+@pytest.mark.skipif(not os.path.isfile(os.path.join(R.paths('p094')[1], 'w_flexion', 'cage_nodes.txt')), reason='the stored run A of p094 is not on the disk')
+def test_the_real_read_out_method_reads_a_leg_cut_in_the_middle_of_a_state(tmp_path, capsys):
+    """the one read must not stop on a cut log: methods/e10_cycles.py itself on a folder whose last segment was cut at different states per log"""
+    r = R.dry(str(tmp_path / 'dry'), cut=True); out = capsys.readouterr().out
+    assert 'DRY-CUT OK' in out and r['verdict'] == R.NOANS and r['other_started_legs']['S2']['counted'] and not r['read_errors']
+    assert r['other_started_legs']['S2']['how'] == 'cut at the time cap, no end record' and r['other_started_legs']['S2']['largest_any_state_mm']['mm'] > 0
