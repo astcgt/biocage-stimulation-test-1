@@ -15,7 +15,8 @@ Properties (data tests on the live files; no sandbox, the counting rule is resta
      (designs with an 8-cycle record) of comp_by_design_merged.json, and its state agrees with the threshold in the same way.
 
   4. DIV-04 (designs without a verdict are not concentrated in one class): the newest dated count file of ops/div04_bias.py was made from
-     the current list of open designs, and the cell is pass only when that file names no class over the limit.
+     the current list of open designs; the cell is fail when that file names a class over the limit and is not fail otherwise; the last
+     segment of the cell's text (segments are divided by the full-width bar) that names that file carries its open count and its limit.
      What went wrong (layer-B audit 2026-12-26b, D-20261226-50): the same two chain runs left 7 and then 6 open designs; the limit (2 x the
      overall share) fell under the share of one class; the cell stayed pass and was reconfirmed three times without a recount.
 
@@ -23,8 +24,9 @@ Not covered (named by the same audit, D-20261226-53): whether pass or partial is
 restrictions decide that; layer B reads it); the goal text, the scorecard and restriction texts that quote a count; the reading of the method
 that this file restates (the grey zone counts as a verdict, the denominator of DIV-07 is the designs with an 8-cycle record: both are open in
 PI pending item 100, and this test must change with the answer); the 95 % threshold is written here, not read from the registry. For DIV-04
-the count file is trusted (its classes are not recomputed here), and a second chain run on the same day writes a count file of the same
-name, so the file name does not tell the two apart. The file runs in the full layer-A check, not in the quick check of a commit.
+the count file is trusted (its classes are not recomputed here); the per-class counts and the names of the classes over the limit in the
+cell's text are not checked; a second chain run on the same day writes a count file of the same name, so the file name does not tell the
+two apart. The file runs in the full layer-A check, not in the quick check of a commit.
 """
 import json
 import os
@@ -87,10 +89,10 @@ def test_div04_cell_follows_the_newest_count_of_the_current_open_list():
     st = cells()['DIV-04']['status']['TIED']
     assert (st['state'] == 'fail') == bool(newest['any_over']), \
         f'DIV-04 [TIED] is {st["state"]} while the newest count names these classes over the limit: {newest["any_over"]}'
-    last = st['value'].split(os.path.basename(files[-1]))
-    assert len(last) > 1, 'the cell does not quote the newest count file'
-    assert f"open {len(newest['open'])}" in last[-1] and f"{newest['limit']:.3f}" in last[-1], \
-        'the segment that quotes the newest count file does not carry its open count and its limit'
+    segs = [x for x in st['value'].split('｜') if os.path.basename(files[-1]) in x]
+    assert segs, 'the cell does not quote the newest count file'
+    assert re.search(rf"open {len(newest['open'])}(?!\d)", segs[-1]) and re.search(rf"(?<![\d.]){newest['limit']:.3f}(?!\d)", segs[-1]), \
+        'the last segment that names the newest count file does not carry its open count and its limit'
 
 
 def test_state_rule_catches_the_miss_of_20261223():
