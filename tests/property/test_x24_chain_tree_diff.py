@@ -100,9 +100,9 @@ def test_the_log_file_is_left_out(tmp_path):
 
 
 def test_the_properties_catch_the_buggy_twins(tmp_path):
-    old = "TIME_KEYS = {'time',"
+    old = "STAMP_KEYS = {'time',"
     assert SRC.count(old) == 1, 'chain_tree_diff.py changed its time fields: rewrite this buggy twin'
-    with pytest.raises(AssertionError): prop_design_change(SRC.replace(old, "TIME_KEYS = {'class', 'verdict', 'v', 'time',"), str(tmp_path / 't1'))
+    with pytest.raises(AssertionError): prop_design_change(SRC.replace(old, "STAMP_KEYS = {'class', 'verdict', 'time',"), str(tmp_path / 't1'))
     old = "bad = [r['file'] for r in rows if r['state'] not in ('equal', 'time-only', 'tree-path-only')]"
     assert SRC.count(old) == 1, 'chain_tree_diff.py changed its --expect-equal rule: rewrite this buggy twin'
     with pytest.raises(AssertionError): prop_design_change(SRC.replace(old, "bad = [r['file'] for r in rows if r['state'] not in ('equal', 'time-only', 'tree-path-only', 'differs')]"), str(tmp_path / 't2'))
@@ -190,3 +190,44 @@ def test_the_forecast_properties_catch_their_buggy_twins(tmp_path):
     old = "    if oa: bad.append("
     assert SRC.count(old) == 1, 'chain_tree_diff.py changed its --expect-forecast rule: rewrite this buggy twin'
     with pytest.raises(AssertionError): prop_expect_forecast(SRC.replace(old, "    if False: bad.append("), str(tmp_path / 't3'))
+
+
+def prop_simulation_time_is_a_value(src, tmp):
+    """audit 2026-12-26c, finding D-20261226-114: the program took out every field named `time`; the shear read-outs store the SIMULATION time of the
+    state they read under that name (a number). A read-out taken at another state must show as a difference; a clock time (text) must not."""
+    rd = lambda t, stamp: {'results/method/shear/p001.json': dict(time=stamp, wall_s=3.0 if t == 5.0 else 9.0, windows=[dict(design='p001', window='flexion', time=t, shear_req_MPa=2.5)])}
+    a = tree(tmp, 'a', extra=rd(5.0, '2026-12-26T08:00')); b = tree(tmp, 'b', extra=rd(5.0, '2026-12-27T10:00'), time='2026-12-27T10:00')
+    rc, res, _ = run(a, b, '--expect-equal', src=src, tmp=tmp)
+    assert rc == 0 and res['states']['differs'] == 0, f'clock time and duration alone: rc {rc}, {res["states"]}'
+    c = tree(tmp, 'c', extra=rd(5.05, '2026-12-26T08:00'))
+    rc, res, out = run(a, c, '--expect-equal', src=src, tmp=tmp)
+    by = {r['file']: r for r in res['rows']}
+    assert rc == 1 and by['results/method/shear/p001.json']['state'] == 'differs', f'a read-out at another simulation time was not seen: rc {rc}, {by["results/method/shear/p001.json"]}'
+    rc, res, out = run(a, c, '--expect-forecast', src=src, tmp=tmp)
+    assert rc == 1, 'the forecast check was met although a read-out was taken at another simulation time'
+
+
+def test_a_numeric_time_is_compared_and_a_clock_time_is_not(tmp_path): prop_simulation_time_is_a_value(None, str(tmp_path))
+
+
+def test_the_simulation_time_property_catches_the_program_before_the_fix(tmp_path):
+    from _harness import git_source
+    before = git_source(E, '08fe3dd', 'ops/chain_tree_diff.py')
+    if before is None: pytest.skip('the commit before the fix is not in this clone')
+    assert "TIME_KEYS = {'time'," in before
+    with pytest.raises(AssertionError): prop_simulation_time_is_a_value(before, str(tmp_path))
+
+
+def test_the_official_rerun_program_text_after_the_audit_finding():
+    """audit 2026-12-26c, finding D-20261226-114 (text properties of ops/chain98_live.sh; its behaviour is walked in a clone, logs
+    human_study/al_v2/gap_1208/chain98_live_walk*_1226.log): a stop from outside is caught or found at the next call, files of another study are
+    neither moved nor committed, and the alert does not say "restored" without a check."""
+    t = open(os.path.join(E, 'ops', 'chain98_live.sh'), encoding='utf-8').read()
+    assert 'flock -n 8' in t and "trap 'on_stop TERM' TERM; trap 'on_stop INT' INT; trap 'on_stop HUP' HUP" in t           # one run at a time; catchable stops
+    assert t.index('stamp > "$M/run.started"') < t.index('child bash ops/verdict_chain_full.sh') and 'if [ -f "$M/run.started" ]; then' in t   # a stop that cannot be caught is found at the next call
+    assert 'git add -- results/method' not in t and t.count('--pathspec-from-file="$M/commit_files.txt"') >= 3            # the commit names its files
+    assert "'results/method/fric/arvar*'" in t and "'results/method/e10/cyc24/*'" in t and 'results/method/e10/cyc24.json' in t
+    r = t[t.index('restore() {'):t.index('on_stop() {')]
+    assert r.index('if foreign "$f"; then') < r.index('mv "$f" "$M/unexpected_new/$f"') and 'RESTORE NOT COMPLETE' in r and 'return 1' in r
+    assert 'tables restored"' not in t and t.count('$RESTORED') >= 6                                                        # every alert after a restore quotes what the restore found
+    assert 'git checkout -q -- "$f"' not in t and 'docs/DECISIONS.md' not in r                                              # the decision record is undone by the recount program, never by a checkout

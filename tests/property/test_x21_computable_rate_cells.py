@@ -25,7 +25,8 @@ restrictions decide that; layer B reads it); the goal text, the scorecard and re
 that this file restates (the grey zone counts as a verdict, the denominator of DIV-07 is the designs with an 8-cycle record: both are open in
 PI pending item 100, and this test must change with the answer); the 95 % threshold is written here, not read from the registry. For DIV-04
 the count file is trusted (its classes are not recomputed here); the per-class counts and the names of the classes over the limit in the
-cell's text are not checked; a second chain run on the same day writes a count file of the same name, so the file name does not tell the
+cell's text are not checked; which designs belong to the count (since 2026-12-26 the file leaves out the designs without a point in the
+parameter table and names them: PI pending item 102) is taken from the file; a second chain run on the same day writes a count file of the same name, so the file name does not tell the
 two apart. The file runs in the full layer-A check, not in the quick check of a commit.
 """
 import json
@@ -84,8 +85,12 @@ def test_div04_cell_follows_the_newest_count_of_the_current_open_list():
     files = sorted(glob.glob(os.path.join(EV, 'div04_noncomputable_bias_????????.json')))
     assert files, 'no dated count file of ops/div04_bias.py'
     newest = json.load(open(files[-1]))
-    assert newest['open'] == sorted(lists['open']), \
+    # 2026-12-26 (pending item 102, the implementer's choice until the PI answers): the count file classes the designs that have a point in the
+    # parameter table; the open designs without a point (round-2 free-form designs) are named in left_out_open. Both lists together are the open list.
+    assert sorted(newest['open'] + newest.get('left_out_open', [])) == sorted(lists['open']), \
         f'{os.path.basename(files[-1])} was made from another open list: run ops/div04_bias.py after the verdict chain and recount the cell'
+    assert not set(newest['open']) & set(newest.get('left_out_open', [])) and not set(newest.get('left_out_open', [])) - set(newest.get('left_out', [])), \
+        'the count file names a design both as classed and as left out'
     st = cells()['DIV-04']['status']['TIED']
     assert (st['state'] == 'fail') == bool(newest['any_over']), \
         f'DIV-04 [TIED] is {st["state"]} while the newest count names these classes over the limit: {newest["any_over"]}'
