@@ -4919,3 +4919,10 @@ Scope as I read it (revocable): the one question and the five proposals of the m
   - The layer-B audit must read amendment 3 and the program before the one read (about five days away).
 - **ARVAR.** The window p094 AR_left ended 14:46 after 4339 s (cap 7920 s), under its cap; its outcome is read by the study's one read, not here. Since 14:47 the lane waits for a card: its registered rule takes only a card with no compute process. Cards 3 and 6 hold the two CYC24 legs (for days), cards 1, 4 and 5 hold another account's jobs, cards 0 and 2 are never used by this project. This is a consequence of my own two lanes; what to do about it is not decided in this entry.
 - The gpufe line's entry of 15:06 above and its change of pending item 103 ride along in this commit, as agreed.
+
+## 2026-12-26 15:56 Main line: count cells and class counts after a rerun of the official verdict chain (written by a program)
+- Written by `scripts/8_audit/h63_recount_after_chain.py` at the rerun, before its commit. Reason of the rerun: 正式判定鏈納入第二輪案例集（待決第 98 題甲；ops/chain98_live.sh）.
+- Tables: 185 designs: fail 155, grey 12, open 15, pass 3. Counts for the register: friction-check-exceeded 12, interface-shear 58 (flag), radial-mix 28, friction-computability 1.
+- Cells recounted from the tables (text segment appended, date set): DIV-03 170 / 185 = 91.9 % (first-round designs only: 144 / 149 = 96.6 %; which denominator counts is not decided, pending item 102; the state follows all designs); DIV-07 27 / 29 = 93.1 %; DIV-04 from `../biocage-evo/results/method/split/div04_noncomputable_bias_20261226.json` (149 designs counted, open 5, limit 0.067, classes over the limit: E_soft_tercile=low, gradient=both; 36 designs without a point in the parameter table are left out, 10 of them open); OBS-10 designs without a class: 0.
+- State rule of the program: a count under its threshold sets the cell to fail; a cell is never set to pass by the program.
+- Not done by the program: usage limit R21, the friction-demand document, the cells marked stale for a changed component program.
