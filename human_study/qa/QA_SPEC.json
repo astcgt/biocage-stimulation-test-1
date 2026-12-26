@@ -197,7 +197,8 @@
   "note_20261226b_addendum2": "2026-12-26 09:36：第二次複查（平台 9cf94da0，evo cac3e75）。D-20261226-61、-62、-65 轉為符合；新增 D-20261226-66（不符：「the verdict uses run A and the fifth cycle」）與 -67（符合：09:31 的條文）；-64 加註。共 910 條。 ｜2026-12-26 09:39：定稿前再查一輪，加 D-20261226-68（不符：:4766「the cell's last segment」），改 -66 裡關於規則來源的一句；共 911 條，不符 2（-66、-68），都是句子。",
   "note_20261226b_addendum3": "2026-12-26 09:42：第三次複查（平台 39ae52ed，evo cac3e75）。D-20261226-66、-68 轉為符合；新增 -69（符合：09:40 的條文）；-64 加註。共 912 條，不符 0。",
   "note_20261226c": "layer-B audit 2026-12-26c (qa-auditor) 2026-12-26 13:13, before the start of CYC24 / ARVAR and before the official table rerun of pending item 98: DECISIONS entries 2026-12-26 09:55 to 12:30 registered (D-20261226-70 to -118, 49 items: 符合 28, 不符 7, PI待決 4, 實作時自選 8, 未實作 2); 不符 7: D-20261226-94 (ops/cyc24_read.py does not read the computed peaks of a leg without an end record: time cap, launcher end, second outside stop; to be corrected before the first start), D-20261226-114 (ops/chain98_live.sh: an outside stop between gates 3 and 5 leaves the official tables changed and uncommitted with no alert; restore moves away untracked files of other studies; to be corrected before the official rerun), and five sentences / numbers (D-20261226-72, -81, -82, -87, -105); five earlier items changed status after the PI sentence of 10:54 (D-20261225-21, D-20261225-31, D-20261226-13, D-20261226-14 -> 未實作; D-20261226-59 -> 符合); 12 programs added to gate_files by the auditor (the CYC24 and ARVAR build / lane / start / read programs, chain_tree_diff.py, verdict_chain_full.sh, chain98_live.sh, finish_lane.sh). Register now 961 items: 符合 751, 未實作 25, 實作時自選 164, PI待決 14, 不符 7.",
-  "note_20261226c_addendum": "re-read 2026-12-26 14:12 (qa-auditor) of the corrections after audit 2026-12-26c: D-20261226-72, -81, -82, -87, -105 (sentences) and -94 (CYC24 read, corrected before any start by amendment 2, evo 4219e9a) -> 符合; D-20261226-114 stays 不符, narrowed (ops/chain98_live.sh: the window read-outs of ARVAR under results/method/muramp are not in its list of files of other studies); new 不符 D-20261226-119 (ops/cyc24_read.py: an exception while a GATED leg is read ends the one read, against amendment 2 point 4; before the read); -106 -> PI待決 (pending item 102 extension); new items -119 to -124. meta.last_llm_audit moved to 2026-12-26 14:14: every audit-trigger file that h37 listed as changed since 13:13 was read (ops/resume_all.sh: the one block added today by the foreman role, restart cover for the ARVAR starter, agrees with the registration: no started step is run again). NOT audited and not tracked by R10: the gpufe line entries of 13:25 and 13:31 in DECISIONS.md, its trace of 13:49 and pending item 103; that line needs its own audit run. gate_files + h63_recount_after_chain.py, ops/div04_bias.py. Register now 967 items: 符合 760, 未實作 25, 實作時自選 164, PI待決 16, 不符 2."
+  "note_20261226c_addendum": "re-read 2026-12-26 14:12 (qa-auditor) of the corrections after audit 2026-12-26c: D-20261226-72, -81, -82, -87, -105 (sentences) and -94 (CYC24 read, corrected before any start by amendment 2, evo 4219e9a) -> 符合; D-20261226-114 stays 不符, narrowed (ops/chain98_live.sh: the window read-outs of ARVAR under results/method/muramp are not in its list of files of other studies); new 不符 D-20261226-119 (ops/cyc24_read.py: an exception while a GATED leg is read ends the one read, against amendment 2 point 4; before the read); -106 -> PI待決 (pending item 102 extension); new items -119 to -124. meta.last_llm_audit moved to 2026-12-26 14:14: every audit-trigger file that h37 listed as changed since 13:13 was read (ops/resume_all.sh: the one block added today by the foreman role, restart cover for the ARVAR starter, agrees with the registration: no started step is run again). NOT audited and not tracked by R10: the gpufe line entries of 13:25 and 13:31 in DECISIONS.md, its trace of 13:49 and pending item 103; that line needs its own audit run. gate_files + h63_recount_after_chain.py, ops/div04_bias.py. Register now 967 items: 符合 760, 未實作 25, 實作時自選 164, PI待決 16, 不符 2.",
+  "note_20261226d": "layer-B audit 2026-12-26d (qa-auditor) 2026-12-26 16:47, scope: the gpufe line only (DECISIONS entries 2026-12-25 22:56, 2026-12-26 02:42 / 04:32, 13:25 / 13:31, 13:49, 15:06; pending items 96 and 103; GPUFE_SCREEN2 and GPUFE_SLIDE registrations, conclusion audits, programs, reports, logs; two paragraphs of VERIFICATION.md). Items D-20261226-125 to -156 (32: 符合 21, 不符 8, 實作時自選 3); D-20261226-17 narrowed (its two gpufe entries are now audited; its two design-evolution entries stay registered, not audited). No verdict and no read-out changes; the one reported number that changes is the running total of GPU hours (15.9 -> about 16.5). meta.last_llm_audit is NOT advanced and stays 2026-12-26 14:14 on purpose: five audit-trigger files of the main line changed after 14:14 (ops/resume_all.sh, ops/cyc24_read.py, ops/chain_tree_diff.py, ops/chain98_live.sh, scripts/8_audit/h63_recount_after_chain.py) and the main-line entries of 15:15 to 16:23 were outside this scope; advancing the stamp would mark them as audited. No gpufe file is in meta.gate_files; none is proposed while restriction R04 stands (no gpufe program gives a design verdict). Report: human_study/qa/audits/QA_AUDIT_2026-12-26d.md"
  },
  "items": [
   {
@@ -13656,10 +13657,10 @@
     "human_study/DECISIONS.md:4666-4673"
    ],
    "status": "實作時自選",
-   "evidence": "只登記，沒有稽核（不在這次指定的範圍）。四個條目我只讀了標題；gpufe 線 02:42 的條目讀了全文但沒有對程式。與負責人的話有關、我順帶看到的：工作階段紀錄裡有 2026-12-25 22:55（+0800）的使用者訊息「自選做法 依照建議／繼續完成到可以很順利提出新穎想法 並由前面的結果主動學習或抽取概念」與 2026-12-26 02:38 的「繼續，照建議，gpufe 交給共用排程器排隊」，與兩個條目標題引的話相符；條目對這些話的讀法、待決第 96 題的新增文字、設計演化線 22:32 之後的提交我都沒有判定。這次的稽核時間戳蓋過這四個條目，不代表它們被稽核過。",
+   "evidence": "2026-12-26 16:47 稽核 2026-12-26d 之後：四個條目裡 gpufe 線的兩條（2026-12-25 22:56，:4640-4653；2026-12-26 02:42 與 04:32 的補記，:4666-4679）已經逐句對過原始檔，結果登記在 D-20261226-125 到 -156（條目本身：-134、-135；負責人的話：-136；本線自選：-137）。設計演化線的兩條（2026-12-25 22:42，:4621-4638；2026-12-25 23:03，:4655-4664）這次也不在範圍，仍然只登記、沒有稽核；本條的狀態因此維持。｜原註（2026-12-26 03:26）：只登記，沒有稽核（不在這次指定的範圍）。四個條目我只讀了標題；gpufe 線 02:42 的條目讀了全文但沒有對程式。與負責人的話有關、我順帶看到的：工作階段紀錄裡有 2026-12-25 22:55（+0800）的使用者訊息「自選做法 依照建議／繼續完成到可以很順利提出新穎想法 並由前面的結果主動學習或抽取概念」與 2026-12-26 02:38 的「繼續，照建議，gpufe 交給共用排程器排隊」，與兩個條目標題引的話相符；條目對這些話的讀法、待決第 96 題的新增文字、設計演化線 22:32 之後的提交我都沒有判定。這次的稽核時間戳蓋過這四個條目，不代表它們被稽核過。",
    "check": "llm",
    "source": "peripheral",
-   "checked": "2026-12-26 03:26"
+   "checked": "2026-12-26 16:47"
   },
   {
    "id": "D-20261226-18",
@@ -15498,6 +15499,542 @@
    "check": "llm",
    "source": "QA_AUDIT_2026-12-26c 補記",
    "checked": "2026-12-26 14:12"
+  },
+  {
+   "id": "D-20261226-125",
+   "decisions_line": "GPUFE_SCREEN2_PREREGISTRATION.md:57-60",
+   "quote": "常數在 `gpufe/verify/fit_screen2_rule.py`：`G_POST = 0.06` mm、`G_U = 0.12` mm、`LIM_POST = 0.45` mm、`LIM_U = 1.0` mm、`NET_FACTOR = 2`、`MIN_ANSWERED = 24`、`BREAKER = 3`。… 設計被 gpufe 放行（settled）：兩個窗口都有答案，兩個窗口中較大的 post < 0.45 − 0.06 = 0.39 mm，而且較大的 u_h < 1.0 − 0.12 = 0.88 mm。其他設計一律「送 FEBio」。",
+   "code": [
+    "../biocage-evo/gpufe/verify/fit_screen2_rule.py:7-15",
+    "../biocage-evo/gpufe/verify/fit_screen2_rule.py:49-52",
+    "../biocage-evo/gpufe/verify/fit_screen2_read.py:85-89",
+    "../biocage-evo/results/gpufe_verify/v2/fit_screen2_read_scr2_.json"
+   ],
+   "status": "符合",
+   "evidence": "（gpufe 線，第二份快篩 GPUFE_SCREEN2 的放行規則）常數逐一相同（rule.py:7-14：0.06、0.12、0.45、1.0、2.0、24、'0.3'、3）；報告裡的 constants 也相同。放行（:49-52）：兩個窗口狀態都要是 answer，否則 False（沒有讀數不算放行）；比較符號是嚴格小於，門檻 0.45 − 0.06 與 1.0 − 0.12。計入的設計 = FEBio 判定為 pass／grey／fail（read.py:89）。我用報告的 designs 重算：計入 31、放行 19（FEBio pass 18、fail 1）；p003 的兩個最大值 0.3681 mm 與 0.6616 mm，都在 0.39 與 0.88 之下，settled = True。未定的 p027、p074 各有一個窗口是 no reference，不會被放行也不計入。",
+   "check": "llm",
+   "source": "QA_AUDIT_2026-12-26d",
+   "checked": "2026-12-26 16:47"
+  },
+  {
+   "id": "D-20261226-126",
+   "decisions_line": "GPUFE_SCREEN2_PREREGISTRATION.md:62,133-137",
+   "quote": "修訂 1：一個窗口「超出護欄」= 低估 > 護欄 ＋ max(0, FEBio 讀數 − 門檻)。… 沒有改的：護欄 0.12 與 0.06 mm、兩個門檻、放行規則、計入的設計、判定的順序與其餘四條",
+   "code": [
+    "../biocage-evo/gpufe/verify/fit_screen2_rule.py:55-79",
+    "../biocage-evo/gpufe/verify/fit_screen2_read.py:80-84",
+    "../biocage-evo/results/gpufe_verify/v2/fit_screen2_read_scr2_.json"
+   ],
+   "status": "符合",
+   "evidence": "（護欄考試，照修訂 1）room() = 護欄 + max(0, FEBio − 門檻)（rule.py:63-68）；guard_test 用嚴格大於（:78）；沒有 FEBio 讀數、沒有 gpufe 答案、或輸入檔摩擦係數不是 0.3 的窗口不考（:59）。報告：受測 63（後伸 31、前屈 32；p074 後伸摩擦係數 0.35 標成範圍外）。我逐窗口重算：只有 p003 後伸超出（低估 0.44437 > 0.06 + (0.81250 − 0.45) = 0.42250）；其餘 62 個沒有超出（後伸其餘最大 0.02934，p061，容許 0.08168；前屈最大 0.08524，p083，護欄 0.12）。FEBio 讀數高於門檻的後伸窗口 8 個、前屈 0 個，與修訂寫的相同。",
+   "check": "llm",
+   "source": "QA_AUDIT_2026-12-26d",
+   "checked": "2026-12-26 16:47"
+  },
+  {
+   "id": "D-20261226-127",
+   "decisions_line": "GPUFE_SCREEN2_PREREGISTRATION.md:63,65-70",
+   "quote": "判定（照這個順序，先成立的先算）：1. 有任何放錯 → 不通過。2. 有任何窗口超出護欄 → 不通過 3. 計入的設計有窗口「沒跑」→ 算不出。4. 護欄考試的窗口數，後伸或前屈有一種少於 24 個 → 無法判定 5. 被放行設計的 FEBio 牆鐘時間 > 2 × gpufe 全部運算的牆鐘時間 → 通過；否則 不通過",
+   "code": [
+    "../biocage-evo/gpufe/verify/fit_screen2_rule.py:82-94",
+    "../biocage-evo/gpufe/verify/fit_screen2_read.py:66-76",
+    "../biocage-evo/gpufe/verify/fit_screen2_read.py:89-91",
+    "../biocage-evo/gpufe/verify/fit_lane.sh:38",
+    "../biocage-evo/results/gpufe_verify/v2/fit_screen2_read_scr2_.json",
+    "../biocage-evo/results/gpufe_verify/v2/logs/screen2/read.txt"
+   ],
+   "status": "符合",
+   "evidence": "（判定順序）verdict() 的五步與註冊的順序相同（rule.py:86-94），時間那一步是嚴格大於。報告的判定「不通過 | unsafe settle: ['p003']」由報告自己的數字照第 1 條得出（p003 被放行、FEBio 判 fail）；第 2 條也成立（同一個窗口）；之後的幾步沒有用到。時間：被放行 19 個設計的 FEBio 牆鐘時間 124,395.9 秒，gpufe 64 個運算報告的牆鐘時間合計 31,333.8 秒，比 3.970；我由 designs 的 febio_design_wall_s 重算相同。沒有留下報告的運算以 2700／3300 秒計（read.py:66,76），等於跑道的硬性上限 = 清單上限 2400／3000 + 300（fit_lane.sh:38）；這次 64 個都有報告，沒有用到。註：時間比用的是運算報告的求解器牆鐘時間；跑道紀錄的秒數合計是 32,978 秒（含讀出），用它算是 3.77，兩者都大於 2。",
+   "check": "llm",
+   "source": "QA_AUDIT_2026-12-26d",
+   "checked": "2026-12-26 16:47"
+  },
+  {
+   "id": "D-20261226-128",
+   "decisions_line": "GPUFE_SCREEN2_PREREGISTRATION.md:20-27,130；DECISIONS.md:4642,4648,4653",
+   "quote": "前屈（11 個窗口）：低估 = 0.0571 × FEBio − 0.0181，殘差標準差 0.0190 mm；在 1.0 mm 處配適值 0.0390，係數 4.128，上界 0.1175 → G_U = 0.12 mm。… 後伸（15 個窗口）：… 上界 0.0593 → G_POST = 0.06 mm … 涵蓋 95 % 的後伸上界（0.0454 mm）比已經看過的最大低估（0.0458 mm）還小 … 後伸在 FEBio 0.598 mm 處上界是 0.069 mm、在 0.813 mm 處是 0.089 mm",
+   "code": [
+    "../biocage-evo/gpufe/verify/fit_screen2_guard.py:27-52",
+    "../biocage-evo/gpufe/verify/fit_screen2_guard.py:63-70",
+    "../biocage-evo/results/gpufe_verify/v2/fit_screen2_guard.json"
+   ],
+   "status": "符合",
+   "evidence": "（護欄怎麼訂）程式照註冊寫的公式（直線、門檻處單側容許上界、非中心 t、無條件進位到 0.01）。fit_screen2_guard.json 的數字與註冊逐一相同：前屈 n 11、斜率 0.05707、截距 −0.01807、殘差標準差 0.01901、配適 0.03900、係數 4.1278、上界 0.11747；後伸 n 15、0.05257、−0.01555、0.01431、0.00811、3.5765、0.05928；常態檢定 p 0.505、0.761；最大低估 0.0565（p086）、0.0458（p051，FEBio 0.608）。我用 guard.json 的 26 個窗口另外重算：涵蓋 90／95／99／99.9 % 的後伸上界 0.0381／0.0454／0.0593／0.0751，前屈 0.0876／0.0978／0.1175／0.1402；後伸在 0.598 與 0.813 處的 99 %／95 % 上界 0.0693 與 0.0886。只用 FEBio 數值的放行數 18（114,931 秒）與 19（119,908 秒）、31 個合計 176,936 秒相同。訂護欄的窗口 22 個屬 pilot_g56G*、4 個屬 pilot_mu03*；前屈接續 6、整檔 5；小步長後伸 3（p014、p086、p121）。未能驗證：「三組護欄的放行數 19、18、18」與「99 %／95 % 在第一次計算之前就指定」（探索程式不在 repo；註冊自己寫明無法驗證）。",
+   "check": "llm",
+   "source": "QA_AUDIT_2026-12-26d",
+   "checked": "2026-12-26 16:47"
+  },
+  {
+   "id": "D-20261226-129",
+   "decisions_line": "GPUFE_SLIDE_PREREGISTRATION.md:29-39",
+   "quote": "常數在 `gpufe/verify/fit_slide_read.py`：`U_OK = 0.06` mm、`U_HALF = 0.222` mm、`TOL_BASE = 0.005` mm、`TOL_CTRL = 0.01` mm。… 判定（照這個順序，先成立的先算）：1. … → 算不出。2. … → 作廢 3. 各變體裡最小的低估 ≤ 0.06 mm … → 通過 …／無法判定。4. 各變體裡最小的低估 ≥ 0.222 mm → 不通過。5. 其他情形 → 無法判定。",
+   "code": [
+    "../biocage-evo/gpufe/verify/fit_slide_read.py:27-43",
+    "../biocage-evo/gpufe/verify/fit_slide_read.py:58-73",
+    "../biocage-evo/results/gpufe_verify/v2/fit_slide_read_slide_.json",
+    "../biocage-evo/results/gpufe_verify/v2/logs/slide/read.txt"
+   ],
+   "status": "符合",
+   "evidence": "（gpufe 線，滑動段的檢查 GPUFE_SLIDE 的判定規則）常數相同（:27）。五個字與順序相同（:34-43）：算不出（基準沒有答案，或三個步長運算有答案的不到兩個）→ 作廢（|基準 − 註冊完整運算| > 0.005）→ 最小低估 ≤ 0.06（來自步長運算且對照移動 ≤ 0.01 才是通過；來自換錨點的運算、對照沒有答案、對照移動 > 0.01 都是無法判定）→ 最小低估 ≥ 0.222 是不通過 → 其他無法判定。「有答案」要兩邊都是 ROM（活動範圍轉角）評估點而且兩個讀數都在（:64）。報告的判定「不通過 | smallest under-read 0.4334 mm (g00025); at least 0.222」由報告的數字得出：基準 0.36829 對註冊完整運算 0.36813，差 0.00016 < 0.005；五個變體的低估 0.45427、0.44737、0.43339、0.44408、0.45213，最小 0.43339 ≥ 0.222。對照移動 0.00035 mm（沒有用到）。increment_series_rising = False。",
+   "check": "llm",
+   "source": "QA_AUDIT_2026-12-26d",
+   "checked": "2026-12-26 16:47"
+  },
+  {
+   "id": "D-20261226-130",
+   "decisions_line": "GPUFE_SLIDE_PREREGISTRATION.md:16-25；PI_PENDING_DECISIONS.md:1285",
+   "quote": "八個運算（名稱開頭 `slide_`…）… 每個運算是共用排程器（`gpusched`）的一個工作，宣告 1 個執行緒、10,000 MiB 顯存、3,000 MiB 記憶體（量到的最大常駐記憶體是 1,984 MiB）、優先序 −10（低於其他專案），卡由排程器給 … 這是平台待決第 96 題甲的做法。｜第 96 題甲：gpufe 的運算（不含 FEBio）可以用排程器排，每個運算宣告 1 個執行緒、10,000 MiB 顯存，優先序設成比您其他專案低。FEBio 的案例照舊走 biocage 自己的排程。",
+   "code": [
+    "../biocage-evo/gpufe/verify/fit_slide_queue.sh:21-33",
+    "../biocage-evo/gpufe/verify/fit_slide_queue.sh:61-62",
+    "../biocage-evo/results/gpufe_verify/v2/logs/slide/driver.log:3-18",
+    "../biocage-evo/results/gpufe_verify/v2/logs/slide/lane.log:1-16",
+    "../biocage-evo/results/gpufe_verify/v2/logs/screen2/rss_max_mib.txt"
+   ],
+   "status": "符合",
+   "evidence": "（八個運算與排程器的呼叫）清單檔與註冊相同：p003 六個（base、g0010、g0005、g00025、law、law_g0010）、p038 兩個（base、g0010）；都帶 rigid_force_sum=true、resume 指到 scr2_p003_ext／dev_scr2s_p038_ext 在 t 3.5 的狀態、stop_at 3.84／3.88。我讀了清單裡的必經時間點：3.505 到 3.60 每 0.005，之後每 0.001／0.0005／0.00025 到 3.84（p038 到 3.88），點數 260／500／980（p038：300），與報告的增量數 260、500、980、300 相同；基準 68 與 76。呼叫（:61）：gpusched add --res gpu --vram 10000 --ram 3000 --threads 1 --priority -10 --project biocage，每個運算一個工作；指令只跑 gpufe 的跑道 fit_lane.sh，沒有 FEBio。排程器的程式以數字大的優先、預設 0（gpusched.py:437、:955），−10 排在預設之後。與第 96 題甲逐項相同；--ram 3000 是甲的文字沒有寫、註冊補上的（量到的最大常駐記憶體 1984 MiB）。driver.log 八個都是 queued；卡 6、6、2、0、6、3、2、3。",
+   "check": "llm",
+   "source": "QA_AUDIT_2026-12-26d",
+   "checked": "2026-12-26 16:47"
+  },
+  {
+   "id": "D-20261226-131",
+   "decisions_line": "GPUFE_SLIDE_PREREGISTRATION.md:51",
+   "quote": "1. **程式狀態**（驅動程式開始時檢查）：本檔已 commit 且未改；`gpufe/` 等於 HEAD（…除外）、沒有未 commit 的檔案；`preflight` 對 `v20_window.py`、`fit_read.py`、`fit_slide_read.py` 沒有不通過；名稱沒有用過。不過就不排任何工作。",
+   "code": [
+    "../biocage-evo/gpufe/verify/fit_slide_queue.sh:44-54",
+    "../biocage-evo/gpufe/verify/fit_slide_queue.sh:58-60",
+    "../biocage-evo/results/gpufe_verify/v2/logs/slide/driver.log:2-18"
+   ],
+   "status": "不符",
+   "evidence": "（程式與註冊的閘門文字不同；這次沒有觸發）閘門的前四項都有程式（:46 註冊已 commit 且未改、:48 gpufe/ 等於 HEAD、:49 沒有未追蹤的檔案、:51-52 preflight）。「名稱沒有用過。不過就不排任何工作」沒有：閘門段（:44-54）不看名稱；排入的迴圈（:59）看到某個名稱已有標記或報告，只跳過那一個（「not queued again」），其餘照排。照註冊的字，應該一個都不排。這次八個名稱都是新的（driver.log 八行 queued，沒有「not queued again」），所以結果不受影響。後果：沒有任何已報告的數字改變。要改的是程式或註冊的那一句（二選一，寫成修訂）。",
+   "check": "llm",
+   "source": "QA_AUDIT_2026-12-26d",
+   "checked": "2026-12-26 16:47"
+  },
+  {
+   "id": "D-20261226-132",
+   "decisions_line": "GPUFE_SCREEN2_PREREGISTRATION.md:3,5,87；GPUFE_SCREEN2_CONCLUSION_AUDIT.md:71,75",
+   "quote": "本檔在跑任何會產生結論的運算之前寫完並 commit。… 修訂 1（2026-12-25 23:07，在任何 `scr2_` 運算開始之前）… 同一個求解器（由程式看守）：第一次啟動時的 commit 存在 `logs/screen2/START_COMMIT`。每條跑道在每個設計開始前、以及重跑與讀出兩個階段開始前，比對「凍結的路徑」與那個 commit",
+   "code": [
+    "../biocage-evo/results/gpufe_verify/v2/logs/screen2/START_COMMIT",
+    "../biocage-evo/results/gpufe_verify/v2/logs/screen2/autopilot.log:1-12",
+    "../biocage-evo/results/gpufe_verify/v2/logs/screen2/lane.log:2",
+    "../biocage-evo/gpufe/verify/fit_screen2_autopilot.sh:55-72"
+   ],
+   "status": "符合",
+   "evidence": "（先後）evo 的提交時間：註冊 a3d116f 2026-12-25 22:50:47；修訂 1 e9939b7 23:08:06（同一個提交改了 fit_screen2_rule.py、fit_screen2_read.py、fit_screen2_autopilot.sh）。START_COMMIT = e9939b7（檔案時間 2026-12-26 01:34:50）；第一個測試組運算 scr2_p077_ext 01:35:30 開始（lane.log:2）；替身 dev_scr2s 01:10:25 到 01:33:44。所以註冊與修訂都早於第一個註冊運算約 2.5 小時。凍結路徑：e9939b7 到讀出時的 HEAD（08fe3dd）以及到 88ee1d8，git 在 gpufe/、methods/e03_mu_req.py、methods/e04_dislocation.py、common/xplt.py 上沒有任何差異；之後第一個動到 gpufe/ 的提交是 baaf12f（13:36，只新增 fit_slide_*，在讀出 13:13 之後）。工作目錄：這些路徑的檔案時間最晚是 2026-12-25 23:07:57（fit_screen2_read.py），早於第一個運算；現在只有別的工作線的 gpufe/verify/v17g_hold_restart.py 與 HEAD 不同（註冊明列的例外）。frozen()（autopilot:55-64）比的是工作目錄對起始提交，每個設計之前都呼叫（:72）。logs/screen2 裡沒有 HOLD、YIELD、FROZEN_CHANGED；r2.txt 沒有重跑。註冊檔自 e9939b7 之後沒有再改。",
+   "check": "llm",
+   "source": "QA_AUDIT_2026-12-26d",
+   "checked": "2026-12-26 16:47"
+  },
+  {
+   "id": "D-20261226-133",
+   "decisions_line": "GPUFE_SLIDE_PREREGISTRATION.md:3,12,26,52；DECISIONS.md:4877",
+   "quote": "Registration `../biocage-evo/results/gpufe_verify/v2/GPUFE_SLIDE_PREREGISTRATION.md` (evo c2d54b8, committed 13:47, two minutes after its time stamp, before any registered run); programs evo baaf12f; preflight: no failure.",
+   "code": [
+    "../biocage-evo/results/gpufe_verify/v2/logs/slide/START_COMMIT",
+    "../biocage-evo/results/gpufe_verify/v2/logs/slide/driver.log:1-2",
+    "../biocage-evo/results/gpufe_verify/v2/logs/slide/lane.log:2",
+    "../biocage-evo/results/gpufe_verify/v2/logs/slide_standin/driver.log",
+    "../biocage-evo/gpufe/verify/fit_slide_queue.sh:89"
+   ],
+   "status": "符合",
+   "evidence": "（先後）程式 baaf12f 13:36:35；替身 dev_slide_*（p038，兩個運算）13:36:52 到 13:44:16；註冊 c2d54b8 13:47:46；驅動程式 13:48:23 開始、閘門 13:48:44 在 c2d54b8 通過、START_COMMIT = c2d54b8；第一個註冊運算 13:48:45 開始（lane.log:2），在提交之後 59 秒。註冊推上遠端是 13:49:57，在第一個運算開始之後；條目只寫「committed … before any registered run」，沒有寫先推，所以相符。註冊之前有沒有偷跑：runs/ 與 v2/ 裡 13:13（快篩讀出）到 13:48 之間產生的只有 dev_slide_p038_* 兩個替身運算；沒有任何 p003 的變體運算早於註冊。凍結：c2d54b8 到 6c0d091 之間 gpufe/ 沒有差異；讀出前程式拿工作目錄對起始提交比（:89）。讀出報告的 prov.git 是 684b0c7（讀出當時的 HEAD，主線的兩個提交，沒有動 gpufe/）。註冊檔自 c2d54b8 之後沒有再改。順帶：c2d54b8 把兩個 2026-12-14 的舊檔（v05_taylor_dev_slide_slip.json、…slip2.json，檔名剛好含 dev_slide）一起加進追蹤；與這次無關。",
+   "check": "llm",
+   "source": "QA_AUDIT_2026-12-26d",
+   "checked": "2026-12-26 16:47"
+  },
+  {
+   "id": "D-20261226-134",
+   "decisions_line": "4640-4653",
+   "quote": "## 2026-12-25 22:56 gpufe line: second screen check registered and started (it waits for cards); what changed after the void first registration; three faults of this step … **Trace, 2026-12-25 23:10 (correction after the start)** … amendment 1 of the registration (evo e9939b7, 23:08, pushed)",
+   "code": [
+    "human_study/DECISIONS.md:4640-4653",
+    "../biocage-evo/results/gpufe_verify/v2/GPUFE_SCREEN2_PREREGISTRATION.md",
+    "../biocage-evo/results/gpufe_verify/v2/fit_screen2_guard.json",
+    "../biocage-evo/results/gpufe_verify/v2/fit_screen2_read_scr2_.json",
+    "../biocage-evo/results/gpufe_verify/v2/logs/screen2_standin/lane.log",
+    "../biocage-evo/results/gpufe_verify/v2/logs/screen2_standin_s/lane.log"
+   ],
+   "status": "符合",
+   "evidence": "（22:56 的條目與 23:10 的補記）對得到檔案的句子都相同：註冊範本 22:43、提交 22:50（a3d116f 22:50:47）；護欄的四個數（0.1175→0.12、0.0593→0.06）與放行界線 0.39／0.88；判定順序；26 個訂護欄窗口有 22 個屬 pilot_g56G*，64 個測試窗口有 37 個屬 pilot_mu03*（由報告的 deck_set 重數：37、26、1）；小步長輸入檔 10 個（後伸 p003、p048、p064、p095、p113、p116、p127，前屈 p077、p135、p142）；p074 後伸摩擦係數 0.35；非通過的 8 個都因後伸；離 1.0 在 0.15 mm 內的前屈窗口 3 個（p100、p114、p142）；18／19 的放行預估；p026 替身 22:11 開始、牆鐘 529 + 252 = 781 秒；95 % 的後伸上界 0.0454；0.598 與 0.813 處的上界 0.069 與 0.089；修訂 1 e9939b7 23:08；重新啟動 23:09（跑道紀錄 23:09:29）。「Not changed: R04, the capability label, every default」：見 D-20261226-154。未能驗證（暫時的系統狀態或沒有紀錄）：22:53 佇列裡 10 個工作與三張卡 0 %、帳號記憶體 28.5／95 GB、兩次外部審閱（一次逾時）、探索程式印出的內容、「約 6.7 GPU 小時」裡 22:56 之前的 6.5。",
+   "check": "llm",
+   "source": "QA_AUDIT_2026-12-26d",
+   "checked": "2026-12-26 16:47"
+  },
+  {
+   "id": "D-20261226-135",
+   "decisions_line": "4666-4679",
+   "quote": "## 2026-12-26 02:42 gpufe line: PI answered pending item 96 (gpufe computing runs go to the shared scheduler); the registered second screen check keeps its registered card rule until it ends … **Trace, 2026-12-26 04:32 (correction and two operator actions …)**",
+   "code": [
+    "human_study/DECISIONS.md:4666-4679",
+    "../biocage-evo/results/gpufe_verify/v2/logs/screen2/lane.log:1-51",
+    "../biocage-evo/results/gpufe_verify/v2/logs/screen2_standin_s/lane.log:11-23",
+    "../biocage-evo/results/gpufe_verify/v2/logs/screen2/cache_watch.sh",
+    "../biocage-evo/results/gpufe_verify/v2/logs/screen2/cache_watch.log:1"
+   ],
+   "status": "符合",
+   "evidence": "（02:42 的條目與 04:32 的補記，對得到紀錄檔的句子）替身 01:10 取到第一張卡（01:10:25）、01:34 結束（01:33:44）、四個窗口都 exit 0 read 0；正式檢查 01:34 開始、起始提交 e9939b7；02:39 已結束 10 個（lane.log 重數 10）；前十個運算結束時卡上有別的程序的 7 個、使用率 98 到 100 % 的 3 個（100、98、98）；02:52 起沒有新運算，當時結束 12 個；看守程式 cache_watch.sh 的檔案時間 03:50、紀錄 03:50:07 開始。「18 個有完成標記的運算」：03:47 時測試組 12 個、兩組替身 4 + 2 個，合計 18，數得出來。04:32 的更正（排程器會跳過放不進去的工作）條目自己寫「讀程式、沒有測試」，我沒有重讀那段取工作的程式。未能驗證（暫時的系統狀態）：03:45 佇列 14 個、記憶體餘裕 −1.5 → +33.4 GB、快取 80.6 → 63.7 GB、fincore 量到 17.1 GiB、佇列 14 → 2。負責人的話與本線的讀法見 D-20261226-136、-137。",
+   "check": "llm",
+   "source": "QA_AUDIT_2026-12-26d",
+   "checked": "2026-12-26 16:47"
+  },
+  {
+   "id": "D-20261226-136",
+   "decisions_line": "4667-4668；PI_PENDING_DECISIONS.md:1277,1285,1306-1307",
+   "quote": "**PI's words (read by this line 2026-12-26 02:39; sent after my report of 2026-12-25 23:12):** 「繼續，照建議，gpufe 交給共用排程器排隊」. **My reading (revocable by one sentence):** option A of pending item 96 as it is written there … Not read into the sentence: a change of restriction R04, of the capability label, of any default or threshold.",
+   "code": [
+    "human_study/DECISIONS.md:4667-4668",
+    "human_study/PI_PENDING_DECISIONS.md:1277",
+    "human_study/PI_PENDING_DECISIONS.md:1285",
+    "human_study/PI_PENDING_DECISIONS.md:1306-1307",
+    "../biocage-evo/gpufe/verify/fit_slide_queue.sh:61-62"
+   ],
+   "status": "符合",
+   "evidence": "（負責人的話與第 96 題甲）工作階段紀錄裡有 2026-12-26 02:38:42（+0800）負責人打的一句「繼續，照建議，gpufe 交給共用排程器排隊」，與條目引的字相同（這條線自己的工作階段）；2026-12-25 21:00 到本次稽核之間，這個工作階段裡負責人打的字另外只有 2026-12-25 23:11 的一個 /verify 指令與 2026-12-26 08:28 一句要它接著做的話，都不含任何決定。條目把它寫成「本線讀成本題的甲」，沒有寫成負責人說了「甲」；甲的內容（1 個執行緒、10,000 MiB、優先序低於其他專案、不含 FEBio）是負責人看得到的選項文字，條目照抄、沒有加碼。實際的呼叫與甲逐項相同（D-20261226-130）。條目明寫沒有讀進這句話的事：R04、能力標籤、預設值、門檻都不改。第 96 題標題寫「已回答 2026-12-26：甲」，回答欄寫「本線讀成本題的甲」，兩處合起來沒有超出負責人的話。",
+   "check": "llm",
+   "source": "QA_AUDIT_2026-12-26d",
+   "checked": "2026-12-26 16:47"
+  },
+  {
+   "id": "D-20261226-137",
+   "decisions_line": "4669-4679,4844；PI_PENDING_DECISIONS.md:1308-1311",
+   "quote": "**Where it takes effect: every gpufe run that starts after the registered second screen check** … **The check itself is not switched over**, for three reasons. … **Operator action outside the registration, 03:47:17:** the cached copies of the plot files of the 18 runs with a done-marker were dropped (`vmtouch -e` …) … **Switch to the scheduler (amendment 2): drafted outside the repository, not applied.**",
+   "code": [
+    "human_study/DECISIONS.md:4669-4679",
+    "human_study/DECISIONS.md:4844",
+    "../biocage-evo/results/gpufe_verify/v2/logs/screen2/lane.log:46-51",
+    "../biocage-evo/results/gpufe_verify/v2/logs/screen2/lane.log:193-200",
+    "../biocage-evo/results/gpufe_verify/v2/logs/screen2/cache_watch.sh",
+    "../biocage-evo/results/gpufe_verify/v2/logs/screen2/cache_watch_ref.sh"
+   ],
+   "status": "實作時自選",
+   "evidence": "（本線自己的決定，請負責人簽核；不是程式錯）(1) 負責人回答第 96 題之後，正在跑的快篩不中途改走排程器，之後的 gpufe 運算才照甲。(2) 註冊之外的操作者動作：03:47 與 08:29 清掉已完成運算的圖檔快取，並各放一支看守程式（cache_watch.sh 03:50、cache_watch_ref.sh 08:29；都不在 gpufe/ 底下）。它們改變運算什麼時候開始，不改運算算什麼；結論稽核 :72 與條目 :4844 都列了。(3) 修訂 2（改走排程器）只起草、沒有套用；05:22 的停滯提醒當時沒有處理，跑道 05:47 自己繼續（lane.log:51）。(4) 兩段沒有新運算開始的時間 02:40 到 05:47、08:28 到 12:00，由 lane.log 的開始時間重算是 186 分與 211 分，與紀錄相同；紀錄寫的原因（等共用佇列清空）lane.log 沒有記，未能驗證。(5) 之後的滑動段檢查走排程器，卡 0 與 2 也進來（排程器給的），與本線自己「不用 0、2 號卡」的舊規則不同；04:32 的補記事先寫過。",
+   "check": "llm",
+   "source": "QA_AUDIT_2026-12-26d",
+   "checked": "2026-12-26 16:47"
+  },
+  {
+   "id": "D-20261226-138",
+   "decisions_line": "4837-4851",
+   "quote": "## 2026-12-26 13:25 gpufe line: the registered second screen check (GPUFE_SCREEN2) ended; verdict NOT PASSED (one unsafe settle, p003); the screen rule is not used; R04 and the capability label stay … ### Correction, 2026-12-26 13:31",
+   "code": [
+    "human_study/DECISIONS.md:4837-4851",
+    "../biocage-evo/results/gpufe_verify/v2/fit_screen2_read_scr2_.json",
+    "../biocage-evo/results/gpufe_verify/v2/fit_read_scr2_p003_ext.json",
+    "../biocage-evo/results/gpufe_verify/v2/fit_path_scr2_p003_ext.json",
+    "../biocage-evo/results/gpufe_verify/v2/logs/screen2/autopilot.log",
+    "../biocage-evo/results/gpufe_verify/v2/logs/screen2/lane.log",
+    "human_study/al_v2/pilot_mu03Grdt/p003/w_extension/case.log:198927-199000"
+   ],
+   "status": "符合",
+   "evidence": "（13:25 的條目與 13:31 的更正；數字逐一對過，例外見 D-20261226-139、-140）讀出 13:13（autopilot.log 13:13:12）、開始 01:34、起始提交 e9939b7；64 個運算都 exit 0 read 0，沒有機器停止、重跑、HOLD、FROZEN_CHANGED、YIELD。計入 31、放行 19（18 pass、1 fail）；p003 後伸 FEBio 0.8125、gpufe 0.3681、低估 0.4444、容許 0.4225；其餘 62 個窗口最大低估後伸 0.0293、前屈 0.0852。gpufe 自己的運算到 10.476° 是 1.3467 mm（中途最高 1.3750，t 3.99）。FEBio 參考：case.log 寫 failed to converge at time 3.83154、Max. nr of retries reached、E R R O R T E R M I N A T I O N，之前有負的 Jacobian；最後有效時間 3.83149，評估點 3.83116；後移量在 t 3.7594 超過 0.55，之後 150 筆有效輸出單調上升到 0.8157。預測：錯 1、2（三個範圍都沒中：0.0852 對 0.03–0.07；0.0078 對 0.02–0.05；0.444 對 0.05–0.09）、7；對 3（中位數差 0.0042）、4（19）、5、6（3.97）。跑道秒數合計 32,978（更正後的數）；結束時卡上有別的程序的 30 個。「starts to slide back at the same rotation (0.083 rad)」：0.0827／0.0830 是第一筆後移量大於零的輸出列的轉角（gpufe 每列相隔 0.0016 rad）；用內插算過零點是 0.0823（FEBio）與 0.0822（gpufe）。我另外把兩條歷程放在同一組轉角上比：0.024 到 0.084 rad 兩邊相差不超過 0.006 mm，所以這一句在資料上站得住，而且不只靠過零點。「slides about twice as fast in FEBio」是過零點到評估點的平均（17.6 對 7.9 mm/rad）；形狀見稽核報告 F 節。結論稽核通過工具檢查：我今天重跑 postflight --check，兩份都是不通過 0、無法驗證 0。",
+   "check": "llm",
+   "source": "QA_AUDIT_2026-12-26d",
+   "checked": "2026-12-26 16:47"
+  },
+  {
+   "id": "D-20261226-139",
+   "decisions_line": "4843,4848；PI_PENDING_DECISIONS.md:1476",
+   "quote": "inside the bound of 72 GPU hours (used about 15.7) … \"used about 15.7\" GPU hours of the bound of 72 becomes about 15.9.｜gpufe 這條線自訂的運算上限是 72 GPU 小時，已用約 15.9 小時。",
+   "code": [
+    "human_study/DECISIONS.md:4590",
+    "human_study/DECISIONS.md:4650",
+    "human_study/DECISIONS.md:4843",
+    "human_study/DECISIONS.md:4848",
+    "human_study/PI_PENDING_DECISIONS.md:1476",
+    "../biocage-evo/results/gpufe_verify/v2/logs/screen2_standin_s/lane.log:14-23",
+    "../biocage-evo/results/gpufe_verify/v2/logs/screen2/lane.log",
+    "../biocage-evo/results/gpufe_verify/v2/logs/slide/lane.log",
+    "../biocage-evo/results/gpufe_verify/v2/logs/slide_standin/lane.log"
+   ],
+   "status": "不符",
+   "evidence": "（數字：GPU 小時的累計少算了一段）本線自己的帳：21:49 的條目「約 6.5」（:4590），22:56 加 p026 替身變「約 6.7」（:4650）。之後的跑道秒數：兩個設計的替身 dev_scr2s（2026-12-26 01:10 到 01:34）370 + 694 + 625 + 544 = 2,233 秒 = 0.62 小時；測試組 64 個運算 32,978 秒 = 9.16 小時。6.7 + 9.16 = 15.86，就是紀錄寫的 15.9；替身那 0.62 小時沒有算進去。照同一種算法（跑道秒數）應該是約 16.5。之後滑動段檢查的替身 695 秒與八個運算 7,722 秒再加 2.34 小時，到 15:06 約 18.8 小時；15:06 的條目與第 103 題沒有更新這個累計。後果：會變的數字只有「已用約 15.9」（DECISIONS.md:4848、PI_PENDING_DECISIONS.md:1476）→ 約 16.5（快篩結束時）、約 18.8（滑動段檢查之後）；離上限 72 很遠，任何判定都不變。6.5 之前的部分我沒有重算。",
+   "check": "llm",
+   "source": "QA_AUDIT_2026-12-26d",
+   "checked": "2026-12-26 16:47"
+  },
+  {
+   "id": "D-20261226-140",
+   "decisions_line": "GPUFE_SCREEN2_CONCLUSION_AUDIT.md:18,50",
+   "quote": "兩邊到評估點時轉角相同（p003：FEBio 7.374°，t = 3.8312；gpufe t = 3.8316）… gpufe 滑得慢（到 0.39 mm 在 0.1313 rad，已過評估點 0.1287 rad）",
+   "code": [
+    "../biocage-evo/results/gpufe_verify/v2/GPUFE_SCREEN2_CONCLUSION_AUDIT.md:18",
+    "../biocage-evo/results/gpufe_verify/v2/GPUFE_SCREEN2_CONCLUSION_AUDIT.md:50",
+    "../biocage-evo/results/gpufe_verify/v2/fit_read_scr2_p003_ext.json"
+   ],
+   "status": "不符",
+   "evidence": "（第三位小數）評估點的轉角兩邊都是 0.12860 rad = 7.368°（用 fit_read 報告的歷程在各自的 t_eval 3.83116 與 3.83155 內插：0.1286000 與 0.1286000）。7.374° 是 FEBio 的 rot_max_deg（7.37425），也就是它最後一筆有效狀態的轉角 0.128705 rad；0.1287 rad 也是那一筆。所以 :18 的「7.374°」與 :50 的「評估點 0.1287 rad」寫的是 FEBio 最後一筆的轉角，不是評估點。兩邊在評估點轉角相同這個結論不變。同一段的其他轉角（0.0827、0.0830、0.1004、0.1313）是第一筆超過該值的輸出列，不是內插值（內插：0.0823、0.0822、0.1002、0.1310）；兩種讀法結論相同。後果：沒有判定或讀數改變。",
+   "check": "llm",
+   "source": "QA_AUDIT_2026-12-26d",
+   "checked": "2026-12-26 16:47"
+  },
+  {
+   "id": "D-20261226-141",
+   "decisions_line": "GPUFE_SCREEN2_CONCLUSION_AUDIT.md:1-100",
+   "quote": "第二份快篩（加了護欄的規則）在 33 個測試組設計上不通過：計入的 31 個設計裡 gpufe 放行了 19 個，其中 1 個放錯（p003，FEBio 判不通過，後伸的後移量 FEBio 0.813 mm、gpufe 0.368 mm）。同一個窗口也超出了護欄（低估 0.444 mm，容許 0.423 mm）。",
+   "code": [
+    "../biocage-evo/results/gpufe_verify/v2/GPUFE_SCREEN2_CONCLUSION_AUDIT.md",
+    "../biocage-evo/results/gpufe_verify/v2/fit_screen2_read_scr2_.json",
+    "../biocage-evo/results/gpufe_verify/v2/fit_read_scr2_p003_ext.json",
+    "../biocage-evo/results/gpufe_verify/v2/fit_path_scr2_p003_ext.json",
+    "../biocage-evo/results/gpufe_verify/v2/fit_screen2_read_dev_scr2s_.json",
+    "../biocage-evo/results/gpufe_verify/v2/logs/screen2/lane.log"
+   ],
+   "status": "符合",
+   "evidence": "（GPUFE_SCREEN2 結論稽核的數字，逐一重算；例外另列於 D-20261226-139、-140、-142、-155）相同的：n 31（23／6／2）、受測 63（31／32）、64 個運算；後伸 30 個值在 −0.0176 到 0.0293；高於門檻的另外 7 個在 −0.0098 到 0.0293；p003 低估是 FEBio 讀數的 54.7 %；超過 5 % 的窗口 18 個（後伸 3、前屈 15；讀低 9、讀高 9）；替身四個低估 0.0031、0.0075、0.0055、−0.0057；前三段最大差 0.0090（t 2.0）、t 3.5 是 0.0057，最後一段 FEBio +0.8689、gpufe +0.4176；時間 124,396／31,334 秒 = 3.97，拿掉 p003 是 3.67；兩家族中位數 −0.0032（37 個）與 0.0010（26 個），差 0.0042，後伸 0.0047、前屈 0.0015；兩段等待 186 與 211 分；結束時卡上有別的程序 30 個、使用率高於 25 % 的 23 個；跑道秒數 32,978；同一轉角 0.1055 rad 時 gpufe 0.154；0.85 mm 約在 9.27°。p003 的不安全放行沒有被打折：「只當描述」的三件事都寫明不是判定，「不能宣稱」也明列；時間比 3.97 寫明不能當成果（:93）；原因寫明沒有測、不能指名（:54）。遮盲（:76）：我搜尋了這條線主工作階段在 13:13 之前的工具呼叫，沒有打開任何測試組讀數檔的呼叫（看的是 autopilot.log、lane.log、states 與替身的讀出）；子代理的紀錄沒有搜尋。未能驗證：13:17 另外做的工作目錄比對（現在重做的結果相同，見 D-20261226-132）。",
+   "check": "llm",
+   "source": "QA_AUDIT_2026-12-26d",
+   "checked": "2026-12-26 16:47"
+  },
+  {
+   "id": "D-20261226-142",
+   "decisions_line": "PI_PENDING_DECISIONS.md:1472,1316；GPUFE_SCREEN2_CONCLUSION_AUDIT.md:35",
+   "quote": "新檢查員在「東西慢慢歪」的情形看得準，但遇到「東西一路滑出去」的情形，他看到的滑動量只有資深檢查員的一半，因此放錯一件。｜護欄在這一種情形（cage 在窗口內一路滑出去）守不住，這就是本份的答案｜gpufe 自己再多轉一點也滑到 1.35 mm，但規則只讀指定的那一點。",
+   "code": [
+    "human_study/PI_PENDING_DECISIONS.md:1472",
+    "human_study/PI_PENDING_DECISIONS.md:1316",
+    "../biocage-evo/results/gpufe_verify/v2/GPUFE_SCREEN2_CONCLUSION_AUDIT.md:35",
+    "../biocage-evo/results/gpufe_verify/v2/fit_read_scr2_p114_ext.json",
+    "../biocage-evo/results/gpufe_verify/v2/fit_read_scr2_p113_ext.json",
+    "../biocage-evo/results/gpufe_verify/v2/fit_read_dev_fit3_p051_ext.json",
+    "../biocage-evo/results/gpufe_verify/v2/fit_read_scr2_p003_ext.json"
+   ],
+   "status": "不符",
+   "evidence": "（說過頭：「一類情形」只靠一個窗口）p003 在窗口內滑 0.869 mm、讀低一半。這條線自己的報告裡另有三個後伸窗口，cage 在窗口內一路往後滑 0.51 到 0.60 mm（滑得比 p003 少、也比較慢），gpufe 都跟上了：p114（FEBio 判不通過）窗口內滑 0.589 mm 到 0.5985，gpufe 0.6004，整條路徑最大差 0.011 mm；p113（灰區）滑 0.512 mm，最大差 0.007 mm；調整組的 p051 滑 0.595 mm，差 0.046 mm。讀低一半的只有 p003 一個窗口。報告裡 p003 與其他後伸窗口不同的地方有兩個，都只是描述、沒有測試：(a) 滑得特別急：每 0.004 rad 的最大增量 FEBio 0.144 mm，其次的 p114 是 0.051 mm；(b) 32 個測試組後伸窗口裡，只有它的 FEBio 參考運算以錯誤結束（exit 1）。所以「遇到一路滑出去的情形就看少一半」與「護欄在這一種情形守不住」在資料上只能寫成「在 p003 這一個窗口」。第 103 題丙舉的例子（「讀數點籠子還在滑就一律送 FEBio」）也建立在同一個說法上。另一句（語氣的判斷，與上面分開看）：第 96 題 :1316「gpufe 自己再多轉一點也滑到 1.35 mm」：評估點在 7.37°，gpufe 到 0.85 mm 是 9.27°（多轉 1.9°），1.35 mm 是 10.48°（多轉 3.1°，多 42 %），而 FEBio 的參考在 7.374° 之後沒有狀態可比；DECISIONS.md:4840 寫了度數，這裡的「一點」說輕了。後果：沒有數字改變；會影響負責人對第 103 題選項的理解。",
+   "check": "llm",
+   "source": "QA_AUDIT_2026-12-26d",
+   "checked": "2026-12-26 16:47"
+  },
+  {
+   "id": "D-20261226-143",
+   "decisions_line": "PI_PENDING_DECISIONS.md:1277-1320",
+   "quote": "96. 【已回答 2026-12-26：甲；正在跑的第二份快篩不中途改，之後的 gpufe 運算才照甲】… 結果紀錄（2026-12-26 13:25）：第二份快篩跑完了，判定「不通過」。",
+   "code": [
+    "human_study/PI_PENDING_DECISIONS.md:1277-1320",
+    "../biocage-evo/results/gpufe_verify/v2/fit_screen2_read_scr2_.json",
+    "../biocage-evo/results/gpufe_verify/v2/fit_read_scr2_p003_ext.json"
+   ],
+   "status": "符合",
+   "evidence": "（第 96 題的標題、選項、回答欄、結果紀錄；例外 :1316 的一句見 D-20261226-142）甲的那一句自提交 88adfce9（2026-12-25 16:20:52）加入之後沒有改過（git 只有這一個提交動過這一句）；回答欄引的話與工作階段紀錄相同（D-20261226-136）。結果紀錄的數字與報告相同：64 個運算都有讀數、計入 31 放行 19、p003 FEBio 0.813／gpufe 0.368／放行線 0.39、其餘 62 個窗口在護欄內、讀數點之後 0.0003 結束、150 筆、預測七條錯三條、「四分之一」= 1 ÷ 3.97 = 0.252，而且寫明判定不通過時這個數字不能當成果。「限制 R04 與能力標籤不變（只有您能改）」。:1311 的更正與 DECISIONS.md:4675 相同。:1313 的結果紀錄寫「這一題您已經回答（甲）」，與回答欄一致。",
+   "check": "llm",
+   "source": "QA_AUDIT_2026-12-26d",
+   "checked": "2026-12-26 16:47"
+  },
+  {
+   "id": "D-20261226-144",
+   "decisions_line": "VERIFICATION.md:227-242",
+   "quote": "**Second screen check (`v2/GPUFE_SCREEN2_PREREGISTRATION.md`, registered 2026-12-25 with amendment 1; read 2026-12-26 13:13): NOT PASSED.**",
+   "code": [
+    "../biocage-evo/results/gpufe_verify/VERIFICATION.md:227-242",
+    "../biocage-evo/results/gpufe_verify/v2/fit_screen2_read_scr2_.json",
+    "../biocage-evo/results/gpufe_verify/v2/fit_read_scr2_p003_ext.json"
+   ],
+   "status": "符合",
+   "evidence": "（VERIFICATION.md「Second screen check」一段）數字與報告相同：護欄 0.12／0.06、64 個運算都有答案、31 個計入放行 19（18 pass、1 fail）、p003 0.813／0.368／0.39、低估 0.444 對容許 0.423、其餘 62 個窗口最大 0.029 與 0.085、55 %、0.0003 與 150 筆、3.97 並寫明「with this verdict it is not a result」、七條預測錯三條、封存 15 個沒動。兩點註記：(1) :234「the cage starts to slide back at the same rotation in both solvers」是 13:26 提交的字（evo 68dbbb2），13:31 的更正（DECISIONS.md:4849，改成只根據後移量過零的轉角）沒有帶到這個檔；照我對兩條歷程的比對（D-20261226-138），原句在資料上站得住，所以不列不符，但三份紀錄現在的寫法不一致。(2) :228-229「both windows of the 33 test designs, 64 runs」見 D-20261226-155。",
+   "check": "llm",
+   "source": "QA_AUDIT_2026-12-26d",
+   "checked": "2026-12-26 16:47"
+  },
+  {
+   "id": "D-20261226-145",
+   "decisions_line": "4876-4879",
+   "quote": "### Trace, 2026-12-26 13:49, gpufe line: pending item 103 option A carried out as a registered, bounded look (autonomy as recorded; the PI has not answered item 103)",
+   "code": [
+    "human_study/DECISIONS.md:4876-4879",
+    "../biocage-evo/results/gpufe_verify/v2/GPUFE_SLIDE_PREREGISTRATION.md",
+    "../biocage-evo/gpufe/verify/fit_slide_queue.sh:61-62",
+    "../biocage-evo/results/gpufe_verify/v2/logs/slide/driver.log",
+    "../biocage-evo/results/gpufe_verify/v2/logs/slide_standin/driver.log",
+    "../biocage-evo/results/gpufe_verify/v2/fit_read_dev_slide_p038_base.json"
+   ],
+   "status": "符合",
+   "evidence": "（13:49 的補記）八個運算（p003 六個、對照 p038 兩個）、必經時間點 0.001／0.0005／0.00025 自 t 3.60、錨點 return_map_law、起點 t 3.5，都與清單檔相同（D-20261226-130）。註冊 c2d54b8 13:47:46、時間戳 13:45、程式 baaf12f，先於第一個註冊運算（D-20261226-133）。凍結的內容（只用看過的設計、封存 15 個不動、不給快篩判定、不改預設、「不通過」轉第 103 題乙、用量上限 4 GPU 小時）都在註冊 :10、:15、:25、:39。排程：project biocage、1 執行緒、10,000 MiB、3,000 MiB、優先序 −10。替身 13:37 到 13:44；接續的基準與完整運算差 1.5e-9 mm（0.3397383384 對 0.3397383369）。卡 6、2、3、0。標題與內文都寫明負責人沒有回答第 103 題。小處：「All eight jobs started 13:48」見 D-20261226-155。",
+   "check": "llm",
+   "source": "QA_AUDIT_2026-12-26d",
+   "checked": "2026-12-26 16:47"
+  },
+  {
+   "id": "D-20261226-146",
+   "decisions_line": "4894-4901",
+   "quote": "## 2026-12-26 15:06 gpufe line: the registered look at the running slide (GPUFE_SLIDE, pending item 103 option A) ended: NOT PASSED; the screen line closes along option B of item 103 (autonomy as recorded; the PI has not answered item 103)",
+   "code": [
+    "human_study/DECISIONS.md:4894-4901",
+    "../biocage-evo/results/gpufe_verify/v2/fit_slide_read_slide_.json",
+    "../biocage-evo/results/gpufe_verify/v2/logs/slide/lane.log",
+    "../biocage-evo/results/gpufe_verify/v2/logs/slide/driver.log:19-29"
+   ],
+   "status": "符合",
+   "evidence": "（15:06 的條目；數字逐一對過，例外 :4898 的一句見 D-20261226-147，小處見 -155）讀出 14:08:56，八個運算都有答案。基準 0.3683（完整運算 0.3681）；0.3582／0.3651／0.3791；錨點 0.3684；兩者 0.3604；FEBio 0.8125；低估 0.4334 到 0.4543；對照移動 0.00035（寫 0.0004）。判定由第 4 條得出（0.4334 ≥ 0.222）；各設定對基準的改變最大 0.0108 < 0.031（註冊 :48 事先寫的可見門檻）；四個步長不單調。預測錯 3、4，對 1、2、5、6、7。跑道秒數 387 + 874 + 915 + 931 + 1134 + 1133 + 1156 + 1192 = 7,722，上限 14,400。3 號卡上兩個（law_g0010、p038_g0010）。「What the result does not say」與註冊 :75-76、結論稽核 :73-75 一致。標題寫明負責人沒有回答第 103 題；R04 與能力標籤寫成不變、是負責人的。",
+   "check": "llm",
+   "source": "QA_AUDIT_2026-12-26d",
+   "checked": "2026-12-26 16:47"
+  },
+  {
+   "id": "D-20261226-147",
+   "decisions_line": "4898",
+   "quote": "**Decided, as the registration fixed before the runs.** (1) The gpufe screen line closes along option B of pending item 103 … (2) The S6 first-iterate test that was still owed is dropped: it speeds up a screen that did not pass. (3) No public export and no Hugging Face push from the results of today.",
+   "code": [
+    "human_study/DECISIONS.md:4898",
+    "../biocage-evo/results/gpufe_verify/v2/GPUFE_SLIDE_PREREGISTRATION.md:39",
+    "human_study/PI_PENDING_DECISIONS.md:1479"
+   ],
+   "status": "不符",
+   "evidence": "（一句話的範圍說大了）註冊事先寫死的只有第 (1) 點：:39「『不通過』→ 這條線照第 103 題的乙收尾，不再試別的設定」。第 (2) 點（放棄還欠著的 S6 起始猜測實測）與第 (3) 點（今天的結果不公開匯出、不推 Hugging Face）不在註冊裡，也不在第 103 題乙的文字裡（:1479：留作開發工具、不用來讓設計免跑 FEBio、不再花 GPU 時間在快篩上）；它們是本線在結果出來之後自己做的決定。標題句把三點都寫成「as the registration fixed before the runs」。條目最後一句「Each line can be revoked by the PI; item 103 stays open for the signature」是對的。後果：沒有數字改變；(2)、(3) 應列為授權自行決定、請負責人簽核（見 D-20261226-148）。",
+   "check": "llm",
+   "source": "QA_AUDIT_2026-12-26d",
+   "checked": "2026-12-26 16:47"
+  },
+  {
+   "id": "D-20261226-148",
+   "decisions_line": "4843,4876,4894,4898,4900；PI_PENDING_DECISIONS.md:1471,1481,1489",
+   "quote": "103. 【請簽核：甲已做完，結果「不通過」；照事先寫死的走法轉乙收尾（授權自行決定）】… 您不回答的話：我照甲進行（授權自行決定），封存組不動。… 現在的處理（授權自行決定，請簽核）：gpufe 快篩這條線到此收尾。",
+   "code": [
+    "human_study/PI_PENDING_DECISIONS.md:1471-1492",
+    "human_study/DECISIONS.md:4843",
+    "human_study/DECISIONS.md:4876",
+    "human_study/DECISIONS.md:4894",
+    "human_study/DECISIONS.md:4898",
+    "human_study/DECISIONS.md:4900",
+    "../biocage-evo/results/gpufe_verify/v2/GPUFE_SLIDE_PREREGISTRATION.md:8"
+   ],
+   "status": "實作時自選",
+   "evidence": "（第 103 題沒有負責人的回答；本線先照甲做、再照乙收尾。紀錄有沒有多說：沒有）我查了今天有更動的全部 18 個工作階段紀錄（這條線、主線、evo 的都在內）：2026-12-26 13:25 之後沒有負責人打的任何訊息，只有排程自動啟動的 foreman 提示。先後能查到的：平台 repo 裡 13:25 的條目、13:49 的補記與第 103 題第一次進 git 是主線的提交 f00fff45（13:59:51），15:06 的條目是 effcfa38（15:15:13）；evo 的註冊（c2d54b8，13:47:46）已經引用「第 103 題的甲」。所以這一題在註冊提交時已經存在；標題寫的 13:25 無法由提交驗證，選項文字能確定的最早時間是 13:59:51（運算 13:48 開始之後、讀出 14:08:56 之前）。每一處都照實寫：註冊 :8「負責人還沒回答；照授權自行決定先做有上限的這一步」、DECISIONS.md:4876 與 :4894 的標題「the PI has not answered item 103」、第 103 題標題「請簽核 …（授權自行決定）」。沒有任何一句把甲或乙寫成負責人核准。請負責人簽核的自選項目：(1) 題目 13:25 提出，程式 13:36 提交、註冊 13:47、運算 13:48 開始，中間沒有等回答；(2) 甲寫「不超過 6 GPU 小時」，註冊訂 4，實際用 7,722 秒加替身 695 秒 = 2.34 小時；(3) 判「不通過」後照乙收尾：不再試別的設定、不寫新的快篩規則、封存 15 個不動、gpufe 留作開發工具；(4) 放棄 S6 起始猜測實測；(5) 今天的結果不公開匯出；(6)「之後的 gpufe 批次先看主線用哪張卡」（:4900，還沒有程式）；(7) 排程器把兩個運算放到 3 號卡，旁邊是主線一個有時間上限的 FEBio 窗口，本線沒有停任何運算。R04、能力標籤都寫成不變。",
+   "check": "llm",
+   "source": "QA_AUDIT_2026-12-26d",
+   "checked": "2026-12-26 16:47"
+  },
+  {
+   "id": "D-20261226-149",
+   "decisions_line": "GPUFE_SLIDE_CONCLUSION_AUDIT.md:31",
+   "quote": "results/gpufe_verify/v2/GPUFE_SCREEN2_CONCLUSION_AUDIT.md：相容。它記的是 p003 後伸低估 0.444 mm、原因不明；這一份排除了兩個候選（滑動段的步長、`return_map_law` 錨點），原因仍然不明，它的判定不變。",
+   "code": [
+    "../biocage-evo/results/gpufe_verify/v2/GPUFE_SLIDE_CONCLUSION_AUDIT.md:31",
+    "../biocage-evo/results/gpufe_verify/v2/GPUFE_SLIDE_CONCLUSION_AUDIT.md:73-74",
+    "../biocage-evo/results/gpufe_verify/v2/GPUFE_SLIDE_PREREGISTRATION.md:75"
+   ],
+   "status": "不符",
+   "evidence": "（說過頭：指名排除了沒有被排除的原因）同一份稽核的「不能宣稱」寫：:73「不能說『原因不是時間離散』。只能說：在這個窗口，把必經時間點加密到 0.00025 … 沒有可見的效應。更細的步長、3.5 之前的路徑、收斂容差都沒有試」、:74「不能說『原因不是摩擦錨點』。只試了 return_map_law 一種，而且只從 t = 3.5 起換」；註冊 :75 也寫判「不通過」只能說「試過的這五個設定消不掉一半」。:31 的「排除了兩個候選」與這三處相反。資料能支持的寫法是：「試了三個步長與一種錨點（都從 t 3.5 起），讀數的改變最多 0.0108 mm」。後果：沒有數字改變；判定不變。",
+   "check": "llm",
+   "source": "QA_AUDIT_2026-12-26d",
+   "checked": "2026-12-26 16:47"
+  },
+  {
+   "id": "D-20261226-150",
+   "decisions_line": "PI_PENDING_DECISIONS.md:1486",
+   "quote": "比喻：懷疑新檢查員看少了，是因為「看得不夠密」或「記法不同」。讓他用三種更密的看法、另一種記法重看同一件（p003），讀數幾乎一樣。問題不在這兩處，原因還是不知道。",
+   "code": [
+    "human_study/PI_PENDING_DECISIONS.md:1486",
+    "human_study/PI_PENDING_DECISIONS.md:1490",
+    "../biocage-evo/results/gpufe_verify/v2/GPUFE_SLIDE_CONCLUSION_AUDIT.md:73-74"
+   ],
+   "status": "不符",
+   "evidence": "（說過頭，給負責人看的那一句）「問題不在這兩處」與同一個結果紀錄四行之後的 :1490「這份結果不能說成『原因不是步長』或『不是摩擦算法』：只試了這幾種，而且只從窗口開始處換」相反，也與結論稽核 :73-74 相反。試的是三個步長（最細 0.00025；FEBio 在同一段的最小步長是 0.0001）與一種錨點，都從 t 3.5 的同一個狀態接著算。資料能支持的寫法：「這幾種試法都沒有讓讀數改變超過 0.011 mm」。後果：沒有數字改變；負責人讀到的結論比資料強。",
+   "check": "llm",
+   "source": "QA_AUDIT_2026-12-26d",
+   "checked": "2026-12-26 16:47"
+  },
+  {
+   "id": "D-20261226-151",
+   "decisions_line": "GPUFE_SLIDE_CONCLUSION_AUDIT.md:1-79",
+   "quote": "在 p003 的後伸窗口，把滑動那一段的步長從 0.005 縮到 0.001、0.0005、0.00025，或把摩擦錨點換成 `return_map_law`，gpufe 在轉角評估點的後移量都只在 0.358 到 0.379 mm 之間（基準 0.368 mm），離 FEBio 的 0.813 mm 仍差 0.433 到 0.454 mm。",
+   "code": [
+    "../biocage-evo/results/gpufe_verify/v2/GPUFE_SLIDE_CONCLUSION_AUDIT.md",
+    "../biocage-evo/results/gpufe_verify/v2/fit_slide_read_slide_.json",
+    "../biocage-evo/results/gpufe_verify/v2/logs/slide/lane.log",
+    "../biocage-evo/results/gpufe_verify/v2/fit_read_dev_scr2s_p038_ext.json"
+   ],
+   "status": "符合",
+   "evidence": "（GPUFE_SLIDE 結論稽核的數字；例外 :31 見 D-20261226-149，小處見 -155）讀數與對基準的改變相同：0.3683；0.3582（−0.0101）、0.3651（−0.0032）、0.3791（+0.0108）；0.3684（+0.0001）、0.3604（−0.0079）；對照 0.3397 → 0.3401（0.00035）。增量數 68；260、500、980；切步都是 0；評估點時間都是 3.83155。低估 0.4543、0.4474、0.4334、0.4441、0.4521。基準對完整運算差 0.000158；對照基準與 dev_scr2s_p038_ext 差 1.1e-10。卡：0 號 1、2 號 2、3 號 2、6 號 3；八個運算結束時卡上都有別的程序；跑道秒數 7,722。尺度：0.0108 ÷ 0.031 = 0.35；需要的改變 0.384。預測對錯與報告相符。兩處用字（不列不符）：:45「步長本身不會讓沒滑出去的設計讀數亂動」只有一個對照設計（註冊 :46 自己限定為「一個沒滑出去的設計」）；:59「讓主線一個有時間上限的 FEBio 窗口變慢」是沒有測試的因果句（那張卡上同時還有主線的另一個運算）。",
+   "check": "llm",
+   "source": "QA_AUDIT_2026-12-26d",
+   "checked": "2026-12-26 16:47"
+  },
+  {
+   "id": "D-20261226-152",
+   "decisions_line": "PI_PENDING_DECISIONS.md:1471-1492",
+   "quote": "103. … 結果紀錄（2026-12-26 15:06）：甲做完了，判定「不通過」，照註冊事先寫死的走法轉乙收尾。",
+   "code": [
+    "human_study/PI_PENDING_DECISIONS.md:1471-1492",
+    "../biocage-evo/results/gpufe_verify/v2/fit_slide_read_slide_.json",
+    "../biocage-evo/results/gpufe_verify/v2/fit_screen2_read_scr2_.json",
+    "../biocage-evo/results/gpufe_verify/v2/logs/slide/lane.log"
+   ],
+   "status": "符合",
+   "evidence": "（第 103 題的標題、選項、結果紀錄的數字；例外 :1472 見 D-20261226-142、:1476 見 -139、:1486 見 -150）:1474「其餘 30 個後伸窗口與 FEBio 的差不超過 0.03 mm」：絕對值最大 0.0293。:1475 測試組 33 個都看過、封存 15 個沒動（v2/ 裡名稱含封存組設計的報告與運算資料夾都是 0 個）。結果紀錄 :1487 的讀數 0.368；0.358、0.365、0.379；0.368；0.360；FEBio 0.813；改變不到 0.011；對照 0.0004，與報告相同。:1488 八個運算都有答案、7,722 秒、上限 14,400、預測錯兩條。:1489 的處理與 DECISIONS.md:4898 相同，並寫「授權自行決定，請簽核」。:1490 的限制句與結論稽核一致。選項甲、乙的文字第一次進 git 是主線的提交 f00fff45（13:59:51），之後沒有改過；見 D-20261226-148 的先後說明。",
+   "check": "llm",
+   "source": "QA_AUDIT_2026-12-26d",
+   "checked": "2026-12-26 16:47"
+  },
+  {
+   "id": "D-20261226-153",
+   "decisions_line": "VERIFICATION.md:244-255",
+   "quote": "**Look at the running slide (`v2/GPUFE_SLIDE_PREREGISTRATION.md`, registered and read 2026-12-26): NOT PASSED; no visible effect.**",
+   "code": [
+    "../biocage-evo/results/gpufe_verify/VERIFICATION.md:244-255",
+    "../biocage-evo/results/gpufe_verify/v2/fit_slide_read_slide_.json"
+   ],
+   "status": "符合",
+   "evidence": "（VERIFICATION.md「Look at the running slide」一段）與報告相同：八個運算自 t 3.5 的狀態接著算、接續的基準與完整運算差在 0.0002 mm 內（0.000158）；0.368；0.358、0.365、0.379；0.368；0.360；FEBio 0.813；改變不超過 0.011、低於 0.031；低估 0.433 到 0.454；對照 0.0004。寫明設計是看過答案之後選的、是找原因不是考試；寫明沒有說「原因不是時間離散或錨點」、沒有說 FEBio 的滑動速度對；七條預測錯兩條。:257「What this section does not say」仍在：沒有任何計畫項目通過或改變狀態。",
+   "check": "llm",
+   "source": "QA_AUDIT_2026-12-26d",
+   "checked": "2026-12-26 16:47"
+  },
+  {
+   "id": "D-20261226-154",
+   "decisions_line": "4651,4668,4843,4898；PI_PENDING_DECISIONS.md:1319,1489；GPUFE_SCREEN2_CONCLUSION_AUDIT.md:87；GPUFE_SLIDE_CONCLUSION_AUDIT.md:72",
+   "quote": "**Not changed**: R04, the capability label, every default, every threshold of an earlier registration. … (2) R04 stays, the capability label of gpufe stays; both are the PI's. … 限制 R04 與能力標籤不變（只有您能改）。",
+   "code": [
+    "human_study/platform_capabilities.json",
+    "human_study/DECISIONS.md:4651",
+    "human_study/DECISIONS.md:4843",
+    "human_study/DECISIONS.md:4898",
+    "human_study/PI_PENDING_DECISIONS.md:1319",
+    "human_study/PI_PENDING_DECISIONS.md:1489",
+    "../biocage-evo/results/gpufe_verify/v2/GPUFE_SCREEN2_CONCLUSION_AUDIT.md:87",
+    "../biocage-evo/results/gpufe_verify/v2/GPUFE_SLIDE_CONCLUSION_AUDIT.md:72"
+   ],
+   "status": "符合",
+   "evidence": "（R04、能力標籤、用字）把 human_study/platform_capabilities.json 在 2026-12-25 22:00 之前的版本（b37e2684）與現在的版本載入後逐個物件比：restrictions 的 R04、configs 的 GPUFE、components 的 GPUFE 三個物件完全相同；兩版之間不同的 87 個欄位沒有一個的路徑或內容提到 gpufe 或 R04（不同的是主線的檢查格與 R17、R20、R21）。R04 現在的文字：「gpufe 不得用於排名或任何設計判定 … 本限制維持到負責人有新的書面決定為止」。範圍內的每一份紀錄都把 R04 與能力標籤寫成不變、屬於負責人。用字：範圍內的條目、兩題、兩份結論稽核、VERIFICATION.md 兩段，沒有把 gpufe 寫成「通過驗證」「完成」「verified」「complete」；出現的「已完成」都指運算跑完，「參照已驗證」是稽核範本第五節的固定欄位，講的是比較的參照、不是 gpufe。時間比 3.97 每次出現都跟著「不改變判定」或「不能當成果」。p003 的不安全放行沒有被打折：FEBio 參考不正常結束每次都寫成「照實列出，不拿來打折」。指名原因的兩句與說成一類情形的句子見 D-20261226-142、-149、-150。",
+   "check": "llm",
+   "source": "QA_AUDIT_2026-12-26d",
+   "checked": "2026-12-26 16:47"
+  },
+  {
+   "id": "D-20261226-155",
+   "decisions_line": "DECISIONS.md:4879,4900,4901；PI_PENDING_DECISIONS.md:1488；GPUFE_SLIDE_CONCLUSION_AUDIT.md:58-59；GPUFE_SCREEN2_CONCLUSION_AUDIT.md:25-26；VERIFICATION.md:228-229",
+   "quote": "All eight jobs started 13:48 on cards 6, 2, 3 and 0 … evo 6c0d091, pushed 15:05 … 兩個運算 14:07 前離開 … 主群 sd = 0.008202 … both windows of the 33 test designs, 64 runs",
+   "code": [
+    "../biocage-evo/results/gpufe_verify/v2/logs/slide/lane.log:16",
+    "../biocage-evo/results/gpufe_verify/v2/logs/slide/lane.log:30-34",
+    "../biocage-evo/results/gpufe_verify/v2/logs/slide/lane.log:39",
+    "../biocage-evo/results/gpufe_verify/v2/fit_screen2_read_scr2_.json",
+    "../biocage-evo/results/gpufe_verify/VERIFICATION.md:228-229"
+   ],
+   "status": "不符",
+   "evidence": "（小處，都不影響任何判定或讀數；一次改完即可）(a)「八個工作 13:48 開始」（DECISIONS.md:4879、:4900；PI_PENDING_DECISIONS.md:1488；SLIDE 結論稽核 :58）：七個在 13:48:45 到 13:48:57，slide_p038_g0010 在 13:49:04（lane.log:16）。(b)「pushed 15:05」（DECISIONS.md:4901）：遠端紀錄是 15:06:15。(c) SLIDE 結論稽核 :59「兩個運算 14:07 前離開」：3 號卡上的 slide_p003_law_g0010 運算 14:07:04 結束、跑道 14:07:49 退出（lane.log:30、:34）；DECISIONS.md:4900 寫「by 14:07」。主線的條目 :4891 寫同一個運算「about 14:10」，與這個紀錄檔不同（主線的句子，不在這次範圍，只提出）。(d) SCREEN2 結論稽核 :25-26：主群 sd 0.008202，工具與我重算都是 0.008206；最大相鄰間隔 0.4151 → 0.4150；前屈 0.0232 → 0.02327，比值 1.25 → 1.257；判多峰／判否不變。(e) VERIFICATION.md:228-229「both windows of the 33 test designs, 64 runs」：33 × 2 = 66；實際是 31 個設計各兩個窗口，加 p027 只有前屈、p074 只有後伸，共 64。",
+   "check": "llm",
+   "source": "QA_AUDIT_2026-12-26d",
+   "checked": "2026-12-26 16:47"
+  },
+  {
+   "id": "D-20261226-156",
+   "decisions_line": "（未能驗證的句子，只登記）",
+   "quote": "22:53 佇列 10 個工作、三張卡 0 %；03:45 到 04:18 的佇列、記憶體餘裕與 fincore 17.1 GiB；兩段等待的原因；兩次外部審閱；13:17 的工作目錄比對；排程器會跳過放不進去的工作；重新啟動的路徑；三組護欄的放行數 19、18、18",
+   "code": [
+    "human_study/DECISIONS.md:4647-4649",
+    "human_study/DECISIONS.md:4672",
+    "human_study/DECISIONS.md:4675-4678",
+    "human_study/DECISIONS.md:4844",
+    "../biocage-evo/results/gpufe_verify/v2/GPUFE_SCREEN2_PREREGISTRATION.md:23",
+    "../biocage-evo/results/gpufe_verify/v2/GPUFE_SCREEN2_CONCLUSION_AUDIT.md:72-76"
+   ],
+   "status": "實作時自選",
+   "evidence": "未能驗證，不是通過（沿用 D-20261226-17 的登記方式）。(1) 暫時的系統狀態，現在查不到：2026-12-25 22:53 共用佇列 10 個工作與三張卡使用率 0 %；03:45 佇列 14 個、排程器記憶體餘裕 −1.5 → +33.4 GB、快取 80.6 → 63.7 GB、fincore 17.1 GiB、佇列降到 2。(2) lane.log 只記開始與結束，沒有記等待的原因，所以兩段沒有新運算的時間是不是「等共用佇列清空」無法由紀錄檔確認；時間本身相符。(3) 兩次外部審閱（哪一次逾時、誰指出什麼）沒有留在這次指定的檔案裡。(4) 探索程式不在 repo：三組護欄的放行數 19、18、18 與水準指定的先後（註冊自己寫無法驗證）。(5) 13:17 的工作目錄比對當時沒有留紀錄；我現在重做，結果相同。(6)「排程器會跳過放不進去的工作」是讀程式的說法；我沒有讀排程器取工作的那一段。(7) 重新啟動的路徑（:4672）在 fit_screen2_chain.sh，不在這次指定的程式裡，也沒有用到。(8) 遮盲只查了主工作階段的工具呼叫。(9) 卡的取用規則在 fit_pick_card.sh（不在指定的程式裡）；lane.log 有兩個開始當下使用率 35 % 與 26 % 的紀錄（:2、:15），那是取卡之後的取樣，不能據此說規則沒守。",
+   "check": "llm",
+   "source": "QA_AUDIT_2026-12-26d",
+   "checked": "2026-12-26 16:47"
   }
  ]
 }
