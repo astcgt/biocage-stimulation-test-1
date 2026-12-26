@@ -17,8 +17,9 @@ Rules behind these properties (pre-registration of 2026-12-26, fixed before any 
 How the production code is reached
   ops/cyc24_read.py and ops/cyc24_build.py are imported (each has a __main__ guard; neither runs FEBio or reads a result at import).
   The stored runs A of p094 and p110 give the real restart inputs and decks; those tests are skipped where the runs are not on the disk.
-Not covered here: the lane program (walked on stand-ins, log human_study/al_v2/gap_1208/cyc24_lane_walk.log), the read of real segments, the
-gate of the C3 rotation (run on stand-ins by `ops/cyc24_read.py --dry`).
+Not covered here: the behaviour of the lane program (walked on stand-ins, logs human_study/al_v2/gap_1208/cyc24_lane_walk.log and
+cyc24_lane_walk2.log; the last test below reads its text only), the read of real segments, the gate of the C3 rotation (run on stand-ins
+by `ops/cyc24_read.py --dry`).
 """
 import itertools, os, re, sys
 import pytest
@@ -170,3 +171,22 @@ def test_the_one_read_refuses_wrong_arguments_and_a_second_read():
     assert "if not a: main()" in src and "unknown argument(s)" in src
     gate_src = src[src.index('def gate_leg'):src.index('def read_design')]
     assert 'cage_nodes' not in gate_src and 'C4_endplate' not in gate_src and 'e10' not in gate_src       # the lane's gate does not read the cage translation
+
+
+def test_lane_text_shared_card_lock_archive_step_and_killed_marker():
+    """pre-launch amendment of 2026-12-26: text properties of ops/cyc24_lane.sh (its behaviour is walked on stand-ins, not tested here)"""
+    lane = open(os.path.join(E, 'ops', 'cyc24_lane.sh')).read()
+    assert 'A=human_study/al_v2; G=$A/gap_1208;' in lane and 'LOCK=$G/card_pick.lock' in lane and 'LOCK_S=180' in lane   # the one path all biocage lanes share
+    assert 'cyc24_pick.lock' not in lane
+    run = lane[lane.index('run_leg() {'):lane.index('handover() {')]
+    assert run.index('flock 9') < run.index('pick write') < run.index('$RUN $CD $g $C $L 9>&-') < run.index('flock -u 9; exec 9>&-; echo "$(stamp) leg $L: card lock released')   # chosen and started under the lock; the launcher does not inherit it
+    assert '[ $((SECONDS - t0)) -ge $LOCK_S ]' in run                                    # the lock has a time limit, counted from the choice
+    arch = lane[lane.index('archive() {'):lane.index('for k in 1 2 3; do')]
+    assert 'f=$CD/w_$L/case.xplt' in arch and all(w not in arch for w in ('handover', '.dmp', '.txt', 'leg_end'))        # only the plot file is moved
+    assert all(w not in arch for w in ('halt', 'fin ', 'exit')) and arch.rstrip().endswith('return 0\n}')                # the archive never stops the lane
+    assert arch.index('$NAS_CAP_GB ]') < arch.index('rsync') < arch.index('sha256sum') < arch.index('mv $f $f.moved')     # cap, copy, check, and only then the link
+    loop = lane[lane.index('for k in 1 2 3; do'):]
+    assert loop.index('$READ --gate') < loop.index('handover $k $use') < loop.index('archive $k')                         # after the gated end and the hand-over copy
+    assert 'ALERT_KILLED_$L' in run and 'it is NOT started again' in run
+    assert 'INTERRUPTED_$L' not in run                                                   # a leg that ended while the lane lived never becomes "stopped from outside"
+
