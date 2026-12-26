@@ -13,7 +13,16 @@ Properties
      --expect-equal is not met (exit 1).
   3. A file that exists in one tree only is reported and fails --expect-equal.
   4. A changed class of a design appears in the class list of the output.
-Buggy twins: the program with the time fields extended by a value field ('class'); the program whose --expect-equal accepts "differs".
+  5. A file that differs only in the absolute path of the folder that holds its tree (a read-out names its program file and its run folder, a stored
+     error text names the file of its traceback) gives "tree-path-only" and meets the check; a changed value beside the path does not.
+  6. --expect-forecast (the check of a live run against its forecast): met when nothing differs but time fields and tree paths; not met when a table
+     differs, when a file of the forecast is absent, or when the live tree holds a file the forecast does not, unless that file was named beforehand
+     (--allow-only-in-b). A new file that git does not track yet in the live tree is seen.
+Buggy twins: the program with the time fields extended by a value field ('class'); the program whose --expect-equal accepts "differs"; the program
+that does not take the tree path out; the program whose --expect-forecast accepts any new file, or does not ask for the forecast's files.
+
+What went wrong (2026-12-26, second case): the forecast and the other line's mirror tree were called "equal but p131" from the class list while 84 rows
+of the friction table named another tied source; 258 files that differed only in the path of their tree hid them among "differs".
 
 Not covered: files outside results/method; *.log files (left out on purpose); the meaning of a reported difference.
 """
@@ -94,9 +103,90 @@ def test_the_properties_catch_the_buggy_twins(tmp_path):
     old = "TIME_KEYS = {'time',"
     assert SRC.count(old) == 1, 'chain_tree_diff.py changed its time fields: rewrite this buggy twin'
     with pytest.raises(AssertionError): prop_design_change(SRC.replace(old, "TIME_KEYS = {'class', 'verdict', 'v', 'time',"), str(tmp_path / 't1'))
-    old = "bad = [r['file'] for r in rows if r['state'] not in ('equal', 'time-only')]"
+    old = "bad = [r['file'] for r in rows if r['state'] not in ('equal', 'time-only', 'tree-path-only')]"
     assert SRC.count(old) == 1, 'chain_tree_diff.py changed its --expect-equal rule: rewrite this buggy twin'
-    with pytest.raises(AssertionError): prop_design_change(SRC.replace(old, "bad = [r['file'] for r in rows if r['state'] not in ('equal', 'time-only', 'differs')]"), str(tmp_path / 't2'))
+    with pytest.raises(AssertionError): prop_design_change(SRC.replace(old, "bad = [r['file'] for r in rows if r['state'] not in ('equal', 'time-only', 'tree-path-only', 'differs')]"), str(tmp_path / 't2'))
     old = "            if ja == jb: rows.append(dict(file=f, state='time-only')); continue"
     assert SRC.count(old) == 1, 'chain_tree_diff.py changed its time-only rule: rewrite this buggy twin'
     with pytest.raises(AssertionError): prop_time_only(SRC.replace(old, "            pass"), str(tmp_path / 't3'))
+
+
+# ---- 5: the path of the tree --------------------------------------------------------------------------------------------------------------------
+def with_paths(root, name, v=1.0):
+    """a tree in its own folder <root>/<name>/evo whose read-out and error text name that folder (as the read programs do)"""
+    w = os.path.join(root, name)
+    return tree(w, 'evo', extra={'results/method/obs01/TIED__p001__flexion.e04.json': dict(case=f'{w}/platform/human_study/al_v2/s/p001/w_flexion', provenance=f'{w}/evo/methods/e04.py', v=v),
+                                 'results/method/split/s__p001__flexion.e05.err': f'Traceback\n  File "{w}/evo/methods/e05.py", line 74\nValueError\n'})
+
+
+def prop_tree_path(src, tmp):
+    a = with_paths(tmp, 'one'); b = with_paths(tmp, 'two')
+    rc, res, out = run(a, b, '--expect-equal', src=src, tmp=tmp)
+    assert rc == 0 and res['states']['tree-path-only'] == 2 and res['states']['differs'] == 0, f'the path of the tree alone: rc {rc}, {res["states"]}'
+    c = with_paths(tmp, 'three', v=1.5)
+    rc, res, out = run(a, c, '--expect-equal', src=src, tmp=tmp)
+    assert rc == 1 and res['states']['differs'] == 1 and res['states']['tree-path-only'] == 1, f'a changed value beside the path: rc {rc}, {res["states"]}'
+
+
+def test_the_path_of_the_tree_alone_is_not_a_difference(tmp_path): prop_tree_path(None, str(tmp_path))
+
+
+def test_a_kept_forecast_with_the_token_compares_like_its_tree(tmp_path):
+    a = with_paths(str(tmp_path), 'one'); b = with_paths(str(tmp_path), 'two')
+    for d, _, fs in os.walk(a):                                    # the kept copy: the folder of the tree replaced by the token in every file
+        for f in fs:
+            q = os.path.join(d, f); t = open(q).read(); open(q, 'w').write(t.replace(os.path.join(str(tmp_path), 'one'), '<work>'))
+    kept = os.path.join(str(tmp_path), 'elsewhere', 'evo'); os.makedirs(os.path.dirname(kept)); os.rename(a, kept)
+    rc, res, _ = run(kept, b, '--expect-equal')
+    assert rc == 0 and res['states']['tree-path-only'] == 2 and res['states']['differs'] == 0, f'kept forecast against a tree: rc {rc}, {res["states"]}'
+
+
+# ---- 6: the check of a live run against its forecast ------------------------------------------------------------------------------------------
+def prop_expect_forecast(src, tmp):
+    fc = with_paths(tmp, 'forecast'); live = with_paths(tmp, 'live')
+    for d, _, fs in os.walk(live):                                 # a later run: other time stamps
+        for f in fs:
+            q = os.path.join(d, f); t = open(q).read(); open(q, 'w').write(t.replace('2026-12-26T08:25', '2026-12-27T10:00'))
+    rc, res, out = run(fc, live, '--expect-forecast', src=src, tmp=tmp)
+    assert rc == 0 and 'EXPECT-FORECAST MET' in out, f'the live tree is the forecast but for time and path: rc {rc}: {out[-300:]}'
+    new = os.path.join(live, 'results/method/e10/cyc24/build.json'); os.makedirs(os.path.dirname(new)); open(new, 'w').write('{}')
+    rc, _, out = run(fc, live, '--expect-forecast', src=src, tmp=tmp)
+    assert rc == 1 and 'not named beforehand' in out, f'a file the forecast does not hold was accepted: rc {rc}: {out[-300:]}'
+    rc, _, out = run(fc, live, '--expect-forecast', '--allow-only-in-b', 'results/method/e10/cyc24/*', src=src, tmp=tmp)
+    assert rc == 0, f'a file named beforehand was not accepted: rc {rc}: {out[-300:]}'
+    os.remove(os.path.join(live, 'results/method/mu_req_field.csv'))
+    rc, _, out = run(fc, live, '--expect-forecast', '--allow-only-in-b', 'results/method/e10/cyc24/*', src=src, tmp=tmp)
+    assert rc == 1 and 'forecast are absent' in out, f'an absent file of the forecast was accepted: rc {rc}: {out[-300:]}'
+
+
+def test_a_live_run_is_checked_against_its_forecast(tmp_path): prop_expect_forecast(None, str(tmp_path))
+
+
+def test_a_changed_table_or_class_fails_the_forecast_check(tmp_path):
+    a = tree(str(tmp_path), 'a')
+    b = tree(str(tmp_path), 'b', comp={'p001': dict(verdict='pass', **{'class': 'PASS'}), 'p150': dict(verdict='open', **{'class': '[觀測]/y'})})
+    rc, _, out = run(a, b, '--expect-forecast')
+    assert rc == 1 and 'files differ' in out and 'class lists differ' in out, f'rc {rc}: {out[-300:]}'
+
+
+def test_a_new_file_that_git_does_not_track_yet_is_seen(tmp_path):
+    fc = tree(str(tmp_path), 'fc'); live = tree(str(tmp_path), 'live')
+    g = lambda *c: subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@t.invalid', *c], cwd=live, capture_output=True, text=True, check=True)
+    g('init', '-q'); g('add', '-A'); g('commit', '-q', '--no-verify', '-m', 'tables')
+    rc, _, out = run(fc, live, '--expect-forecast')
+    assert rc == 0, f'a committed tree equal to the forecast: rc {rc}: {out[-300:]}'
+    open(os.path.join(live, 'results/method/split/new__p150__flexion.e04.json'), 'w').write('{}')            # the run wrote it; not committed yet
+    rc, _, out = run(fc, live, '--expect-forecast')
+    assert rc == 1 and 'not named beforehand' in out, f'an untracked new file of the live tree was not seen: rc {rc}: {out[-300:]}'
+
+
+def test_the_forecast_properties_catch_their_buggy_twins(tmp_path):
+    old = "        ba, bb = no_root(ba, rs), no_root(bb, rs)"
+    assert SRC.count(old) == 1, 'chain_tree_diff.py changed its tree-path rule: rewrite this buggy twin'
+    with pytest.raises(AssertionError): prop_tree_path(SRC.replace(old, "        pass"), str(tmp_path / 't1'))
+    old = "    if ob: bad.append("
+    assert SRC.count(old) == 1, 'chain_tree_diff.py changed its --expect-forecast rule: rewrite this buggy twin'
+    with pytest.raises(AssertionError): prop_expect_forecast(SRC.replace(old, "    if False: bad.append("), str(tmp_path / 't2'))
+    old = "    if oa: bad.append("
+    assert SRC.count(old) == 1, 'chain_tree_diff.py changed its --expect-forecast rule: rewrite this buggy twin'
+    with pytest.raises(AssertionError): prop_expect_forecast(SRC.replace(old, "    if False: bad.append("), str(tmp_path / 't3'))
