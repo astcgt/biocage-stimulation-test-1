@@ -19,7 +19,8 @@ import os, sys, json, glob, re, time, numpy as np, xml.etree.ElementTree as ET
 from concurrent.futures import ProcessPoolExecutor
 P = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); A = os.path.join(P, 'human_study/al_v2')
 SETS = ('physio_rot', 'physio_rot_dyn', 'physio_rot_dyn2', 'physio_rot_r2', 'physio_rot_split2', 'physio_rot_split3', 'physio_rot_split4',   # every tied verdict-source set (audit 2026-11-21: only split2 was listed)
-        'physio_fric3', 'physio_relG', 'pilot_mu03', 'pilot_mu03G')
+        'physio_fric3', 'physio_relG', 'pilot_mu03', 'pilot_mu03G',
+        'r2_tied_split', 'r2_tied_split_b', 'r2_tied_split_c', 'pilot_mu03_r2G', 'pilot_mu03_r2GrN')   # round 2 (in the official tables since 2026-12-26): its tied sets, its friction insertion set and its window set
 
 
 def phi_of(name):

@@ -1,5 +1,5 @@
 {
- "time": "2026-11-21T16:12",
+ "time": "2026-12-26T16:02",
  "sets": [
   "physio_rot",
   "physio_rot_dyn",
@@ -11,16 +11,21 @@
   "physio_fric3",
   "physio_relG",
   "pilot_mu03",
-  "pilot_mu03G"
+  "pilot_mu03G",
+  "r2_tied_split",
+  "r2_tied_split_b",
+  "r2_tied_split_c",
+  "pilot_mu03_r2G",
+  "pilot_mu03_r2GrN"
  ],
- "n_decks": 500,
- "n_ok": 500,
- "n_cage_elements": 11506056,
+ "n_decks": 643,
+ "n_ok": 643,
+ "n_cage_elements": 14544138,
  "families_ok": {
-  "A/axial/mix": 73,
+  "A/axial/mix": 76,
   "A/axial/interleave": 58,
   "A/radial/mix": 126,
-  "A/radial/interleave": 179,
+  "A/radial/interleave": 221,
   "A/both/mix": 10,
   "A/both/interleave": 20,
   "B/axial/mix": 4,
@@ -28,7 +33,9 @@
   "B/radial/mix": 5,
   "B/radial/interleave": 8,
   "B/both/mix": 4,
-  "B/both/interleave": 9
+  "B/both/interleave": 9,
+  "A/grammar/mix": 30,
+  "A/grammar/interleave": 68
  },
  "problems": [],
  "results": [
@@ -9438,7 +9445,7 @@
    "design": "A"
   },
   {
-   "case": "human_study/al_v2/pilot_mu03/p036",
+   "case": "human_study/al_v2/pilot_mu03/p036_gpu0",
    "n_cage_elements": 26180,
    "n_bookkeeping": 26180,
    "mesh_file": "human_study/al/meshes/cage_A_axial_mix_d1.482.npz",
@@ -9583,7 +9590,7 @@
    "design": "A"
   },
   {
-   "case": "human_study/al_v2/pilot_mu03/p066",
+   "case": "human_study/al_v2/pilot_mu03/p066_gpu0",
    "n_cage_elements": 25245,
    "n_bookkeeping": 25245,
    "mesh_file": "human_study/al/meshes/cage_A_axial_mix_d1.300.npz",
@@ -9603,7 +9610,7 @@
    "design": "A"
   },
   {
-   "case": "human_study/al_v2/pilot_mu03/p067",
+   "case": "human_study/al_v2/pilot_mu03/p067_gpu0",
    "n_cage_elements": 24310,
    "n_bookkeeping": 24310,
    "mesh_file": "human_study/al/meshes/cage_A_axial_mix_d1.150.npz",
@@ -9835,7 +9842,7 @@
    "design": "A"
   },
   {
-   "case": "human_study/al_v2/pilot_mu03/p094",
+   "case": "human_study/al_v2/pilot_mu03/p094_gpu0",
    "n_cage_elements": 24310,
    "n_bookkeeping": 24310,
    "mesh_file": "human_study/al/meshes/cage_A_axial_mix_d1.000.npz",
@@ -10066,7 +10073,7 @@
    "design": "A"
   },
   {
-   "case": "human_study/al_v2/pilot_mu03/p124",
+   "case": "human_study/al_v2/pilot_mu03/p124_gpu0",
    "n_cage_elements": 24310,
    "n_bookkeeping": 24310,
    "mesh_file": "human_study/al/meshes/cage_A_axial_mix_d1.050.npz",
@@ -10272,7 +10279,7 @@
    "design": "A"
   },
   {
-   "case": "human_study/al_v2/pilot_mu03/p146",
+   "case": "human_study/al_v2/pilot_mu03/p146_gpu0",
    "n_cage_elements": 24310,
    "n_bookkeeping": 24310,
    "mesh_file": "human_study/al/meshes/cage_A_axial_mix_d1.150.npz",
@@ -10311,7 +10318,53 @@
    "design": "A"
   },
   {
-   "case": "human_study/al_v2/pilot_mu03G/p039",
+   "case": "human_study/al_v2/pilot_mu03G/p003_gpu3",
+   "n_cage_elements": 25245,
+   "n_bookkeeping": 25245,
+   "mesh_file": "human_study/al/meshes/cage_A_radial_interleave_d1.325.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 31388,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "0.5": 0.481,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 25245,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "radial",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03G/p027_gpu4",
+   "n_cage_elements": 26180,
+   "n_bookkeeping": 26180,
+   "mesh_file": "human_study/al/meshes/cage_A_radial_interleave_d1.490.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 32509,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "0.5": 0.5,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 26180,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "radial",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03G/p039_gpu1",
    "n_cage_elements": 24310,
    "n_bookkeeping": 24310,
    "mesh_file": "human_study/al/meshes/cage_A_radial_interleave_d1.102.npz",
@@ -10334,7 +10387,30 @@
    "design": "A"
   },
   {
-   "case": "human_study/al_v2/pilot_mu03G/p050",
+   "case": "human_study/al_v2/pilot_mu03G/p048_gpu5",
+   "n_cage_elements": 26180,
+   "n_bookkeeping": 26180,
+   "mesh_file": "human_study/al/meshes/cage_A_radial_interleave_d1.500.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 32509,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "0.5": 0.5,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 26180,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "radial",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03G/p050_gpu1",
    "n_cage_elements": 26180,
    "n_bookkeeping": 26180,
    "mesh_file": "human_study/al/meshes/cage_A_radial_mix_d1.500.npz",
@@ -10399,7 +10475,7 @@
    "design": "A"
   },
   {
-   "case": "human_study/al_v2/pilot_mu03G/p064",
+   "case": "human_study/al_v2/pilot_mu03G/p064_gpu1",
    "n_cage_elements": 25245,
    "n_bookkeeping": 25245,
    "mesh_file": "human_study/al/meshes/cage_A_radial_interleave_d1.350.npz",
@@ -10422,7 +10498,7 @@
    "design": "A"
   },
   {
-   "case": "human_study/al_v2/pilot_mu03G/p068",
+   "case": "human_study/al_v2/pilot_mu03G/p068_gpu1",
    "n_cage_elements": 26180,
    "n_bookkeeping": 26180,
    "mesh_file": "human_study/al/meshes/cage_A_radial_mix_d1.500.npz",
@@ -10441,7 +10517,7 @@
    "design": "A"
   },
   {
-   "case": "human_study/al_v2/pilot_mu03G/p071",
+   "case": "human_study/al_v2/pilot_mu03G/p071_gpu1",
    "n_cage_elements": 24310,
    "n_bookkeeping": 24310,
    "mesh_file": "human_study/al/meshes/cage_A_radial_mix_d1.150.npz",
@@ -10460,7 +10536,7 @@
    "design": "A"
   },
   {
-   "case": "human_study/al_v2/pilot_mu03G/p082",
+   "case": "human_study/al_v2/pilot_mu03G/p082_gpu1",
    "n_cage_elements": 25245,
    "n_bookkeeping": 25245,
    "mesh_file": "human_study/al/meshes/cage_A_radial_interleave_d1.200.npz",
@@ -10506,7 +10582,7 @@
    "design": "A"
   },
   {
-   "case": "human_study/al_v2/pilot_mu03G/p084",
+   "case": "human_study/al_v2/pilot_mu03G/p084_gpu1",
    "n_cage_elements": 26180,
    "n_bookkeeping": 26180,
    "mesh_file": "human_study/al/meshes/cage_A_radial_mix_d1.500.npz",
@@ -10525,7 +10601,7 @@
    "design": "A"
   },
   {
-   "case": "human_study/al_v2/pilot_mu03G/p088",
+   "case": "human_study/al_v2/pilot_mu03G/p088_gpu3",
    "n_cage_elements": 25245,
    "n_bookkeeping": 25245,
    "mesh_file": "human_study/al/meshes/cage_A_radial_interleave_d1.200.npz",
@@ -10567,7 +10643,7 @@
    "design": "A"
   },
   {
-   "case": "human_study/al_v2/pilot_mu03G/p097",
+   "case": "human_study/al_v2/pilot_mu03G/p097_gpu0",
    "n_cage_elements": 26180,
    "n_bookkeeping": 26180,
    "mesh_file": "human_study/al/meshes/cage_A_radial_mix_d1.500.npz",
@@ -10628,7 +10704,7 @@
    "design": "A"
   },
   {
-   "case": "human_study/al_v2/pilot_mu03G/p109",
+   "case": "human_study/al_v2/pilot_mu03G/p109_gpu3",
    "n_cage_elements": 26180,
    "n_bookkeeping": 26180,
    "mesh_file": "human_study/al/meshes/cage_A_radial_mix_d1.500.npz",
@@ -10647,7 +10723,30 @@
    "design": "A"
   },
   {
-   "case": "human_study/al_v2/pilot_mu03G/p116",
+   "case": "human_study/al_v2/pilot_mu03G/p115_gpu1",
+   "n_cage_elements": 26180,
+   "n_bookkeeping": 26180,
+   "mesh_file": "human_study/al/meshes/cage_A_radial_interleave_d1.450.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 32509,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "0.5": 0.5,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 26180,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "radial",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03G/p116_gpu3",
    "n_cage_elements": 26180,
    "n_bookkeeping": 26180,
    "mesh_file": "human_study/al/meshes/cage_A_radial_mix_d1.400.npz",
@@ -10689,7 +10788,7 @@
    "design": "A"
   },
   {
-   "case": "human_study/al_v2/pilot_mu03G/p121",
+   "case": "human_study/al_v2/pilot_mu03G/p121_gpu3",
    "n_cage_elements": 25245,
    "n_bookkeeping": 25245,
    "mesh_file": "human_study/al/meshes/cage_A_radial_interleave_d1.250.npz",
@@ -10712,7 +10811,7 @@
    "design": "A"
   },
   {
-   "case": "human_study/al_v2/pilot_mu03G/p127",
+   "case": "human_study/al_v2/pilot_mu03G/p127_gpu3",
    "n_cage_elements": 26180,
    "n_bookkeeping": 26180,
    "mesh_file": "human_study/al/meshes/cage_A_radial_mix_d1.500.npz",
@@ -10773,7 +10872,7 @@
    "design": "A"
   },
   {
-   "case": "human_study/al_v2/pilot_mu03G/p130",
+   "case": "human_study/al_v2/pilot_mu03G/p130_gpu3",
    "n_cage_elements": 24310,
    "n_bookkeeping": 24310,
    "mesh_file": "human_study/al/meshes/cage_A_radial_mix_d1.050.npz",
@@ -10792,7 +10891,7 @@
    "design": "A"
   },
   {
-   "case": "human_study/al_v2/pilot_mu03G/p140",
+   "case": "human_study/al_v2/pilot_mu03G/p140_gpu3",
    "n_cage_elements": 24310,
    "n_bookkeeping": 24310,
    "mesh_file": "human_study/al/meshes/cage_A_radial_interleave_d1.150.npz",
@@ -10815,7 +10914,7 @@
    "design": "A"
   },
   {
-   "case": "human_study/al_v2/pilot_mu03G/p149",
+   "case": "human_study/al_v2/pilot_mu03G/p149_gpu3",
    "n_cage_elements": 23375,
    "n_bookkeeping": 23375,
    "mesh_file": "human_study/al/meshes/cage_A_axial_interleave_d0.900.npz",
@@ -10836,6 +10935,2988 @@
    ],
    "fabrication": "interleave",
    "gradient": "axial",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split/p150_gpu4",
+   "n_cage_elements": 23375,
+   "n_bookkeeping": 23375,
+   "mesh_file": "human_study/al/meshes/cage_A_radial_interleave_d0.800.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 29146,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "0.5": 0.52,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 23375,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "radial",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split/p151_gpu4",
+   "n_cage_elements": 21505,
+   "n_bookkeeping": 21505,
+   "mesh_file": "human_study/al/meshes/cage_A_radial_interleave_d0.500.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 26904,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "0.5": 0.478,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 21505,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "radial",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split/p152_gpu4",
+   "n_cage_elements": 23375,
+   "n_bookkeeping": 23375,
+   "mesh_file": "human_study/al/meshes/cage_A_radial_interleave_d0.800.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 29146,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "0.5": 0.52,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 23375,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "radial",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split/p153_gpu4",
+   "n_cage_elements": 21505,
+   "n_bookkeeping": 21505,
+   "mesh_file": "human_study/al/meshes/cage_A_radial_interleave_d0.500.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 26904,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "0.5": 0.478,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 21505,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "radial",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split/p154_gpu3",
+   "n_cage_elements": 23375,
+   "n_bookkeeping": 23375,
+   "mesh_file": "human_study/al/meshes/cage_A_radial_interleave_d0.800.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 29146,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "0.5": 0.52,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 23375,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "radial",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split/p155_gpu3",
+   "n_cage_elements": 21505,
+   "n_bookkeeping": 21505,
+   "mesh_file": "human_study/al/meshes/cage_A_radial_interleave_d0.500.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 26904,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "0.5": 0.478,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 21505,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "radial",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split/p156_gpu4",
+   "n_cage_elements": 23375,
+   "n_bookkeeping": 23375,
+   "mesh_file": "human_study/al/meshes/cage_A_radial_interleave_d0.800.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 29146,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "0.5": 0.52,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 23375,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "radial",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split/p157_gpu4",
+   "n_cage_elements": 21505,
+   "n_bookkeeping": 21505,
+   "mesh_file": "human_study/al/meshes/cage_A_radial_interleave_d0.500.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 26904,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "0.5": 0.478,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 21505,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "radial",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split/p158_gpu1",
+   "n_cage_elements": 21505,
+   "n_bookkeeping": 21505,
+   "mesh_file": "human_study/al/meshes/cage_A_axial_mix_d0.500.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 26904,
+   "n_mismatch": 0,
+   "n_cage_voxels": 21505,
+   "phi_values": [
+    0.25,
+    0.5,
+    0.75,
+    1.0
+   ],
+   "fabrication": "mix",
+   "gradient": "axial",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split/p159_gpu5",
+   "n_cage_elements": 23375,
+   "n_bookkeeping": 23375,
+   "mesh_file": "human_study/al/meshes/cage_A_radial_interleave_d0.800.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 29146,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "0.5": 0.52,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 23375,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "radial",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split/p160_gpu3",
+   "n_cage_elements": 16225,
+   "n_bookkeeping": 16225,
+   "mesh_file": "human_study/al_v2/r2_tied_split/meshes/p160_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 21918,
+   "n_mismatch": 0,
+   "n_cage_voxels": 16225,
+   "phi_values": [
+    0.0,
+    0.5,
+    1.0
+   ],
+   "fabrication": "mix",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split/p161_gpu3",
+   "n_cage_elements": 14927,
+   "n_bookkeeping": 14927,
+   "mesh_file": "human_study/al_v2/r2_tied_split/meshes/p161_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 20232,
+   "n_mismatch": 0,
+   "n_cage_voxels": 14927,
+   "phi_values": [
+    0.0,
+    0.5,
+    1.0
+   ],
+   "fabrication": "mix",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split/p162_gpu3",
+   "n_cage_elements": 8350,
+   "n_bookkeeping": 8350,
+   "mesh_file": "human_study/al_v2/r2_tied_split/meshes/p162_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 13936,
+   "n_mismatch": 0,
+   "n_cage_voxels": 8350,
+   "phi_values": [
+    0.5,
+    1.0
+   ],
+   "fabrication": "mix",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split/p163_gpu3",
+   "n_cage_elements": 7682,
+   "n_bookkeeping": 7682,
+   "mesh_file": "human_study/al_v2/r2_tied_split/meshes/p163_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 12864,
+   "n_mismatch": 0,
+   "n_cage_voxels": 7682,
+   "phi_values": [
+    0.5,
+    1.0
+   ],
+   "fabrication": "mix",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split/p164_gpu1",
+   "n_cage_elements": 16225,
+   "n_bookkeeping": 16225,
+   "mesh_file": "human_study/al_v2/r2_tied_split/meshes/p164_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 21918,
+   "interleave_hard_share_by_design_phi": {
+    "0.75": 1.0,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 16225,
+   "phi_values": [
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split/p165_gpu1",
+   "n_cage_elements": 14927,
+   "n_bookkeeping": 14927,
+   "mesh_file": "human_study/al_v2/r2_tied_split/meshes/p165_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 20232,
+   "interleave_hard_share_by_design_phi": {
+    "0.75": 0.757,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 14927,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split/p166_gpu1",
+   "n_cage_elements": 8350,
+   "n_bookkeeping": 8350,
+   "mesh_file": "human_study/al_v2/r2_tied_split/meshes/p166_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 13936,
+   "interleave_hard_share_by_design_phi": {
+    "0.5": 0.52,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 8350,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split/p167_gpu1",
+   "n_cage_elements": 7682,
+   "n_bookkeeping": 7682,
+   "mesh_file": "human_study/al_v2/r2_tied_split/meshes/p167_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 12864,
+   "interleave_hard_share_by_design_phi": {
+    "0.5": 0.522,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 7682,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split/p168_gpu3",
+   "n_cage_elements": 23375,
+   "n_bookkeeping": 23375,
+   "mesh_file": "human_study/al_v2/r2_tied_split/meshes/p168_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 29146,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "0.5": 0.506,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 23375,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split/p169_gpu3",
+   "n_cage_elements": 21505,
+   "n_bookkeeping": 21505,
+   "mesh_file": "human_study/al_v2/r2_tied_split/meshes/p169_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 26904,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "0.5": 0.494,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 21505,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split/p170_gpu4",
+   "n_cage_elements": 23375,
+   "n_bookkeeping": 23375,
+   "mesh_file": "human_study/al_v2/r2_tied_split/meshes/p170_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 29146,
+   "n_mismatch": 0,
+   "n_cage_voxels": 23375,
+   "phi_values": [
+    0.5
+   ],
+   "fabrication": "mix",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split/p171_gpu4",
+   "n_cage_elements": 21505,
+   "n_bookkeeping": 21505,
+   "mesh_file": "human_study/al_v2/r2_tied_split/meshes/p171_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 26904,
+   "n_mismatch": 0,
+   "n_cage_voxels": 21505,
+   "phi_values": [
+    0.5
+   ],
+   "fabrication": "mix",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split/p172_gpu3",
+   "n_cage_elements": 29925,
+   "n_bookkeeping": 29925,
+   "mesh_file": "human_study/al_v2/r2_tied_split/meshes/p172_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 35750,
+   "n_mismatch": 0,
+   "n_cage_voxels": 29925,
+   "phi_values": [
+    0.5,
+    0.75,
+    1.0
+   ],
+   "fabrication": "mix",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split/p173_gpu3",
+   "n_cage_elements": 27531,
+   "n_bookkeeping": 27531,
+   "mesh_file": "human_study/al_v2/r2_tied_split/meshes/p173_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 33000,
+   "n_mismatch": 0,
+   "n_cage_voxels": 27531,
+   "phi_values": [
+    0.5,
+    0.75,
+    1.0
+   ],
+   "fabrication": "mix",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split/p174_gpu4",
+   "n_cage_elements": 23787,
+   "n_bookkeeping": 23787,
+   "mesh_file": "human_study/al_v2/r2_tied_split/meshes/p174_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 30386,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 23787,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split/p175_gpu4",
+   "n_cage_elements": 21833,
+   "n_bookkeeping": 21833,
+   "mesh_file": "human_study/al_v2/r2_tied_split/meshes/p175_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 28016,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 21833,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split/p176_gpu1",
+   "n_cage_elements": 21827,
+   "n_bookkeeping": 21827,
+   "mesh_file": "human_study/al_v2/r2_tied_split/meshes/p176_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 27964,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 21827,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split/p177_gpu5",
+   "n_cage_elements": 27525,
+   "n_bookkeeping": 27525,
+   "mesh_file": "human_study/al_v2/r2_tied_split/meshes/p177_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 32708,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 27525,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split/p178_gpu5",
+   "n_cage_elements": 25323,
+   "n_bookkeeping": 25323,
+   "mesh_file": "human_study/al_v2/r2_tied_split/meshes/p178_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 30192,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 25323,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split/p179_gpu4",
+   "n_cage_elements": 25323,
+   "n_bookkeeping": 25323,
+   "mesh_file": "human_study/al_v2/r2_tied_split/meshes/p179_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 30192,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 25323,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split/p180_gpu5",
+   "n_cage_elements": 28325,
+   "n_bookkeeping": 28325,
+   "mesh_file": "human_study/al_v2/r2_tied_split/meshes/p180_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 34164,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 28325,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split/p181_gpu5",
+   "n_cage_elements": 26059,
+   "n_bookkeeping": 26059,
+   "mesh_file": "human_study/al_v2/r2_tied_split/meshes/p181_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 31536,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 26059,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split/p182_gpu1",
+   "n_cage_elements": 26059,
+   "n_bookkeeping": 26059,
+   "mesh_file": "human_study/al_v2/r2_tied_split/meshes/p182_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 31536,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 26059,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split/p183_gpu1",
+   "n_cage_elements": 26221,
+   "n_bookkeeping": 26221,
+   "mesh_file": "human_study/al_v2/r2_tied_split/meshes/p183_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 34220,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 26221,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split/p184_gpu1",
+   "n_cage_elements": 24263,
+   "n_bookkeeping": 24263,
+   "mesh_file": "human_study/al_v2/r2_tied_split/meshes/p184_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 31896,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 24263,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split/p185_gpu5",
+   "n_cage_elements": 24199,
+   "n_bookkeeping": 24199,
+   "mesh_file": "human_study/al_v2/r2_tied_split/meshes/p185_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 31848,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 24199,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split_b/p150_gpu3",
+   "n_cage_elements": 23375,
+   "n_bookkeeping": 23375,
+   "mesh_file": "human_study/al/meshes/cage_A_radial_interleave_d0.800.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 29146,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "0.5": 0.52,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 23375,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "radial",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split_b/p151_gpu3",
+   "n_cage_elements": 21505,
+   "n_bookkeeping": 21505,
+   "mesh_file": "human_study/al/meshes/cage_A_radial_interleave_d0.500.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 26904,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "0.5": 0.478,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 21505,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "radial",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split_b/p152_gpu1",
+   "n_cage_elements": 23375,
+   "n_bookkeeping": 23375,
+   "mesh_file": "human_study/al/meshes/cage_A_radial_interleave_d0.800.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 29146,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "0.5": 0.52,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 23375,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "radial",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split_b/p153_gpu1",
+   "n_cage_elements": 21505,
+   "n_bookkeeping": 21505,
+   "mesh_file": "human_study/al/meshes/cage_A_radial_interleave_d0.500.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 26904,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "0.5": 0.478,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 21505,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "radial",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split_b/p154_gpu4",
+   "n_cage_elements": 23375,
+   "n_bookkeeping": 23375,
+   "mesh_file": "human_study/al/meshes/cage_A_radial_interleave_d0.800.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 29146,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "0.5": 0.52,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 23375,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "radial",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split_b/p155_gpu4",
+   "n_cage_elements": 21505,
+   "n_bookkeeping": 21505,
+   "mesh_file": "human_study/al/meshes/cage_A_radial_interleave_d0.500.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 26904,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "0.5": 0.478,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 21505,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "radial",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split_b/p156_gpu5",
+   "n_cage_elements": 23375,
+   "n_bookkeeping": 23375,
+   "mesh_file": "human_study/al/meshes/cage_A_radial_interleave_d0.800.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 29146,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "0.5": 0.52,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 23375,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "radial",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split_b/p157_gpu5",
+   "n_cage_elements": 21505,
+   "n_bookkeeping": 21505,
+   "mesh_file": "human_study/al/meshes/cage_A_radial_interleave_d0.500.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 26904,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "0.5": 0.478,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 21505,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "radial",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split_b/p159_gpu3",
+   "n_cage_elements": 23375,
+   "n_bookkeeping": 23375,
+   "mesh_file": "human_study/al/meshes/cage_A_radial_interleave_d0.800.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 29146,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "0.5": 0.52,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 23375,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "radial",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split_b/p160_gpu5",
+   "n_cage_elements": 16225,
+   "n_bookkeeping": 16225,
+   "mesh_file": "human_study/al_v2/r2_tied_split_b/meshes/p160_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 21918,
+   "n_mismatch": 0,
+   "n_cage_voxels": 16225,
+   "phi_values": [
+    0.0,
+    0.5,
+    1.0
+   ],
+   "fabrication": "mix",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split_b/p161_gpu5",
+   "n_cage_elements": 14927,
+   "n_bookkeeping": 14927,
+   "mesh_file": "human_study/al_v2/r2_tied_split_b/meshes/p161_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 20232,
+   "n_mismatch": 0,
+   "n_cage_voxels": 14927,
+   "phi_values": [
+    0.0,
+    0.5,
+    1.0
+   ],
+   "fabrication": "mix",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split_b/p162_gpu4",
+   "n_cage_elements": 8350,
+   "n_bookkeeping": 8350,
+   "mesh_file": "human_study/al_v2/r2_tied_split_b/meshes/p162_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 13936,
+   "n_mismatch": 0,
+   "n_cage_voxels": 8350,
+   "phi_values": [
+    0.5,
+    1.0
+   ],
+   "fabrication": "mix",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split_b/p163_gpu4",
+   "n_cage_elements": 7682,
+   "n_bookkeeping": 7682,
+   "mesh_file": "human_study/al_v2/r2_tied_split_b/meshes/p163_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 12864,
+   "n_mismatch": 0,
+   "n_cage_voxels": 7682,
+   "phi_values": [
+    0.5,
+    1.0
+   ],
+   "fabrication": "mix",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split_b/p166_gpu1",
+   "n_cage_elements": 8350,
+   "n_bookkeeping": 8350,
+   "mesh_file": "human_study/al_v2/r2_tied_split_b/meshes/p166_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 13936,
+   "interleave_hard_share_by_design_phi": {
+    "0.5": 0.52,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 8350,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split_b/p167_gpu1",
+   "n_cage_elements": 7682,
+   "n_bookkeeping": 7682,
+   "mesh_file": "human_study/al_v2/r2_tied_split_b/meshes/p167_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 12864,
+   "interleave_hard_share_by_design_phi": {
+    "0.5": 0.522,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 7682,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split_b/p168",
+   "n_cage_elements": 23375,
+   "n_bookkeeping": 23375,
+   "mesh_file": "human_study/al_v2/r2_tied_split_b/meshes/p168_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 29146,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "0.5": 0.506,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 23375,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split_b/p169_gpu6",
+   "n_cage_elements": 21505,
+   "n_bookkeeping": 21505,
+   "mesh_file": "human_study/al_v2/r2_tied_split_b/meshes/p169_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 26904,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "0.5": 0.494,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 21505,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split_b/p174_gpu3",
+   "n_cage_elements": 23787,
+   "n_bookkeeping": 23787,
+   "mesh_file": "human_study/al_v2/r2_tied_split_b/meshes/p174_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 30386,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 23787,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split_b/p175_gpu3",
+   "n_cage_elements": 21833,
+   "n_bookkeeping": 21833,
+   "mesh_file": "human_study/al_v2/r2_tied_split_b/meshes/p175_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 28016,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 21833,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split_b/p176_gpu4",
+   "n_cage_elements": 21827,
+   "n_bookkeeping": 21827,
+   "mesh_file": "human_study/al_v2/r2_tied_split_b/meshes/p176_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 27964,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 21827,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split_b/p177_gpu6",
+   "n_cage_elements": 27525,
+   "n_bookkeeping": 27525,
+   "mesh_file": "human_study/al_v2/r2_tied_split_b/meshes/p177_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 32708,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 27525,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split_b/p178_gpu6",
+   "n_cage_elements": 25323,
+   "n_bookkeeping": 25323,
+   "mesh_file": "human_study/al_v2/r2_tied_split_b/meshes/p178_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 30192,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 25323,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split_b/p180_gpu3",
+   "n_cage_elements": 28325,
+   "n_bookkeeping": 28325,
+   "mesh_file": "human_study/al_v2/r2_tied_split_b/meshes/p180_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 34164,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 28325,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split_b/p181_gpu3",
+   "n_cage_elements": 26059,
+   "n_bookkeeping": 26059,
+   "mesh_file": "human_study/al_v2/r2_tied_split_b/meshes/p181_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 31536,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 26059,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split_b/p182_gpu1",
+   "n_cage_elements": 26059,
+   "n_bookkeeping": 26059,
+   "mesh_file": "human_study/al_v2/r2_tied_split_b/meshes/p182_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 31536,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 26059,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split_b/p183_gpu4",
+   "n_cage_elements": 26221,
+   "n_bookkeeping": 26221,
+   "mesh_file": "human_study/al_v2/r2_tied_split_b/meshes/p183_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 34220,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 26221,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split_b/p184_gpu4",
+   "n_cage_elements": 24263,
+   "n_bookkeeping": 24263,
+   "mesh_file": "human_study/al_v2/r2_tied_split_b/meshes/p184_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 31896,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 24263,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split_b/p185_gpu5",
+   "n_cage_elements": 24199,
+   "n_bookkeeping": 24199,
+   "mesh_file": "human_study/al_v2/r2_tied_split_b/meshes/p185_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 31848,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 24199,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split_c/p150_gpu4",
+   "n_cage_elements": 23375,
+   "n_bookkeeping": 23375,
+   "mesh_file": "human_study/al/meshes/cage_A_radial_interleave_d0.800.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 29146,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "0.5": 0.52,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 23375,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "radial",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split_c/p151",
+   "n_cage_elements": 21505,
+   "n_bookkeeping": 21505,
+   "mesh_file": "human_study/al/meshes/cage_A_radial_interleave_d0.500.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 26904,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "0.5": 0.478,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 21505,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "radial",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split_c/p162",
+   "n_cage_elements": 8350,
+   "n_bookkeeping": 8350,
+   "mesh_file": "human_study/al_v2/r2_tied_split_c/meshes/p162_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 13936,
+   "n_mismatch": 0,
+   "n_cage_voxels": 8350,
+   "phi_values": [
+    0.5,
+    1.0
+   ],
+   "fabrication": "mix",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split_c/p163_gpu1",
+   "n_cage_elements": 7682,
+   "n_bookkeeping": 7682,
+   "mesh_file": "human_study/al_v2/r2_tied_split_c/meshes/p163_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 12864,
+   "n_mismatch": 0,
+   "n_cage_voxels": 7682,
+   "phi_values": [
+    0.5,
+    1.0
+   ],
+   "fabrication": "mix",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split_c/p166_gpu1",
+   "n_cage_elements": 8350,
+   "n_bookkeeping": 8350,
+   "mesh_file": "human_study/al_v2/r2_tied_split_c/meshes/p166_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 13936,
+   "interleave_hard_share_by_design_phi": {
+    "0.5": 0.52,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 8350,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split_c/p167_gpu1",
+   "n_cage_elements": 7682,
+   "n_bookkeeping": 7682,
+   "mesh_file": "human_study/al_v2/r2_tied_split_c/meshes/p167_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 12864,
+   "interleave_hard_share_by_design_phi": {
+    "0.5": 0.522,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 7682,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split_c/p174_gpu5",
+   "n_cage_elements": 23787,
+   "n_bookkeeping": 23787,
+   "mesh_file": "human_study/al_v2/r2_tied_split_c/meshes/p174_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 30386,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 23787,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split_c/p175",
+   "n_cage_elements": 21833,
+   "n_bookkeeping": 21833,
+   "mesh_file": "human_study/al_v2/r2_tied_split_c/meshes/p175_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 28016,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 21833,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split_c/p177",
+   "n_cage_elements": 27525,
+   "n_bookkeeping": 27525,
+   "mesh_file": "human_study/al_v2/r2_tied_split_c/meshes/p177_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 32708,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 27525,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split_c/p178_gpu3",
+   "n_cage_elements": 25323,
+   "n_bookkeeping": 25323,
+   "mesh_file": "human_study/al_v2/r2_tied_split_c/meshes/p178_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 30192,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 25323,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split_c/p180_gpu6",
+   "n_cage_elements": 28325,
+   "n_bookkeeping": 28325,
+   "mesh_file": "human_study/al_v2/r2_tied_split_c/meshes/p180_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 34164,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 28325,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split_c/p181",
+   "n_cage_elements": 26059,
+   "n_bookkeeping": 26059,
+   "mesh_file": "human_study/al_v2/r2_tied_split_c/meshes/p181_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 31536,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 26059,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split_c/p182_gpu5",
+   "n_cage_elements": 26059,
+   "n_bookkeeping": 26059,
+   "mesh_file": "human_study/al_v2/r2_tied_split_c/meshes/p182_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 31536,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 26059,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/r2_tied_split_c/p185_gpu4",
+   "n_cage_elements": 24199,
+   "n_bookkeeping": 24199,
+   "mesh_file": "human_study/al_v2/r2_tied_split_c/meshes/p185_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 31848,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 24199,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2G/p150_gpu4",
+   "n_cage_elements": 23375,
+   "n_bookkeeping": 23375,
+   "mesh_file": "human_study/al/meshes/cage_A_radial_interleave_d0.800.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 29146,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "0.5": 0.52,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 23375,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "radial",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2G/p151_gpu4",
+   "n_cage_elements": 21505,
+   "n_bookkeeping": 21505,
+   "mesh_file": "human_study/al/meshes/cage_A_radial_interleave_d0.500.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 26904,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "0.5": 0.478,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 21505,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "radial",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2G/p152_gpu4",
+   "n_cage_elements": 23375,
+   "n_bookkeeping": 23375,
+   "mesh_file": "human_study/al/meshes/cage_A_radial_interleave_d0.800.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 29146,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "0.5": 0.52,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 23375,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "radial",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2G/p153_gpu4",
+   "n_cage_elements": 21505,
+   "n_bookkeeping": 21505,
+   "mesh_file": "human_study/al/meshes/cage_A_radial_interleave_d0.500.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 26904,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "0.5": 0.478,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 21505,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "radial",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2G/p154_gpu3",
+   "n_cage_elements": 23375,
+   "n_bookkeeping": 23375,
+   "mesh_file": "human_study/al/meshes/cage_A_radial_interleave_d0.800.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 29146,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "0.5": 0.52,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 23375,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "radial",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2G/p155_gpu3",
+   "n_cage_elements": 21505,
+   "n_bookkeeping": 21505,
+   "mesh_file": "human_study/al/meshes/cage_A_radial_interleave_d0.500.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 26904,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "0.5": 0.478,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 21505,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "radial",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2G/p156_gpu4",
+   "n_cage_elements": 23375,
+   "n_bookkeeping": 23375,
+   "mesh_file": "human_study/al/meshes/cage_A_radial_interleave_d0.800.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 29146,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "0.5": 0.52,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 23375,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "radial",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2G/p157_gpu4",
+   "n_cage_elements": 21505,
+   "n_bookkeeping": 21505,
+   "mesh_file": "human_study/al/meshes/cage_A_radial_interleave_d0.500.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 26904,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "0.5": 0.478,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 21505,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "radial",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2G/p158_gpu1",
+   "n_cage_elements": 21505,
+   "n_bookkeeping": 21505,
+   "mesh_file": "human_study/al/meshes/cage_A_axial_mix_d0.500.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 26904,
+   "n_mismatch": 0,
+   "n_cage_voxels": 21505,
+   "phi_values": [
+    0.25,
+    0.5,
+    0.75,
+    1.0
+   ],
+   "fabrication": "mix",
+   "gradient": "axial",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2G/p159_gpu5",
+   "n_cage_elements": 23375,
+   "n_bookkeeping": 23375,
+   "mesh_file": "human_study/al/meshes/cage_A_radial_interleave_d0.800.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 29146,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "0.5": 0.52,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 23375,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "radial",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2G/p160_gpu3",
+   "n_cage_elements": 16225,
+   "n_bookkeeping": 16225,
+   "mesh_file": "human_study/al_v2/pilot_mu03_r2G/meshes/p160_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 21918,
+   "n_mismatch": 0,
+   "n_cage_voxels": 16225,
+   "phi_values": [
+    0.0,
+    0.5,
+    1.0
+   ],
+   "fabrication": "mix",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2G/p161_gpu3",
+   "n_cage_elements": 14927,
+   "n_bookkeeping": 14927,
+   "mesh_file": "human_study/al_v2/pilot_mu03_r2G/meshes/p161_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 20232,
+   "n_mismatch": 0,
+   "n_cage_voxels": 14927,
+   "phi_values": [
+    0.0,
+    0.5,
+    1.0
+   ],
+   "fabrication": "mix",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2G/p162_gpu3",
+   "n_cage_elements": 8350,
+   "n_bookkeeping": 8350,
+   "mesh_file": "human_study/al_v2/pilot_mu03_r2G/meshes/p162_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 13936,
+   "n_mismatch": 0,
+   "n_cage_voxels": 8350,
+   "phi_values": [
+    0.5,
+    1.0
+   ],
+   "fabrication": "mix",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2G/p163_gpu3",
+   "n_cage_elements": 7682,
+   "n_bookkeeping": 7682,
+   "mesh_file": "human_study/al_v2/pilot_mu03_r2G/meshes/p163_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 12864,
+   "n_mismatch": 0,
+   "n_cage_voxels": 7682,
+   "phi_values": [
+    0.5,
+    1.0
+   ],
+   "fabrication": "mix",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2G/p164_gpu1",
+   "n_cage_elements": 16225,
+   "n_bookkeeping": 16225,
+   "mesh_file": "human_study/al_v2/pilot_mu03_r2G/meshes/p164_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 21918,
+   "interleave_hard_share_by_design_phi": {
+    "0.75": 1.0,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 16225,
+   "phi_values": [
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2G/p165_gpu1",
+   "n_cage_elements": 14927,
+   "n_bookkeeping": 14927,
+   "mesh_file": "human_study/al_v2/pilot_mu03_r2G/meshes/p165_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 20232,
+   "interleave_hard_share_by_design_phi": {
+    "0.75": 0.757,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 14927,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2G/p166_gpu1",
+   "n_cage_elements": 8350,
+   "n_bookkeeping": 8350,
+   "mesh_file": "human_study/al_v2/pilot_mu03_r2G/meshes/p166_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 13936,
+   "interleave_hard_share_by_design_phi": {
+    "0.5": 0.52,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 8350,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2G/p167_gpu1",
+   "n_cage_elements": 7682,
+   "n_bookkeeping": 7682,
+   "mesh_file": "human_study/al_v2/pilot_mu03_r2G/meshes/p167_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 12864,
+   "interleave_hard_share_by_design_phi": {
+    "0.5": 0.522,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 7682,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2G/p168_gpu3",
+   "n_cage_elements": 23375,
+   "n_bookkeeping": 23375,
+   "mesh_file": "human_study/al_v2/pilot_mu03_r2G/meshes/p168_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 29146,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "0.5": 0.506,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 23375,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2G/p169_gpu3",
+   "n_cage_elements": 21505,
+   "n_bookkeeping": 21505,
+   "mesh_file": "human_study/al_v2/pilot_mu03_r2G/meshes/p169_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 26904,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "0.5": 0.494,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 21505,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2G/p170_gpu4",
+   "n_cage_elements": 23375,
+   "n_bookkeeping": 23375,
+   "mesh_file": "human_study/al_v2/pilot_mu03_r2G/meshes/p170_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 29146,
+   "n_mismatch": 0,
+   "n_cage_voxels": 23375,
+   "phi_values": [
+    0.5
+   ],
+   "fabrication": "mix",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2G/p171_gpu4",
+   "n_cage_elements": 21505,
+   "n_bookkeeping": 21505,
+   "mesh_file": "human_study/al_v2/pilot_mu03_r2G/meshes/p171_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 26904,
+   "n_mismatch": 0,
+   "n_cage_voxels": 21505,
+   "phi_values": [
+    0.5
+   ],
+   "fabrication": "mix",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2G/p172_gpu3",
+   "n_cage_elements": 29925,
+   "n_bookkeeping": 29925,
+   "mesh_file": "human_study/al_v2/pilot_mu03_r2G/meshes/p172_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 35750,
+   "n_mismatch": 0,
+   "n_cage_voxels": 29925,
+   "phi_values": [
+    0.5,
+    0.75,
+    1.0
+   ],
+   "fabrication": "mix",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2G/p173_gpu3",
+   "n_cage_elements": 27531,
+   "n_bookkeeping": 27531,
+   "mesh_file": "human_study/al_v2/pilot_mu03_r2G/meshes/p173_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 33000,
+   "n_mismatch": 0,
+   "n_cage_voxels": 27531,
+   "phi_values": [
+    0.5,
+    0.75,
+    1.0
+   ],
+   "fabrication": "mix",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2G/p174_gpu3",
+   "n_cage_elements": 23787,
+   "n_bookkeeping": 23787,
+   "mesh_file": "human_study/al_v2/pilot_mu03_r2G/meshes/p174_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 30386,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 23787,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2G/p175_gpu3",
+   "n_cage_elements": 21833,
+   "n_bookkeeping": 21833,
+   "mesh_file": "human_study/al_v2/pilot_mu03_r2G/meshes/p175_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 28016,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 21833,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2G/p177_gpu5",
+   "n_cage_elements": 27525,
+   "n_bookkeeping": 27525,
+   "mesh_file": "human_study/al_v2/pilot_mu03_r2G/meshes/p177_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 32708,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 27525,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2G/p178_gpu5",
+   "n_cage_elements": 25323,
+   "n_bookkeeping": 25323,
+   "mesh_file": "human_study/al_v2/pilot_mu03_r2G/meshes/p178_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 30192,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 25323,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2G/p180_gpu5",
+   "n_cage_elements": 28325,
+   "n_bookkeeping": 28325,
+   "mesh_file": "human_study/al_v2/pilot_mu03_r2G/meshes/p180_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 34164,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 28325,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2G/p181_gpu5",
+   "n_cage_elements": 26059,
+   "n_bookkeeping": 26059,
+   "mesh_file": "human_study/al_v2/pilot_mu03_r2G/meshes/p181_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 31536,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 26059,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2G/p183_gpu1",
+   "n_cage_elements": 26221,
+   "n_bookkeeping": 26221,
+   "mesh_file": "human_study/al_v2/pilot_mu03_r2G/meshes/p183_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 34220,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 26221,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2G/p184_gpu1",
+   "n_cage_elements": 24263,
+   "n_bookkeeping": 24263,
+   "mesh_file": "human_study/al_v2/pilot_mu03_r2G/meshes/p184_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 31896,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 24263,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2GrN/p150",
+   "n_cage_elements": 23375,
+   "n_bookkeeping": 23375,
+   "mesh_file": "human_study/al/meshes/cage_A_radial_interleave_d0.800.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 29146,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "0.5": 0.52,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 23375,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "radial",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2GrN/p151",
+   "n_cage_elements": 21505,
+   "n_bookkeeping": 21505,
+   "mesh_file": "human_study/al/meshes/cage_A_radial_interleave_d0.500.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 26904,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "0.5": 0.478,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 21505,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "radial",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2GrN/p152",
+   "n_cage_elements": 23375,
+   "n_bookkeeping": 23375,
+   "mesh_file": "human_study/al/meshes/cage_A_radial_interleave_d0.800.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 29146,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "0.5": 0.52,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 23375,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "radial",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2GrN/p153",
+   "n_cage_elements": 21505,
+   "n_bookkeeping": 21505,
+   "mesh_file": "human_study/al/meshes/cage_A_radial_interleave_d0.500.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 26904,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "0.5": 0.478,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 21505,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "radial",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2GrN/p154",
+   "n_cage_elements": 23375,
+   "n_bookkeeping": 23375,
+   "mesh_file": "human_study/al/meshes/cage_A_radial_interleave_d0.800.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 29146,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "0.5": 0.52,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 23375,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "radial",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2GrN/p155",
+   "n_cage_elements": 21505,
+   "n_bookkeeping": 21505,
+   "mesh_file": "human_study/al/meshes/cage_A_radial_interleave_d0.500.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 26904,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "0.5": 0.478,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 21505,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "radial",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2GrN/p156",
+   "n_cage_elements": 23375,
+   "n_bookkeeping": 23375,
+   "mesh_file": "human_study/al/meshes/cage_A_radial_interleave_d0.800.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 29146,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "0.5": 0.52,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 23375,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "radial",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2GrN/p157",
+   "n_cage_elements": 21505,
+   "n_bookkeeping": 21505,
+   "mesh_file": "human_study/al/meshes/cage_A_radial_interleave_d0.500.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 26904,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "0.5": 0.478,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 21505,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "radial",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2GrN/p158",
+   "n_cage_elements": 21505,
+   "n_bookkeeping": 21505,
+   "mesh_file": "human_study/al/meshes/cage_A_axial_mix_d0.500.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 26904,
+   "n_mismatch": 0,
+   "n_cage_voxels": 21505,
+   "phi_values": [
+    0.25,
+    0.5,
+    0.75,
+    1.0
+   ],
+   "fabrication": "mix",
+   "gradient": "axial",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2GrN/p159",
+   "n_cage_elements": 23375,
+   "n_bookkeeping": 23375,
+   "mesh_file": "human_study/al/meshes/cage_A_radial_interleave_d0.800.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 29146,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "0.5": 0.52,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 23375,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "radial",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2GrN/p160",
+   "n_cage_elements": 16225,
+   "n_bookkeeping": 16225,
+   "mesh_file": "human_study/al_v2/pilot_mu03_r2G/meshes/p160_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 21918,
+   "n_mismatch": 0,
+   "n_cage_voxels": 16225,
+   "phi_values": [
+    0.0,
+    0.5,
+    1.0
+   ],
+   "fabrication": "mix",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2GrN/p161",
+   "n_cage_elements": 14927,
+   "n_bookkeeping": 14927,
+   "mesh_file": "human_study/al_v2/pilot_mu03_r2G/meshes/p161_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 20232,
+   "n_mismatch": 0,
+   "n_cage_voxels": 14927,
+   "phi_values": [
+    0.0,
+    0.5,
+    1.0
+   ],
+   "fabrication": "mix",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2GrN/p162",
+   "n_cage_elements": 8350,
+   "n_bookkeeping": 8350,
+   "mesh_file": "human_study/al_v2/pilot_mu03_r2G/meshes/p162_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 13936,
+   "n_mismatch": 0,
+   "n_cage_voxels": 8350,
+   "phi_values": [
+    0.5,
+    1.0
+   ],
+   "fabrication": "mix",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2GrN/p163",
+   "n_cage_elements": 7682,
+   "n_bookkeeping": 7682,
+   "mesh_file": "human_study/al_v2/pilot_mu03_r2G/meshes/p163_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 12864,
+   "n_mismatch": 0,
+   "n_cage_voxels": 7682,
+   "phi_values": [
+    0.5,
+    1.0
+   ],
+   "fabrication": "mix",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2GrN/p164",
+   "n_cage_elements": 16225,
+   "n_bookkeeping": 16225,
+   "mesh_file": "human_study/al_v2/pilot_mu03_r2G/meshes/p164_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 21918,
+   "interleave_hard_share_by_design_phi": {
+    "0.75": 1.0,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 16225,
+   "phi_values": [
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2GrN/p165",
+   "n_cage_elements": 14927,
+   "n_bookkeeping": 14927,
+   "mesh_file": "human_study/al_v2/pilot_mu03_r2G/meshes/p165_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 20232,
+   "interleave_hard_share_by_design_phi": {
+    "0.75": 0.757,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 14927,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2GrN/p168",
+   "n_cage_elements": 23375,
+   "n_bookkeeping": 23375,
+   "mesh_file": "human_study/al_v2/pilot_mu03_r2G/meshes/p168_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 29146,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "0.5": 0.506,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 23375,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2GrN/p170",
+   "n_cage_elements": 23375,
+   "n_bookkeeping": 23375,
+   "mesh_file": "human_study/al_v2/pilot_mu03_r2G/meshes/p170_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 29146,
+   "n_mismatch": 0,
+   "n_cage_voxels": 23375,
+   "phi_values": [
+    0.5
+   ],
+   "fabrication": "mix",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2GrN/p171",
+   "n_cage_elements": 21505,
+   "n_bookkeeping": 21505,
+   "mesh_file": "human_study/al_v2/pilot_mu03_r2G/meshes/p171_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 26904,
+   "n_mismatch": 0,
+   "n_cage_voxels": 21505,
+   "phi_values": [
+    0.5
+   ],
+   "fabrication": "mix",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2GrN/p172",
+   "n_cage_elements": 29925,
+   "n_bookkeeping": 29925,
+   "mesh_file": "human_study/al_v2/pilot_mu03_r2G/meshes/p172_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 35750,
+   "n_mismatch": 0,
+   "n_cage_voxels": 29925,
+   "phi_values": [
+    0.5,
+    0.75,
+    1.0
+   ],
+   "fabrication": "mix",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2GrN/p173",
+   "n_cage_elements": 27531,
+   "n_bookkeeping": 27531,
+   "mesh_file": "human_study/al_v2/pilot_mu03_r2G/meshes/p173_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 33000,
+   "n_mismatch": 0,
+   "n_cage_voxels": 27531,
+   "phi_values": [
+    0.5,
+    0.75,
+    1.0
+   ],
+   "fabrication": "mix",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2GrN/p174",
+   "n_cage_elements": 23787,
+   "n_bookkeeping": 23787,
+   "mesh_file": "human_study/al_v2/pilot_mu03_r2G/meshes/p174_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 30386,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 23787,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2GrN/p175",
+   "n_cage_elements": 21833,
+   "n_bookkeeping": 21833,
+   "mesh_file": "human_study/al_v2/pilot_mu03_r2G/meshes/p175_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 28016,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 21833,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2GrN/p177",
+   "n_cage_elements": 27525,
+   "n_bookkeeping": 27525,
+   "mesh_file": "human_study/al_v2/pilot_mu03_r2G/meshes/p177_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 32708,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 27525,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2GrN/p178",
+   "n_cage_elements": 25323,
+   "n_bookkeeping": 25323,
+   "mesh_file": "human_study/al_v2/pilot_mu03_r2G/meshes/p178_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 30192,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 25323,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2GrN/p180",
+   "n_cage_elements": 28325,
+   "n_bookkeeping": 28325,
+   "mesh_file": "human_study/al_v2/pilot_mu03_r2G/meshes/p180_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 34164,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 28325,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2GrN/p181",
+   "n_cage_elements": 26059,
+   "n_bookkeeping": 26059,
+   "mesh_file": "human_study/al_v2/pilot_mu03_r2G/meshes/p181_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 31536,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 26059,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2GrN/p183",
+   "n_cage_elements": 26221,
+   "n_bookkeeping": 26221,
+   "mesh_file": "human_study/al_v2/pilot_mu03_r2G/meshes/p183_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 34220,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 26221,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
+   "design": "A"
+  },
+  {
+   "case": "human_study/al_v2/pilot_mu03_r2GrN/p184",
+   "n_cage_elements": 24263,
+   "n_bookkeeping": 24263,
+   "mesh_file": "human_study/al_v2/pilot_mu03_r2G/meshes/p184_grammar.npz",
+   "node_map_consistent": true,
+   "node_map_one_to_one": true,
+   "n_nodes": 31896,
+   "interleave_hard_share_by_design_phi": {
+    "0": 0.0,
+    "1": 1.0
+   },
+   "n_mismatch": 0,
+   "n_cage_voxels": 24263,
+   "phi_values": [
+    0.0,
+    1.0
+   ],
+   "fabrication": "interleave",
+   "gradient": "grammar",
    "design": "A"
   }
  ]

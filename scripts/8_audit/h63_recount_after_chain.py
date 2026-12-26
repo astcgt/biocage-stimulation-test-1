@@ -185,7 +185,7 @@ def main(argv):
             for cfg in list(ck.get('status', {})):
                 if (ck['id'], cfg) not in seg: continue
                 text, to_state, meets = seg[(ck['id'], cfg)]; st = ck['status'][cfg]
-                st['value'] = (st.get('value') or '') + ' ｜' + text; st['date'] = time.strftime('%Y-%m-%dT%H:%M')
+                st['value'] = (st.get('value') or '') + ' ｜' + text; st['date'] = time.strftime('%Y-%m-%dT%H:%M:%S')   # with seconds (2026-12-26: a minute stamp 15:56 was older than the tables of 15:56:10 this program had just read, so the cell showed as stale at once)
                 if to_state and st.get('state') != to_state: st['state_before_' + time.strftime('%Y%m%d%H%M')] = st.get('state'); st['state'] = to_state
                 elif meets and st.get('state') == 'fail': judge.append(f"{ck['id']} [{cfg}]")
         open(REG, 'w', encoding='utf-8').write(json.dumps(reg, indent=1, ensure_ascii=False) + '\n')
