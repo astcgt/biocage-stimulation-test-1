@@ -1,7 +1,7 @@
 {
  "meta": {
   "note": "Register: one entry per PI decision that the code must implement. status in {符合, 不符, 未實作, 實作時自選, PI待決, unmapped}. check = h37 check id or 'llm' (judged by the qa-auditor agent). last_llm_audit is set by the auditor, never by h37.",
-  "last_llm_audit": "2026-12-26 17:37",
+  "last_llm_audit": "2026-12-26 17:55",
   "gate_files": [
    "scripts/3_cage_case/h14_build_case.py",
    "scripts/6_active_learning/h22_active_learning.py",
@@ -202,7 +202,8 @@
   "note_20261226d": "layer-B audit 2026-12-26d (qa-auditor) 2026-12-26 16:47, scope: the gpufe line only (DECISIONS entries 2026-12-25 22:56, 2026-12-26 02:42 / 04:32, 13:25 / 13:31, 13:49, 15:06; pending items 96 and 103; GPUFE_SCREEN2 and GPUFE_SLIDE registrations, conclusion audits, programs, reports, logs; two paragraphs of VERIFICATION.md). Items D-20261226-125 to -156 (32: 符合 21, 不符 8, 實作時自選 3); D-20261226-17 narrowed (its two gpufe entries are now audited; its two design-evolution entries stay registered, not audited). No verdict and no read-out changes; the one reported number that changes is the running total of GPU hours (15.9 -> about 16.5). meta.last_llm_audit is NOT advanced and stays 2026-12-26 14:14 on purpose: five audit-trigger files of the main line changed after 14:14 (ops/resume_all.sh, ops/cyc24_read.py, ops/chain_tree_diff.py, ops/chain98_live.sh, scripts/8_audit/h63_recount_after_chain.py) and the main-line entries of 15:15 to 16:23 were outside this scope; advancing the stamp would mark them as audited. No gpufe file is in meta.gate_files; none is proposed while restriction R04 stands (no gpufe program gives a design verdict). Report: human_study/qa/audits/QA_AUDIT_2026-12-26d.md",
   "note_gate_files_20261226e": "added scripts/8_audit/h59_design_field_check.py: its one() is the R17 check the new-design runner calls before a launch (scripts/5_compute/h63_new_design_runner.py:401-402); its SETS line changed 2026-12-26 16:16 and was read in this pass.",
   "note_20261226e": "layer-B audit 2026-12-26e (qa-auditor) 2026-12-26 17:37, platform 78516587, evo 44733e7. Scope: (A) re-read of D-20261226-114 and -119 (main line) and of the eight gpufe items left not met by 26d; (B) the main line since 14:14: rerun program and tree comparison at evo e14230a with the folders of both official runs, CYC24 amendment 3 and its read program at evo 0cc9198 (judged before the one read), the official rerun for pending item 98 and its records (entries 15:15, 15:56, 16:10, 16:23, 16:59), usage limits R21 and R17, 13 of the 28 reconfirmed cells recounted, h59 and the recount program, the friction-demand paragraph, the estimator validation report, pending items 98, 102, 105, 106. Re-read: 9 of the 10 open items are now 符合, D-20261226-131 is 實作時自選 (program left as it is, deviation on record). New items D-20261226-157 to -183 (27: 符合 15, 不符 5, 實作時自選 6, PI待決 1). Not met: -159 (message of the table commit says no file differs but in time and tree path; 1420 files differ in the commit field and 2 named files differ), -165 (DIV-03 [FRIC] went partial to fail at the rerun; the records name the [TIED] cell only), -166 (round 2 alone is 139 decks and 2,934,297 elements, not 178 and 3,872,102: the first-round set physio_rot_r2 was counted in), -167 (the quoted PI sentence of 2026-12-14 drops its condition and its second half), -181 (the correction of D-20261226-142 took over two incomplete statements of audit 26d: the slide-rate figure 0.051 holds up to the evaluation point only, and gpufe follows the other sliding windows up to the evaluation point only; past it 11 windows end 0.09 to 0.21 mm behind FEBio). No verdict, class, table or cell state changes; the one reported number that changes is the round-2 deck count. meta.last_llm_audit advanced to 2026-12-26 17:37: all audit-trigger files changed since 14:14 (ops/resume_all.sh, ops/cyc24_read.py, ops/chain_tree_diff.py, ops/chain98_live.sh, scripts/8_audit/h63_recount_after_chain.py) and every DECISIONS entry up to 16:59 were read; file times checked again at the stamp. Register 1026 items: 符合 805, 實作時自選 174, 未實作 25, PI待決 17, 不符 5.",
-  "note_20261226e_addendum": "2026-12-26 17:43: before the hand-back six items of this pass were tightened, no status changed: D-20261226-139 (the four addends traced to the lane logs, 43,628 s; the total stands at 18.8), -181 (only what was measured: p003 reads 55 % low at the evaluation point; 11 windows read 7 to 20 % low at the end of the window, past the evaluation point; the 0.85 mm cut was drawn after seeing the data; not a rotation lag; whether both have one cause is not tested), -180, -161, -173, -165 (line numbers added)."
+  "note_20261226e_addendum": "2026-12-26 17:43: before the hand-back six items of this pass were tightened, no status changed: D-20261226-139 (the four addends traced to the lane logs, 43,628 s; the total stands at 18.8), -181 (only what was measured: p003 reads 55 % low at the evaluation point; 11 windows read 7 to 20 % low at the end of the window, past the evaluation point; the 0.85 mm cut was drawn after seeing the data; not a rotation lag; whether both have one cause is not tested), -180, -161, -173, -165 (line numbers added).",
+  "note_20261226e_addendum2": "short re-read 2026-12-28 05:28 (qa-auditor; asked by the main line 2026-12-26 17:55, cut by a usage limit, carried out 2026-12-28; platform 4bb1e5bd, evo e9cb1fc for the files read; evo head moved to fbf84b6 at 05:25 during the read by a commit of the design-evolution line, six files, none in scope, no audit-trigger file). The five items left not met are met after correction: D-20261226-159, -165, -166, -167, -181 (slide-speed figures of the gpufe line recomputed by its stated definition, all equal). New: D-20261226-184 NOT MET (ops/cyc24_preread.py does not list the stored run A window schedule, <run A>/w_flexion/physio_schedule.json, which the read gate opens first; absent: the check prints PREREAD OK and the one read gives 作廢; cause: the list of the audit hand-back left it out), -185 met (reworded sentence of pending item 106), -186 met (main line entry 17:48, every sentence), -187 registered only (the question to the PI on deleting gpufe plot files is not in the pending document). Two statements of the auditor corrected: D-20261226-175 (the estimator report IS tracked by git; the untracked file was ops/r2_learn.py) and D-20261226-161 (input list completed; leg files that must stay until the read). meta.last_llm_audit is set to 2026-12-26 17:55, NOT to the clock time of this re-read (2026-12-28 05:28 to 05:40). Reason: h37 R10 compares the heading time of a DECISIONS entry with this stamp (scripts/8_audit/h37_qa_check.py:354-355); a stamp of 12-28 would make an entry written later under a heading of 12-27 (the ARVAR read of 02:11, which is out of scope here and has no entry yet) count as audited. The stamp therefore stands just after the last thing read: the entry of 17:54 and the one changed audit-trigger file (ops/chain98_live.sh, one line, 17:47:35). No audit-trigger file changed after 17:55 (checked at the stamp). NOT covered: the ARVAR read of 2026-12-27 02:11 with its uncommitted result files, and the evo commit fbf84b6 of 12-28 05:25 (design-evolution line). D-20261226-184: the missing input was confirmed by a mechanical listing of every file the read asks for on the main path (stand-in), compared with the list of the check. Register 1030 items: 符合 812, 實作時自選 175, 未實作 25, PI待決 17, 不符 1."
  },
  "items": [
   {
@@ -16123,13 +16124,18 @@
    "code": [
     "../biocage-evo/ops/chain98_live.sh:54",
     "human_study/al_v2/gap_1208/chain98_live/live_vs_forecast.txt",
-    "human_study/DECISIONS.md:4931"
+    "human_study/DECISIONS.md:4931",
+    "../biocage-evo/ops/chain98_live.sh:70-72",
+    "../biocage-evo/ops/chain98_live.sh:110",
+    "human_study/DECISIONS.md:4974",
+    "human_study/al_v2/gap_1208/chain98_live/run.log"
    ],
-   "status": "不符",
-   "evidence": "（紀錄的句子與同一次執行的比對結果不同）正式表的提交 evo b2ae7b0（已推上 origin/main）的訊息來自 chain98_live.sh:54 的固定字串：「no file differs but in time fields and the path of the tree」。同一次執行的比對（chain98_live/live_vs_forecast.txt；DECISIONS.md:4931 也這樣寫）是：9,502 相同、6 只差時間、6 只差樹路徑、1,420 只差提交欄位（provenance/git）、2 個具名的檔 differs。也就是有 1,422 個檔在時間與樹路徑以外有差別。e14230a 加了 commit-only 與具名放行，這個字串沒有跟著改。後果：沒有任何數字、判定或表改變；提交訊息已推出去，不建議改寫歷史。要改的是 :54 的字串（下次用之前），並在 DECISIONS 補一句說明 b2ae7b0 的訊息少了這兩類。",
+   "status": "符合",
+   "evidence": "短複讀（2026-12-28 05:28；平台 4bb1e5bd、evo e9cb1fc）：../biocage-evo/ops/chain98_live.sh:54 的字串已改（evo 1762aee，對 44733e7 只差這一行）：「a file differs only in a time field, in the path of the tree or in the commit field of a new read-out, or it is named beforehand as a file of another study」，四種情形與比對程式的四種狀態相同；同一行的註解寫明 b2ae7b0 仍帶舊字、那次有 1,420 個只差提交欄位的檔與 2 個具名的檔。DECISIONS.md:4974 記了同樣的數字，並說明已推出去的提交不改寫。照程式讀的一點（不算不符）：這個字串也用在「表提交了沒」的檢查（:71 拿 HEAD 訊息的第一行比 $MSG）。對已完成的那次重跑沒有作用：run.done 存在時，run 在 :110 就結束，走不到 :71。資料夾被清掉重新用時，提交與檢查用的是同一個新字串。bash -n 通過；tests/property/test_x24_chain_tree_diff.py（含對這支程式文字的檢查）17 passed（字串改動之後我重跑）；沒有重跑任何走查（走查會在複本裡呼叫這支程式，不在我的權限內）。evo 的 1762aee 已在 origin/main（照本機的遠端參照，沒有另外連線）。:4974 還記了一件事，我查過：主線在 17:47 呼叫了一次 ops/chain98_live.sh run（它自己寫明這違反自己的規則）；資料夾裡只有 run.log 多一行（2026-12-26 17:47:13 run is already done）與 run.lock 的時間，其他檔的時間都停在 15:56；evo 的 results/method 對提交沒有差異。字串是在那次呼叫之後才改的（檔案時間 17:47:35）。 ｜（以下是之前的登記）（紀錄的句子與同一次執行的比對結果不同）正式表的提交 evo b2ae7b0（已推上 origin/main）的訊息來自 chain98_live.sh:54 的固定字串：「no file differs but in time fields and the path of the tree」。同一次執行的比對（chain98_live/live_vs_forecast.txt；DECISIONS.md:4931 也這樣寫）是：9,502 相同、6 只差時間、6 只差樹路徑、1,420 只差提交欄位（provenance/git）、2 個具名的檔 differs。也就是有 1,422 個檔在時間與樹路徑以外有差別。e14230a 加了 commit-only 與具名放行，這個字串沒有跟著改。後果：沒有任何數字、判定或表改變；提交訊息已推出去，不建議改寫歷史。要改的是 :54 的字串（下次用之前），並在 DECISIONS 補一句說明 b2ae7b0 的訊息少了這兩類。",
    "check": "llm",
-   "source": "QA_AUDIT_2026-12-26e",
-   "checked": "2026-12-26 17:37"
+   "source": "QA_AUDIT_2026-12-26e；QA_AUDIT_2026-12-26e 補記",
+   "checked": "2026-12-28 05:35",
+   "status_before_20261228": "不符"
   },
   {
    "id": "D-20261226-160",
@@ -16163,13 +16169,16 @@
     "../biocage-evo/ops/cyc24_read.py:352-356",
     "../biocage-evo/ops/cyc24_read.py:359-369",
     "../biocage-evo/methods/e10_cycles.py:31-41",
-    "human_study/PI_PENDING_DECISIONS.md:1524-1530"
+    "human_study/PI_PENDING_DECISIONS.md:1524-1530",
+    "../biocage-evo/methods/e10_cycles.py:24",
+    "../biocage-evo/ops/cyc24_read.py:191-214",
+    "../biocage-evo/ops/cyc24_lane.sh:161-166"
    ],
    "status": "實作時自選",
-   "evidence": "簽核項（都已列在第 105 題第 2 點，清單與註冊 :194 相同），加上五個文字沒有寫出來、照程式讀到的細節，請一併看：(1) inputs_missing 與修訂的字相同，但比讀數實際需要的少：run A 的置入紀錄檔（cage_nodes.txt、C3pot.txt）、launch.json、w_flexion/physio_schedule.json、w_S1/case.json 不在清單裡；它們不見時，標記照寫、那一次讀數用掉，結果是作廢或沒有答案（我注入確認：C3pot.txt 或 launch.json 不見 → 沒有答案而且 read_errors 是空的；cage_nodes.txt 不見 → 作廢而且沒有錯誤行，因為 e10_cycles.py:31-41 在兩個來源（:33 窗口的上一層資料夾、:34 case.json 的 restart_source）都找不到置入紀錄時不出聲地改用另一個基準）。今天這些檔都在；建議讀數當天先照這份較長的清單看過再讀（不必改程式）。(2) read_one 接的是 Exception；SystemExit、被停掉、寫結果檔時磁碟滿不在保護內（讀數路徑上沒有任何一處會自己丟 SystemExit）。(3) 點 2 甲的後果：一個設計在 24 圈裡有峰值超過 1.05 mm、同時讀數閘門讀不出來時，判作廢而不是不通過，它原有的 8 圈通過照舊；第 105 題沒有把這個後果寫成一句。(4) 存檔的 run B 紀錄（只用來報告）讀不出來，也讓那個設計變成沒有答案。(5) 第 1 段出錯而已讀到的峰值超過 1.05 mm 時給的是下界標籤。這些都不會讓任何結果變成通過。",
+   "evidence": "短複讀（2026-12-28 05:28；平台 4bb1e5bd、evo e9cb1fc）：更正我自己的清單：2026-12-26 交回時我列的「讀數前要先看的輸入」少了一個。讀數閘門重讀 run A 時，e10_cycles.py:24 第一步就打開 <run A>/w_flexion/physio_schedule.json（存檔 run A 自己的排程檔，不是案例資料夾 pilot_cyc24G/<設計>/w_flexion 的那一個）。這個檔不在 inputs_missing，也不在我當時的清單。這次注入確認：拿掉它 → 作廢（read_errors 一行 FileNotFoundError），標記照寫。同一輪注入也確認：<run A>/w_flexion/case.json 不見不影響結果（e10_cycles.py:34 的 try）；<run A>/C4_endplate_nodes.txt 不見 → 作廢、沒有錯誤行。另一類要留到讀數的檔（各腿跑完留下的，讀數時會重算閘門 cyc24_read.py:277-283、gate_leg :191-214）：每一條用到的腿的 w_<腿>/leg_end.dmp（約 306 MB）、launch_<腿>.json、resources_<腿>.json、w_<腿>/C3pot.txt 與三個紀錄檔。注入結果：w_S3/leg_end.dmp 不見 → 沒有答案（48 個裡 32 個峰值，閘門 3 False，沒有錯誤行）；w_S1/leg_end.dmp 不見 → 沒有答案（0 個）；launch_S2.json 不見 → 沒有答案（16 個）；resources_S3.json 不見 → 沒有答案（32 個）；w_S2/C3pot.txt 不見 → 沒有答案（read_errors 一行）。/raid 現在只剩 319 GB、p094 的跑道在等磁碟：騰空間時這些檔都不能動（跑道自己只把繪圖檔換成連結，cyc24_lane.sh:161-166，不動這些）。新的讀數前檢查程式見 D-20261226-184。 ｜（以下是之前的登記）簽核項（都已列在第 105 題第 2 點，清單與註冊 :194 相同），加上五個文字沒有寫出來、照程式讀到的細節，請一併看：(1) inputs_missing 與修訂的字相同，但比讀數實際需要的少：run A 的置入紀錄檔（cage_nodes.txt、C3pot.txt）、launch.json、w_flexion/physio_schedule.json、w_S1/case.json 不在清單裡；它們不見時，標記照寫、那一次讀數用掉，結果是作廢或沒有答案（我注入確認：C3pot.txt 或 launch.json 不見 → 沒有答案而且 read_errors 是空的；cage_nodes.txt 不見 → 作廢而且沒有錯誤行，因為 e10_cycles.py:31-41 在兩個來源（:33 窗口的上一層資料夾、:34 case.json 的 restart_source）都找不到置入紀錄時不出聲地改用另一個基準）。今天這些檔都在；建議讀數當天先照這份較長的清單看過再讀（不必改程式）。(2) read_one 接的是 Exception；SystemExit、被停掉、寫結果檔時磁碟滿不在保護內（讀數路徑上沒有任何一處會自己丟 SystemExit）。(3) 點 2 甲的後果：一個設計在 24 圈裡有峰值超過 1.05 mm、同時讀數閘門讀不出來時，判作廢而不是不通過，它原有的 8 圈通過照舊；第 105 題沒有把這個後果寫成一句。(4) 存檔的 run B 紀錄（只用來報告）讀不出來，也讓那個設計變成沒有答案。(5) 第 1 段出錯而已讀到的峰值超過 1.05 mm 時給的是下界標籤。這些都不會讓任何結果變成通過。",
    "check": "llm",
-   "source": "QA_AUDIT_2026-12-26e",
-   "checked": "2026-12-26 17:43"
+   "source": "QA_AUDIT_2026-12-26e；QA_AUDIT_2026-12-26e 補記",
+   "checked": "2026-12-28 05:28"
   },
   {
    "id": "D-20261226-162",
@@ -16235,13 +16244,16 @@
     "human_study/platform_capabilities.json:2493",
     "human_study/platform_capabilities.json:2505",
     "human_study/DECISIONS.md:4933",
-    "human_study/PI_PENDING_DECISIONS.md:1467"
+    "human_study/PI_PENDING_DECISIONS.md:1467",
+    "human_study/PI_PENDING_DECISIONS.md:1468",
+    "human_study/DECISIONS.md:4973"
    ],
-   "status": "不符",
-   "evidence": "（紀錄漏了一格的狀態變化）重數程式在 15:56 把 DIV-03 的兩格都設成不合格：[TIED] 合格 → 不合格，[FRIC] 部分 → 不合格（platform_capabilities.json 的 DIV-03 [TIED] 在 :2493 有 state_before_202612261556: pass，[FRIC] 在 :2505 有 state_before_202612261556: partial）。重跑前的預告（DECISIONS.md:4819）、15:56 與 16:10 的條目（:4926、:4933）、第 102 題的執行紀錄（PI_PENDING_DECISIONS.md:1467）都只提 [TIED] 那一格。重跑時實際改變狀態的格子是兩個，不是一個；80ede36c 到 78516587 之間沒有其他格子改變狀態。後果：沒有任何數字或判定改變；「狀態有變的格子」那張清單要多一格。負責人若回「102 分母只算第一輪」，要回復的也是兩格（[FRIC] 回到部分，不是合格），第 102 題現在只寫了一格。",
+   "status": "符合",
+   "evidence": "短複讀（2026-12-28 05:28；平台 4bb1e5bd、evo e9cb1fc）：DECISIONS.md:4933 加了方括號的補充（[FRIC] 那一格也變成不合格，原來是部分；重數程式兩格都設）；PI_PENDING_DECISIONS.md:1468（第 102 題執行紀錄）加一行：變的是兩格，回「102 分母 只算第一輪」時黏死回到合格、摩擦回到部分。與 platform_capabilities.json:2493（之前 pass）、:2505（之前 partial）相同。:4819（重跑前的預告）與 :4926（程式寫的條目）沒有改：前者是當時的預告，後者本來就沒有指明哪一格，留著不算錯。備註（不算不符）：重數程式寫條目時仍不會寫出哪幾格的狀態有變，下一次重跑同樣要靠人補。 ｜（以下是之前的登記）（紀錄漏了一格的狀態變化）重數程式在 15:56 把 DIV-03 的兩格都設成不合格：[TIED] 合格 → 不合格，[FRIC] 部分 → 不合格（platform_capabilities.json 的 DIV-03 [TIED] 在 :2493 有 state_before_202612261556: pass，[FRIC] 在 :2505 有 state_before_202612261556: partial）。重跑前的預告（DECISIONS.md:4819）、15:56 與 16:10 的條目（:4926、:4933）、第 102 題的執行紀錄（PI_PENDING_DECISIONS.md:1467）都只提 [TIED] 那一格。重跑時實際改變狀態的格子是兩個，不是一個；80ede36c 到 78516587 之間沒有其他格子改變狀態。後果：沒有任何數字或判定改變；「狀態有變的格子」那張清單要多一格。負責人若回「102 分母只算第一輪」，要回復的也是兩格（[FRIC] 回到部分，不是合格），第 102 題現在只寫了一格。",
    "check": "llm",
-   "source": "QA_AUDIT_2026-12-26e",
-   "checked": "2026-12-26 17:43"
+   "source": "QA_AUDIT_2026-12-26e；QA_AUDIT_2026-12-26e 補記",
+   "checked": "2026-12-28 05:28",
+   "status_before_20261228": "不符"
   },
   {
    "id": "D-20261226-166",
@@ -16252,13 +16264,15 @@
     "human_study/qa/design_field_check.json",
     "human_study/platform_capabilities.json:2434",
     "human_study/platform_capabilities.json:2443",
-    "human_study/DECISIONS.md:4937"
+    "human_study/DECISIONS.md:4937",
+    "human_study/DECISIONS.md:4972"
    ],
-   "status": "不符",
-   "evidence": "（數字錯）「round 2 alone 178 decks, 3,872,102 elements」把第一輪的案例集 physio_rot_r2（39 個模型檔、937,805 個元素；名稱裡的 r2 是第一輪的第二回合，不是第二輪）也算進去了。只算第二輪的五個案例集（r2_tied_split 36、r2_tied_split_b 28、r2_tied_split_c 14、pilot_mu03_r2G 32、pilot_mu03_r2GrN 29）是 139 個模型檔、2,934,297 個元素；178 − 39 = 139，3,872,102 − 937,805 = 2,934,297（從 human_study/qa/design_field_check.json 重數）。同一個數字寫在 DIV-02 [TIED] 與 [FRIC] 兩格的 16:08 註記裡。其餘都對：643／643、14 種族群組合、語法設計 98 個模型檔（mix 30、interleave 68）、14,544,138 個元素、0 個不一致。後果：會變的已報告數字就是這一組（178 → 139；3,872,102 → 2,934,297）；格子的狀態不變（不一致仍是 0）。",
+   "status": "符合",
+   "evidence": "短複讀（2026-12-28 05:28；平台 4bb1e5bd、evo e9cb1fc）：三處都已改，數字與檢查檔相同：DECISIONS.md:4937 在原句旁加了方括號的更正（139 decks, 2,934,297 elements；178 把第一輪的案例集 physio_rot_r2 的 39 個算成第二輪）；platform_capabilities.json:2434、:2443（DIV-02 [TIED]、[FRIC]）的註記改成 139 個模型檔、2,934,297 個元素並註明 17:47 更正。對 78516587 的差異：這兩格只有註記那一行有變，狀態、日期都沒有變；計分表只換了產生時間。更正沒有說過頭也沒有說少。 ｜（以下是之前的登記）（數字錯）「round 2 alone 178 decks, 3,872,102 elements」把第一輪的案例集 physio_rot_r2（39 個模型檔、937,805 個元素；名稱裡的 r2 是第一輪的第二回合，不是第二輪）也算進去了。只算第二輪的五個案例集（r2_tied_split 36、r2_tied_split_b 28、r2_tied_split_c 14、pilot_mu03_r2G 32、pilot_mu03_r2GrN 29）是 139 個模型檔、2,934,297 個元素；178 − 39 = 139，3,872,102 − 937,805 = 2,934,297（從 human_study/qa/design_field_check.json 重數）。同一個數字寫在 DIV-02 [TIED] 與 [FRIC] 兩格的 16:08 註記裡。其餘都對：643／643、14 種族群組合、語法設計 98 個模型檔（mix 30、interleave 68）、14,544,138 個元素、0 個不一致。後果：會變的已報告數字就是這一組（178 → 139；3,872,102 → 2,934,297）；格子的狀態不變（不一致仍是 0）。",
    "check": "llm",
-   "source": "QA_AUDIT_2026-12-26e",
-   "checked": "2026-12-26 17:37"
+   "source": "QA_AUDIT_2026-12-26e；QA_AUDIT_2026-12-26e 補記",
+   "checked": "2026-12-28 05:28",
+   "status_before_20261228": "不符"
   },
   {
    "id": "D-20261226-167",
@@ -16266,13 +16280,15 @@
    "quote": "(PI 2026-12-14: 「會碰到這種收斂問題的設計都是不合格的設計，那就不需要解決，直接貼不合格標籤」; here the three designs fail on a criterion that does not need the insertion)",
    "code": [
     "human_study/DECISIONS.md:4940",
-    "human_study/DECISIONS.md:3493"
+    "human_study/DECISIONS.md:3493",
+    "human_study/DECISIONS.md:4975"
    ],
-   "status": "不符",
-   "evidence": "（引號裡的字不是原話）負責人 2026-12-14 的原話記在 DECISIONS.md:3493（標明 verbatim）：「如果會碰到這種收斂問題的設計都是不合格的設計，那就不需要解決，直接貼不合格標籤，但是如果這個收斂問題是會在合格設計出現，就需要解決並確定數值穩定與正確」。:4940 的引號裡少了開頭的「如果」與後半句，沒有刪節號；一句有條件的話讀起來變成一句斷言。這一次的用法本身站得住（停掉的三個設計 p166、p167、p169 在黏死快篩都是持續壓縮不通過，屬於原話的前半；條目也補了一句說明），所以沒有判定受影響。後果：沒有數字改變。要改的是引文：照 :3493 全文引，或用刪節號並保留「如果」。",
+   "status": "符合",
+   "evidence": "短複讀（2026-12-28 05:28；平台 4bb1e5bd、evo e9cb1fc）：DECISIONS.md:4940 現在全文引用，並註明 17:47 補全、第一版少了開頭的字與後半句。我逐字比對：引號裡的字串與 :3493 的原話完全相同。 ｜（以下是之前的登記）（引號裡的字不是原話）負責人 2026-12-14 的原話記在 DECISIONS.md:3493（標明 verbatim）：「如果會碰到這種收斂問題的設計都是不合格的設計，那就不需要解決，直接貼不合格標籤，但是如果這個收斂問題是會在合格設計出現，就需要解決並確定數值穩定與正確」。:4940 的引號裡少了開頭的「如果」與後半句，沒有刪節號；一句有條件的話讀起來變成一句斷言。這一次的用法本身站得住（停掉的三個設計 p166、p167、p169 在黏死快篩都是持續壓縮不通過，屬於原話的前半；條目也補了一句說明），所以沒有判定受影響。後果：沒有數字改變。要改的是引文：照 :3493 全文引，或用刪節號並保留「如果」。",
    "check": "llm",
-   "source": "QA_AUDIT_2026-12-26e",
-   "checked": "2026-12-26 17:37"
+   "source": "QA_AUDIT_2026-12-26e；QA_AUDIT_2026-12-26e 補記",
+   "checked": "2026-12-28 05:28",
+   "status_before_20261228": "不符"
   },
   {
    "id": "D-20261226-168",
@@ -16390,13 +16406,14 @@
    "code": [
     "../biocage-evo/results/surrogate/validation_2026-12-26.json",
     "../biocage-evo/ops/r2_learn.py:126",
-    "../biocage-evo/results/round2/prereg.json"
+    "../biocage-evo/results/round2/prereg.json",
+    "human_study/DECISIONS.md:4980"
    ],
    "status": "符合",
-   "evidence": "新報告：rows_with_genes 159（前一版 149，evo 4282e0f）、n_groups_all 140（前一版 132）、排除的 26 個（p160 到 p185）列在檔裡。兩版相比，steer_gaussian 恰好四個欄位有變：post_ext D True→False、y2 G True→False、y2 D True→False、uh_flex D False→True；另有三個各族群的 under_covered 旗標有變。誰讀這份報告：ops/r2_learn.py:126 取最新的 validation_*.json。兩點備註：這個報告檔沒有被 git 追蹤（r2_learn 讀的是工作樹裡的檔）；results/round2/prereg.json 寫的是 validation_2026-11-18。這條線的條目沒有說這四個欄位改變會不會影響第二輪的引導，我也沒有查（設計演化線的事）。",
+   "evidence": "短複讀（2026-12-28 05:28；平台 4bb1e5bd、evo e9cb1fc）：更正我自己的一句（主線在 DECISIONS.md:4980 指出，成立）：我寫「這個報告檔沒有被 git 追蹤」是錯的。results/surrogate/validation_2026-12-26.json 與 loo_predictions_2026-12-26.csv 都在 git ls-files results/surrogate 裡，evo 8ba85c5 改的就是這兩個檔。2026-12-26 當時沒有被追蹤的是讀它的程式 ops/r2_learn.py（git status 顯示 ??），我把兩者弄混了；ops/r2_learn.py 已在 evo fbf84b6（2026-12-28 05:25，設計演化線）提交。其餘內容不變。狀態不變。 ｜（以下是之前的登記）新報告：rows_with_genes 159（前一版 149，evo 4282e0f）、n_groups_all 140（前一版 132）、排除的 26 個（p160 到 p185）列在檔裡。兩版相比，steer_gaussian 恰好四個欄位有變：post_ext D True→False、y2 G True→False、y2 D True→False、uh_flex D False→True；另有三個各族群的 under_covered 旗標有變。誰讀這份報告：ops/r2_learn.py:126 取最新的 validation_*.json。兩點備註：這個報告檔沒有被 git 追蹤（r2_learn 讀的是工作樹裡的檔）；results/round2/prereg.json 寫的是 validation_2026-11-18。這條線的條目沒有說這四個欄位改變會不會影響第二輪的引導，我也沒有查（設計演化線的事）。",
    "check": "llm",
-   "source": "QA_AUDIT_2026-12-26e",
-   "checked": "2026-12-26 17:37"
+   "source": "QA_AUDIT_2026-12-26e；QA_AUDIT_2026-12-26e 補記",
+   "checked": "2026-12-28 05:28"
   },
   {
    "id": "D-20261226-176",
@@ -16452,13 +16469,14 @@
    "code": [
     "human_study/PI_PENDING_DECISIONS.md:1543-1555",
     "human_study/PI_PENDING_DECISIONS.md:612",
-    "human_study/PI_PENDING_DECISIONS.md:207"
+    "human_study/PI_PENDING_DECISIONS.md:207",
+    "human_study/PI_PENDING_DECISIONS.md:1546"
    ],
    "status": "PI待決",
-   "evidence": "等負責人選。我核對的事實：p154 = A-03 高度 0.8 的參考設計，p170 = R-06 0.8 參考，p171 = R-06 0.5 放寬；p094 的 8 圈資料夾 135 GB；存檔的兩次運算 39.3 小時與 41.0 小時；/raid 可用空間約 17:25 是 630 GB（題目寫 16:29 是 639 GB，當時的值現在查不到）。一句歸屬要改寫：「您在 2026-12-08（第 20 題）定的規則是：沒有 8 圈的結果，不能算通過」是轉述。負責人當時的字是「都依照建議」（第 20 到 28 題；第 20 題的甲是「8 圈是必要條件」），而「還沒跑 8 圈」這個類別是第 42 題 (a) 帶來的（負責人 2026-12-11「42, 35 依照建議」）。規則本身沒有說錯，但那不是負責人的原話，建議寫成「您 2026-12-08 核准的建議（第 20 題甲）」。沒有查：五個設計的配方欄位逐一比對。",
+   "evidence": "短複讀（2026-12-28 05:28；平台 4bb1e5bd、evo e9cb1fc）：我指出的那一句歸屬已改寫（PI_PENDING_DECISIONS.md:1546，見 D-20261226-185）。題目本身仍等負責人選。 ｜（以下是之前的登記）等負責人選。我核對的事實：p154 = A-03 高度 0.8 的參考設計，p170 = R-06 0.8 參考，p171 = R-06 0.5 放寬；p094 的 8 圈資料夾 135 GB；存檔的兩次運算 39.3 小時與 41.0 小時；/raid 可用空間約 17:25 是 630 GB（題目寫 16:29 是 639 GB，當時的值現在查不到）。一句歸屬要改寫：「您在 2026-12-08（第 20 題）定的規則是：沒有 8 圈的結果，不能算通過」是轉述。負責人當時的字是「都依照建議」（第 20 到 28 題；第 20 題的甲是「8 圈是必要條件」），而「還沒跑 8 圈」這個類別是第 42 題 (a) 帶來的（負責人 2026-12-11「42, 35 依照建議」）。規則本身沒有說錯，但那不是負責人的原話，建議寫成「您 2026-12-08 核准的建議（第 20 題甲）」。沒有查：五個設計的配方欄位逐一比對。",
    "check": "llm",
-   "source": "QA_AUDIT_2026-12-26e",
-   "checked": "2026-12-26 17:37"
+   "source": "QA_AUDIT_2026-12-26e；QA_AUDIT_2026-12-26e 補記",
+   "checked": "2026-12-28 05:28"
   },
   {
    "id": "D-20261226-180",
@@ -16495,13 +16513,19 @@
     "../biocage-evo/results/gpufe_verify/v2/fit_read_dev_fit3_p072_ext.json",
     "../biocage-evo/results/gpufe_verify/v2/fit_path_scr2_p113_ext.json",
     "../biocage-evo/results/gpufe_verify/v2/fit_path_scr2_p129_ext.json",
-    "../biocage-evo/results/gpufe_verify/v2/fit_read_scr2_p003_ext.json"
+    "../biocage-evo/results/gpufe_verify/v2/fit_read_scr2_p003_ext.json",
+    "human_study/DECISIONS.md:4984-4995",
+    "human_study/PI_PENDING_DECISIONS.md:1473",
+    "human_study/PI_PENDING_DECISIONS.md:1475",
+    "human_study/PI_PENDING_DECISIONS.md:1495",
+    "../biocage-evo/results/gpufe_verify/v2/GPUFE_SLIDE_CONCLUSION_AUDIT.md"
    ],
-   "status": "不符",
-   "evidence": "（更正句往另一邊說過頭；來源是 26d 稽核自己不完整的敘述，gpufe 線照抄，不是 gpufe 線的錯）兩處。(a) 「其次 p114 0.051」沒有寫範圍：那是只算到評估點、只看測試組的值；調整組的 p093 在同一範圍是 0.059；算完整條路徑是 p093 0.124、p114 0.122、p075 0.103、p051 0.101（重算見 D-20261226-142 的複讀）。(b) 「gpufe 都跟上了」「所以這不是凡是滑出去就看少」只在評估點之前有資料支持。到評估點為止，這幾個窗口的 FEBio 與 gpufe 相差很小（報告檔在評估點那一列的差：p114 −0.002、p093 +0.003、p051 −0.048、p075 −0.038 mm）。評估點之後到窗口結束（t 4.0，同一個時間點比）：報告檔自己的 t 4.0 那一列（rows 的 diff_post_mm，gpufe 減 FEBio）p072 −0.211（FEBio 1.074）、p060 −0.205（1.070）、p075 −0.141（1.194）、p051 −0.139（1.192）、p117 −0.101（1.141）、p061 −0.100（0.855）、p100 −0.100（0.958）、p142 −0.099（0.956）、p114 −0.098（1.251）、p086 −0.096（0.967）、p093 −0.095（1.270）mm。量到的就是這些：有 t 4.0 資料的 44 個後伸窗口裡（測試組 31、調整組 13；p003 的 FEBio 路徑停在評估點），FEBio 在 t 4.0 的值 0.855 mm 以上的 11 個窗口，gpufe 都少 0.09 到 0.21 mm，是 FEBio 值的 7 % 到 20 %；其餘 33 個窗口的差在 −0.045 到 +0.044 mm 之間。0.85 這條分界是看了資料之後才畫的，不是事先定的；緊貼在它下面的是 p113（FEBio 0.835、差 +0.005）與 p129（0.786、差 −0.045）。兩邊在 t 4.0 的轉角只差 0.013° 到 0.022°（例如 p072 9.529° 對 9.515°），沒有差距的窗口也是這個量（p113 9.373° 對 9.351°），所以這不是轉角落後造成的。大小要分開看：p003 在評估點少讀 0.444 mm，是 FEBio 的 0.8125 mm 的 55 %；這 11 個窗口在窗口結束時少讀 7 % 到 20 %，而且它們在評估點的差都在 0.05 mm 以內。兩者是不是同一個原因，沒有測試，資料不能說是、也不能說不是。資料能支持的寫法：「少讀一半的只有 p003 一個窗口；另有 11 個窗口在評估點之後、滑動加快的那一段少讀 7 % 到 20 %；規則不讀那一段。」資料不能支持的：「另外幾件他都看對了，所以這不是凡是滑出去就看少」（只在評估點成立），也不能反過來說「滑得快就一定少讀一半」。後果：沒有判定、讀數或已報告的計數改變（規則只讀評估點）。要改的句子：DECISIONS.md:4957、PI_PENDING_DECISIONS.md:1472 與 :1493、GPUFE_SCREEN2_CONCLUSION_AUDIT.md:103、VERIFICATION.md:235-237，並把滑動速率的兩個範圍都寫出來（見 D-20261226-142 的複讀）。對負責人：第 103 題丙舉的例子（「讀數點籠子還在滑就一律送 FEBio」）旁邊，請把這兩個大小都給他看（一個窗口在讀數點少讀 55 %；11 個窗口在讀數點之後少讀 7 % 到 20 %），由他判斷；稽核不替他下結論。這一條的來源是 26d 稽核自己的兩句（「其次 p114 0.051」沒有範圍；「整條路徑最大差 0.011 mm」只算到評估點），gpufe 線照抄。",
+   "status": "符合",
+   "evidence": "短複讀（2026-12-28 05:28；平台 4bb1e5bd、evo e9cb1fc）：更正寫在 DECISIONS.md:4984-4995（gpufe 線 17:54 的條目）、PI_PENDING_DECISIONS.md:1473、:1475、:1495（第 103 題）、evo e9cb1fc 的 VERIFICATION.md、GPUFE_SCREEN2_CONCLUSION_AUDIT.md（16:57 註記第 2 點與 17:53 的新註記）、GPUFE_SLIDE_CONCLUSION_AUDIT.md（一句）。postflight --check 對兩份結論稽核通過（rc 0，我重跑）。evo e9cb1fc 已在 origin/main（照本機的遠端參照）；平台的 847a9e9e、4bb1e5bd 還沒推（main 領先 origin/main 21 個提交）。滑動速度我照這條線寫的定義重算（45 個 fit_read_{scr2,dev_fit3}_*_ext.json 的 FEBio history，對轉角內插，0.004 rad 的間隔內後向位移的最大增量；兩個值 = 間隔從零轉角起算／起點平移 8 次取最大），每一個數字都相同：到評估點 0.1286 rad：p003 0.1352／0.1509、p093 0.0631／0.0649、p114 0.0540／0.0556、p051 0.0527／0.0538；整條路徑：p093 0.1253／0.1253、p114 0.1213／0.1222、p075 0.1037／0.1041、p051 0.1011／0.1012。「稽核員的數字與這些範圍相差不到 0.005 mm」成立（最大的是 p093 的 0.059 對 0.063，差 0.004）。「到評估點為止 p003 比其他任何窗口快一倍以上」成立（最不利的一對 0.135 對 0.065，2.08 倍）。其餘數字與報告檔相同：11 個窗口的名單、0.095 到 0.211 mm、7 % 到 20 %、其餘 33 個 −0.045 到 +0.044、在評估點 −0.048 到 +0.003（diff_post_at_febio_time_mm）、p003 0.444 mm 是 0.8125 的 55 %、三個窗口到評估點為止差在 0.05 mm 以內、「約 5 %」那一句改成評估點的數字（最大 p051 −0.048／0.608 = 7.9 %）。兩句「不能說」與我建議的相同；第 103 題把兩個大小放在丙的例子旁邊，寫明由負責人判斷、分界是看了資料才畫的、兩者是否同一原因沒有測試。沒有說過頭。三點備註（不算不符）：(1) DECISIONS.md:4957（16:58 條目的更正 3）原地沒有改、也沒有指向 17:54 條目的記號，只讀 :4957 的人仍會讀到「next p114 with 0.051」與「gpufe follows them」；主線對 16:10 的條目用的是原地加方括號，建議這裡也加一個。(2) VERIFICATION.md 與 GPUFE_SLIDE_CONCLUSION_AUDIT.md 仍以「This is one window, not a class／不是一類情形」開頭，後面才接評估點之後的 11 個窗口與「兩句都不能說」；整段讀完是對的，單看第一句偏向一邊。(3) :4995 說「the question to the PI on deleting plot files now leaves these four with p003」：四個運算資料夾與 p003 的都在（scr2_p114_ext 的繪圖檔 1.6 GB），但我在 PI_PENDING_DECISIONS.md 找不到一題問負責人刪 gpufe 繪圖檔的（第 96、103 題沒有；提到刪的只有第 101、106 題，講的是別的資料），這一句無法對到紀錄，另登記在 D-20261226-187。 ｜（以下是之前的登記）（更正句往另一邊說過頭；來源是 26d 稽核自己不完整的敘述，gpufe 線照抄，不是 gpufe 線的錯）兩處。(a) 「其次 p114 0.051」沒有寫範圍：那是只算到評估點、只看測試組的值；調整組的 p093 在同一範圍是 0.059；算完整條路徑是 p093 0.124、p114 0.122、p075 0.103、p051 0.101（重算見 D-20261226-142 的複讀）。(b) 「gpufe 都跟上了」「所以這不是凡是滑出去就看少」只在評估點之前有資料支持。到評估點為止，這幾個窗口的 FEBio 與 gpufe 相差很小（報告檔在評估點那一列的差：p114 −0.002、p093 +0.003、p051 −0.048、p075 −0.038 mm）。評估點之後到窗口結束（t 4.0，同一個時間點比）：報告檔自己的 t 4.0 那一列（rows 的 diff_post_mm，gpufe 減 FEBio）p072 −0.211（FEBio 1.074）、p060 −0.205（1.070）、p075 −0.141（1.194）、p051 −0.139（1.192）、p117 −0.101（1.141）、p061 −0.100（0.855）、p100 −0.100（0.958）、p142 −0.099（0.956）、p114 −0.098（1.251）、p086 −0.096（0.967）、p093 −0.095（1.270）mm。量到的就是這些：有 t 4.0 資料的 44 個後伸窗口裡（測試組 31、調整組 13；p003 的 FEBio 路徑停在評估點），FEBio 在 t 4.0 的值 0.855 mm 以上的 11 個窗口，gpufe 都少 0.09 到 0.21 mm，是 FEBio 值的 7 % 到 20 %；其餘 33 個窗口的差在 −0.045 到 +0.044 mm 之間。0.85 這條分界是看了資料之後才畫的，不是事先定的；緊貼在它下面的是 p113（FEBio 0.835、差 +0.005）與 p129（0.786、差 −0.045）。兩邊在 t 4.0 的轉角只差 0.013° 到 0.022°（例如 p072 9.529° 對 9.515°），沒有差距的窗口也是這個量（p113 9.373° 對 9.351°），所以這不是轉角落後造成的。大小要分開看：p003 在評估點少讀 0.444 mm，是 FEBio 的 0.8125 mm 的 55 %；這 11 個窗口在窗口結束時少讀 7 % 到 20 %，而且它們在評估點的差都在 0.05 mm 以內。兩者是不是同一個原因，沒有測試，資料不能說是、也不能說不是。資料能支持的寫法：「少讀一半的只有 p003 一個窗口；另有 11 個窗口在評估點之後、滑動加快的那一段少讀 7 % 到 20 %；規則不讀那一段。」資料不能支持的：「另外幾件他都看對了，所以這不是凡是滑出去就看少」（只在評估點成立），也不能反過來說「滑得快就一定少讀一半」。後果：沒有判定、讀數或已報告的計數改變（規則只讀評估點）。要改的句子：DECISIONS.md:4957、PI_PENDING_DECISIONS.md:1472 與 :1493、GPUFE_SCREEN2_CONCLUSION_AUDIT.md:103、VERIFICATION.md:235-237，並把滑動速率的兩個範圍都寫出來（見 D-20261226-142 的複讀）。對負責人：第 103 題丙舉的例子（「讀數點籠子還在滑就一律送 FEBio」）旁邊，請把這兩個大小都給他看（一個窗口在讀數點少讀 55 %；11 個窗口在讀數點之後少讀 7 % 到 20 %），由他判斷；稽核不替他下結論。這一條的來源是 26d 稽核自己的兩句（「其次 p114 0.051」沒有範圍；「整條路徑最大差 0.011 mm」只算到評估點），gpufe 線照抄。",
    "check": "llm",
-   "source": "QA_AUDIT_2026-12-26e",
-   "checked": "2026-12-26 17:43"
+   "source": "QA_AUDIT_2026-12-26e；QA_AUDIT_2026-12-26e 補記",
+   "checked": "2026-12-28 05:35",
+   "status_before_20261228": "不符"
   },
   {
    "id": "D-20261226-182",
@@ -16533,6 +16557,72 @@
    "check": "llm",
    "source": "QA_AUDIT_2026-12-26e",
    "checked": "2026-12-26 17:37"
+  },
+  {
+   "id": "D-20261226-184",
+   "decisions_line": "4978；（evo 提交 1762aee 的訊息）",
+   "quote": "New program `../biocage-evo/ops/cyc24_preread.py` lists every input of both lists and reads nothing else; today: 13 inputs per design, none absent, PREREAD OK; tried with three inputs made absent: NOT OK each time. Rule of the main line from now on: on the day of the read `python3 ops/cyc24_preread.py` first, the read only after PREREAD OK.｜（提交訊息）new check before the one read of CYC24 (lists every input the read needs, reads nothing else; the registered read program is not changed)",
+   "code": [
+    "../biocage-evo/ops/cyc24_preread.py:15-19",
+    "../biocage-evo/ops/cyc24_preread.py:22-33",
+    "../biocage-evo/ops/cyc24_read.py:352-356",
+    "../biocage-evo/methods/e10_cycles.py:24",
+    "../biocage-evo/ops/cyc24_read.py:285-292",
+    "human_study/DECISIONS.md:4978",
+    "../biocage-evo/ops/cyc24_read.py:229-232",
+    "../biocage-evo/methods/e10_cycles.py:33-34"
+   ],
+   "status": "不符",
+   "evidence": "（檢查少列一個輸入；原因在稽核：這支程式照我 2026-12-26 交回的清單寫，我的清單少了這一個，不是主線抄錯）做得對的部分：need()（:15-19）列出 13 個輸入 = 讀數程式自己的 7 個（案例資料夾、relay_legs.json、run A 的 w_flexion 三個紀錄檔、兩份存檔的 8 圈紀錄）加上 run A 資料夾的三個紀錄檔、run A 的 launch.json、案例資料夾的 w_flexion/physio_schedule.json、w_S1/case.json；main()（:22-33）另外確認 w_S1 的 restart_source 指向 run A。我上一輪五種注入用到的輸入全部在裡面。我今天執行（只列檔，-B 不寫位元組碼）：兩個設計各 13 個輸入、缺 0、PREREAD OK，與條目相同。我在暫存資料夾的替身上各拿掉一個（run A 的 launch.json、C3pot.txt、cage_nodes.txt、案例資料夾的排程檔、w_S1/case.json）：五次都 PREREAD NOT OK 並列出那個檔。它讀什麼、寫什麼：只做「檔案在不在」的檢查，唯一打開的檔是 w_S1/case.json（案例描述，不是結果）；不打開任何紀錄檔或繪圖檔、不讀峰值、不寫標記、不寫任何檔（匯入 cyc24_read 時 Python 可能更新 ops/__pycache__ 的快取，那個資料夾在 .gitignore 裡）；匯入只執行讀數程式的常數定義。註冊過的讀數程式沒有改（sha256 開頭仍是 71c811c0fae29b64）。不符的一點：提交訊息寫「lists every input the read needs」，而讀數還需要一個兩份清單都沒有的檔：<run A>/w_flexion/physio_schedule.json（讀數閘門重讀 run A 時 e10_cycles.py:24 第一步就打開它）。我在替身上拿掉它：cyc24_preread.py 仍印 PREREAD OK（rc 0）；同一個情形下讀數程式判作廢（read_errors：read gate (re-read of the stored run A): FileNotFoundError），標記照寫、那一次讀數用掉。今天這個檔在（p094_gpu3、p110_gpu5 都有，577 位元組）。條目 :4978 的句子「lists every input of both lists」照字面成立（兩份清單都列了），但「先 PREREAD OK 再讀」這條規則要擋的情形有一個漏洞。後果：沒有數字改變（還沒讀數）。改法：need() 加一項 os.path.join(src, 'w_flexion', 'physio_schedule.json')（讀數程式不用動）。這次不是只靠讀程式：我在替身上對已提交的讀數程式掛上「開檔」與「檔案在不在」的記錄，跑一個設計的整個讀數（三段都過閘門的主路徑，結果 24 圈內通過、48 個峰值），把它問過的每一個檔與 need() 逐一比。結果：讀數之前就該存在的輸入裡，need() 沒有列的只有兩個，<run A>/w_flexion/physio_schedule.json（需要，上面那一個）與 <run A>/w_flexion/case.json（會打開，但不在也不影響，注入確認）；讀數資料夾的基準取自 run A 資料夾的 cage_nodes.txt、C4_endplate_nodes.txt（經 w_S1/case.json 的 restart_source；e10_cycles.py 的 PLAT 寫死，所以這兩個一定讀正式樹），need() 有列。need() 多列一個讀數不會打開的檔（<run A>/w_flexion/C3pot.txt，來自讀數程式自己的清單），只會更嚴。這份清單的限制：只列了主路徑；有腿沒有結束紀錄時，讀數另外會讀 stderr_<腿>.log、w_<腿>/case.log 與那條腿起算的檔（cyc24_read.py:229-232，照程式讀的，沒有列舉）；找不到置入紀錄時 e10_cycles.py 會改讀繪圖檔（同上）。字串改動之後沒有重跑走查。建議一併考慮（不算在不符裡）：讀數時會重算每一條用到的腿的閘門，需要那條腿留下的 w_<腿>/leg_end.dmp、launch_<腿>.json、resources_<腿>.json、w_<腿>/C3pot.txt（注入結果見 D-20261226-161 的短複讀；少一個就是沒有答案，多數沒有錯誤行）。這些檔跑完才有，現在列不出來；讀數當天可以讓檢查程式對每一條用到的腿呼叫 gate_leg(p, leg, write=False)（只讀腿的紀錄與 C3 轉角紀錄，不讀籠體位移），與跑道當時寫的 gate_<腿>.json 比，不同就不放行。另外建議把這支程式加進稽核觸發檔清單（這次我沒有加）。",
+   "check": "llm",
+   "source": "QA_AUDIT_2026-12-26e 補記",
+   "checked": "2026-12-28 05:35"
+  },
+  {
+   "id": "D-20261226-185",
+   "decisions_line": "PI_PENDING_DECISIONS.md:1546；DECISIONS.md:4977",
+   "quote": "您 2026-12-08 核准的建議（第 20 題甲）是：把「8 圈內穩定或收斂中」列為通過的必要條件，也就是沒有 8 圈的結果不能算通過。",
+   "code": [
+    "human_study/PI_PENDING_DECISIONS.md:1546",
+    "human_study/PI_PENDING_DECISIONS.md:612",
+    "human_study/DECISIONS.md:2835-2837",
+    "human_study/DECISIONS.md:4977"
+   ],
+   "status": "符合",
+   "evidence": "改寫後的句子對得到紀錄：第 20 題選項甲的原文是「把『8 圈內穩定或收斂中』列為通過的必要條件」（引的字相同）；負責人 2026-12-08 的原話是「都依照建議」（DECISIONS.md:2835-2837），所以「核准的建議」是對的說法，不再把規則寫成負責人自己訂的。「也就是沒有 8 圈的結果不能算通過」是必要條件的直接意思，用「也就是」標出是推論。小備註（不必改）：第 20 題甲當時還寫「跑完之前，通過名單加註『只驗過單次動作』」；現在把沒跑 8 圈的設計列為「還沒有判定」的做法來自第 42 題 (a)（負責人 2026-12-11「42, 35 依照建議」）。這一題的句子沒有提第 42 題，不影響它要問的事。",
+   "check": "llm",
+   "source": "QA_AUDIT_2026-12-26e 補記",
+   "checked": "2026-12-28 05:28"
+  },
+  {
+   "id": "D-20261226-186",
+   "decisions_line": "4969-4982",
+   "quote": "## 2026-12-26 17:48 Main line: layer-B audit 2026-12-26e read (hand-back 17:45); five items not met, all sentences or figures, verified at their lines and corrected",
+   "code": [
+    "human_study/DECISIONS.md:4969-4982",
+    "human_study/al_v2/gap_1208/chain98_live/run.log",
+    "../biocage-evo/ops/cyc24_preread.py",
+    "human_study/FILE_INDEX.md:447"
+   ],
+   "status": "符合",
+   "evidence": "整則逐句對過檔案，都成立。:4970 稽核檔的時間、版本、1026 條、15／5／6／1、九條改為符合、-131 改列、時間推到 17:37：與登記相同。:4972 到 :4975 四條更正：見各條的短複讀。:4974 自己記下 17:47 呼叫了一次 ops/chain98_live.sh run：run.log 多的一行與資料夾的檔案時間相符，沒有別的東西被改（見 D-20261226-159 的短複讀）；這是主線違反自己規則的一次，它自己寫明了，沒有後果。:4976 第 181 條交給 gpufe 線：gpufe 線 17:54 的條目接了。:4977 第 106 題的句子：見 D-20261226-185。:4978 讀數前檢查：「13 inputs per design, none absent, PREREAD OK」我今天執行相同；「tried with three inputs made absent: NOT OK each time」我在替身上做了五個，都是 NOT OK；句子照字面成立，少列一個輸入的問題登記在 D-20261226-184。:4979 稽核自己把 h59 加進稽核觸發檔（99 個）：相符。:4980「估計器報告沒有被 git 追蹤」不成立：對，是我的錯（見 D-20261226-175 的短複讀）。:4981 簽核清單七條加負責人的一條：與登記相同。:4982 五條在短複讀之前維持不符：相符。檔案索引有新稽核檔與新程式的列（FILE_INDEX.md:447）。",
+   "check": "llm",
+   "source": "QA_AUDIT_2026-12-26e 補記",
+   "checked": "2026-12-28 05:28"
+  },
+  {
+   "id": "D-20261226-187",
+   "decisions_line": "4995",
+   "quote": "The plot files of four of them (`runs/scr2_p061_ext`, `scr2_p100_ext`, `scr2_p142_ext`, `scr2_p114_ext`) are on /raid; the question to the PI on deleting plot files now leaves these four with p003.",
+   "code": [
+    "human_study/DECISIONS.md:4995",
+    "human_study/PI_PENDING_DECISIONS.md:1472-1495"
+   ],
+   "status": "實作時自選",
+   "evidence": "未能驗證，只登記。四個運算資料夾與 p003 的都在 ../biocage-evo/results/gpufe_verify/v2/runs/（各有 case.xplt；scr2_p114_ext 的 1.6 GB）。但「the question to the PI on deleting plot files」在紀錄裡找不到：我搜了 PI_PENDING_DECISIONS.md 全檔（圖檔、繪圖、xplt、plot file），只有 :234（讀值檔的日期規則）與 :1311（丟掉圖檔的記憶體快取，檔案不動）兩行，都不是問負責人刪檔；提到刪的題目只有第 101 題（備份磁碟上限）與第 106 題乙，講的是別的資料。DECISIONS.md 自 16:58 的條目起，提到 plot file 的只有 :4995 這一句自己。這一句指的若是還沒寫進待決文件的問題，請 gpufe 線寫進去或改句子；在那之前，這四個資料夾與 p003 的沒有任何已記錄的刪除計畫。",
+   "check": "llm",
+   "source": "QA_AUDIT_2026-12-26e 補記",
+   "checked": "2026-12-28 05:35"
   }
  ]
 }
