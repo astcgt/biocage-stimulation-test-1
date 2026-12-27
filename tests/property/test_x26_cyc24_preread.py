@@ -20,6 +20,7 @@ no real case folder is opened)
   7. A cut leg the read would not count (an emptied log; a mechanism check that fails) gives NOT OK, until a written reason of 40
      characters or more lies in the acknowledgement file of that leg; then the leg is printed as LOOKED AT and the answer is OK.
   8. A start mark that is gone cannot be acknowledged.
+  9. An absent file of a cut leg cannot be acknowledged: a written note does not clear the case of a deleted file.
 
 What these properties do NOT hold (short re-read of the audit 2026-12-28a): the list of property 2 is the check's own list, tied only by
 a lower bound of its length and by one file name, not by a record of what the read program opens; the gate and the mechanism evaluation
@@ -151,3 +152,11 @@ def test_a_start_mark_that_is_gone_cannot_be_acknowledged(tmp_path, monkeypatch,
     open(os.path.join(root, ACK % ('p110', 'S2')), 'w').write('a long written reason that would cover a leg the read would not count')
     rc, last, out = run(root, capsys)
     assert rc == 1 and any('ABSENT' in x and 'started_at_S2' in x for x in out), out
+
+
+@pytest.mark.parametrize('gone', ['stderr_S2.log', 'launch_S2.json', 'start_S2.dmp', 'w_S2/case.log', 'w_S2/' + R.LOGS[0]])
+def test_an_absent_file_of_a_cut_leg_cannot_be_acknowledged(gone, tmp_path, monkeypatch, capsys):
+    root = world(tmp_path, monkeypatch); os.remove(os.path.join(R.paths('p094', root)[0], gone))
+    open(os.path.join(root, ACK % ('p094', 'S2')), 'w').write('2026-12-28 looked at by hand: a long written reason that must not clear an absent file')
+    rc, last, out = run(root, capsys)
+    assert rc == 1 and any('ABSENT' in x and os.path.basename(gone) in x for x in out) and not any('LOOKED AT' in x for x in out), out
