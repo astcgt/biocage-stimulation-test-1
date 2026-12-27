@@ -1,0 +1,113 @@
+"""The check before the one read of the 24-cycle study (../biocage-evo/ops/cyc24_preread.py; not a registered read program).
+
+Standing rule behind these properties (2026-12-26, extended 2026-12-28): the one read of CYC24 cannot be made again, and the read program
+takes more files than its own input list asks for. The check must refuse whenever a file the read takes is gone, and its "PREREAD OK"
+must mean "the read may be made now".
+
+What went wrong: the first list (2026-12-26) left out run A's own schedule file (layer-B audit, item D-20261226-184); the check said OK
+while both lanes were still running; a leg that was started and cut is read by the read program too, and with its files gone its peak
+over the limit no longer stood against a pass while the check said OK (audit 2026-12-28a, item D-20261228-12); an end record that was
+gone hid its leg from the check (found by hiding each file in turn, 2026-12-28).
+
+Properties (a small stand-in tree per test; the gate evaluation of the read program is replaced by "the lane's record as it is on disk";
+no real case folder is opened)
+  1. A whole tree (segment 2 with a cut first leg and a gated second leg, both lanes done) gives PREREAD OK.
+  2. Every file the check lists, taken away alone, gives NOT OK. Run A's schedule file is among them by name.
+  3. The start mark of the cut leg taken away gives NOT OK (the lane log holds the start line).
+  4. A lane without its done line gives NOT OK.
+  5. A gate that no longer equals the lane's record gives NOT OK.
+  6. The check writes nothing.
+"""
+import json, os, sys
+import pytest
+from _harness import E
+
+sys.path.insert(0, os.path.join(E, 'ops'))
+import cyc24_read as R, cyc24_preread as Q
+
+
+def world(root, monkeypatch):
+    root = str(root)
+    def put(f, text='x'):
+        os.makedirs(os.path.dirname(f), exist_ok=True); open(f, 'w').write(text)
+    rec = []
+    for p in R.DESIGNS:
+        cd, src, _ = R.paths(p, root)
+        for g in R.LOGS: put(os.path.join(src, g)); put(os.path.join(src, 'w_flexion', g))
+        put(os.path.join(src, 'launch.json'), '{}'); put(os.path.join(src, 'w_flexion', 'physio_schedule.json'), '{}')
+        put(os.path.join(cd, 'w_flexion', 'physio_schedule.json'), '{}')
+        put(os.path.join(cd, 'w_S1', 'case.json'), json.dumps(dict(params=dict(restart_source=os.path.relpath(src, root)))))
+        put(os.path.join(cd, 'relay_legs.json'), json.dumps(dict(legs={'S2': dict(archive='../start_S2.dmp')})))
+        put(os.path.join(cd, 'start_S2.dmp'))
+        for l in ('S1', 'S2b', 'S3'):                                   # gated legs
+            put(os.path.join(cd, 'resources_%s.json' % l), '{}'); put(os.path.join(cd, 'launch_%s.json' % l), '{}')
+            put(os.path.join(cd, 'gate_%s.json' % l), json.dumps(dict(ok=True, checks={'normal end': True})))
+            put(os.path.join(cd, 'w_' + l, 'leg_end.dmp')); put(os.path.join(cd, 'started_at_' + l)); put(os.path.join(cd, 'done_' + l))
+            for g in R.LOGS: put(os.path.join(cd, 'w_' + l, g))
+        put(os.path.join(cd, 'started_at_S2')); put(os.path.join(cd, 'launch_S2.json'), '{}'); put(os.path.join(cd, 'stderr_S2.log'))   # the cut leg
+        put(os.path.join(cd, 'w_S2', 'case.log'))
+        for g in R.LOGS: put(os.path.join(cd, 'w_S2', g))
+        put(Q.lane_log(p, root), ''.join('12-28 00:00 leg %s start on GPU 3 (idle)\n' % l for l in ('S1', 'S2', 'S2b', 'S3')) + '12-28 01:00 CYC24 LANE DONE %s: three gated segments\n' % p)
+        s = [os.path.join(root, 'stored_%s_%s.json' % (p, t)) for t in 'AB']
+        for f in s: put(f, '{}')
+        rec.append((p, tuple(s)))
+    monkeypatch.setattr(R, 'stored_records', lambda p: dict(rec)[p])
+    monkeypatch.setattr(R, 'gate_leg', lambda p, leg, root=None, write=True: json.load(open(os.path.join(R.paths(p, root)[0], 'gate_%s.json' % leg))))
+    return root
+
+
+def run(root, capsys):
+    rc = Q.main(root); out = capsys.readouterr().out.strip().splitlines()
+    return rc, out[-1], out
+
+
+def listed(root):
+    fs = []
+    for p in R.DESIGNS:
+        fs += Q.need(p, root)[2][1:]
+        for k, l, lf, d in Q.legs(p, root): fs += lf
+        for l, sf in Q.started(p, root): fs += sf
+    return sorted(set(fs))
+
+
+def test_a_whole_tree_is_ok(tmp_path, monkeypatch, capsys):
+    root = world(tmp_path, monkeypatch); rc, last, out = run(root, capsys)
+    assert (rc, last) == (0, 'PREREAD OK'), out
+    assert any('started leg S2 that is not a gated leg' in x for x in out)
+
+
+def test_every_listed_file_taken_away_alone_refuses(tmp_path, monkeypatch, capsys):
+    root = world(tmp_path, monkeypatch); fs = listed(root); still_ok = []
+    a = os.path.join(R.paths('p094', root)[1], 'w_flexion', 'physio_schedule.json'); assert a in fs          # D-20261226-184
+    assert len(fs) >= 2 * (13 + 3 * 7 + 8)
+    for f in fs:
+        os.rename(f, f + '.away'); rc, last, _ = run(root, capsys); os.rename(f + '.away', f)
+        if rc != 1 or not last.startswith('PREREAD NOT OK'): still_ok.append(os.path.relpath(f, root))
+    assert not still_ok, still_ok
+    assert run(root, capsys)[0] == 0
+
+
+def test_a_start_mark_that_is_gone_does_not_hide_the_cut_leg(tmp_path, monkeypatch, capsys):
+    root = world(tmp_path, monkeypatch); os.remove(os.path.join(R.paths('p110', root)[0], 'started_at_S2'))
+    rc, last, out = run(root, capsys)
+    assert rc == 1 and any('ABSENT' in x and 'started_at_S2' in x for x in out), out
+
+
+def test_a_lane_without_its_done_line_refuses(tmp_path, monkeypatch, capsys):
+    root = world(tmp_path, monkeypatch); f = Q.lane_log('p094', root)
+    open(f, 'w').write(''.join(x for x in open(f).readlines() if 'LANE DONE' not in x))
+    rc, last, out = run(root, capsys)
+    assert rc == 1 and any('the read is not allowed yet' in x for x in out), out
+
+
+def test_a_gate_that_changed_refuses(tmp_path, monkeypatch, capsys):
+    root = world(tmp_path, monkeypatch)
+    monkeypatch.setattr(R, 'gate_leg', lambda p, leg, root=None, write=True: dict(ok=leg != 'S3', checks={'normal end': leg != 'S3'}))
+    rc, last, out = run(root, capsys)
+    assert rc == 1 and sum('GATE' in x for x in out) == 4, out          # two lines (ok, the check) for S3 of each design
+
+
+def test_the_check_writes_nothing(tmp_path, monkeypatch, capsys):
+    root = world(tmp_path, monkeypatch)
+    snap = lambda: sorted((os.path.join(d, f), os.stat(os.path.join(d, f)).st_mtime_ns, os.path.getsize(os.path.join(d, f))) for d, _, fl in os.walk(root) for f in fl)
+    a = snap(); run(root, capsys); assert snap() == a
