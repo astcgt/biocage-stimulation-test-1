@@ -206,7 +206,8 @@
   "note_20261226e_addendum": "2026-12-26 17:43: before the hand-back six items of this pass were tightened, no status changed: D-20261226-139 (the four addends traced to the lane logs, 43,628 s; the total stands at 18.8), -181 (only what was measured: p003 reads 55 % low at the evaluation point; 11 windows read 7 to 20 % low at the end of the window, past the evaluation point; the 0.85 mm cut was drawn after seeing the data; not a rotation lag; whether both have one cause is not tested), -180, -161, -173, -165 (line numbers added).",
   "note_20261226e_addendum2": "short re-read 2026-12-28 05:28 (qa-auditor; asked by the main line 2026-12-26 17:55, cut by a usage limit, carried out 2026-12-28; platform 4bb1e5bd, evo e9cb1fc for the files read; evo head moved to fbf84b6 at 05:25 during the read by a commit of the design-evolution line, six files, none in scope, no audit-trigger file). The five items left not met are met after correction: D-20261226-159, -165, -166, -167, -181 (slide-speed figures of the gpufe line recomputed by its stated definition, all equal). New: D-20261226-184 NOT MET (ops/cyc24_preread.py does not list the stored run A window schedule, <run A>/w_flexion/physio_schedule.json, which the read gate opens first; absent: the check prints PREREAD OK and the one read gives 作廢; cause: the list of the audit hand-back left it out), -185 met (reworded sentence of pending item 106), -186 met (main line entry 17:48, every sentence), -187 registered only (the question to the PI on deleting gpufe plot files is not in the pending document). Two statements of the auditor corrected: D-20261226-175 (the estimator report IS tracked by git; the untracked file was ops/r2_learn.py) and D-20261226-161 (input list completed; leg files that must stay until the read). meta.last_llm_audit is set to 2026-12-26 17:55, NOT to the clock time of this re-read (2026-12-28 05:28 to 05:40). Reason: h37 R10 compares the heading time of a DECISIONS entry with this stamp (scripts/8_audit/h37_qa_check.py:354-355); a stamp of 12-28 would make an entry written later under a heading of 12-27 (the ARVAR read of 02:11, which is out of scope here and has no entry yet) count as audited. The stamp therefore stands just after the last thing read: the entry of 17:54 and the one changed audit-trigger file (ops/chain98_live.sh, one line, 17:47:35). No audit-trigger file changed after 17:55 (checked at the stamp). NOT covered: the ARVAR read of 2026-12-27 02:11 with its uncommitted result files, and the evo commit fbf84b6 of 12-28 05:25 (design-evolution line). D-20261226-184: the missing input was confirmed by a mechanical listing of every file the read asks for on the main path (stand-in), compared with the list of the check. Register 1030 items: 符合 812, 實作時自選 175, 未實作 25, PI待決 17, 不符 1.",
   "note_gate_files_20261228a": "qa-auditor 2026-12-28 06:17: added ../biocage-evo/ops/cyc24_preread.py (99 -> 100; file time 2026-12-28 05:40:01, read at evo 1de2683). Reason: the rule 'no CYC24 read before PREREAD OK' rests on it and the read happens once. Not on the list and not read: nothing else.",
-  "note_20261228a": "layer-B audit 2026-12-28a (qa-auditor) 2026-12-28 06:17, platform 222115f1, evo 4686161 for the files in scope (evo head had moved to c750610, then 2848f67 and 3583798: commits of other lines, not read). Scope: DECISIONS entries 2026-12-28 05:41 (main line) and 05:43 with its addendum 05:48 (gpufe line), the mark at :4957, pending items 94 / 101 / 103 / 107 / 108, the ARVAR conclusion audit against its files and registration, ops/cyc24_preread.py at evo 1de2683, evo e4bc551 / 4686161, the plot-file deletion list, the file-index row. New D-20261228-1..16: 符合 10, 不符 1 (-4: '8 of 9 predictions right' in DECISIONS.md:5004 and PI_PENDING_DECISIONS.md:1270; the conclusion audit grades 7 right, 1 wrong, 1 probability statement not graded), 實作時自選 3 (-6, -11, -14), 未實作 1 (-12), PI待決 1 (-7, item 107). Re-read: D-20261226-184 不符 -> 符合, -187 實作時自選 -> 符合, -131 實作時自選 -> 符合 (signed with item 103), -148 narrowed to its points 6 and 7. last_llm_audit set to 2026-12-28 05:44 = read up to the entry titled 05:43 (its addendum of 05:48 was read too); it is NOT moved past 05:46, so that ../biocage-evo/ops/r2_score.py (05:46:44) and ops/r2_round.py (05:49:23), which belong to the design-evolution line and were not read, stay flagged by R10."
+  "note_20261228a": "layer-B audit 2026-12-28a (qa-auditor) 2026-12-28 06:17, platform 222115f1, evo 4686161 for the files in scope (evo head had moved to c750610, then 2848f67 and 3583798: commits of other lines, not read). Scope: DECISIONS entries 2026-12-28 05:41 (main line) and 05:43 with its addendum 05:48 (gpufe line), the mark at :4957, pending items 94 / 101 / 103 / 107 / 108, the ARVAR conclusion audit against its files and registration, ops/cyc24_preread.py at evo 1de2683, evo e4bc551 / 4686161, the plot-file deletion list, the file-index row. New D-20261228-1..16: 符合 10, 不符 1 (-4: '8 of 9 predictions right' in DECISIONS.md:5004 and PI_PENDING_DECISIONS.md:1270; the conclusion audit grades 7 right, 1 wrong, 1 probability statement not graded), 實作時自選 3 (-6, -11, -14), 未實作 1 (-12), PI待決 1 (-7, item 107). Re-read: D-20261226-184 不符 -> 符合, -187 實作時自選 -> 符合, -131 實作時自選 -> 符合 (signed with item 103), -148 narrowed to its points 6 and 7. last_llm_audit set to 2026-12-28 05:44 = read up to the entry titled 05:43 (its addendum of 05:48 was read too); it is NOT moved past 05:46, so that ../biocage-evo/ops/r2_score.py (05:46:44) and ops/r2_round.py (05:49:23), which belong to the design-evolution line and were not read, stay flagged by R10.",
+  "note_20261228a_addendum": "short re-read 2026-12-28 06:34 (qa-auditor; asked by the main line; platform ad966a70, evo files at 03f04d9): D-20261228-4 不符 -> 符合 (both places corrected in place with dated marks); D-20261228-3 note (one figure widened, postflight passes again); D-20261228-12 未實作 -> 符合 (every started leg listed, both done lines asked; the stand-in cases of the morning all refuse now; 60 of 60 hidden paths raise the count; test_x26 6 passed); new D-20261228-17 (entry 06:27 and file-index row, 符合), -18 (pending item 109, PI待決, three wording remarks), -19 (實作時自選: three cases the registration itself names as 'does not count' - logs without content, no stick-memory line, start file rewritten - still give PREREAD OK and a pass on the stand-in; the check cannot tell a leg that never counted from a file emptied or changed later). 不符 0 in the register. ../biocage-evo/ops/cyc24_preread.py was READ at sha256 5af72a94761788e2 (03f04d9, file time 06:26:15). last_llm_audit stays 2026-12-28 05:44: one time stamp cannot pass 06:26 without also passing ops/r2_score.py (05:46:44) and ops/r2_round.py (05:49:23) of the design-evolution line, which were not read; so R10 keeps naming cyc24_preread.py together with those two until they are audited."
  },
  "items": [
   {
@@ -16671,10 +16672,10 @@
     "../biocage-evo/results/method/fric/ARVAR_PREREGISTRATION.md:76-95,118-146"
    ],
    "status": "符合",
-   "evidence": "（結論稽核沒有一句超出註冊；引的數字是檔案的數字）postflight --check 重跑：通過，不通過 0、無法驗證 0、提醒 2（A5 退化檢查沒寫完整，已宣告非統計結論；A10 12.11、12.1 在引用檔裡找不到，是 43,596.5 ÷ 3600）。結論句（:9-11）寫明「不是任何設計的判定，也不是最少需要的摩擦係數」；先後只對 p094 陳述；校正只寫沒有超過讀值不確定度；「通過」的意思照修訂 1 第 1 點。「不能宣稱」12 條（:88-101）涵蓋註冊 :86-95 九條裡適用於這次結果的七條（沒有列的兩條是「不通過不能說成旋轉窗口無解」與「沒有答案的窗口不能算成算不出或沒有起滑」；這次判定是通過、沒有「沒有答案」的窗口，兩條都用不上），另加五條更嚴的（三個起滑讀值不是精確起滑點、p110 左右分不開、先後不能推到 p110 與 p036、停下的原因不知道、事後描述不是判準）。尺度段（:80-86）的比值重算相同：0.0087 ÷ 0.0144 = 0.60；0.0029 mm = 0.09 倍；0.141、0.135 對 0.131；0.080 ÷ 0.031 = 2.6。事後描述（:39）由七個讀數檔的曲線重算：旋轉窗口在係數 0.21 到 0.19 之間每降 0.01 位移增加 0.0031 到 0.0040 mm（寫 0.003 到 0.004）；最後 0.02 的係數裡 0.008 到 0.015、最後 0.01 裡 0.009 到 0.027（寫 0.01 到 0.02；p094 兩個窗口最後 0.01 是 0.027、0.023，略高於寫的範圍，屬描述的粗細，不是註冊的讀值）；p094 前屈 0.20 到 0.19 之間 0.048（寫 0.047）、最後 0.01 是 0.203（寫 0.20）。沒有重新核對的：註冊與修訂 1 的提交時間先於運算（D-20261226-99、-100 已核）。",
+   "evidence": "2026-12-28a 短複讀（2026-12-28 06:34）：狀態不變。evo 03f04d9 只改結論稽核的一處：:39「到結束前每降 0.01 增加 0.01 到 0.02 毫米」改成「0.01 到 0.03 毫米（2026-12-28 06:27 更正，稽核 D-20261228-3：原寫 0.01 到 0.02；p094 兩個窗口最後 0.01 的增量依取法是 0.022 到 0.027）」。我由曲線算的六個窗口最後 0.01 是 0.027、0.023、0.011、0.009、0.017、0.019，在新寫的範圍內。postflight --check 重跑：通過（不通過 0、無法驗證 0、提醒 2）。 ｜（以下是之前的登記）（結論稽核沒有一句超出註冊；引的數字是檔案的數字）postflight --check 重跑：通過，不通過 0、無法驗證 0、提醒 2（A5 退化檢查沒寫完整，已宣告非統計結論；A10 12.11、12.1 在引用檔裡找不到，是 43,596.5 ÷ 3600）。結論句（:9-11）寫明「不是任何設計的判定，也不是最少需要的摩擦係數」；先後只對 p094 陳述；校正只寫沒有超過讀值不確定度；「通過」的意思照修訂 1 第 1 點。「不能宣稱」12 條（:88-101）涵蓋註冊 :86-95 九條裡適用於這次結果的七條（沒有列的兩條是「不通過不能說成旋轉窗口無解」與「沒有答案的窗口不能算成算不出或沒有起滑」；這次判定是通過、沒有「沒有答案」的窗口，兩條都用不上），另加五條更嚴的（三個起滑讀值不是精確起滑點、p110 左右分不開、先後不能推到 p110 與 p036、停下的原因不知道、事後描述不是判準）。尺度段（:80-86）的比值重算相同：0.0087 ÷ 0.0144 = 0.60；0.0029 mm = 0.09 倍；0.141、0.135 對 0.131；0.080 ÷ 0.031 = 2.6。事後描述（:39）由七個讀數檔的曲線重算：旋轉窗口在係數 0.21 到 0.19 之間每降 0.01 位移增加 0.0031 到 0.0040 mm（寫 0.003 到 0.004）；最後 0.02 的係數裡 0.008 到 0.015、最後 0.01 裡 0.009 到 0.027（寫 0.01 到 0.02；p094 兩個窗口最後 0.01 是 0.027、0.023，略高於寫的範圍，屬描述的粗細，不是註冊的讀值）；p094 前屈 0.20 到 0.19 之間 0.048（寫 0.047）、最後 0.01 是 0.203（寫 0.20）。沒有重新核對的：註冊與修訂 1 的提交時間先於運算（D-20261226-99、-100 已核）。",
    "check": "llm",
-   "source": "qa-auditor 2026-12-28a",
-   "checked": "2026-12-28 06:17"
+   "source": "qa-auditor 2026-12-28a; re-read qa-auditor 2026-12-28a short re-read",
+   "checked": "2026-12-28 06:34"
   },
   {
    "id": "D-20261228-4",
@@ -16684,11 +16685,12 @@
     "../biocage-evo/results/method/fric/ARVAR_CONCLUSION_AUDIT.md:43-52",
     "../biocage-evo/results/method/fric/ARVAR_PREREGISTRATION.md:76-84"
    ],
-   "status": "不符",
-   "evidence": "（兩處紀錄比它們引的檔多算一條；小，不動任何判定）註冊有 9 條預測（:76-84）。結論稽核逐條寫的是（:44-52）：7 條「對」（置入、p094 左旋、p094 右旋、4 個窗口至少 3 個到達保持、p094 前屈、p094 左旋記前屈先滑、合計 GPU 小時）、1 條「錯」（起滑讀值 0 到 2 個，實際 3 個）、1 條只寫「結果是通過」（:48；註冊寫的是「通過約五成、不通過約三成、無法判定約兩成」，是機率，一次結果評不出對錯，結論稽核也沒有評）。DECISIONS.md:5004 寫「8 of 9 registered predictions right」，PI_PENDING_DECISIONS.md:1270 寫「我的預測 9 項對 8 項」。後果：會變的數字只有這一個（8 之 9 → 9 條裡 7 條對、1 條錯、1 條是機率沒有評）；判定、讀值、清單都不變。改法：兩處改成與結論稽核相同的寫法（待決第 94 題那一行是給負責人看的，建議先改）。",
+   "status": "符合",
+   "evidence": "2026-12-28a 短複讀（2026-12-28 06:34）：狀態 不符 → 符合。兩處都在原處更正並標日期：DECISIONS.md:5004 行尾加方括號「[corrected 2026-12-28 06:27, audit D-20261228-4: 7 right, 1 wrong, 1 not graded: the forecast \"pass about 50 %\" is an estimate of chance and one outcome cannot grade it; the conclusion audit itself listed it so]」（原句留著，照這份紀錄的慣例）；PI_PENDING_DECISIONS.md:1270 改成「我的預測 9 項：7 項對、1 項錯、1 項評不出 …〔2026-12-28 06:27 更正 … 原寫「9 項對 8 項」，多算了一項〕」。與結論稽核 :44-52 相同。git diff 222115f1..ad966a70：兩個檔各只改這一行舊文字，其餘是新增。 ｜（以下是之前的登記）（兩處紀錄比它們引的檔多算一條；小，不動任何判定）註冊有 9 條預測（:76-84）。結論稽核逐條寫的是（:44-52）：7 條「對」（置入、p094 左旋、p094 右旋、4 個窗口至少 3 個到達保持、p094 前屈、p094 左旋記前屈先滑、合計 GPU 小時）、1 條「錯」（起滑讀值 0 到 2 個，實際 3 個）、1 條只寫「結果是通過」（:48；註冊寫的是「通過約五成、不通過約三成、無法判定約兩成」，是機率，一次結果評不出對錯，結論稽核也沒有評）。DECISIONS.md:5004 寫「8 of 9 registered predictions right」，PI_PENDING_DECISIONS.md:1270 寫「我的預測 9 項對 8 項」。後果：會變的數字只有這一個（8 之 9 → 9 條裡 7 條對、1 條錯、1 條是機率沒有評）；判定、讀值、清單都不變。改法：兩處改成與結論稽核相同的寫法（待決第 94 題那一行是給負責人看的，建議先改）。",
    "check": "llm",
-   "source": "qa-auditor 2026-12-28a",
-   "checked": "2026-12-28 06:17"
+   "source": "qa-auditor 2026-12-28a; re-read qa-auditor 2026-12-28a short re-read",
+   "checked": "2026-12-28 06:34",
+   "status_before_28a_addendum": "不符"
   },
   {
    "id": "D-20261228-5",
@@ -16786,25 +16788,28 @@
     "../biocage-evo/results/method/e10/CYC24_PREREGISTRATION.md:142-148,184"
    ],
    "status": "實作時自選",
-   "evidence": "請負責人簽核（程式沒有違反註冊的任何一句；註冊對「要讀的檔不在」沒有寫（CYC24_PREREGISTRATION.md:145 只說沒有結束紀錄的腿改從它留下的檔讀），程式選了「當成那一項檢查不過」；三個紀錄檔都不在的那一種則是修訂 3 第 3 點乙（:184）明寫的。修訂 3 全文（:166-190）沒有「讀不到的一律不是通過」這樣的總括句；修訂 2 第 4 點（:148）講的是程式出錯。這裡補的是這條讀法的一個後果，方向不保守；讀數還沒有發生，今天沒有被停的腿，沒有數字改變）。註冊修訂 2 第 2 點與修訂 3 是主線自己訂的讀法（已在待決第 105 題第 (2) 點與 D-20261226-96、-120 列為簽核項）。這次在複本上做出來的事：讀數程式分不出「機制檢查不過」與「檢查要讀的檔不在」。替身：p094 的三段都通過閘門，但第 2 段先有一條被外部停掉的腿 S2（它算出的峰值最大 2.0957 mm，超過 1.05 mm），再由 S2b 走完。照建好的樣子：S2 算數（counted True、8 個峰值），判定「超過位移限值」。只拿走一樣東西再讀：stderr_S2.log 不在 → mechanism_ok False、「a mechanism check failed: the peaks of this leg are listed and count for nothing」→ 判定「24 圈內通過」（最大 0.6714 mm）；launch_S2.json 不在、S2 起跑用的檔不在、w_S2/case.log 不在 → 同樣「24 圈內通過」；S2 的整個工作資料夾不在 → 「the leg left no log with a state: it computed nothing that can be read」→「24 圈內通過」（這一種是修訂 3 寫明的，見 D-20261226-120 第 (2) 點）；起跑記號 started_at_S2 不在 → 讀數不看這條腿 →「24 圈內通過」（跑道紀錄裡仍有起跑那一行）。只有三個紀錄檔少一個時才是「沒有答案」（修訂 3）。為什麼現在要看：/raid 空間吃緊（待決第 101 題），一條被停的腿的資料夾有一個一百多 GB 的圖檔，騰空間時最可能被整個刪掉的就是它；刪掉之後它超過限值的峰值就不擋通過。要負責人知道並決定的：這條讀法要不要在讀數之前收緊（例如補一條有日期的修訂：起跑過、沒有結束紀錄的腿，它的啟動紀錄、stderr、FEBio 紀錄、起點檔、三個紀錄檔有任何一個不在，該設計最多是「沒有答案」；這只會讓通過變少），或維持原樣並在讀數前由檢查程式擋（D-20261228-12）。兩條跑道還在算，沒有任何人讀過峰值，修訂 2、3 也是在這個狀態下加的。",
+   "evidence": "2026-12-28a 短複讀（2026-12-28 06:34）：狀態不變。這條讀法已寫成待決第 109 題（見 D-20261228-18）；讀數前檢查擋住「檔不在」的那幾種（D-20261228-12），「檔在但內容空了或被改」是註冊明寫不算數的三種，檢查分不出來（D-20261228-19）。 ｜（以下是之前的登記）請負責人簽核（程式沒有違反註冊的任何一句；註冊對「要讀的檔不在」沒有寫（CYC24_PREREGISTRATION.md:145 只說沒有結束紀錄的腿改從它留下的檔讀），程式選了「當成那一項檢查不過」；三個紀錄檔都不在的那一種則是修訂 3 第 3 點乙（:184）明寫的。修訂 3 全文（:166-190）沒有「讀不到的一律不是通過」這樣的總括句；修訂 2 第 4 點（:148）講的是程式出錯。這裡補的是這條讀法的一個後果，方向不保守；讀數還沒有發生，今天沒有被停的腿，沒有數字改變）。註冊修訂 2 第 2 點與修訂 3 是主線自己訂的讀法（已在待決第 105 題第 (2) 點與 D-20261226-96、-120 列為簽核項）。這次在複本上做出來的事：讀數程式分不出「機制檢查不過」與「檢查要讀的檔不在」。替身：p094 的三段都通過閘門，但第 2 段先有一條被外部停掉的腿 S2（它算出的峰值最大 2.0957 mm，超過 1.05 mm），再由 S2b 走完。照建好的樣子：S2 算數（counted True、8 個峰值），判定「超過位移限值」。只拿走一樣東西再讀：stderr_S2.log 不在 → mechanism_ok False、「a mechanism check failed: the peaks of this leg are listed and count for nothing」→ 判定「24 圈內通過」（最大 0.6714 mm）；launch_S2.json 不在、S2 起跑用的檔不在、w_S2/case.log 不在 → 同樣「24 圈內通過」；S2 的整個工作資料夾不在 → 「the leg left no log with a state: it computed nothing that can be read」→「24 圈內通過」（這一種是修訂 3 寫明的，見 D-20261226-120 第 (2) 點）；起跑記號 started_at_S2 不在 → 讀數不看這條腿 →「24 圈內通過」（跑道紀錄裡仍有起跑那一行）。只有三個紀錄檔少一個時才是「沒有答案」（修訂 3）。為什麼現在要看：/raid 空間吃緊（待決第 101 題），一條被停的腿的資料夾有一個一百多 GB 的圖檔，騰空間時最可能被整個刪掉的就是它；刪掉之後它超過限值的峰值就不擋通過。要負責人知道並決定的：這條讀法要不要在讀數之前收緊（例如補一條有日期的修訂：起跑過、沒有結束紀錄的腿，它的啟動紀錄、stderr、FEBio 紀錄、起點檔、三個紀錄檔有任何一個不在，該設計最多是「沒有答案」；這只會讓通過變少），或維持原樣並在讀數前由檢查程式擋（D-20261228-12）。兩條跑道還在算，沒有任何人讀過峰值，修訂 2、3 也是在這個狀態下加的。",
    "check": "llm",
-   "source": "qa-auditor 2026-12-28a",
-   "checked": "2026-12-28 06:17"
+   "source": "qa-auditor 2026-12-28a; re-read qa-auditor 2026-12-28a short re-read",
+   "checked": "2026-12-28 06:34"
   },
   {
    "id": "D-20261228-12",
    "decisions_line": "5016；RESUME_CHECKPOINT.md:1309",
    "quote": "Limit, as the auditor wrote: only the main path (three gated segments) was enumerated, not the paths with a cut leg. … Never: cyc24_read.py before both lanes print CYC24 LANE DONE and cyc24_preread.py prints PREREAD OK.",
    "code": [
-    "../biocage-evo/ops/cyc24_preread.py:30-52",
+    "../biocage-evo/ops/cyc24_preread.py:39-59,70-87,90,93-122",
     "../biocage-evo/ops/cyc24_read.py:372-380",
-    "human_study/al_v2/gap_1208/RESUME_CHECKPOINT.md:1309"
+    "../biocage-evo/ops/cyc24_lane.sh:96,105,191",
+    "human_study/al_v2/gap_1208/RESUME_CHECKPOINT.md:1329",
+    "tests/property/test_x26_cyc24_preread.py"
    ],
-   "status": "未實作",
-   "evidence": "（讀數前檢查沒有涵蓋「起跑過、沒有結束紀錄的腿」；主線已寫明這個限制，這裡是替身上的結果與一行建議；今天沒有這種腿，沒有數字改變）legs() 只看用到的腿（有結尾紀錄）與「閘門紀錄或完成記號還在」的腿。D-20261228-11 的六種情況（stderr 紀錄、發射紀錄、起跑用的檔、FEBio 紀錄、整個工作資料夾、起跑記號，各拿走一樣）檢查都印 PREREAD OK，而讀數由「超過位移限值」變成「24 圈內通過」。另外三點：(1) 沒有程式執行這支檢查：cyc24_lane.sh 只呼叫讀數程式的 --prestart 與 --gate（:96、:191），一次讀數由工作階段手動下，規則只寫在 RESUME_CHECKPOINT.md:1309；讀數程式自己只查兩條跑道都印過 CYC24 LANE DONE 與它自己那份較短的輸入清單（cyc24_read.py:377-380）。(2) 今天第 2、3 段還沒結束，檢查仍印 PREREAD OK（那兩段「named, not counted」）；這個字只代表列出的檔都在，讀數程式自己會因為跑道還沒印 LANE DONE 而拒絕，所以沒有後果。(3) 有結尾紀錄的腿少了結尾檢查點時檢查印 NOT OK、讀數給「超過位移限值（下界）」，方向保守。建議（一行）：讀數之前，讓檢查對每一條有 started_at 記號的腿（並對照跑道紀錄裡的起跑行）列出讀數程式會讀的檔，缺任何一個就 NOT OK；或採 D-20261228-11 的修訂，兩者擇一即可擋住不保守的那個方向。 補查：被時間上限切斷、沒有第二次啟動的替身上，拿走 stderr 紀錄或發射紀錄同樣讓那條腿由算數變成不算數，判定維持「沒有答案」（那條路徑本來就不完整，不會變出通過）；讀數前檢查在主線演練用的替身上印 NOT OK，因為替身沒有跑道的閘門紀錄 gate_S1.json，要演練這支檢查得先補上。",
+   "status": "符合",
+   "evidence": "2026-12-28a 短複讀（2026-12-28 06:34）：狀態 未實作 → 符合（登記的那個缺口補上了；剩下的一小段另登 D-20261228-19）。evo 03f04d9 的 ops/cyc24_preread.py（sha256 前 16 碼 5af72a94761788e2）：started() 對每一條起跑過的腿列出起跑記號與讀數會讀的檔（發射紀錄、三個紀錄檔；沒有結束紀錄的再加 stderr 紀錄、FEBio 紀錄、起跑用的檔）；起跑的認定是「起跑記號在」或「跑道紀錄有 leg <腿> start on GPU 那一行」（與 cyc24_lane.sh:105 的字相同）；兩條跑道都要有 CYC24 LANE DONE 那一行，否則 NOT OK。我早上的替身（S2 被外部停掉、峰值 2.0957 mm，S2b 過閘門；替身裡補了跑道紀錄與完成行）對新版重跑：照原樣 PREREAD OK（讀數「超過位移限值」）；S2 的發射紀錄、stderr 紀錄、FEBio 紀錄、起跑用的檔、三個紀錄檔各一個、整個工作資料夾、起跑記號，各拿走一樣：九次都 PREREAD NOT OK 並列出缺的檔；S2b 的結尾檢查點拿走：NOT OK (3)。被時間上限切斷的替身（補了閘門紀錄與跑道紀錄）：照原樣 OK；stderr 紀錄、發射紀錄、起跑記號、整個工作資料夾各拿走：都 NOT OK；只拿走 TIME_CAP_S2 這個記號：OK（讀數只用它寫「怎麼結束的」那個字，不影響算不算數）。真實資料夾（掛寫入事件監聽）：兩個設計各 14 個輸入缺 0、S1 的 7 個檔缺 0、閘門相等、起跑的 S2 各 8 個檔缺 0，PREREAD NOT OK (2)（兩條跑道還沒有完成行），寫入類事件 0。把列出的每個路徑輪流對程式藏起來：60 之 60 計數都增加（條目寫 58 之 58；我推測差的 2 個仍是兩個案例資料夾，性質測試的清單也是去掉它們）。性質測試 tests/property/test_x26_cyc24_preread.py 經啟動器 6 passed。仍然不變、主線照實寫了的：這支檢查由人下指令，沒有程式呼叫它；規則寫在 RESUME_CHECKPOINT.md:1329 與記憶筆記。註冊過的讀數程式沒有動（71c811c0fae29b64）。 ｜（以下是之前的登記）（讀數前檢查沒有涵蓋「起跑過、沒有結束紀錄的腿」；主線已寫明這個限制，這裡是替身上的結果與一行建議；今天沒有這種腿，沒有數字改變）legs() 只看用到的腿（有結尾紀錄）與「閘門紀錄或完成記號還在」的腿。D-20261228-11 的六種情況（stderr 紀錄、發射紀錄、起跑用的檔、FEBio 紀錄、整個工作資料夾、起跑記號，各拿走一樣）檢查都印 PREREAD OK，而讀數由「超過位移限值」變成「24 圈內通過」。另外三點：(1) 沒有程式執行這支檢查：cyc24_lane.sh 只呼叫讀數程式的 --prestart 與 --gate（:96、:191），一次讀數由工作階段手動下，規則只寫在 RESUME_CHECKPOINT.md:1309；讀數程式自己只查兩條跑道都印過 CYC24 LANE DONE 與它自己那份較短的輸入清單（cyc24_read.py:377-380）。(2) 今天第 2、3 段還沒結束，檢查仍印 PREREAD OK（那兩段「named, not counted」）；這個字只代表列出的檔都在，讀數程式自己會因為跑道還沒印 LANE DONE 而拒絕，所以沒有後果。(3) 有結尾紀錄的腿少了結尾檢查點時檢查印 NOT OK、讀數給「超過位移限值（下界）」，方向保守。建議（一行）：讀數之前，讓檢查對每一條有 started_at 記號的腿（並對照跑道紀錄裡的起跑行）列出讀數程式會讀的檔，缺任何一個就 NOT OK；或採 D-20261228-11 的修訂，兩者擇一即可擋住不保守的那個方向。 補查：被時間上限切斷、沒有第二次啟動的替身上，拿走 stderr 紀錄或發射紀錄同樣讓那條腿由算數變成不算數，判定維持「沒有答案」（那條路徑本來就不完整，不會變出通過）；讀數前檢查在主線演練用的替身上印 NOT OK，因為替身沒有跑道的閘門紀錄 gate_S1.json，要演練這支檢查得先補上。",
    "check": "llm",
-   "source": "qa-auditor 2026-12-28a",
-   "checked": "2026-12-28 06:17"
+   "source": "qa-auditor 2026-12-28a; re-read qa-auditor 2026-12-28a short re-read",
+   "checked": "2026-12-28 06:34",
+   "status_before_28a_addendum": "未實作"
   },
   {
    "id": "D-20261228-13",
@@ -16859,6 +16864,55 @@
    "check": "llm",
    "source": "qa-auditor 2026-12-28a",
    "checked": "2026-12-28 06:17"
+  },
+  {
+   "id": "D-20261228-17",
+   "decisions_line": "5038-5050；FILE_INDEX.md（06:27 加的一列）",
+   "quote": "2026-12-28 06:27 Main line: layer-B audit 2026-12-28a read (05:56 to 06:24); one item not met (a count), one gap of the check before the 24-cycle read closed, one rule of the read program put to the PI",
+   "code": [
+    "human_study/qa/audits/QA_AUDIT_2026-12-28a.md",
+    "../biocage-evo/ops/cyc24_preread.py",
+    "tests/property/test_x26_cyc24_preread.py",
+    "human_study/FILE_INDEX.md"
+   ],
+   "status": "符合",
+   "evidence": "（逐句對檔案）登記數字（1046 條；新 16 條：符合 10、不符 1、實作時自選 3〔-6、-11、-14〕、未實作 1〔-12〕、PI待決 1〔-7〕；-184、-187、-131 改為符合；上次稽核時間 05:44；觸發清單 100 個）與登記表相同。對 ARVAR 的六句轉述與稽核檔相同。D-20261228-4 的兩處更正、結論稽核放寬的一個數字、postflight 再通過：見 -4、-3 的複讀。讀數前檢查的更正三點（每條起跑過的腿、兩條跑道的完成行、給測試用的 root 參數）與程式相同；「真實資料夾 06:2x … PREREAD NOT OK (2)」我重跑相同；「58 之 58」我得到 60 之 60（差 2，推測是兩個案例資料夾；p094 的 S2 在 06:09 起跑，所以當時兩個設計都有起跑的 S2）；性質測試 6 passed 屬實；「42 對 40」的解釋（第一版漏了每個設計清單的第一項）與程式相符。「檢查仍由人呼叫」屬實（cyc24_lane.sh 只呼叫 --prestart 與 --gate）；規則在 RESUME_CHECKPOINT.md:1329 與記憶筆記都找得到。D-20261228-11 那一段與註冊、程式相同；cyc24_start.sh:12 的程式清單確實有 ops/cyc24_read.py。R10 的說明屬實（h37 現在多列 ops/cyc24_preread.py）。條目沒有寫任何負責人的話。FILE_INDEX.md 加的一列：稽核檔與性質測試兩個路徑都存在，說明相符。沒有核對的：「已告知 gpufe 線」（:5049）。",
+   "check": "llm",
+   "source": "qa-auditor 2026-12-28a short re-read",
+   "checked": "2026-12-28 06:34"
+  },
+  {
+   "id": "D-20261228-18",
+   "decisions_line": "5048；PI_PENDING_DECISIONS.md:1604-1618",
+   "quote": "109.【等您決定；請在 24 圈研究讀數之前回答 …】24 圈研究的讀數程式：一條「起跑過、中途被切斷」的腿，如果它留下的檔案後來不見了，現在會被當成「不算數」，要不要改成「這個設計最多是沒有答案」",
+   "code": [
+    "human_study/PI_PENDING_DECISIONS.md:1604-1618",
+    "../biocage-evo/ops/cyc24_read.py:222-232,314-334",
+    "../biocage-evo/ops/cyc24_start.sh:12,23-24",
+    "../biocage-evo/ops/cyc24_lane.sh:96,191",
+    "human_study/al_v2/gap_1208/RESUME_CHECKPOINT.md:1329"
+   ],
+   "status": "PI待決",
+   "evidence": "待決第 109 題，等負責人選（甲：兩條跑道跑完之後、讀數之前補有日期的修訂並改讀數程式，建議；乙：不改，只靠讀數前檢查；丙：現在就改）。題目沒有引任何負責人的話。事實對到檔案：註冊的字（修訂 2 還沒簽核、第 105 題第 (2) 點）、替身的 2.10 mm（2.0957）、今天沒有被切斷的腿、/raid 吃緊、讀數前檢查的補強與 6 項測試。「沒有回答時」：題目寫「讀數前檢查沒有印 PREREAD OK，我不做讀數；不改讀數程式。到讀數那天您還沒有回答的話，我照甲做並記成授權自行決定」，與 RESUME_CHECKPOINT.md:1329 的讀數日規則、DECISIONS.md:5048 的建議一致，也合負責人的常設授權；要負責人知道的是：不回答等於在運算結束後、讀數之前改一支註冊過的讀數程式（只會讓通過變少）。三處用字可以更準（不改狀態）：(a)「拿走其中一個檔，判定變成 24 圈內通過」只對發射紀錄、stderr 紀錄、FEBio 紀錄、起跑用的檔（或整個資料夾、起跑記號）成立；三個節點紀錄檔只少一個時是「沒有答案」。(b) 甲與丙的理由寫「跑道的啟動程式把讀數程式列在它核對的程式清單裡」：屬實（cyc24_start.sh:12），但那個比對只在啟動跑道時做一次、比的是「與提交相同」（:23-24），已提交的修改不會被它擋；真正的顧慮是跑道每一腿前後呼叫的 --prestart 與 --gate 用的是同一個檔（cyc24_lane.sh:96、:191）。(c) 標題的「約 3 到 4 天後」以第三段不必等硬碟為前提；第 101 題沒有答案時第三段會等。 另外兩點請一起看：(d) 甲與乙都只管「檔不在」。「檔在但三個紀錄檔沒有內容、FEBio 紀錄沒有靜摩擦記憶的證據行、起跑用的檔被改寫」這三種是註冊明寫的「不算數／不擋通過」（CYC24_PREREGISTRATION.md:144、:184），兩個選項都不會改它們；替身上這三種仍由「超過位移限值」變成「24 圈內通過」（D-20261228-19）。(e) 註冊修訂 3 的最後一句寫：讀數之前，層 B 稽核要重讀修訂與 ops/cyc24_read.py 的改動。照甲做就是再改一次這支程式；RESUME_CHECKPOINT.md:1329 的讀數日規則（完成行、PREREAD OK、第 109 題、然後讀）沒有寫這一步重讀，建議補上。",
+   "check": "llm",
+   "source": "qa-auditor 2026-12-28a short re-read",
+   "checked": "2026-12-28 06:34"
+  },
+  {
+   "id": "D-20261228-19",
+   "decisions_line": "5044；../biocage-evo/results/method/e10/CYC24_PREREGISTRATION.md:144,184",
+   "quote": "有任何一項不過，這一腿不算數（丟掉剛度項、起點檔被改寫、紀錄檔沒有靜摩擦記憶的證據行 …）… 一條腿的三個紀錄檔都沒有內容（或都不存在）：它沒有算出任何狀態，只列出，不擋通過。",
+   "code": [
+    "../biocage-evo/ops/cyc24_preread.py:70-87",
+    "../biocage-evo/ops/cyc24_read.py:222-232,322-324",
+    "tests/property/test_x26_cyc24_preread.py"
+   ],
+   "status": "實作時自選",
+   "evidence": "（2026-12-28 06:38 改寫：原先登記成未實作，說得比註冊能撐的多）請負責人簽核時一起看（與待決第 105 題第 (2) 點、D-20261226-96、-120、D-20261228-11 同一組讀法；今天沒有被切斷的腿，沒有數字改變）。同一個替身（S2 被外部停掉、峰值 2.0957 mm，S2b 過閘門）上，新版檢查印 PREREAD OK，而讀數由「超過位移限值」變成「24 圈內通過」的三種：S2 的三個節點紀錄檔變成零位元組（「the leg left no log with a state」）；S2 的 FEBio 紀錄 case.log 變成零位元組（沒有靜摩擦記憶的證據行，機制檢查不過）；S2 起跑用的檔內容被改（sha256 與發射紀錄不同）。這三種與 D-20261228-11 不同類：註冊明寫它們「不算數／不擋通過」（:144 起點檔被改寫、沒有靜摩擦記憶的證據行；:184 三個紀錄檔都沒有內容），讀數程式照註冊做。所以這不是檢查漏列檔，而是：一條腿「本來就不算數」與「檔案事後被清空或改掉」，檢查與讀數都分不出來；檢查只看檔在不在。發射紀錄變成零位元組時讀數是「沒有答案」（方向保守）。性質測試 tests/property/test_x26_cyc24_preread.py 的範圍：六項各自說的性質都成立（6 passed）；第 2 項的清單取自檢查程式本身，只用檔數下限與 run A 排程檔的名字扣住，不拿讀數程式實際開的檔來對；沒有「檔在但空了」的情形；閘門重算用替身函式；第 6 項只看替身樹內的檔。建議（一行）：讀數前檢查對每一條起跑過、不是閘門腿的腿，呼叫讀數程式自己的 leg_mechanism 並看三個紀錄檔有沒有內容，把讀數「不會算數」的腿印出來，由人在讀數之前看過、寫下原因（它不改任何判定規則）。",
+   "check": "llm",
+   "source": "qa-auditor 2026-12-28a short re-read",
+   "checked": "2026-12-28 06:34",
+   "status_before_rewording": "未實作"
   }
  ]
 }

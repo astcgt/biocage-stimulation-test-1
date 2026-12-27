@@ -17,6 +17,13 @@ no real case folder is opened)
   4. A lane without its done line gives NOT OK.
   5. A gate that no longer equals the lane's record gives NOT OK.
   6. The check writes nothing.
+  7. A cut leg the read would not count (an emptied log; a mechanism check that fails) gives NOT OK, until a written reason of 40
+     characters or more lies in the acknowledgement file of that leg; then the leg is printed as LOOKED AT and the answer is OK.
+  8. A start mark that is gone cannot be acknowledged.
+
+What these properties do NOT hold (short re-read of the audit 2026-12-28a): the list of property 2 is the check's own list, tied only by
+a lower bound of its length and by one file name, not by a record of what the read program opens; the gate and the mechanism evaluation
+are stand-ins here (the real ones run in the check on the real folders); property 6 looks inside the stand-in tree only.
 """
 import json, os, sys
 import pytest
@@ -52,6 +59,7 @@ def world(root, monkeypatch):
         for f in s: put(f, '{}')
         rec.append((p, tuple(s)))
     monkeypatch.setattr(R, 'stored_records', lambda p: dict(rec)[p])
+    monkeypatch.setattr(R, 'leg_mechanism', lambda p, leg, root=None: dict(leg=leg, ok=True, checks={'stick-memory line in the log': True}))
     monkeypatch.setattr(R, 'gate_leg', lambda p, leg, root=None, write=True: json.load(open(os.path.join(R.paths(p, root)[0], 'gate_%s.json' % leg))))
     return root
 
@@ -111,3 +119,35 @@ def test_the_check_writes_nothing(tmp_path, monkeypatch, capsys):
     root = world(tmp_path, monkeypatch)
     snap = lambda: sorted((os.path.join(d, f), os.stat(os.path.join(d, f)).st_mtime_ns, os.path.getsize(os.path.join(d, f))) for d, _, fl in os.walk(root) for f in fl)
     a = snap(); run(root, capsys); assert snap() == a
+
+
+ACK = 'human_study/al_v2/gap_1208/cyc24_preread_ack_%s_%s.txt'
+
+
+def test_an_emptied_log_of_a_cut_leg_refuses(tmp_path, monkeypatch, capsys):
+    root = world(tmp_path, monkeypatch); open(os.path.join(R.paths('p094', root)[0], 'w_S2', R.LOGS[0]), 'w').close()
+    rc, last, out = run(root, capsys)
+    assert rc == 1 and any('LOOK empty' in x for x in out) and any('the read would count it: False' in x for x in out), out
+    open(os.path.join(R.paths('p094', root)[0], 'w_S2', 'case.log'), 'w').close()
+    assert sum('LOOK empty' in x for x in run(root, capsys)[2]) == 2
+
+
+def test_a_leg_the_read_would_not_count_refuses_until_a_written_reason(tmp_path, monkeypatch, capsys):
+    root = world(tmp_path, monkeypatch)
+    monkeypatch.setattr(R, 'leg_mechanism', lambda p, leg, root=None: dict(leg=leg, ok=p != 'p110', checks={'the file the leg started from is unchanged': p != 'p110'}))
+    rc, last, out = run(root, capsys)
+    assert rc == 1 and any('LOOK mechanism check fails: the file the leg started from is unchanged' in x for x in out), out
+    f = os.path.join(root, ACK % ('p110', 'S2')); open(f, 'w').write('too short')
+    assert run(root, capsys)[0] == 1
+    open(f, 'w').write('2026-12-28 looked at by hand: the start file was replaced by the lane at its second start, see the lane log')
+    rc, last, out = run(root, capsys)
+    assert (rc, last) == (0, 'PREREAD OK') and any('LOOKED AT' in x for x in out) and any('(looked at) mechanism check fails' in x for x in out), out
+    open(os.path.join(root, ACK % ('p094', 'S2')), 'w').write('a reason for a leg that has nothing to look at changes nothing at all')
+    assert run(root, capsys)[0] == 0
+
+
+def test_a_start_mark_that_is_gone_cannot_be_acknowledged(tmp_path, monkeypatch, capsys):
+    root = world(tmp_path, monkeypatch); os.remove(os.path.join(R.paths('p110', root)[0], 'started_at_S2'))
+    open(os.path.join(root, ACK % ('p110', 'S2')), 'w').write('a long written reason that would cover a leg the read would not count')
+    rc, last, out = run(root, capsys)
+    assert rc == 1 and any('ABSENT' in x and 'started_at_S2' in x for x in out), out
