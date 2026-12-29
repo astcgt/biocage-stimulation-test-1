@@ -16,15 +16,22 @@ Standing rules behind these properties
 
 How the production code is reached
   The pure functions are taken from the production files by name. Nothing is read from the run folders and nothing is written.
-Not covered: the stand-in launchers of the walk; the read of real window logs (ops/muramp_read.py has its own tests); what h47 does; the
+  - the stop from outside is ONE program for every phase (ops/arvar2_stop.sh; registration amendments 2 to 4): alert file first and never
+    overwritten, the three sessions by their exact names, one loop that ends only after two clean looks in a row, the solver ended through
+    scripts/5_compute/kill_febio.sh only, the launcher never ended, a queued placeholder reported and not waited for; it removes no file,
+    writes no done-marker and never touches the release file.
+
+Not covered: the stop program's loop with live sessions, launchers and solvers (walked on stand-ins on 2026-12-30, fourth walk: every phase; a
+real solver was never stopped by it); the stand-in launchers of the walk; the read of real window logs (ops/muramp_read.py has its own tests); what h47 does; the
 text checks on the two shell programs hold the words of the rules, not their behaviour (the walk on stand-ins of 2026-12-30 looked at that).
 """
-import os, re, types
+import os, re, subprocess, tempfile, types
 from hypothesis import given, settings, strategies as st
 from _harness import E, extract
 
 RD = os.path.join(E, 'ops', 'arvar_read.py'); RD2 = os.path.join(E, 'ops', 'arvar2_read.py')
 LN = os.path.join(E, 'ops', 'arvar_lane.sh'); LN2 = os.path.join(E, 'ops', 'arvar2_lane.sh'); ST2 = os.path.join(E, 'ops', 'arvar2_start.sh')
+SP2 = os.path.join(E, 'ops', 'arvar2_stop.sh')
 mr = extract(os.path.join(E, 'ops', 'muramp_read.py'), ['crossing'])
 rd = extract(RD, ['ROT', 'ONSET_MM', 'U_READ', 'ANSWERED', 'reading_band', 'bands_overlap', 'order_vs_flexion', 'calibration'], inject=dict(crossing=mr.crossing))
 a2 = extract(RD2, ['REF', 'REF2', 'ORDER_NAME', 'study_verdict', 'order_vs_reference', 'order_count'], inject=dict(AR=types.SimpleNamespace(order_vs_flexion=rd.order_vs_flexion)),
@@ -114,3 +121,52 @@ def test_starter_bounds():
     gate = 'until [ -s $M/release_item101 ]; do sleep'
     assert s.count(gate) == 1 and s.index('until cyc24_done p094 && cyc24_done p110; do') < s.index(gate) < s.index('run_after_hold.sh $S 6')
     assert not re.search(r'(>|>>|touch|tee)\s*\$M/release_item101', s)                                                    # the starter never writes the file itself
+
+
+def test_stop_program_words():
+    s = open(SP2).read(); code = '\n'.join(l for l in s.splitlines() if not l.lstrip().startswith('#'))
+    assert 'SESS="biocage_arvar2_start$SFX biocage_arvar2$SFX biocage_arvar2_read$SFX"' in code and 'WINS="p110:flexion p036:LB_left"' in code
+    assert 'tmux kill-session -t "=$s"' in code and 'tmux has-session -t "=$s"' in code                                   # exact names: no prefix match on the other sessions
+    assert code.index('> $M/alert') < code.index('while :; do')                                                           # the alert file comes before anything is stopped
+    assert 'if [ -s $M/alert ]; then say "an alert is there already and is kept as it is' in code                         # an alert that is there is not overwritten
+    assert '[ $clean -ge 2 ] && break' in code and 'clean=0;' in code                                                     # two clean looks in a row, not one look
+    assert 'if [ -z "$P" ] && [ -z "$S" ]; then' in code                                                                  # joint condition: no process AND no session
+    assert 'bash scripts/5_compute/kill_febio.sh $WS/$wf' in code
+    assert not re.search(r'(^|[;&|(\s])(kill|pkill|pgrep|killall)\s', code, re.M) and 'os.kill' not in code               # no process is ended but through kill_febio.sh
+    assert not re.search(r'(^|[;&|\s])(rm|mv|touch)\s', code, re.M)                                                       # no file is removed, moved or made by hand
+    assert set(re.findall(r'gpusched (\w+)', code)) == {'status'}                                                             # the scheduler is only read
+    assert 'release_item101' in code and not re.search(r'(>|>>|tee)\s*\$M/release_item101', code)
+    assert not re.search(r'(lane|read|all)\.done\s*$|>\s*\$M/(lane|read|all)\.done', code, re.M)                          # no done-marker is written
+    for k in ("'launcher'", "'inner'", "'solver'", "'starter'", "'lane'", "'read'"): assert k in code                      # what a look counts
+    assert "if comm == solver and cwd in wdirs" in code and "rp(os.path.join(cwd, argv[i + 2])) in cases" in code         # every match is tied to the root's own folders
+
+
+def _stop(root, bindir, *args):
+    env = dict(os.environ, ARVAR_PLATFORM=root, PATH=bindir + os.pathsep + os.environ['PATH'])
+    r = subprocess.run(['bash', SP2] + list(args), env=env, capture_output=True, text=True, timeout=60)
+    return r.returncode, r.stdout + r.stderr
+
+
+def test_stop_program_on_an_empty_stand_in():
+    """No session, no process: the program must refuse what it should, write the alert once, keep an alert that is there, report a queued
+    placeholder without waiting, and the list mode must write nothing. (The scheduler here is a three-line stand-in; nothing real is called.)"""
+    with tempfile.TemporaryDirectory() as d:
+        root = os.path.join(d, 'root'); b = os.path.join(d, 'bin'); M = os.path.join(root, 'human_study/al_v2/gap_1208/arvar2'); os.makedirs(os.path.dirname(M)); os.makedirs(b)
+        q = os.path.join(d, 'queued')
+        open(os.path.join(b, 'gpusched'), 'w').write('#!/bin/bash\necho "=== 佇列 ==="\n[ -f %s ] && echo "  biocage        hold_biocage_arvar2_standin cpu thr=6"\n'
+                                                     'echo "=== 執行中 ==="\necho "=== 已完成 ==="\necho "  biocage        hold_biocage_arvar2_standin pid=1 cpu 存活"\n' % q)
+        os.chmod(os.path.join(b, 'gpusched'), 0o755)
+        rc, o = _stop(root, b, 'stop', 'a reason that is long enough'); assert rc == 2 and 'not a stand-in folder' in o          # the switch is refused without the stand-in mark
+        open(os.path.join(root, 'THIS_IS_A_STAND_IN'), 'w').close()
+        for a in ((), ('stop',), ('stop', 'short'), ('stop', 'a reason that is long enough', 'x'), ('halt', 'a reason that is long enough'), ('list', 'x')):
+            rc, o = _stop(root, b, *a); assert rc == 2 and 'usage' in o, (a, rc, o)
+        rc, o = _stop(root, b, 'list'); assert rc == 0 and 'sessions: none' in o and 'processes: none' in o and 'placeholders: none' in o and not os.path.exists(M)   # list writes nothing
+        rc, o = _stop(root, b, 'stop', 'first reason of the test'); log = open(M + '/stop.log').read().splitlines()
+        assert rc == 0 and log[-1].endswith('ARVAR2 STOP DONE placeholders none') and 'on two looks in a row' in o
+        first = open(M + '/alert').read(); assert first.count('\n') == 1 and first.rstrip().endswith('first reason of the test')
+        open(q, 'w').close(); rc, o = _stop(root, b, 'stop', 'second reason of the test')
+        assert rc == 0 and open(M + '/alert').read() == first and 'kept as it is' in o                                           # the alert that is there is kept
+        assert open(M + '/stop.log').read().splitlines()[-1].endswith('ARVAR2 STOP DONE placeholders queued') and 'not waited for' in o
+        assert sorted(os.listdir(M)) == ['alert', 'stop.lock', 'stop.log']                                                       # nothing else is written
+        open(M + '/all.done', 'w').close(); rc, o = _stop(root, b, 'stop', 'third reason of the test'); assert rc == 3 and 'has ended' in o
+
