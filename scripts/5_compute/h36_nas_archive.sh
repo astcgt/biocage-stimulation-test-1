@@ -7,6 +7,7 @@
 # A set is skipped when a FEBio process mentions it on its command line, when the free space of the archive volume would fall below the
 # floor, or when the
 # verification rsync (dry run, itemized) still lists differences; the source is removed only after a clean verification.
+# A set that holds a link into the archive (/mnt/jp/...) at any depth is skipped (2026-12-30; see the loop).
 set -u
 P=/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026
 SRC=$P/human_study/al_v2
@@ -22,6 +23,11 @@ for s in "$@"; do
   if [ -L "$SRC/$s" ]; then log "skip $s: already a symlink"; continue; fi
   if [ ! -d "$SRC/$s" ]; then log "skip $s: no such set"; continue; fi
   if pgrep -af febio | grep -q "/$s/"; then log "skip $s: a FEBio process is using it"; continue; fi
+  # 2026-12-30: a set that holds a link into the archive is refused. Since 2026-12-29 another program moves single files of a set to the NAS and
+  # leaves a link per file; rsync -a from such a set onto its own archive folder would put the links in place of the files there (links that
+  # point to themselves): the only copy would be lost. Links are looked for at any depth; one hit is enough.
+  inl=$(find "$SRC/$s" -type l -lname '/mnt/jp/*' -print -quit 2>/dev/null)
+  if [ -n "$inl" ]; then log "skip $s: it holds a link into the archive (${inl#$SRC/}); not a set this program may move"; continue; fi
   size=$(du -s --block-size=1G "$SRC/$s" | cut -f1); free=$(df --output=avail -BG "$DST" 2>/dev/null | tail -1 | tr -dc '0-9')
   if [ -z "$free" ] || [ -z "$size" ]; then log "stop at $s: the free space of the archive volume or the size of the set could not be measured"; break; fi
   if [ $((free - size)) -lt $FLOOR_GB ]; then log "stop at $s: ${free} GB free on the archive volume - ${size} GB would fall below the floor of ${FLOOR_GB} GB"; break; fi
