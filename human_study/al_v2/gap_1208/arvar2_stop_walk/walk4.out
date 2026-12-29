@@ -1,8 +1,8 @@
-WALK4 START 2026-12-30 05:00:35
+WALK4 START 2026-12-30 05:14:45
 == N the starter waits (no release file): stop
      list: root <scratch>/arvar2_walk/rN
      list: sessions: biocage_arvar2_start_standin 
-     list: process: starter 396593 
+     list: process: starter 441634 
      list: placeholders: none
      list: window p110 flexion: not started
      list: window p036 LB_left: not started
@@ -11,85 +11,85 @@ WALK4 START 2026-12-30 05:00:35
      list: ledger: absent
      list: release file: absent or empty
    stop exit 0
-     | 2026-12-30 05:00:38 ARVAR2 stop (pid 396765): walk N: stop while the starter waits
+     | 2026-12-30 05:14:48 ARVAR2 stop (pid 441750): walk N: stop while the starter waits
      |    before: window p110 flexion: not started
      |    before: window p036 LB_left: not started
      |    before: read: not used (no read marker, no study file)
      |    before: lane log: absent (the lane never began)
      |    before: ledger: absent
      |    before: release file: absent or empty
-     | 2026-12-30 05:00:38 alert file written
-     | 2026-12-30 05:00:38 session biocage_arvar2_start_standin stopped
-     | 2026-12-30 05:00:39 no session, no process of the three programs, no launcher and no solver of the two windows, on two looks in a row
-     | 2026-12-30 05:00:39 placeholders: none in the queue and none running
+     | 2026-12-30 05:14:48 alert file written
+     | 2026-12-30 05:14:48 session biocage_arvar2_start_standin stopped
+     | 2026-12-30 05:14:49 no session, no process of the three programs, no launcher and no solver of the two windows, on two looks in a row
+     | 2026-12-30 05:14:49 placeholders: none in the queue and none running
      |    after: window p110 flexion: not started
      |    after: window p036 LB_left: not started
      |    after: read: not used (no read marker, no study file)
      |    after: lane log: absent (the lane never began)
      |    after: ledger: absent
      |    after: release file: absent or empty
-     |    after: alert: 2026-12-30 05:00:38 stopped from outside by ops/arvar2_stop.sh: walk N: stop while the starter waits
-     | 2026-12-30 05:00:39 the alert stays. Removing it lets the starter or the foreman's restart block go on: a stopped window is not run again, the steps that are left run, then the ONE read. Keep the alert to keep the study stopped
-     | 2026-12-30 05:00:39 ARVAR2 STOP DONE placeholders none
+     |    after: alert: 2026-12-30 05:14:48 stopped from outside by ops/arvar2_stop.sh: walk N: stop while the starter waits
+     | 2026-12-30 05:14:49 the alert stays. Removing it lets the starter or the foreman's restart block go on: a stopped window is not run again, the steps that are left run, then the ONE read. Keep the alert to keep the study stopped
+     | 2026-12-30 05:14:49 ARVAR2 STOP DONE placeholders none
    processes with the stand-in root as folder: 0; sessions: 
-   lane log absent; ledger absent; start marks 1; end records 0; read calls 0; all.done no; alert yes: 2026-12-30 05:00:38 stopped from outside by ops/arvar2_stop.sh: walk N: stop while the sta
+   lane log absent; ledger absent; start marks 1; end records 0; read calls 0; all.done no; alert yes: 2026-12-30 05:14:48 stopped from outside by ops/arvar2_stop.sh: walk N: stop while the sta
 an alert is open (human_study/al_v2/gap_1208/arvar2/alert): refused until a person has read and removed it
    start command after the stop: exit 3 (3 = refused)
 == T a second stop: the alert that is there is kept
    stop exit 0
-     | 2026-12-30 05:00:39 ARVAR2 stop (pid 397165): walk T: a second stop with another reason
+     | 2026-12-30 05:14:50 ARVAR2 stop (pid 442110): walk T: a second stop with another reason
      |    before: window p110 flexion: not started
      |    before: window p036 LB_left: not started
      |    before: read: not used (no read marker, no study file)
      |    before: lane log: absent (the lane never began)
      |    before: ledger: absent
      |    before: release file: absent or empty
-     |    before: alert: 2026-12-30 05:00:38 stopped from outside by ops/arvar2_stop.sh: walk N: stop while the starter waits
-     | 2026-12-30 05:00:39 an alert is there already and is kept as it is: 2026-12-30 05:00:38 stopped from outside by ops/arvar2_stop.sh: walk N: stop while the starter waits
-     | 2026-12-30 05:00:41 no session, no process of the three programs, no launcher and no solver of the two windows, on two looks in a row
-     | 2026-12-30 05:00:41 placeholders: none in the queue and none running
+     |    before: alert: 2026-12-30 05:14:48 stopped from outside by ops/arvar2_stop.sh: walk N: stop while the starter waits
+     | 2026-12-30 05:14:50 an alert is there already and is kept as it is: 2026-12-30 05:14:48 stopped from outside by ops/arvar2_stop.sh: walk N: stop while the starter waits
+     | 2026-12-30 05:14:51 no session, no process of the three programs, no launcher and no solver of the two windows, on two looks in a row
+     | 2026-12-30 05:14:51 placeholders: none in the queue and none running
      |    after: window p110 flexion: not started
      |    after: window p036 LB_left: not started
      |    after: read: not used (no read marker, no study file)
      |    after: lane log: absent (the lane never began)
      |    after: ledger: absent
      |    after: release file: absent or empty
-     |    after: alert: 2026-12-30 05:00:38 stopped from outside by ops/arvar2_stop.sh: walk N: stop while the starter waits
-     | 2026-12-30 05:00:41 the alert stays. Removing it lets the starter or the foreman's restart block go on: a stopped window is not run again, the steps that are left run, then the ONE read. Keep the alert to keep the study stopped
-     | 2026-12-30 05:00:41 ARVAR2 STOP DONE placeholders none
+     |    after: alert: 2026-12-30 05:14:48 stopped from outside by ops/arvar2_stop.sh: walk N: stop while the starter waits
+     | 2026-12-30 05:14:51 the alert stays. Removing it lets the starter or the foreman's restart block go on: a stopped window is not run again, the steps that are left run, then the ONE read. Keep the alert to keep the study stopped
+     | 2026-12-30 05:14:51 ARVAR2 STOP DONE placeholders none
    alert file unchanged
 == U the study has ended (all.done): refused
    stop exit 3
      | ARVAR2 has ended (human_study/al_v2/gap_1208/arvar2/all.done): nothing to stop, refused
 == S a session of the three appears after the first look: two looks in a row are wanted
    stop exit 0
-     | 2026-12-30 05:00:44 ARVAR2 stop (pid 397450): walk S: a session appears during the stop
+     | 2026-12-30 05:14:54 ARVAR2 stop (pid 442444): walk S: a session appears during the stop
      |    before: window p110 flexion: not started
      |    before: window p036 LB_left: not started
      |    before: read: not used (no read marker, no study file)
      |    before: lane log: absent (the lane never began)
      |    before: ledger: absent
      |    before: release file: absent or empty
-     | 2026-12-30 05:00:44 alert file written
-     | 2026-12-30 05:00:44 session biocage_arvar2_start_standin stopped
-     | 2026-12-30 05:00:45 session biocage_arvar2_standin stopped
-     | 2026-12-30 05:00:45 no session, no process of the three programs, no launcher and no solver of the two windows, on two looks in a row
-     | 2026-12-30 05:00:45 placeholders: none in the queue and none running
+     | 2026-12-30 05:14:54 alert file written
+     | 2026-12-30 05:14:54 session biocage_arvar2_start_standin stopped
+     | 2026-12-30 05:14:55 session biocage_arvar2_standin stopped
+     | 2026-12-30 05:14:55 no session, no process of the three programs, no launcher and no solver of the two windows, on two looks in a row
+     | 2026-12-30 05:14:55 placeholders: none in the queue and none running
      |    after: window p110 flexion: not started
      |    after: window p036 LB_left: not started
      |    after: read: not used (no read marker, no study file)
      |    after: lane log: absent (the lane never began)
      |    after: ledger: absent
      |    after: release file: absent or empty
-     |    after: alert: 2026-12-30 05:00:44 stopped from outside by ops/arvar2_stop.sh: walk S: a session appears during the stop
-     | 2026-12-30 05:00:45 the alert stays. Removing it lets the starter or the foreman's restart block go on: a stopped window is not run again, the steps that are left run, then the ONE read. Keep the alert to keep the study stopped
-     | 2026-12-30 05:00:45 ARVAR2 STOP DONE placeholders none
+     |    after: alert: 2026-12-30 05:14:54 stopped from outside by ops/arvar2_stop.sh: walk S: a session appears during the stop
+     | 2026-12-30 05:14:55 the alert stays. Removing it lets the starter or the foreman's restart block go on: a stopped window is not run again, the steps that are left run, then the ONE read. Keep the alert to keep the study stopped
+     | 2026-12-30 05:14:55 ARVAR2 STOP DONE placeholders none
    processes with the stand-in root as folder: 0; sessions: 
 == O the lane session waits for its placeholder (queued): stop
      list: root <scratch>/arvar2_walk/rO
      list: sessions: biocage_arvar2_start_standin biocage_arvar2_standin 
-     list: process: starter 397883 
-     list: process: inner 397914 biocage_arvar2_standin
+     list: process: starter 442849 
+     list: process: inner 442879 biocage_arvar2_standin
      list: placeholder: hold_biocage_arvar2_standin queued
      list: window p110 flexion: not started
      list: window p036 LB_left: not started
@@ -98,253 +98,253 @@ an alert is open (human_study/al_v2/gap_1208/arvar2/alert): refused until a pers
      list: ledger: absent
      list: release file: there
    stop exit 0
-     | 2026-12-30 05:00:47 ARVAR2 stop (pid 398061): walk O: stop while the lane waits for its placeholder
+     | 2026-12-30 05:14:58 ARVAR2 stop (pid 443019): walk O: stop while the lane waits for its placeholder
      |    before: window p110 flexion: not started
      |    before: window p036 LB_left: not started
      |    before: read: not used (no read marker, no study file)
      |    before: lane log: absent (the lane never began)
      |    before: ledger: absent
      |    before: release file: there
-     | 2026-12-30 05:00:47 alert file written
-     | 2026-12-30 05:00:47 session biocage_arvar2_start_standin stopped
-     | 2026-12-30 05:00:47 session biocage_arvar2_standin stopped
-     | 2026-12-30 05:00:49 no session, no process of the three programs, no launcher and no solver of the two windows, on two looks in a row
-     | 2026-12-30 05:00:49 placeholders: QUEUED: hold_biocage_arvar2_standin queued. It ends by itself when the scheduler admits it (its session is gone) and holds no thread until then; not waited for. Before the study is started again, see that it i
+     | 2026-12-30 05:14:58 alert file written
+     | 2026-12-30 05:14:58 session biocage_arvar2_start_standin stopped
+     | 2026-12-30 05:14:58 session biocage_arvar2_standin stopped
+     | 2026-12-30 05:14:59 no session, no process of the three programs, no launcher and no solver of the two windows, on two looks in a row
+     | 2026-12-30 05:14:59 placeholders: QUEUED: hold_biocage_arvar2_standin queued. It ends by itself when the scheduler admits it (its session is gone) and holds no thread until then; not waited for. Before the study is started again, see that it i
      |    after: window p110 flexion: not started
      |    after: window p036 LB_left: not started
      |    after: read: not used (no read marker, no study file)
      |    after: lane log: absent (the lane never began)
      |    after: ledger: absent
      |    after: release file: there
-     |    after: alert: 2026-12-30 05:00:47 stopped from outside by ops/arvar2_stop.sh: walk O: stop while the lane waits for its placeholder
-     | 2026-12-30 05:00:49 the alert stays. Removing it lets the starter or the foreman's restart block go on: a stopped window is not run again, the steps that are left run, then the ONE read. Keep the alert to keep the study stopped
-     | 2026-12-30 05:00:49 ARVAR2 STOP DONE placeholders queued
+     |    after: alert: 2026-12-30 05:14:58 stopped from outside by ops/arvar2_stop.sh: walk O: stop while the lane waits for its placeholder
+     | 2026-12-30 05:14:59 the alert stays. Removing it lets the starter or the foreman's restart block go on: a stopped window is not run again, the steps that are left run, then the ONE read. Keep the alert to keep the study stopped
+     | 2026-12-30 05:14:59 ARVAR2 STOP DONE placeholders queued
    processes with the stand-in root as folder: 0; sessions: 
-   lane log absent; ledger absent; start marks 1; end records 0; read calls 0; all.done no; alert yes: 2026-12-30 05:00:47 stopped from outside by ops/arvar2_stop.sh: walk O: stop while the lan
+   lane log absent; ledger absent; start marks 1; end records 0; read calls 0; all.done no; alert yes: 2026-12-30 05:14:58 stopped from outside by ops/arvar2_stop.sh: walk O: stop while the lan
    after the scheduler admits the placeholder:
      list: placeholder: hold_biocage_arvar2_standin running
-     list: alert: 2026-12-30 05:00:47 stopped from outside by ops/arvar2_stop.sh: walk O: stop while the lane waits for its placeholder
-   lane log absent; ledger absent; start marks 1; end records 0; read calls 0; all.done no; alert yes: 2026-12-30 05:00:47 stopped from outside by ops/arvar2_stop.sh: walk O: stop while the lan
+     list: alert: 2026-12-30 05:14:58 stopped from outside by ops/arvar2_stop.sh: walk O: stop while the lane waits for its placeholder
+   lane log absent; ledger absent; start marks 1; end records 0; read calls 0; all.done no; alert yes: 2026-12-30 05:14:58 stopped from outside by ops/arvar2_stop.sh: walk O: stop while the lan
 == P a window runs: stop
      list: root <scratch>/arvar2_walk/rP
      list: sessions: biocage_arvar2_start_standin biocage_arvar2_standin 
-     list: process: starter 398885 
-     list: process: inner 398917 biocage_arvar2_standin
-     list: process: lane 398942 
-     list: process: launcher 398966 p110 (timeout parent)
-     list: process: launcher 398968 p110
-     list: process: solver 398985 p110/w_flexion
+     list: process: starter 443624 
+     list: process: inner 443653 biocage_arvar2_standin
+     list: process: lane 443679 
+     list: process: launcher 443708 p110 (timeout parent)
+     list: process: launcher 443710 p110
+     list: process: solver 443729 p110/w_flexion
      list: placeholder: hold_biocage_arvar2_standin running
      list: window p110 flexion: started, NO end record; the lane will mark it interrupted and NOT run it again
      list: window p036 LB_left: not started
      list: read: not used (no read marker, no study file)
-     list: lane log: there (2 lines; last: 12-30 05:00 p110 flexion start on GPU 3 (cap 243 s; used 0 of 576 s))
+     list: lane log: there (2 lines; last: 12-30 05:15 p110 flexion start on GPU 3 (cap 243 s; used 0 of 576 s))
      list: ledger: 1 START, 0 END
      list: release file: there
    stop exit 0
-     | 2026-12-30 05:00:56 ARVAR2 stop (pid 399066): walk P: stop while the first window runs
+     | 2026-12-30 05:15:07 ARVAR2 stop (pid 443822): walk P: stop while the first window runs
      |    before: window p110 flexion: started, NO end record; the lane will mark it interrupted and NOT run it again
      |    before: window p036 LB_left: not started
      |    before: read: not used (no read marker, no study file)
-     |    before: lane log: there (2 lines; last: 12-30 05:00 p110 flexion start on GPU 3 (cap 243 s; used 0 of 576 s))
+     |    before: lane log: there (2 lines; last: 12-30 05:15 p110 flexion start on GPU 3 (cap 243 s; used 0 of 576 s))
      |    before: ledger: 1 START, 0 END
      |    before: release file: there
-     | 2026-12-30 05:00:56 alert file written
-     | 2026-12-30 05:00:56 session biocage_arvar2_start_standin stopped
-     | 2026-12-30 05:00:56 session biocage_arvar2_standin stopped
-     | 2026-12-30 05:00:56    kill_febio.sh: kill 398985 <scratch>/arvar2_walk/rP/human_study/al_v2/pilot_arvarr/p110/w_flexion
-     | 2026-12-30 05:00:56 waiting for the end of:  2 launcher 1 solver 
-     | 2026-12-30 05:00:59 no session, no process of the three programs, no launcher and no solver of the two windows, on two looks in a row
-     | 2026-12-30 05:01:02 placeholders: none in the queue and none running
+     | 2026-12-30 05:15:07 alert file written
+     | 2026-12-30 05:15:07 session biocage_arvar2_start_standin stopped
+     | 2026-12-30 05:15:07 session biocage_arvar2_standin stopped
+     | 2026-12-30 05:15:07    kill_febio.sh: kill 443729 <scratch>/arvar2_walk/rP/human_study/al_v2/pilot_arvarr/p110/w_flexion
+     | 2026-12-30 05:15:07 waiting for the end of:  2 launcher 1 solver 
+     | 2026-12-30 05:15:09 no session, no process of the three programs, no launcher and no solver of the two windows, on two looks in a row
+     | 2026-12-30 05:15:12 placeholders: none in the queue and none running
      |    after: window p110 flexion: started, end record there ({"normal":true,"wall_s":1.0}); the lane will NOT run it again
      |    after: window p036 LB_left: not started
      |    after: read: not used (no read marker, no study file)
-     |    after: lane log: there (2 lines; last: 12-30 05:00 p110 flexion start on GPU 3 (cap 243 s; used 0 of 576 s))
+     |    after: lane log: there (2 lines; last: 12-30 05:15 p110 flexion start on GPU 3 (cap 243 s; used 0 of 576 s))
      |    after: ledger: 1 START, 0 END
      |    after: release file: there
-     |    after: alert: 2026-12-30 05:00:56 stopped from outside by ops/arvar2_stop.sh: walk P: stop while the first window runs
-     | 2026-12-30 05:01:02 the alert stays. Removing it lets the starter or the foreman's restart block go on: a stopped window is not run again, the steps that are left run, then the ONE read. Keep the alert to keep the study stopped
-     | 2026-12-30 05:01:02 ARVAR2 STOP DONE placeholders none
+     |    after: alert: 2026-12-30 05:15:07 stopped from outside by ops/arvar2_stop.sh: walk P: stop while the first window runs
+     | 2026-12-30 05:15:12 the alert stays. Removing it lets the starter or the foreman's restart block go on: a stopped window is not run again, the steps that are left run, then the ONE read. Keep the alert to keep the study stopped
+     | 2026-12-30 05:15:12 ARVAR2 STOP DONE placeholders none
    processes with the stand-in root as folder: 0; sessions: 
-   lane log THERE; ledger THERE; start marks 2; end records 1; read calls 0; all.done no; alert yes: 2026-12-30 05:00:56 stopped from outside by ops/arvar2_stop.sh: walk P: stop while the fir
+   lane log THERE; ledger THERE; start marks 2; end records 1; read calls 0; all.done no; alert yes: 2026-12-30 05:15:07 stopped from outside by ops/arvar2_stop.sh: walk P: stop while the fir
 == V after P the alert is removed and the starter started again: what the study does
    lane log THERE; ledger THERE; start marks 3; end records 2; read calls 1; all.done yes; alert absent
    lane log:
-     12-30 05:00 ARVAR2 lane start (budget 576 s, used 0 s; caps add up to 31860 s)
-     12-30 05:00 p110 flexion start on GPU 3 (cap 243 s; used 0 of 576 s)
-     12-30 05:01 ARVAR2 lane start (budget 576 s, used 243 s; caps add up to 31860 s)
-     12-30 05:01 p110 flexion already has an end record
-     12-30 05:01 p036 LB_left start on GPU 3 (cap 75 s; used 243 of 576 s)
-     12-30 05:01 p036 LB_left ended (h47 exit 0): {"normal":true,"wall_s":1.0}
-     12-30 05:01 ARVAR2 used 245 s of 576 s
-     12-30 05:01 ARVAR2 ALL DONE
-   ledger: START win_p110_flexion 1798578054 243;START win_p036_LB_left 1798578062 75;END win_p036_LB_left 1798578064 2;
+     12-30 05:15 ARVAR2 lane start (budget 576 s, used 0 s; caps add up to 31860 s)
+     12-30 05:15 p110 flexion start on GPU 3 (cap 243 s; used 0 of 576 s)
+     12-30 05:15 ARVAR2 lane start (budget 576 s, used 243 s; caps add up to 31860 s)
+     12-30 05:15 p110 flexion already has an end record
+     12-30 05:15 p036 LB_left start on GPU 3 (cap 75 s; used 243 of 576 s)
+     12-30 05:15 p036 LB_left ended (h47 exit 0): {"normal":true,"wall_s":1.0}
+     12-30 05:15 ARVAR2 used 245 s of 576 s
+     12-30 05:15 ARVAR2 ALL DONE
+   ledger: START win_p110_flexion 1798578904 243;START win_p036_LB_left 1798578912 75;END win_p036_LB_left 1798578914 2;
 == Q the launcher waits before the solver (launch lock): stop in that stretch
    start mark at the stop: absent
      list: root <scratch>/arvar2_walk/rQ
      list: sessions: biocage_arvar2_start_standin biocage_arvar2_standin 
-     list: process: starter 400358 
-     list: process: inner 400388 biocage_arvar2_standin
-     list: process: lane 400413 
-     list: process: launcher 400450 p110 (timeout parent)
-     list: process: launcher 400452 p110
+     list: process: starter 445294 
+     list: process: inner 445325 biocage_arvar2_standin
+     list: process: lane 445350 
+     list: process: launcher 445379 p110 (timeout parent)
+     list: process: launcher 445381 p110
      list: placeholder: hold_biocage_arvar2_standin running
      list: window p110 flexion: not started
      list: window p036 LB_left: not started
      list: read: not used (no read marker, no study file)
-     list: lane log: there (2 lines; last: 12-30 05:01 p110 flexion start on GPU 3 (cap 243 s; used 0 of 576 s))
+     list: lane log: there (2 lines; last: 12-30 05:15 p110 flexion start on GPU 3 (cap 243 s; used 0 of 576 s))
      list: ledger: 1 START, 0 END
      list: release file: there
    stop exit 0
-     | 2026-12-30 05:01:14 ARVAR2 stop (pid 400538): walk Q: stop while the launcher waits before the solver
+     | 2026-12-30 05:15:24 ARVAR2 stop (pid 445473): walk Q: stop while the launcher waits before the solver
      |    before: window p110 flexion: not started
      |    before: window p036 LB_left: not started
      |    before: read: not used (no read marker, no study file)
-     |    before: lane log: there (2 lines; last: 12-30 05:01 p110 flexion start on GPU 3 (cap 243 s; used 0 of 576 s))
+     |    before: lane log: there (2 lines; last: 12-30 05:15 p110 flexion start on GPU 3 (cap 243 s; used 0 of 576 s))
      |    before: ledger: 1 START, 0 END
      |    before: release file: there
-     | 2026-12-30 05:01:14 alert file written
-     | 2026-12-30 05:01:14 session biocage_arvar2_start_standin stopped
-     | 2026-12-30 05:01:14 session biocage_arvar2_standin stopped
-     | 2026-12-30 05:01:14 waiting for the end of:  2 launcher  (a launcher without a solver: waiting for the solver; the launcher is not ended)
-     | 2026-12-30 05:01:19 waiting for the end of:  2 launcher  (a launcher without a solver: waiting for the solver; the launcher is not ended)
-     | 2026-12-30 05:01:22    kill_febio.sh: kill 400979 <scratch>/arvar2_walk/rQ/human_study/al_v2/pilot_arvarr/p110/w_flexion
-     | 2026-12-30 05:01:22 waiting for the end of:  2 launcher 1 solver 
-     | 2026-12-30 05:01:24 no session, no process of the three programs, no launcher and no solver of the two windows, on two looks in a row
-     | 2026-12-30 05:01:27 placeholders: none in the queue and none running
+     | 2026-12-30 05:15:24 alert file written
+     | 2026-12-30 05:15:24 session biocage_arvar2_start_standin stopped
+     | 2026-12-30 05:15:24 session biocage_arvar2_standin stopped
+     | 2026-12-30 05:15:24 waiting for the end of:  2 launcher  (a launcher without a solver: waiting for the solver; the launcher is not ended)
+     | 2026-12-30 05:15:29 waiting for the end of:  2 launcher  (a launcher without a solver: waiting for the solver; the launcher is not ended)
+     | 2026-12-30 05:15:32    kill_febio.sh: kill 445991 <scratch>/arvar2_walk/rQ/human_study/al_v2/pilot_arvarr/p110/w_flexion
+     | 2026-12-30 05:15:32 waiting for the end of:  2 launcher 1 solver 
+     | 2026-12-30 05:15:34 no session, no process of the three programs, no launcher and no solver of the two windows, on two looks in a row
+     | 2026-12-30 05:15:37 placeholders: none in the queue and none running
      |    after: window p110 flexion: started, end record there ({"normal":true,"wall_s":1.0}); the lane will NOT run it again
      |    after: window p036 LB_left: not started
      |    after: read: not used (no read marker, no study file)
-     |    after: lane log: there (2 lines; last: 12-30 05:01 p110 flexion start on GPU 3 (cap 243 s; used 0 of 576 s))
+     |    after: lane log: there (2 lines; last: 12-30 05:15 p110 flexion start on GPU 3 (cap 243 s; used 0 of 576 s))
      |    after: ledger: 1 START, 0 END
      |    after: release file: there
-     |    after: alert: 2026-12-30 05:01:14 stopped from outside by ops/arvar2_stop.sh: walk Q: stop while the launcher waits before the solver
-     | 2026-12-30 05:01:27 the alert stays. Removing it lets the starter or the foreman's restart block go on: a stopped window is not run again, the steps that are left run, then the ONE read. Keep the alert to keep the study stopped
-     | 2026-12-30 05:01:27 ARVAR2 STOP DONE placeholders none
+     |    after: alert: 2026-12-30 05:15:24 stopped from outside by ops/arvar2_stop.sh: walk Q: stop while the launcher waits before the solver
+     | 2026-12-30 05:15:37 the alert stays. Removing it lets the starter or the foreman's restart block go on: a stopped window is not run again, the steps that are left run, then the ONE read. Keep the alert to keep the study stopped
+     | 2026-12-30 05:15:37 ARVAR2 STOP DONE placeholders none
    processes with the stand-in root as folder: 0; sessions: 
-   lane log THERE; ledger THERE; start marks 2; end records 1; read calls 0; all.done no; alert yes: 2026-12-30 05:01:14 stopped from outside by ops/arvar2_stop.sh: walk Q: stop while the lau
+   lane log THERE; ledger THERE; start marks 2; end records 1; read calls 0; all.done no; alert yes: 2026-12-30 05:15:24 stopped from outside by ops/arvar2_stop.sh: walk Q: stop while the lau
 == R1 the read runs, before its read marker: stop
      list: root <scratch>/arvar2_walk/rR1
      list: sessions: biocage_arvar2_start_standin biocage_arvar2_read_standin 
-     list: process: starter 401698 
-     list: process: inner 401979 biocage_arvar2_read_standin
-     list: process: read 402009 
+     list: process: starter 446557 
+     list: process: inner 446928 biocage_arvar2_read_standin
+     list: process: read 446955 
      list: placeholder: hold_biocage_arvar2_standin running
      list: placeholder: hold_biocage_arvar2_read_standin running
      list: window p110 flexion: started, end record there ({"normal":true,"wall_s":1.0}); the lane will NOT run it again
      list: window p036 LB_left: started, end record there ({"normal":true,"wall_s":1.0}); the lane will NOT run it again
      list: read: not used (no read marker, no study file); its launcher log is there without a done-marker, so the starter will NOT start the read by itself: a person decides
-     list: lane log: there (7 lines; last: 12-30 05:01 ARVAR2 ALL DONE)
+     list: lane log: there (7 lines; last: 12-30 05:15 ARVAR2 ALL DONE)
      list: ledger: 2 START, 2 END
      list: release file: there
-     list: lane.done: 2026-12-30 05:01:33
+     list: lane.done: 2026-12-30 05:15:42
    stop exit 0
-     | 2026-12-30 05:01:35 ARVAR2 stop (pid 402101): walk R1: stop before the read marker
+     | 2026-12-30 05:15:44 ARVAR2 stop (pid 447073): walk R1: stop before the read marker
      |    before: window p110 flexion: started, end record there ({"normal":true,"wall_s":1.0}); the lane will NOT run it again
      |    before: window p036 LB_left: started, end record there ({"normal":true,"wall_s":1.0}); the lane will NOT run it again
      |    before: read: not used (no read marker, no study file); its launcher log is there without a done-marker, so the starter will NOT start the read by itself: a person decides
-     |    before: lane log: there (7 lines; last: 12-30 05:01 ARVAR2 ALL DONE)
+     |    before: lane log: there (7 lines; last: 12-30 05:15 ARVAR2 ALL DONE)
      |    before: ledger: 2 START, 2 END
      |    before: release file: there
-     |    before: lane.done: 2026-12-30 05:01:33
-     | 2026-12-30 05:01:35 alert file written
-     | 2026-12-30 05:01:35 session biocage_arvar2_start_standin stopped
-     | 2026-12-30 05:01:35 session biocage_arvar2_read_standin stopped
-     | 2026-12-30 05:01:36 no session, no process of the three programs, no launcher and no solver of the two windows, on two looks in a row
-     | 2026-12-30 05:01:39 placeholders: none in the queue and none running
+     |    before: lane.done: 2026-12-30 05:15:42
+     | 2026-12-30 05:15:44 alert file written
+     | 2026-12-30 05:15:44 session biocage_arvar2_start_standin stopped
+     | 2026-12-30 05:15:44 session biocage_arvar2_read_standin stopped
+     | 2026-12-30 05:15:45 no session, no process of the three programs, no launcher and no solver of the two windows, on two looks in a row
+     | 2026-12-30 05:15:48 placeholders: none in the queue and none running
      |    after: window p110 flexion: started, end record there ({"normal":true,"wall_s":1.0}); the lane will NOT run it again
      |    after: window p036 LB_left: started, end record there ({"normal":true,"wall_s":1.0}); the lane will NOT run it again
      |    after: read: not used (no read marker, no study file); its launcher log is there without a done-marker, so the starter will NOT start the read by itself: a person decides
-     |    after: lane log: there (7 lines; last: 12-30 05:01 ARVAR2 ALL DONE)
+     |    after: lane log: there (7 lines; last: 12-30 05:15 ARVAR2 ALL DONE)
      |    after: ledger: 2 START, 2 END
      |    after: release file: there
-     |    after: lane.done: 2026-12-30 05:01:33
-     |    after: alert: 2026-12-30 05:01:35 stopped from outside by ops/arvar2_stop.sh: walk R1: stop before the read marker
-     | 2026-12-30 05:01:39 the alert stays. Removing it lets the starter or the foreman's restart block go on: a stopped window is not run again, the steps that are left run, then the ONE read. Keep the alert to keep the study stopped
-     | 2026-12-30 05:01:39 ARVAR2 STOP DONE placeholders none
+     |    after: lane.done: 2026-12-30 05:15:42
+     |    after: alert: 2026-12-30 05:15:44 stopped from outside by ops/arvar2_stop.sh: walk R1: stop before the read marker
+     | 2026-12-30 05:15:48 the alert stays. Removing it lets the starter or the foreman's restart block go on: a stopped window is not run again, the steps that are left run, then the ONE read. Keep the alert to keep the study stopped
+     | 2026-12-30 05:15:48 ARVAR2 STOP DONE placeholders none
    processes with the stand-in root as folder: 0; sessions: 
-   lane log THERE; ledger THERE; start marks 3; end records 2; read calls 0; all.done no; alert yes: 2026-12-30 05:01:35 stopped from outside by ops/arvar2_stop.sh: walk R1: stop before the r
+   lane log THERE; ledger THERE; start marks 3; end records 2; read calls 0; all.done no; alert yes: 2026-12-30 05:15:44 stopped from outside by ops/arvar2_stop.sh: walk R1: stop before the r
    V1 after R1 the alert is removed and the starter started again:
-   lane log THERE; ledger THERE; start marks 3; end records 2; read calls 0; all.done no; alert yes: 2026-12-30 05:01:39 the read session ended without a done-marker in human_study/al_v2/gap_
+   lane log THERE; ledger THERE; start marks 3; end records 2; read calls 0; all.done no; alert yes: 2026-12-30 05:15:49 the read session ended without a done-marker in human_study/al_v2/gap_
 == R2 the read runs, after its read marker: stop
    stop exit 0
-     | 2026-12-30 05:01:46 ARVAR2 stop (pid 403206): walk R2: stop after the read marker
+     | 2026-12-30 05:15:55 ARVAR2 stop (pid 448082): walk R2: stop after the read marker
      |    before: window p110 flexion: started, end record there ({"normal":true,"wall_s":1.0}); the lane will NOT run it again
      |    before: window p036 LB_left: started, end record there ({"normal":true,"wall_s":1.0}); the lane will NOT run it again
      |    before: read: THE ONE READ IS USED (read marker there, no study file): a person decides
-     |    before: lane log: there (7 lines; last: 12-30 05:01 ARVAR2 ALL DONE)
+     |    before: lane log: there (7 lines; last: 12-30 05:15 ARVAR2 ALL DONE)
      |    before: ledger: 2 START, 2 END
      |    before: release file: there
-     |    before: lane.done: 2026-12-30 05:01:45
-     | 2026-12-30 05:01:46 alert file written
-     | 2026-12-30 05:01:46 session biocage_arvar2_start_standin stopped
-     | 2026-12-30 05:01:46 session biocage_arvar2_read_standin stopped
-     | 2026-12-30 05:01:47 no session, no process of the three programs, no launcher and no solver of the two windows, on two looks in a row
-     | 2026-12-30 05:01:50 placeholders: none in the queue and none running
+     |    before: lane.done: 2026-12-30 05:15:54
+     | 2026-12-30 05:15:55 alert file written
+     | 2026-12-30 05:15:55 session biocage_arvar2_start_standin stopped
+     | 2026-12-30 05:15:55 session biocage_arvar2_read_standin stopped
+     | 2026-12-30 05:15:56 no session, no process of the three programs, no launcher and no solver of the two windows, on two looks in a row
+     | 2026-12-30 05:15:59 placeholders: none in the queue and none running
      |    after: window p110 flexion: started, end record there ({"normal":true,"wall_s":1.0}); the lane will NOT run it again
      |    after: window p036 LB_left: started, end record there ({"normal":true,"wall_s":1.0}); the lane will NOT run it again
      |    after: read: THE ONE READ IS USED (read marker there, no study file): a person decides
-     |    after: lane log: there (7 lines; last: 12-30 05:01 ARVAR2 ALL DONE)
+     |    after: lane log: there (7 lines; last: 12-30 05:15 ARVAR2 ALL DONE)
      |    after: ledger: 2 START, 2 END
      |    after: release file: there
-     |    after: lane.done: 2026-12-30 05:01:45
-     |    after: alert: 2026-12-30 05:01:46 stopped from outside by ops/arvar2_stop.sh: walk R2: stop after the read marker
-     | 2026-12-30 05:01:50 the alert stays. Removing it lets the starter or the foreman's restart block go on: a stopped window is not run again, the steps that are left run, then the ONE read. Keep the alert to keep the study stopped
-     | 2026-12-30 05:01:50 ARVAR2 STOP DONE placeholders none
+     |    after: lane.done: 2026-12-30 05:15:54
+     |    after: alert: 2026-12-30 05:15:55 stopped from outside by ops/arvar2_stop.sh: walk R2: stop after the read marker
+     | 2026-12-30 05:15:59 the alert stays. Removing it lets the starter or the foreman's restart block go on: a stopped window is not run again, the steps that are left run, then the ONE read. Keep the alert to keep the study stopped
+     | 2026-12-30 05:15:59 ARVAR2 STOP DONE placeholders none
    processes with the stand-in root as folder: 0; sessions: 
-   lane log THERE; ledger THERE; start marks 3; end records 2; read calls 1; all.done no; alert yes: 2026-12-30 05:01:46 stopped from outside by ops/arvar2_stop.sh: walk R2: stop after the re
+   lane log THERE; ledger THERE; start marks 3; end records 2; read calls 1; all.done no; alert yes: 2026-12-30 05:15:55 stopped from outside by ops/arvar2_stop.sh: walk R2: stop after the re
    V2 after R2 the alert is removed and the starter started again:
-   lane log THERE; ledger THERE; start marks 3; end records 2; read calls 1; all.done no; alert yes: 2026-12-30 05:01:50 the read session ended without a done-marker in human_study/al_v2/gap_
+   lane log THERE; ledger THERE; start marks 3; end records 2; read calls 1; all.done no; alert yes: 2026-12-30 05:16:00 the read session ended without a done-marker in human_study/al_v2/gap_
 == X a placeholder that does not end (stand-in scheduler keeps it running): exit 4
    stop exit 4
-     | 2026-12-30 05:01:53 ARVAR2 stop (pid 403986): walk X: a placeholder that stays running
+     | 2026-12-30 05:16:02 ARVAR2 stop (pid 448839): walk X: a placeholder that stays running
      |    before: window p110 flexion: not started
      |    before: window p036 LB_left: not started
      |    before: read: not used (no read marker, no study file)
      |    before: lane log: absent (the lane never began)
      |    before: ledger: absent
      |    before: release file: absent or empty
-     | 2026-12-30 05:01:53 alert file written
-     | 2026-12-30 05:01:53 session biocage_arvar2_start_standin stopped
-     | 2026-12-30 05:01:54 no session, no process of the three programs, no launcher and no solver of the two windows, on two looks in a row
-     | 2026-12-30 05:02:06 placeholders: STILL RUNNING after 12 s: hold_biocage_arvar2_standin running. A person looks (gpusched status)
+     | 2026-12-30 05:16:02 alert file written
+     | 2026-12-30 05:16:02 session biocage_arvar2_start_standin stopped
+     | 2026-12-30 05:16:03 no session, no process of the three programs, no launcher and no solver of the two windows, on two looks in a row
+     | 2026-12-30 05:16:15 placeholders: STILL RUNNING after 12 s: hold_biocage_arvar2_standin running. A person looks (gpusched status)
      |    after: window p110 flexion: not started
      |    after: window p036 LB_left: not started
      |    after: read: not used (no read marker, no study file)
      |    after: lane log: absent (the lane never began)
      |    after: ledger: absent
      |    after: release file: absent or empty
-     |    after: alert: 2026-12-30 05:01:53 stopped from outside by ops/arvar2_stop.sh: walk X: a placeholder that stays running
-     | 2026-12-30 05:02:06 the alert stays. Removing it lets the starter or the foreman's restart block go on: a stopped window is not run again, the steps that are left run, then the ONE read. Keep the alert to keep the study stopped
-     | 2026-12-30 05:02:06 ARVAR2 STOP DONE placeholders running
+     |    after: alert: 2026-12-30 05:16:02 stopped from outside by ops/arvar2_stop.sh: walk X: a placeholder that stays running
+     | 2026-12-30 05:16:15 the alert stays. Removing it lets the starter or the foreman's restart block go on: a stopped window is not run again, the steps that are left run, then the ONE read. Keep the alert to keep the study stopped
+     | 2026-12-30 05:16:15 ARVAR2 STOP DONE placeholders running
 == R0 the read session waits for its placeholder (queued): stop
    stop exit 0
-     | 2026-12-30 05:02:12 ARVAR2 stop (pid 405269): walk R0: stop while the read waits for its placeholder
+     | 2026-12-30 05:16:21 ARVAR2 stop (pid 450112): walk R0: stop while the read waits for its placeholder
      |    before: window p110 flexion: started, end record there ({"normal":true,"wall_s":1.0}); the lane will NOT run it again
      |    before: window p036 LB_left: started, end record there ({"normal":true,"wall_s":1.0}); the lane will NOT run it again
      |    before: read: not used (no read marker, no study file); its launcher log is there without a done-marker, so the starter will NOT start the read by itself: a person decides
-     |    before: lane log: there (7 lines; last: 12-30 05:02 ARVAR2 ALL DONE)
+     |    before: lane log: there (7 lines; last: 12-30 05:16 ARVAR2 ALL DONE)
      |    before: ledger: 2 START, 2 END
      |    before: release file: there
-     |    before: lane.done: 2026-12-30 05:02:11
-     | 2026-12-30 05:02:12 alert file written
-     | 2026-12-30 05:02:12 session biocage_arvar2_start_standin stopped
-     | 2026-12-30 05:02:12 session biocage_arvar2_read_standin stopped
-     | 2026-12-30 05:02:13 no session, no process of the three programs, no launcher and no solver of the two windows, on two looks in a row
-     | 2026-12-30 05:02:14 placeholders: QUEUED: hold_biocage_arvar2_read_standin queued. It ends by itself when the scheduler admits it (its session is gone) and holds no thread until then; not waited for. Before the study is started again, see that
+     |    before: lane.done: 2026-12-30 05:16:20
+     | 2026-12-30 05:16:21 alert file written
+     | 2026-12-30 05:16:21 session biocage_arvar2_start_standin stopped
+     | 2026-12-30 05:16:21 session biocage_arvar2_read_standin stopped
+     | 2026-12-30 05:16:23 no session, no process of the three programs, no launcher and no solver of the two windows, on two looks in a row
+     | 2026-12-30 05:16:23 placeholders: QUEUED: hold_biocage_arvar2_read_standin queued. It ends by itself when the scheduler admits it (its session is gone) and holds no thread until then; not waited for. Before the study is started again, see that
      |    after: window p110 flexion: started, end record there ({"normal":true,"wall_s":1.0}); the lane will NOT run it again
      |    after: window p036 LB_left: started, end record there ({"normal":true,"wall_s":1.0}); the lane will NOT run it again
      |    after: read: not used (no read marker, no study file); its launcher log is there without a done-marker, so the starter will NOT start the read by itself: a person decides
-     |    after: lane log: there (7 lines; last: 12-30 05:02 ARVAR2 ALL DONE)
+     |    after: lane log: there (7 lines; last: 12-30 05:16 ARVAR2 ALL DONE)
      |    after: ledger: 2 START, 2 END
      |    after: release file: there
-     |    after: lane.done: 2026-12-30 05:02:11
-     |    after: alert: 2026-12-30 05:02:12 stopped from outside by ops/arvar2_stop.sh: walk R0: stop while the read waits for its placeholder
-     | 2026-12-30 05:02:15 the alert stays. Removing it lets the starter or the foreman's restart block go on: a stopped window is not run again, the steps that are left run, then the ONE read. Keep the alert to keep the study stopped
-     | 2026-12-30 05:02:15 ARVAR2 STOP DONE placeholders queued
+     |    after: lane.done: 2026-12-30 05:16:20
+     |    after: alert: 2026-12-30 05:16:21 stopped from outside by ops/arvar2_stop.sh: walk R0: stop while the read waits for its placeholder
+     | 2026-12-30 05:16:23 the alert stays. Removing it lets the starter or the foreman's restart block go on: a stopped window is not run again, the steps that are left run, then the ONE read. Keep the alert to keep the study stopped
+     | 2026-12-30 05:16:23 ARVAR2 STOP DONE placeholders queued
    processes with the stand-in root as folder: 0; sessions: 
-   lane log THERE; ledger THERE; start marks 3; end records 2; read calls 0; all.done no; alert yes: 2026-12-30 05:02:12 stopped from outside by ops/arvar2_stop.sh: walk R0: stop while the re
+   lane log THERE; ledger THERE; start marks 3; end records 2; read calls 0; all.done no; alert yes: 2026-12-30 05:16:21 stopped from outside by ops/arvar2_stop.sh: walk R0: stop while the re
 == isolation: the real study after the walks
    real starter process 67426: alive; real session: alive; real alert: absent; real folder: release_item101 start.lock start.log 
    real scheduler lines with arvar2: 0
-WALK4 ARVAR2 END 2026-12-30 05:02:15
+WALK4 ARVAR2 END 2026-12-30 05:16:23

@@ -19,7 +19,8 @@ How the production code is reached
   - the stop from outside is ONE program for every phase (ops/arvar2_stop.sh; registration amendments 2 to 4): alert file first and never
     overwritten, the three sessions by their exact names, one loop that ends only after two clean looks in a row, the solver ended through
     scripts/5_compute/kill_febio.sh only, the launcher never ended, a queued placeholder reported and not waited for; it removes no file,
-    writes no done-marker and never touches the release file.
+    writes no done-marker and never touches the release file; a scheduler that cannot be read is never taken as "no placeholder";
+  - a window stopped from outside (no error line, no watchdog word in its log) never gives 'not_computable' under the unchanged window rule.
 
 Not covered: the stop program's loop with live sessions, launchers and solvers (walked on stand-ins on 2026-12-30, fourth walk: every phase; a
 real solver was never stopped by it); the stand-in launchers of the walk; the read of real window logs (ops/muramp_read.py has its own tests); what h47 does; the
@@ -33,6 +34,7 @@ RD = os.path.join(E, 'ops', 'arvar_read.py'); RD2 = os.path.join(E, 'ops', 'arva
 LN = os.path.join(E, 'ops', 'arvar_lane.sh'); LN2 = os.path.join(E, 'ops', 'arvar2_lane.sh'); ST2 = os.path.join(E, 'ops', 'arvar2_start.sh')
 SP2 = os.path.join(E, 'ops', 'arvar2_stop.sh')
 mr = extract(os.path.join(E, 'ops', 'muramp_read.py'), ['crossing'])
+wo = extract(RD, ['DRIFT', 'ANSWERED', 'insertion_state', 'window_outcome'], inject=dict(crossing=mr.crossing))
 rd = extract(RD, ['ROT', 'ONSET_MM', 'U_READ', 'ANSWERED', 'reading_band', 'bands_overlap', 'order_vs_flexion', 'calibration'], inject=dict(crossing=mr.crossing))
 a2 = extract(RD2, ['REF', 'REF2', 'ORDER_NAME', 'study_verdict', 'order_vs_reference', 'order_count'], inject=dict(AR=types.SimpleNamespace(order_vs_flexion=rd.order_vs_flexion)),
              allow_calls=('REF2', 'ORDER_NAME'))
@@ -142,7 +144,7 @@ def test_stop_program_words():
 
 
 def _stop(root, bindir, *args):
-    env = dict(os.environ, ARVAR_PLATFORM=root, PATH=bindir + os.pathsep + os.environ['PATH'])
+    env = dict(os.environ, ARVAR_PLATFORM=root, PATH=bindir + os.pathsep + os.environ['PATH'], ARVAR_STANDIN_SFX='_standin_t%d' % os.getpid())   # own session names: tmux names are machine-wide
     r = subprocess.run(['bash', SP2] + list(args), env=env, capture_output=True, text=True, timeout=60)
     return r.returncode, r.stdout + r.stderr
 
@@ -153,11 +155,13 @@ def test_stop_program_on_an_empty_stand_in():
     with tempfile.TemporaryDirectory() as d:
         root = os.path.join(d, 'root'); b = os.path.join(d, 'bin'); M = os.path.join(root, 'human_study/al_v2/gap_1208/arvar2'); os.makedirs(os.path.dirname(M)); os.makedirs(b)
         q = os.path.join(d, 'queued')
-        open(os.path.join(b, 'gpusched'), 'w').write('#!/bin/bash\necho "=== 佇列 ==="\n[ -f %s ] && echo "  biocage        hold_biocage_arvar2_standin cpu thr=6"\n'
-                                                     'echo "=== 執行中 ==="\necho "=== 已完成 ==="\necho "  biocage        hold_biocage_arvar2_standin pid=1 cpu 存活"\n' % q)
+        open(os.path.join(b, 'gpusched'), 'w').write('#!/bin/bash\necho "=== 佇列 ==="\n[ -f %s ] && echo "  biocage        hold_biocage_arvar2_standin_t%d cpu thr=6"\n'
+                                                     'echo "=== 執行中 ==="\necho "=== 已完成 ==="\necho "  biocage        hold_biocage_arvar2_standin_t%d pid=1 cpu 存活"\n' % (q, os.getpid(), os.getpid()))
         os.chmod(os.path.join(b, 'gpusched'), 0o755)
         rc, o = _stop(root, b, 'stop', 'a reason that is long enough'); assert rc == 2 and 'not a stand-in folder' in o          # the switch is refused without the stand-in mark
         open(os.path.join(root, 'THIS_IS_A_STAND_IN'), 'w').close()
+        r = subprocess.run(['bash', SP2, 'list'], env=dict(os.environ, PATH=b + os.pathsep + os.environ['PATH'], ARVAR_PLATFORM=root, ARVAR_STANDIN_SFX=''), capture_output=True, text=True); assert r.returncode == 0 and 'root ' + os.path.realpath(root) in r.stdout   # empty = the default ending
+        r = subprocess.run(['bash', SP2, 'list'], env=dict(os.environ, PATH=b + os.pathsep + os.environ['PATH'], ARVAR_PLATFORM=root, ARVAR_STANDIN_SFX='x'), capture_output=True, text=True); assert r.returncode == 2 and 'must begin with _standin' in r.stdout
         for a in ((), ('stop',), ('stop', 'short'), ('stop', 'a reason that is long enough', 'x'), ('halt', 'a reason that is long enough'), ('list', 'x')):
             rc, o = _stop(root, b, *a); assert rc == 2 and 'usage' in o, (a, rc, o)
         rc, o = _stop(root, b, 'list'); assert rc == 0 and 'sessions: none' in o and 'processes: none' in o and 'placeholders: none' in o and not os.path.exists(M)   # list writes nothing
@@ -169,4 +173,34 @@ def test_stop_program_on_an_empty_stand_in():
         assert open(M + '/stop.log').read().splitlines()[-1].endswith('ARVAR2 STOP DONE placeholders queued') and 'not waited for' in o
         assert sorted(os.listdir(M)) == ['alert', 'stop.lock', 'stop.log']                                                       # nothing else is written
         open(M + '/all.done', 'w').close(); rc, o = _stop(root, b, 'stop', 'third reason of the test'); assert rc == 3 and 'has ended' in o
+        os.remove(M + '/all.done'); open(os.path.join(b, 'gpusched'), 'w').write('#!/bin/bash\nexit 1\n')                        # a scheduler that cannot be read is never "no placeholder"
+        rc, o = _stop(root, b, 'list'); assert rc == 0 and 'placeholder: UNREADABLE' in o
+        rc, o = _stop(root, b, 'stop', 'fourth reason of the test'); assert rc == 4 and 'could NOT BE READ' in o and open(M + '/stop.log').read().splitlines()[-1].endswith('placeholders unreadable')
+
+
+ROWS = st.one_of(st.none(), st.builds(
+    lambda ended, hold, onset, drift, st_: dict(ended=ended, watchdog=False, hold_reached=hold, mu_onset=(0.2 if onset else None), mu_end=0.1, theta_drift_rad=drift, theta_target_rad=1.0, status=st_),
+    st.sampled_from(('STOPPED', 'running or not started', 'NORMAL')), st.booleans(), st.booleans(), st.one_of(st.none(), st.floats(-0.5, 0.5)),
+    st.sampled_from(('running', 'not_computable_ramp', 'onset', 'stopped_unresolved', 'no_onset_to_end'))))
+WINS = st.builds(lambda e, i, d, s_: dict(started=True, end_record=e, time_cap=False, interrupted_mark=i, drops=d, stick_memory=s_), st.booleans(), st.booleans(), st.sampled_from((0, 2)), st.booleans())
+
+
+@settings(max_examples=800, deadline=None)
+@given(ROWS, WINS)
+def test_a_window_stopped_from_outside_is_never_not_computable(row, win):
+    """Registration amendment 4: a stop by ops/arvar2_stop.sh ends the solver with SIGTERM; its log then has no error line and no watchdog word
+    (muramp_read.read: ended 'STOPPED' with an end record, 'running or not started' without). Whatever else the window holds, the unchanged rule
+    must not turn a stop from outside into 'not_computable', the one outcome that gives the study verdict 不通過."""
+    ins = dict(started=True, end_record=True, reached=True, error_end=False)
+    o = wo.window_outcome(row, ins, win)
+    assert o['outcome'] != 'not_computable'
+    if o['outcome'] == 'slip_reading': assert row['hold_reached'] and row['status'] == 'onset' and win['end_record'] and not win['interrupted_mark'] and not win['drops'] and win['stick_memory']
+
+
+def test_the_line_between_a_stop_and_a_stall():
+    I = dict(started=True, end_record=True, reached=True, error_end=False); W = dict(started=True, end_record=True, time_cap=False, interrupted_mark=False, drops=0, stick_memory=True)
+    r = lambda ended, wd=False: dict(ended=ended, watchdog=wd, hold_reached=False, status='not_computable_ramp', mu_onset=None, mu_end=None, theta_drift_rad=0.0, theta_target_rad=1.0)
+    k = lambda row: (lambda o: (o['outcome'], o['kind']))(wo.window_outcome(row, I, W))
+    assert k(r('STOPPED')) == ('no_answer', 'cut_before_hold')                                    # ended from outside before the hold
+    assert k(r('ERROR')) == ('not_computable', 'stalled_before_hold') and k(r('STOPPED', True)) == ('not_computable', 'stalled_before_hold')   # the solver's own error, the watchdog's stall rule
 

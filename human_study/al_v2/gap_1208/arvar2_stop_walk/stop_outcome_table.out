@@ -1,0 +1,9 @@
+('no_answer', 'cut_after_hold') 1 e.g. ('after_hold_no_onset', 0.0, True, 0, True, False)
+('no_answer', 'cut_before_hold') 3 e.g. ('before_hold', 0.0, True, 0, True, False)
+('no_answer', 'drift_not_checkable') 2 e.g. ('after_hold_onset', None, True, 0, True, False)
+('no_answer', 'interrupted') 168 e.g. ('none', 0.0, True, 0, True, True)
+('no_answer', 'invalid_window') 27 e.g. ('before_hold', 0.0, True, 0, False, False)
+('no_answer', 'no_output') 12 e.g. ('none', 0.0, True, 0, True, False)
+('posture_not_held', 'drive_drift') 2 e.g. ('after_hold_onset', 0.5, True, 0, True, False)
+('slip_reading', 'onset') 1 e.g. ('after_hold_onset', 0.0, True, 0, True, False)
+not_computable reached: False
