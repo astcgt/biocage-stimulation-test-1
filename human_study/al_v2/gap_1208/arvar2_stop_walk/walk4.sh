@@ -17,7 +17,9 @@ mk() { rm -rf $W/$1 $W/st_$1; cp -r $W0/root11 $W/$1; mkdir -p $W/st_$1; R=$W/$1
   python3 - $C $B <<'PY'
 import sys
 C, B = sys.argv[1:3]
-f = C + '/standin_solver.py'; s = open(f).read(); a = "['sleep', str(life)]"; assert s.count(a) == 1; open(f, 'w').write(s.replace(a, "['%s/febio4sb', str(life)]" % B))
+f = C + '/standin_solver.py'; s = open(f).read(); a = "['sleep', str(life)]"; assert s.count(a) == 1
+# 'deaf': a stand-in solver that does not end on SIGTERM (a copy of bash under the stand-in solver name, busy for at most 60 s)
+open(f, 'w').write(s.replace(a, "(['%s/deaf/febio4sb', '-c', 'trap \"\" TERM; while [ $SECONDS -lt 60 ]; do :; done'] if os.path.exists(S + '/deaf') else ['%s/febio4sb', str(life)])" % (B, B)))
 f = C + '/h47_restart_pilot.py'; s = open(f).read()
 a = "if beh == 'refuse': sys.exit('no valid preflight')\n"; assert s.count(a) == 1; s = s.replace(a, a + "if beh == 'lockwait': time.sleep(8)       # the launcher waits (launch lock) before the start mark and the solver\n")
 a = "os.environ.get('LANE_TAG', 'x') + '_win_' + p + '_' + w)"; assert s.count(a) == 1; s = s.replace(a, a[:-1] + ", life=(60 if beh in ('slow', 'lockwait') else 1.0))")
@@ -61,6 +63,12 @@ echo "== P a window runs: stop"
 mk rP; rel; touch $STANDIN/admit_all; echo slow > $STANDIN/win_p110_flexion; start; waitfor '[ -e $A/pilot_arvarr/p110/started_at_flexion ]' 40; sleep 2; list; stop "walk P: stop while the first window runs"; left; state
 echo "== V after P the alert is removed and the starter started again: what the study does"
 rm $M/alert; start; waitfor '[ -f $M/all.done ] || [ -f $M/alert ]' 60; state; echo "   lane log:"; cut -c1-170 $A/pilot_arvar2_lane.log | sed 's/^/     /'; echo "   ledger: $(tr '\n' ';' < $M/gpu_seconds.tsv)"
+kills
+echo "== Z a solver that does not end on SIGTERM: SIGKILL after the limit (6 s here, 600 s in the real program)"
+mk rZ; rel; touch $STANDIN/admit_all $STANDIN/deaf; echo slow > $STANDIN/win_p110_flexion; start; waitfor '[ -e $A/pilot_arvarr/p110/started_at_flexion ]' 40; sleep 2; stop "walk Z: stop of a solver that does not end on SIGTERM"; left; state
+kills
+echo "== W a viewer holds the read program's file open (tail -f): not taken for the read"
+mk rW; ( cd $R && exec tail -f $R/standin_read.py > /dev/null ) & TP=$!; sleep 1; list | grep "process"; stop "walk W: stop beside a viewer of the read program"; kill $TP
 kills
 echo "== Q the launcher waits before the solver (launch lock): stop in that stretch"
 mk rQ; rel; touch $STANDIN/admit_all; echo lockwait > $STANDIN/win_p110_flexion; start; waitfor 'grep -q "p110 flexion start on GPU" $A/pilot_arvar2_lane.log 2>/dev/null' 40; sleep 1; echo "   start mark at the stop: $([ -e $A/pilot_arvarr/p110/started_at_flexion ] && echo there || echo absent)"; list; stop "walk Q: stop while the launcher waits before the solver"; left; state

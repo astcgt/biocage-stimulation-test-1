@@ -18,7 +18,7 @@ How the production code is reached
   The pure functions are taken from the production files by name. Nothing is read from the run folders and nothing is written.
   - the stop from outside is ONE program for every phase (ops/arvar2_stop.sh; registration amendments 2 to 4): alert file first and never
     overwritten, the three sessions by their exact names, one loop that ends only after two clean looks in a row, the solver ended through
-    scripts/5_compute/kill_febio.sh only, the launcher never ended, a queued placeholder reported and not waited for; it removes no file,
+    scripts/5_compute/kill_febio.sh (SIGKILL only for a solver of the two windows that outlived it by 600 s), the launcher never ended, a queued placeholder reported and not waited for; it removes no file,
     writes no done-marker and never touches the release file; a scheduler that cannot be read is never taken as "no placeholder";
   - a window stopped from outside (no error line, no watchdog word in its log) never gives 'not_computable' under the unchanged window rule.
 
@@ -134,7 +134,11 @@ def test_stop_program_words():
     assert '[ $clean -ge 2 ] && break' in code and 'clean=0;' in code                                                     # two clean looks in a row, not one look
     assert 'if [ -z "$P" ] && [ -z "$S" ]; then' in code                                                                  # joint condition: no process AND no session
     assert 'bash scripts/5_compute/kill_febio.sh $WS/$wf' in code
-    assert not re.search(r'(^|[;&|(\s])(kill|pkill|pgrep|killall)\s', code, re.M) and 'os.kill' not in code               # no process is ended but through kill_febio.sh
+    kills = re.findall(r'(?:^|[;&|(\s])((?:kill|pkill|pgrep|killall)\s[^;|&]*)', code, re.M)
+    assert kills == ['kill -9 $q 2>/dev/null '] and 'os.kill' not in code                                               # one direct signal only: SIGKILL for a solver ...
+    assert code.index('-lt $KILL_AFTER ]; then bash scripts/5_compute/kill_febio.sh') < code.index('kill -9 $q')          # ... that outlived kill_febio.sh by KILL_AFTER s
+    assert "awk -v w=\"$wf\" '$1 == \"solver\" && $3 == w { print $2 }'" in code and 'KILL_AFTER=600' in code           # and only a solver of the two window folders
+    assert "script = first if (ip in ('bash', 'sh', 'dash') or ip.startswith('python')) else None" in code              # a viewer of a program file is not the program
     assert not re.search(r'(^|[;&|\s])(rm|mv|touch)\s', code, re.M)                                                       # no file is removed, moved or made by hand
     assert set(re.findall(r'gpusched (\w+)', code)) == {'status'}                                                             # the scheduler is only read
     assert 'release_item101' in code and not re.search(r'(>|>>|tee)\s*\$M/release_item101', code)

@@ -1,0 +1,4 @@
+# the real placeholder program with a session name that does not exist (2026-12-30 05:52:51): bash scripts/5_compute/gpusched_hold.sh biocage_arvar2_no_such_session_x
+2026-12-30 05:52:51 hold for tmux session biocage_arvar2_no_such_session_x
+2026-12-30 05:52:51 session biocage_arvar2_no_such_session_x is gone: hold released
+exit 0
