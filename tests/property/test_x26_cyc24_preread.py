@@ -141,6 +141,11 @@ def test_a_leg_the_read_would_not_count_refuses_until_a_written_reason(tmp_path,
     f = os.path.join(root, ACK % ('p110', 'S2')); open(f, 'w').write('too short')
     assert run(root, capsys)[0] == 1
     open(f, 'w').write('2026-12-28 looked at by hand: the start file was replaced by the lane at its second start, see the lane log')
+    assert run(root, capsys)[0] == 1                                     # a reason that does not quote the line clears nothing (D-20261228-39 a)
+    line = 'mechanism check fails: the file the leg started from is unchanged'
+    open(f, 'w').write(line + '\n' + 'short')
+    assert run(root, capsys)[0] == 1                                     # the 40 characters are counted beside the quoted line (c)
+    open(f, 'w').write('2026-12-28 looked at by hand: the start file was replaced by the lane at its second start, see the lane log\n' + line)
     rc, last, out = run(root, capsys)
     assert (rc, last) == (0, 'PREREAD OK') and any('LOOKED AT' in x for x in out) and any('(looked at) mechanism check fails' in x for x in out), out
     open(os.path.join(root, ACK % ('p094', 'S2')), 'w').write('a reason for a leg that has nothing to look at changes nothing at all')
@@ -160,3 +165,39 @@ def test_an_absent_file_of_a_cut_leg_cannot_be_acknowledged(gone, tmp_path, monk
     open(os.path.join(root, ACK % ('p094', 'S2')), 'w').write('2026-12-28 looked at by hand: a long written reason that must not clear an absent file')
     rc, last, out = run(root, capsys)
     assert rc == 1 and any('ABSENT' in x and os.path.basename(gone) in x for x in out) and not any('LOOKED AT' in x for x in out), out
+
+
+def test_a_note_clears_only_the_lines_it_quotes(tmp_path, monkeypatch, capsys):
+    """register item D-20261228-39 (a): a note written for one line does not clear a line that comes up later"""
+    root = world(tmp_path, monkeypatch)
+    monkeypatch.setattr(R, 'leg_mechanism', lambda p, leg, root=None: dict(leg=leg, ok=p != 'p110', checks={'the file the leg started from is unchanged': p != 'p110'}))
+    f = os.path.join(root, ACK % ('p110', 'S2'))
+    open(f, 'w').write('looked at by hand, the reason is written in the record entry of that day and it is long enough\nmechanism check fails: the file the leg started from is unchanged')
+    assert run(root, capsys)[0] == 0
+    cd = R.paths('p110', root)[0]; open(os.path.join(cd, 'w_S2', R.LOGS[0]), 'w').close()      # later: a log of the same leg is emptied
+    rc, last, out = run(root, capsys)
+    assert rc == 1 and last == 'PREREAD NOT OK (1)' and any('LOOK empty' in x for x in out) and any('(looked at) mechanism check fails' in x for x in out), out
+
+
+def test_a_mechanism_check_that_cannot_be_evaluated_cannot_be_acknowledged(tmp_path, monkeypatch, capsys):
+    """register item D-20261228-39 (b)"""
+    root = world(tmp_path, monkeypatch)
+    def boom(p, leg, root=None):
+        if p == 'p110': raise ValueError('stand-in: the C3 log is cut inside a line')
+        return dict(leg=leg, ok=True, checks={})
+    monkeypatch.setattr(R, 'leg_mechanism', boom)
+    rc, last, out = run(root, capsys); line = [x for x in out if 'mechanism could not be evaluated' in x]
+    assert rc == 1 and line and 'cannot be acknowledged' in line[0], out
+    open(os.path.join(root, ACK % ('p110', 'S2')), 'w').write('a long written reason of more than forty characters, and the quoted line:\n' + line[0].split(') ', 1)[1])
+    rc, last, out = run(root, capsys)
+    assert rc == 1 and not any('LOOKED AT' in x for x in out), out
+
+
+def test_an_ended_leg_that_is_not_gated_is_asked_for_the_same_files(tmp_path, monkeypatch, capsys):
+    """2026-12-30: stderr log, FEBio log and start file are listed for a started leg that is not a gated leg also when it has an end record"""
+    root = world(tmp_path, monkeypatch)
+    cd = R.paths('p094', root)[0]; open(os.path.join(cd, 'resources_S2.json'), 'w').write('{}')      # S2 ended with a record and has no gate record: a started leg that is not gated
+    names = {os.path.basename(f) for f in dict(Q.started('p094', root))['S2']}
+    assert {'started_at_S2', 'launch_S2.json', 'stderr_S2.log', 'case.log', 'start_S2.dmp'} <= names and len(names) == 5 + len(R.LOGS)
+    os.remove(os.path.join(cd, 'stderr_S2.log')); rc, last, out = run(root, capsys)
+    assert rc == 1 and any('ABSENT' in x and 'stderr_S2.log' in x for x in out), out

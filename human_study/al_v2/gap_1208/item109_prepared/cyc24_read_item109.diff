@@ -1,0 +1,23 @@
+245a246,260
+> def leg_files(cd, leg):
+>     """amendment 4 (pending item 109, option A; rule text fixed on 2026-12-28, before any leg was cut): the files a STARTED leg that is not the
+>     gated leg of its segment must have left: its launch record, its stderr log, its FEBio log, the file it started from, its three node logs."""
+>     L = ((jload(os.path.join(cd, 'relay_legs.json')) or {}).get('legs') or {}).get(leg) or {}; wd = os.path.join(cd, 'w_' + leg)
+>     return [os.path.join(cd, 'launch_%s.json' % leg), os.path.join(cd, 'stderr_%s.log' % leg), os.path.join(wd, 'case.log'),
+>             os.path.normpath(os.path.join(wd, L.get('archive') or 'no archive recorded'))] + [os.path.join(wd, g) for g in LOGS]
+> 
+> 
+> def absent_leg_files(cd, leg):
+>     """amendment 4: the files of leg_files() that are not there (paths relative to the case folder). One absent file is a read error of the
+>     design: 'the leg computed nothing' and 'its folder was emptied afterwards' cannot be told apart, so the design is never a pass (and never 未定).
+>     What the leg computed is still read: a computed peak over the limit that counts under amendment 2 keeps its fail (超過位移限值（下界）)."""
+>     return [os.path.relpath(f, cd) for f in leg_files(cd, leg) if not os.path.isfile(f)]
+> 
+> 
+318a334,335
+>             gone = absent_leg_files(cd, l)                   # amendment 4: an absent file is a read error (never a pass); what the leg computed is still read below, so a computed peak over the limit keeps its fail
+>             if gone: o['absent_files'] = gone; errors.append('%s: amendment 4: a started leg with %d absent file(s) (%s)' % (l, len(gone), ', '.join(gone)))
+323c340
+<                 if not have: o['note'] = 'the leg left no log with a state: it computed nothing that can be read'; continue
+---
+>                 if not have: o['note'] = 'the leg left no log with a state: it computed nothing that can be read' + ('; node logs are absent: listed as a read error (amendment 4)' if gone else ''); continue
