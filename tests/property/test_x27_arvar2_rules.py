@@ -109,3 +109,8 @@ def test_starter_bounds():
     assert len(re.findall(r'run_after_hold\.sh \$S 6 ', s)) == 1 and len(re.findall(r'run_after_hold\.sh \$SR 2 ', s)) == 1
     assert not re.search(r'^\s*(python3?|bash) \$E/arvar2_(lane|read)', s, re.M)                                          # nothing that computes is called outside the launcher
     assert '[ ! -f $M/read_run.log ]' in s and 'the read is NOT repeated' in s
+    # amendment 1 of the registration (2026-12-30, audit item D-20261230-11): the lane start also waits for the answer to pending item 101, a file a
+    # person writes; an empty file does not count (-s), and the wait stands between the done lines of the 24-cycle lanes and the launcher line
+    gate = 'until [ -s $M/release_item101 ]; do sleep'
+    assert s.count(gate) == 1 and s.index('until cyc24_done p094 && cyc24_done p110; do') < s.index(gate) < s.index('run_after_hold.sh $S 6')
+    assert not re.search(r'(>|>>|touch|tee)\s*\$M/release_item101', s)                                                    # the starter never writes the file itself

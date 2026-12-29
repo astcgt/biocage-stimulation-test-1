@@ -26,7 +26,9 @@ Steps on the read day, in this order (the read-day rule of RESUME_CHECKPOINT.md)
   5. python3 ops/cyc24_preread.py prints PREREAD OK the same day; then the one read; then CYC24_CONCLUSION_AUDIT.md and postflight --check.
 
 Rule detail fixed on 2026-12-30 (absent 0 that day): an absent file is a read error of the design (never a pass, never 未定) and the leg is STILL
-read, so a computed peak over the limit that counts under amendment 2 keeps its fail. The first draft of this change raised an error before the
+read. A computed peak over the limit keeps its fail only where the mechanism check still holds and the peak can still be read: a leg with an
+end record whose absent file is the stderr log, the FEBio log or the start file (three cells of table (1c) of the draft amendment; every other
+cell is no answer). The first draft of this change raised an error before the
 peaks were read; for a leg WITH an end record (its mechanism checks come from the record) that would have turned "over the limit" into "no
 answer". Shown with the real mechanism function on links to the real leg p110 S1, files hidden in turn: with the end record, stderr log or
 FEBio log gone -> mechanism ok; launch record gone -> not ok; without the end record, stderr log or FEBio log gone -> not ok.
@@ -52,7 +54,9 @@ EDITS = {
 def absent_leg_files(cd, leg):
     """amendment 4: the files of leg_files() that are not there (paths relative to the case folder). One absent file is a read error of the
     design: 'the leg computed nothing' and 'its folder was emptied afterwards' cannot be told apart, so the design is never a pass (and never 未定).
-    What the leg computed is still read: a computed peak over the limit that counts under amendment 2 keeps its fail (超過位移限值（下界）)."""
+    What the leg computed is still read. A computed peak over the limit keeps its fail (超過位移限值（下界）) only where the mechanism check of
+    amendment 2 still holds and the peak can still be read: a leg with an end record whose absent file is the stderr log, the FEBio log or the
+    start file. In every other case the design is 沒有答案 (table (1c) of amendment 4)."""
     return [os.path.relpath(f, cd) for f in leg_files(cd, leg) if not os.path.isfile(f)]
 
 
@@ -61,7 +65,7 @@ def largest_any_state(wd, src, t_from):'''),
   ('''            try:
                 m = leg_mechanism(p, l, root); o.update(mechanism_ok=m['ok'], mechanism_checks=m['checks'], rotation=m['rotation'])
                 cut = os.path.join(cd, 'w_' + l)''',
-   '''            gone = absent_leg_files(cd, l)                   # amendment 4: an absent file is a read error (never a pass); what the leg computed is still read below, so a computed peak over the limit keeps its fail
+   '''            gone = absent_leg_files(cd, l)                   # amendment 4: an absent file is a read error (never a pass); what the leg computed is still read below (a computed fail stays only where the mechanism check still holds: table (1c) of amendment 4)
             if gone: o['absent_files'] = gone; errors.append('%s: amendment 4: a started leg with %d absent file(s) (%s)' % (l, len(gone), ', '.join(gone)))
             try:
                 m = leg_mechanism(p, l, root); o.update(mechanism_ok=m['ok'], mechanism_checks=m['checks'], rotation=m['rotation'])
