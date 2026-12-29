@@ -1,7 +1,7 @@
 {
  "meta": {
   "note": "Register: one entry per PI decision that the code must implement. status in {符合, 不符, 未實作, 實作時自選, PI待決, unmapped}. check = h37 check id or 'llm' (judged by the qa-auditor agent). last_llm_audit is set by the auditor, never by h37.",
-  "last_llm_audit": "2026-12-30 01:24",
+  "last_llm_audit": "2026-12-30 02:07",
   "gate_files": [
    "scripts/3_cage_case/h14_build_case.py",
    "scripts/6_active_learning/h22_active_learning.py",
@@ -211,7 +211,8 @@
   "note_20261228b": "qa-auditor 2026-12-28 07:34: narrow layer-B pass on the design-evolution line of 2026-12-28 (asked by that line; platform 43eebedc, evo af07fb9): the diff of evo 4807ab3 in ops/r2_score.py and ops/r2_round.py, ops/r2_learn.py (rule 2026-12-28e), the changes of the day in ops/r2_ideation.py, the entry of 07:10 with pending items 110 and 97, and the main line's ops/cyc24_preread.py after evo 03f04d9. New items D-20261228-20 to -39: 符合 9, 不符 6 (-25 unreadable lower-bound marks count as exact; -28 a sentence on language models; -31 the senior checks against amendment 2026-12-28e; -33 the hand search and \"found and closed\": one of the three things the first senior listed, a cage translation of r1 written in amendment 2026-12-25c, was shown to the second senior again; -34 the commit order of amendment c; -35 a denominator), 未實作 3 (-21, -26, -29), 實作時自選 1 (-39), PI待決 1 (-37). No stored number of a result changes. Stand-in session logs were used for the senior checks; no role process was started and no self-test was run. gate_files not changed: three files are proposed in the report (ops/r2_learn.py, ops/r2_ideation.py, ops/r2_idea_chain.sh; the third was not read).",
   "note_20261228b_addendum": "short re-read 2026-12-28 08:08 (qa-auditor; asked by the design-evolution line; platform e13f74b7, evo 89b6dec): the diff of evo 89b6dec in the two audit-trigger files ops/r2_score.py and ops/r2_round.py read whole. D-20261228-25, -28, -31, -33, -34, -35: 不符 -> 符合; -21, -26, -29: 未實作 -> 符合 (stand-ins run again: the seven ways of the first pass each give a finding now, nine false-alarm tries give none; both score commands refuse r1 on the real tree, no file of r1 changed). New: -40 不符 (four more ways with the original words pass the senior checks and are not in the list of amendment 2026-12-28f; two rule sentences are wider than the program), -41 不符 (one sentence of the entry of 08:00: \"no card outcome, class or card number reached either senior\" does not hold for the first senior), -42 未實作 (the commands novelty and arms of ops/r2_score.py do not look at the score marker). No stored number changes. Self-test record files were read, no self-test was run, no role process was started. gate_files not changed (pending item 110 B9 puts the three proposed files to the PI).",
   "note_20261228b_second_reread": "第二次重讀 2026-12-30 00:13（報告同一檔末尾「第二次重讀」一節）：D-20261228-40、-41、-42 改為符合；新增 D-20261228-43（未實作）與 D-20261228-44（不符：類別 PASS 不在案例類別的檢查裡，今天沒有實際影響）。到期的稽核觸發檔只有 ../biocage-evo/ops/r2_score.py 在 evo 841c476 的差異（28 行，全讀）。這次沒有讀、沒有稽核的 DECISIONS 條目：human_study/DECISIONS.md:5112（2026-12-29 23:57，gpufe 這條線）與 :5125（2026-12-29 23:59，主線，負責人對待決第 101、107、109 題的回答）。本時間戳記晚於這兩條，但不代表它們已稽核；下一次完整的層 B 稽核要從這兩條讀起。",
-  "note_20261230a": "窄範圍的層 B 稽核 2026-12-30a（2026-12-30 01:24；報告 human_study/qa/audits/QA_AUDIT_2026-12-30a.md）。讀的範圍：human_study/DECISIONS.md:5112-5144 與 :5154-5214（2026-12-29 23:57、23:59，2026-12-30 00:54 含 01:00 的括號、00:56）；待決第 101、107、109、111 題的標題與有日期的紀錄、第 110 題第 B10 點；ARVAR2 的註冊與三支程式與 test_x27；讀數前檢查 cyc24_preread.py（evo b0fd601）與 test_x26；第 109 題備妥而未套用的改動（在複製樹上套用與測試）；resume_all.sh 第 688 到 698 行；修訂 2026-12-28h。新增 D-20261230-1 到 -21：符合 12、不符 4（-9、-11、-14、-21；都沒有已報告的數字改變；-21 在 2026-12-30 01:32 補登，晚於本次唯一一次 h37 --quick 的開始時間）、實作時自選 3（-8、-12、-20）、未實作 1（-6，照決定的時程）、PI待決 1（-3）。D-20261228-44 由不符改為符合；D-20261228-39 狀態不變。到期的稽核觸發檔：../biocage-evo/ops/cyc24_preread.py（整支讀過）與 ../biocage-evo/ops/resume_all.sh（只稽核 ARVAR2 那一段；它相對於 HEAD 另外 58 行沒有 commit 的領班段落本次沒有稽核）。本次沒有讀或沒有核對的：evo 2748148；第二輪的八支自我測試；現行樹上的讀數前檢查（沒有重跑）；替身上的演練 A 到 J；preflight 對 arvar2_lane.sh 的結果；memory_manager 轉述的三句話。建議加進稽核觸發檔清單（本次沒有改清單）：../biocage-evo/ops/arvar2_read.py、../biocage-evo/ops/arvar2_lane.sh、../biocage-evo/ops/arvar2_start.sh。"
+  "note_20261230a": "窄範圍的層 B 稽核 2026-12-30a（2026-12-30 01:24；報告 human_study/qa/audits/QA_AUDIT_2026-12-30a.md）。讀的範圍：human_study/DECISIONS.md:5112-5144 與 :5154-5214（2026-12-29 23:57、23:59，2026-12-30 00:54 含 01:00 的括號、00:56）；待決第 101、107、109、111 題的標題與有日期的紀錄、第 110 題第 B10 點；ARVAR2 的註冊與三支程式與 test_x27；讀數前檢查 cyc24_preread.py（evo b0fd601）與 test_x26；第 109 題備妥而未套用的改動（在複製樹上套用與測試）；resume_all.sh 第 688 到 698 行；修訂 2026-12-28h。新增 D-20261230-1 到 -21：符合 12、不符 4（-9、-11、-14、-21；都沒有已報告的數字改變；-21 在 2026-12-30 01:32 補登，晚於本次唯一一次 h37 --quick 的開始時間）、實作時自選 3（-8、-12、-20）、未實作 1（-6，照決定的時程）、PI待決 1（-3）。D-20261228-44 由不符改為符合；D-20261228-39 狀態不變。到期的稽核觸發檔：../biocage-evo/ops/cyc24_preread.py（整支讀過）與 ../biocage-evo/ops/resume_all.sh（只稽核 ARVAR2 那一段；它相對於 HEAD 另外 58 行沒有 commit 的領班段落本次沒有稽核）。本次沒有讀或沒有核對的：evo 2748148；第二輪的八支自我測試；現行樹上的讀數前檢查（沒有重跑）；替身上的演練 A 到 J；preflight 對 arvar2_lane.sh 的結果；memory_manager 轉述的三句話。建議加進稽核觸發檔清單（本次沒有改清單）：../biocage-evo/ops/arvar2_read.py、../biocage-evo/ops/arvar2_lane.sh、../biocage-evo/ops/arvar2_start.sh。",
+  "note_20261230a_reread": "2026-12-30a 的短重讀（2026-12-30 02:07；平台 50853a9a、evo c8a1e5a；報告同一檔末尾「重讀」一節）。讀的範圍：human_study/DECISIONS.md:5216-5244（2026-12-30 01:55 主線）、待決第 107 題的標題與 01:55 的兩則紀錄、第 101 與 109 題 01:55 的紀錄、ARVAR2 註冊的修訂 1、arvar2_start.sh 的改動與 test_x27、第 109 題備妥的三個檔。D-20261230-11、-14、-9 由不符改為符合；-21 仍是不符，範圍縮小到讀數階段（DECISIONS:5229「The whole rule」不含工作階段 biocage_arvar2_read）；新增 D-20261230-22 不符（apply_item109.py:105 的測試註解仍比程式寬，第一次稽核已點名、沒有改、條目的「three places」沒有算到的第四處）；-8、-12 仍是實作時自選；-6 仍是未實作（sha256 重記）；-13、-16 仍符合（行號更新）。兩條不符都只是文字，沒有已報告的數字會變。小錯一處：待決 :1606 把條目指成「主線第三則」，實際是 2026-12-30 主線的第二則。這段期間沒有稽核觸發檔改動（arvar2 的三支程式仍不在清單裡，建議加）。沒有核對的：01:49 到 01:50 的替身演練、preflight 的結果、現行樹上的 --check（只在複製樹上做）、停掉跑道工作階段後跑道程式是否結束（只讀程式）。"
  },
  "items": [
   {
@@ -17480,10 +17481,10 @@
     "../biocage-evo/results/method/e10/CYC24_PREREGISTRATION.md"
    ],
    "status": "未實作",
-   "evidence": "照決定的時程還沒有做，不是遲延：現行的 ops/cyc24_read.py 沒有改（工作樹乾淨，最後一次 commit 2026-12-26 15:13，sha256 開頭 71c811c0fae29b64）；兩條跑道都還沒有完成行（lane_cyc24_p094.log、lane_cyc24_p110.log 各 0 行 CYC24 LANE DONE）。所以今天如果有檔不見，讀數程式仍照舊的讀法（D-20261228-11）；擋的只有讀數前檢查。備妥的改動見 D-20261230-7。讀數那天套用之後這一條要重看：套用後的 ops/cyc24_read.py 的 sha256 開頭應是 24c7f6f420873005、tests/property/test_x22_cyc24_rules.py 應是 434c1c2251cdef7f（本次在複製樹裡套用得到的值；apply_item109.py 本身 8d6428d314fa3ef4），註冊的修訂 4 要有日期。本次讀的是備妥的版本。套用之後、讀數之前仍然要有一次層 B 稽核讀套用後的檔與修訂 4 的定稿（這條線自己訂的步驟，apply_item109.py:25；註冊修訂 3 的原句 CYC24_PREREGISTRATION.md:192 說的是修訂 3 與它的改動）。上面的 sha256 只是讓那一次稽核知道哪些沒有變；備妥的檔如果照 D-20261230-9 改了註解，這些值就會變。",
+   "evidence": "2026-12-30a 重讀（2026-12-30 02:07；平台 50853a9a、evo c8a1e5a）：狀態不變（未實作，照決定的時程）。備妥的檔在 50853a9a 改過註解，套用後的 sha256 因此變了：在新的複製樹上套用得到 ops/cyc24_read.py 809f7f3e3ea6510c、tests/property/test_x22_cyc24_rules.py 434c1c2251cdef7f（沒有變）；apply_item109.py 本身 915f85934f4531e7、.diff 30485ade99515f1b、草稿 e2e2f5a199149096。下面記的舊值 24c7f6f420873005、8d6428d314fa3ef4 作廢。DECISIONS:5237 與第 109 題 :1634 都寫明套用之後還要一次層 B 稽核。 ｜（以下是 2026-12-30a 第一次的登記）照決定的時程還沒有做，不是遲延：現行的 ops/cyc24_read.py 沒有改（工作樹乾淨，最後一次 commit 2026-12-26 15:13，sha256 開頭 71c811c0fae29b64）；兩條跑道都還沒有完成行（lane_cyc24_p094.log、lane_cyc24_p110.log 各 0 行 CYC24 LANE DONE）。所以今天如果有檔不見，讀數程式仍照舊的讀法（D-20261228-11）；擋的只有讀數前檢查。備妥的改動見 D-20261230-7。讀數那天套用之後這一條要重看：套用後的 ops/cyc24_read.py 的 sha256 開頭應是 24c7f6f420873005、tests/property/test_x22_cyc24_rules.py 應是 434c1c2251cdef7f（本次在複製樹裡套用得到的值；apply_item109.py 本身 8d6428d314fa3ef4），註冊的修訂 4 要有日期。本次讀的是備妥的版本。套用之後、讀數之前仍然要有一次層 B 稽核讀套用後的檔與修訂 4 的定稿（這條線自己訂的步驟，apply_item109.py:25；註冊修訂 3 的原句 CYC24_PREREGISTRATION.md:192 說的是修訂 3 與它的改動）。上面的 sha256 只是讓那一次稽核知道哪些沒有變；備妥的檔如果照 D-20261230-9 改了註解，這些值就會變。",
    "check": "llm",
    "source": "qa-auditor 2026-12-30a",
-   "checked": "2026-12-30 01:32"
+   "checked": "2026-12-30 02:07"
   },
   {
    "id": "D-20261230-7",
@@ -17515,26 +17516,28 @@
     "human_study/DECISIONS.md:5214"
    ],
    "status": "實作時自選",
-   "evidence": "請負責人簽核（細則是 2026-12-30 寫的，在負責人 2026-12-29 的回答之後；規則文字只寫「最多是沒有答案」）。這條線的讀法：「超過位移限值（下界）」算在「最多是沒有答案」之內，所以缺檔時保留已算出的超限（只在三格）。:5214 的 (c) 簽核清單只列了 ARVAR2 與 D-20261228-39，沒有列這一點。草稿沒有寫、程式會發生的三件事（在複製樹上直接呼叫 verdict24 得到；都是既有的判定順序 :73-78 造成的，不是新規則）：(1) 缺檔而且第 1 段不重現時，判定是「沒有答案」而不是「不重現」（「不重現」本來會改類別，「沒有答案」只加註記）；(2) 24 圈完整、閘門腿有峰值超限、另有一條非閘門腿缺檔時，判定由「超過位移限值」變成「超過位移限值（下界）」；(3) 讀數閘門不過時仍是「作廢」，在超限規則之前。草稿 (1b) 的總括句「缺檔不讓已經算出的東西消失」比 (1c) 寬：不在的是籠子或終板節點紀錄檔時，機制成立但峰值讀不出（四格）；(1c) 與它的結語已經寫對，建議 (1b) 加一句指到 (1c)。",
+   "evidence": "2026-12-30a 重讀（2026-12-30 02:07；平台 50853a9a、evo c8a1e5a）：狀態不變，仍請負責人簽核。這條線已把它列進簽核清單（DECISIONS:5234、:5242；第 109 題 01:55 的補充 :1634）。修訂 4 草稿：(1b)（:5）改成只限 (1c) 的三格，與程式相同；新增 (1d)（:21）寫了三個行為並標明主線沒有各自另做測試（本次第一次稽核在複製樹上直接呼叫 verdict24 看過這三個）；新增 (1e)（:23）列為待簽核。草稿沒有再比程式寬的句子。 ｜（以下是 2026-12-30a 第一次的登記）請負責人簽核（細則是 2026-12-30 寫的，在負責人 2026-12-29 的回答之後；規則文字只寫「最多是沒有答案」）。這條線的讀法：「超過位移限值（下界）」算在「最多是沒有答案」之內，所以缺檔時保留已算出的超限（只在三格）。:5214 的 (c) 簽核清單只列了 ARVAR2 與 D-20261228-39，沒有列這一點。草稿沒有寫、程式會發生的三件事（在複製樹上直接呼叫 verdict24 得到；都是既有的判定順序 :73-78 造成的，不是新規則）：(1) 缺檔而且第 1 段不重現時，判定是「沒有答案」而不是「不重現」（「不重現」本來會改類別，「沒有答案」只加註記）；(2) 24 圈完整、閘門腿有峰值超限、另有一條非閘門腿缺檔時，判定由「超過位移限值」變成「超過位移限值（下界）」；(3) 讀數閘門不過時仍是「作廢」，在超限規則之前。草稿 (1b) 的總括句「缺檔不讓已經算出的東西消失」比 (1c) 寬：不在的是籠子或終板節點紀錄檔時，機制成立但峰值讀不出（四格）；(1c) 與它的結語已經寫對，建議 (1b) 加一句指到 (1c)。",
    "check": "llm",
    "source": "qa-auditor 2026-12-30a",
-   "checked": "2026-12-30 01:24"
+   "checked": "2026-12-30 02:07"
   },
   {
    "id": "D-20261230-9",
-   "decisions_line": 5199,
-   "quote": "My sentence in the scratch notes of 00:2x (\"a computed peak over the limit keeps its fail\") was wider than the program; it reached no tracked file.",
+   "decisions_line": "5231（更正）；原句 5199：「…it reached no tracked file.」",
+   "quote": "\"it reached no tracked file\" was wrong. The wide sentence (\"a computed peak over the limit keeps its fail\", without its condition) stood in tracked files: … All are now scoped to the three cells of the table; the diff is made again from the copied tree.",
    "code": [
-    "human_study/al_v2/gap_1208/item109_prepared/apply_item109.py:64",
-    "human_study/al_v2/gap_1208/item109_prepared/cyc24_read_item109.diff:18",
-    "human_study/al_v2/gap_1208/item109_prepared/apply_item109.py:101",
-    "human_study/DECISIONS.md:5199"
+    "human_study/DECISIONS.md:5231",
+    "human_study/al_v2/gap_1208/item109_prepared/apply_item109.py:29-31",
+    "human_study/al_v2/gap_1208/item109_prepared/apply_item109.py:57-59",
+    "human_study/al_v2/gap_1208/item109_prepared/apply_item109.py:68",
+    "human_study/al_v2/gap_1208/item109_prepared/cyc24_read_item109.diff:13-15",
+    "human_study/al_v2/gap_1208/item109_prepared/cyc24_read_item109.diff:20"
    ],
-   "status": "不符",
-   "evidence": "「it reached no tracked file」不成立。同一句不帶條件的話在兩個已追蹤的檔裡（平台 commit e2962b76）：apply_item109.py:64 與 cyc24_read_item109.diff:18 的註解「what the leg computed is still read below, so a computed peak over the limit keeps its fail」。它是要插進 ops/cyc24_read.py 的那一行的註解，套用之後會進讀數程式。:101（測試檔的註解）是對有結束紀錄的腿說的，仍沒有排除發射紀錄與節點紀錄檔不在的四格。帶條件的寫法在 :29 與 :55（that counts under amendment 2）。後果：沒有數字改變（只有文字；讀數還沒有做，改動還沒有套用）。要改的：把 :64 的註解與 .diff 改成帶條件的句子（改了之後 D-20261230-6 記的 sha256 會變），或更正 DECISIONS:5199 那一句。",
+   "status": "符合",
+   "evidence": "2026-12-30a 重讀（2026-12-30 02:07；平台 50853a9a、evo c8a1e5a）：由不符改為符合（「it reached no tracked file」那一句已在 DECISIONS:5231 更正）。點名的三處與 .diff 都改成帶條件的句子：apply_item109.py:29-31（說明）、:57-59（要插入的函式說明）、:68（要插入讀數程式的註解，「a computed fail stays only where the mechanism check still holds: table (1c)」）、cyc24_read_item109.diff:13-15、:20。在新的複製樹上：--check 每個錨點一次、沒有寫檔；套用後 ops/cyc24_read.py 的差異與 .diff 檔逐位元相同；test_x22 套用前 143 通過、8 略過，套用後 223 通過、8 略過，拿掉規則那一行 17 不過；--test 通過。這次的複製樹沒有 git 歷史，數字與條目相同。第一次稽核在這一條的證據裡點名的測試註解（當時 :101，現在 :105）沒有改、仍比程式寬，條目的「three places」沒有算到它：另立 D-20261230-22。沒有核對的：現行樹上的 --check（不可以在現行樹上執行那支程式）。 ｜（以下是 2026-12-30a 第一次的登記）「it reached no tracked file」不成立。同一句不帶條件的話在兩個已追蹤的檔裡（平台 commit e2962b76）：apply_item109.py:64 與 cyc24_read_item109.diff:18 的註解「what the leg computed is still read below, so a computed peak over the limit keeps its fail」。它是要插進 ops/cyc24_read.py 的那一行的註解，套用之後會進讀數程式。:101（測試檔的註解）是對有結束紀錄的腿說的，仍沒有排除發射紀錄與節點紀錄檔不在的四格。帶條件的寫法在 :29 與 :55（that counts under amendment 2）。後果：沒有數字改變（只有文字；讀數還沒有做，改動還沒有套用）。要改的：把 :64 的註解與 .diff 改成帶條件的句子（改了之後 D-20261230-6 記的 sha256 會變），或更正 DECISIONS:5199 那一句。",
    "check": "llm",
    "source": "qa-auditor 2026-12-30a",
-   "checked": "2026-12-30 01:24"
+   "checked": "2026-12-30 02:07"
   },
   {
    "id": "D-20261230-10",
@@ -17553,24 +17556,25 @@
   },
   {
    "id": "D-20261230-11",
-   "decisions_line": "human_study/PI_PENDING_DECISIONS.md:1589、1597、1604；human_study/DECISIONS.md:5142",
+   "decisions_line": "human_study/PI_PENDING_DECISIONS.md:1590、1598、1606；human_study/DECISIONS.md:5220-5225（更正）；原句 5142",
    "quote": "甲（建議）：…上限訂 16。先寫預先註冊；等 24 圈研究跑完、第 101 題有答案之後才排。",
    "code": [
-    "human_study/PI_PENDING_DECISIONS.md:1589",
-    "human_study/PI_PENDING_DECISIONS.md:1597",
-    "human_study/PI_PENDING_DECISIONS.md:1604",
-    "human_study/DECISIONS.md:5142",
-    "../biocage-evo/results/method/fric/ARVAR2_PREREGISTRATION.md:16",
-    "../biocage-evo/results/method/fric/ARVAR2_PREREGISTRATION.md:61",
-    "../biocage-evo/results/method/fric/ARVAR2_PREREGISTRATION.md:93",
-    "../biocage-evo/ops/arvar2_start.sh:5",
-    "../biocage-evo/ops/arvar2_start.sh:48"
+    "../biocage-evo/ops/arvar2_start.sh:51",
+    "../biocage-evo/ops/arvar2_start.sh:58-60",
+    "../biocage-evo/ops/arvar2_start.sh:71",
+    "../biocage-evo/results/method/fric/ARVAR2_PREREGISTRATION.md:99",
+    "tests/property/test_x27_arvar2_rules.py:104-116",
+    "human_study/PI_PENDING_DECISIONS.md:1590",
+    "human_study/PI_PENDING_DECISIONS.md:1606-1607",
+    "human_study/PI_PENDING_DECISIONS.md:1468",
+    "human_study/DECISIONS.md:5220-5225",
+    "../biocage-evo/ops/resume_all.sh:688-698"
    ],
-   "status": "不符",
-   "evidence": "負責人那句話承載的是選項甲的原文（:1597），裡面有兩個起跑條件：24 圈研究跑完，以及第 101 題有答案。第 101 題今天是「已回答一半」，數字還沒有（D-20261230-3）。啟動程式只等第一個條件（arvar2_start.sh:48 只看兩條跑道的完成行）；這是這條線自己的選擇，註冊有寫明（:61 的理由、:93 列為待簽核），DECISIONS:5179 也有列。不符的是負責人會讀到的幾處把少一個條件的版本寫成選項的原文或決定的內容：(1) 第 107 題標題（:1589）「已決定…甲，…先寫預先註冊，24 圈研究兩條跑道都跑完才起跑」，沒有第 101 題那個條件，2026-12-30 的紀錄（:1604）也只說「七項做法列在預先註冊最後一節」，沒有點出這一項；(2) DECISIONS:5142「not before both lanes of the 24-cycle study print their done line (the item's own text)」；(3) 註冊 :16「第 107 題的原文是『24 圈研究跑完之後才排』」（引的是半句）；(4) arvar2_start.sh:5 的註解同。後果：沒有數字改變（還沒有任何運算）。實際影響：大約 2027-01-01 啟動程式會在沒有人在場的情況下用掉最多 8.85 個 GPU 小時，起跑條件比負責人看到的選項少一個。要改的（在跑道起跑之前）：在第 107 題的標題或 2026-12-30 的紀錄明寫「不等第 101 題的數字，這是我自己選的」，讓負責人可以反對；或讓啟動程式等第 101 題。",
+   "status": "符合",
+   "evidence": "2026-12-30a 重讀（2026-12-30 02:07；平台 50853a9a、evo c8a1e5a）：由不符改為符合。程式現在守住選項甲的兩個條件：arvar2_start.sh:51 等兩條 24 圈跑道的完成行，:58-60 再等 gap_1208/arvar2/release_item101 存在而且不是空的，之後才檢查、找卡、叫跑道（:71）。這段等待在啟動跑道的那個區塊裡面，重新啟動時整段重走，所以重啟也要等那個檔。沒有任何程式寫這個檔（在 evo 的 ops、roles、work/agents 與平台的 scripts、tests 裡，這個名字只出現在啟動程式與 test_x27）；叫 arvar2_lane.sh 的只有啟動程式（找過 evo 已追蹤的檔、evo 的 ops、work/ops、roles、未追蹤的檔，平台的 scripts、tests、gap_1208 下的文字檔，與排程表 crontab）；今天它不存在。領班的段落（resume_all.sh:688-698，沒有變，檔案時間 00:28:02）只叫啟動程式，不叫跑道。跑道程式自己不看這個檔、也不看 24 圈研究是否跑完：有人直接叫 arvar2_lane.sh 就繞過（沒有程式這樣叫；註冊把兩個條件都寫在啟動程式名下）。檔的內容程式不看，只看不是空的；只有換行的檔也算。正在跑的啟動程式是新檔：程序 4113674 於 01:53:17 啟動，tmux 工作階段建立於 01:53:18，start.log 01:53:18 兩行；程式檔的時間 01:49:50、工作樹與 c8a1e5a 相同、程序開著的就是這個檔。仍然沒有任何運算（沒有跑道紀錄、帳本、起跑標記、輸出檔）。test_starter_bounds（test_x27:104-116）在複製樹上：新檔 7 項通過，換回 1423ab9 的舊檔 1 項不過。紀錄：註冊修訂 1 第 (1) 點（:99）撤回「不等第 101 題」；第 107 題標題（:1590）加了更正、01:55 的紀錄（:1606-1607）與第 101 題的紀錄（:1468）寫明要等；DECISIONS:5220-5225。舊句子（DECISIONS:5142、註冊 :16、arvar2_start.sh:5-6 的註解）沒有就地標記，由新條目與修訂更正。小錯一處：:1606 寫「DECISIONS 2026-12-30 主線第三則」，那一條是 2026-12-30 主線的第二則（:5165、:5216；修訂 4 草稿 :23 寫的是第二則）。沒有寫清楚的一點：負責人回「101 乙」或「101 丙」算不算放行，修訂與條目只點名「數字或留空位的規則」與「107 不等 101」。沒有核對的：01:49 的替身演練、preflight 的結果。 ｜（以下是 2026-12-30a 第一次的登記）負責人那句話承載的是選項甲的原文（:1597），裡面有兩個起跑條件：24 圈研究跑完，以及第 101 題有答案。第 101 題今天是「已回答一半」，數字還沒有（D-20261230-3）。啟動程式只等第一個條件（arvar2_start.sh:48 只看兩條跑道的完成行）；這是這條線自己的選擇，註冊有寫明（:61 的理由、:93 列為待簽核），DECISIONS:5179 也有列。不符的是負責人會讀到的幾處把少一個條件的版本寫成選項的原文或決定的內容：(1) 第 107 題標題（:1589）「已決定…甲，…先寫預先註冊，24 圈研究兩條跑道都跑完才起跑」，沒有第 101 題那個條件，2026-12-30 的紀錄（:1604）也只說「七項做法列在預先註冊最後一節」，沒有點出這一項；(2) DECISIONS:5142「not before both lanes of the 24-cycle study print their done line (the item's own text)」；(3) 註冊 :16「第 107 題的原文是『24 圈研究跑完之後才排』」（引的是半句）；(4) arvar2_start.sh:5 的註解同。後果：沒有數字改變（還沒有任何運算）。實際影響：大約 2027-01-01 啟動程式會在沒有人在場的情況下用掉最多 8.85 個 GPU 小時，起跑條件比負責人看到的選項少一個。要改的（在跑道起跑之前）：在第 107 題的標題或 2026-12-30 的紀錄明寫「不等第 101 題的數字，這是我自己選的」，讓負責人可以反對；或讓啟動程式等第 101 題。",
    "check": "llm",
    "source": "qa-auditor 2026-12-30a",
-   "checked": "2026-12-30 01:24"
+   "checked": "2026-12-30 02:07"
   },
   {
    "id": "D-20261230-12",
@@ -17584,10 +17588,10 @@
     "human_study/DECISIONS.md:5174"
    ],
    "status": "實作時自選",
-   "evidence": "請負責人簽核，共八點：時間上限 24300 與 7560 秒（依據的三個既有耗時核過：21022.6、6370.3、20608.5 秒）與固定順序；判定以「兩個參考窗口都有起滑讀值」為準；沿用 ARVAR 的存檔點、案例、結果檔；新窗口放在 pilot_arvarr；24 圈跑道沒有完成行而工作階段不在時停下寫警示；不等第 101 題的數字（見 D-20261230-11）；求解器雜湊不同時先後值降成附註；以及今天就啟動等待中的啟動程式（它會在沒有人在場時用掉最多 8.85 個 GPU 小時）。本次多看到的兩點：(a) same_solver 只比 febio_sha256 與 lib_sha256（arvar2_read.py:86），不比 solver_plugin；24 圈研究的同類檢查三項都比（cyc24_read.py:164）。註冊 V5 寫的是「求解器程式與函式庫的雜湊」，程式與註冊一致，列出來給簽核時知道。(b) 已存的正式模型讀數檔（pilot_murampGr__p110__flexion.json、pilot_murampGr__p036__LB_left.json）讀不到時，校正會安靜地記成「沒有」（arvar_read.py:141-142），讀數不會拒絕；今天兩個檔都在，讀值帶與註冊 :21 的數字相同（0.2204／0.2082／0.1784；0.2109／0.1672／0.1141）。",
+   "evidence": "2026-12-30a 重讀（2026-12-30 02:07；平台 50853a9a、evo c8a1e5a）：狀態不變，仍請負責人簽核。「不等第 101 題」已撤回（D-20261230-11），註冊那一節剩六項；新增一個自選做法：用一個由人寫的放行檔代表「第 101 題有答案」，以及誰可以寫它（DECISIONS:5242 已列）；另外給負責人多一個回法「107 不等 101」。多看到的兩點已寫進註冊修訂 1 第 (3) 點（:101），當成結論稽核要用人工補的事。 ｜（以下是 2026-12-30a 第一次的登記）請負責人簽核，共八點：時間上限 24300 與 7560 秒（依據的三個既有耗時核過：21022.6、6370.3、20608.5 秒）與固定順序；判定以「兩個參考窗口都有起滑讀值」為準；沿用 ARVAR 的存檔點、案例、結果檔；新窗口放在 pilot_arvarr；24 圈跑道沒有完成行而工作階段不在時停下寫警示；不等第 101 題的數字（見 D-20261230-11）；求解器雜湊不同時先後值降成附註；以及今天就啟動等待中的啟動程式（它會在沒有人在場時用掉最多 8.85 個 GPU 小時）。本次多看到的兩點：(a) same_solver 只比 febio_sha256 與 lib_sha256（arvar2_read.py:86），不比 solver_plugin；24 圈研究的同類檢查三項都比（cyc24_read.py:164）。註冊 V5 寫的是「求解器程式與函式庫的雜湊」，程式與註冊一致，列出來給簽核時知道。(b) 已存的正式模型讀數檔（pilot_murampGr__p110__flexion.json、pilot_murampGr__p036__LB_left.json）讀不到時，校正會安靜地記成「沒有」（arvar_read.py:141-142），讀數不會拒絕；今天兩個檔都在，讀值帶與註冊 :21 的數字相同（0.2204／0.2082／0.1784；0.2109／0.1672／0.1141）。",
    "check": "llm",
    "source": "qa-auditor 2026-12-30a",
-   "checked": "2026-12-30 01:24"
+   "checked": "2026-12-30 02:07"
   },
   {
    "id": "D-20261230-13",
@@ -17605,28 +17609,26 @@
     "tests/property/test_x27_arvar2_rules.py"
    ],
    "status": "符合",
-   "evidence": "逐句對程式（先後規則那一句除外，見 D-20261230-14）。窗口與順序：STEPS 是 p110 flexion 24300、p036 LB_left 7560（lane:24），合計 31860 秒，超過 57600 就拒絕（:26-27），BUDGET 57600（:23）。一步一次：有結束紀錄、有時間上限標記、有起跑標記而沒有結束紀錄（標成 INTERRUPTED，不重跑）三種都不再啟動（:65-67）；放不下預算就不啟動（:68）；h47 在起跑前拒絕時最多重試 12 次、相隔 600 秒（:75-77）。不建構：沒有發射前檢查紀錄就不跑（:64）；lane 與 arvar_lane.sh 的九個工具函式逐字相同，win() 只差建構那一支（本次用 diff 核過）。卡：上一步的卡、再 3 5 4 1 6（:33），引數只收 1、3、4、5、6（:25）。啟動程式：兩條跑道都有完成行才往下（start:48）；沒有完成行而工作階段不在就寫警示停下（:50）；置入結束紀錄、窗口案例的發射前檢查紀錄、跑道從未跑過而已有起跑標記，三項各自寫警示（:57-59）；跑道與讀數都經 run_after_hold.sh（:65、:78，6 與 2 執行緒）。讀數：跑道紀錄有 ARVAR2 ALL DONE 才讀（read:98）；結果檔、讀數標記、任一窗口讀數檔已在就拒絕（:99-101）；標記在讀任何東西之前寫（:105）；不認得的引數拒絕（:144）。判定規則 study_verdict（:37-42）與註冊三句相同：有 not_computable 即不通過；兩個都是 slip_reading 才通過；其餘無法判定（少一個窗口也是無法判定）。性質測試 test_x27 在複製樹 7 項通過；arvar2_read.py --test 通過。test_x27 對兩支 shell 程式只做文字檢查（它的說明自己寫了），行為靠那條線在替身上的演練，本次沒有重做（不可以執行啟動程式與跑道）。真實檔名與程式的假設相符：兩條 24 圈跑道的完成行是「CYC24 LANE DONE <設計>: …」（cyc24_lane.sh:46），工作階段名稱是 biocage_cyc24_p094／p110。跑道本身不檢查 24 圈研究是否跑完（那是啟動程式的檢查），有人直接叫跑道就繞過；註冊把這一項寫在啟動程式名下，所以不算不符，列出來備查。",
+   "evidence": "2026-12-30a 重讀（2026-12-30 02:07；平台 50853a9a、evo c8a1e5a）：狀態不變。啟動程式在 c8a1e5a 只多了六行（三行註解、三行等放行檔），其餘逐字相同，之前核過的各句仍成立；啟動程式的行號往後移：鎖 :39-41、等 24 圈研究 :51-57、三項檢查 :63-65、叫跑道 :71、讀數的保護 :81-88。跑道程式與讀數程式沒有變（檔案時間 00:02、00:11）。test_x27 在複製樹 7 項通過。 ｜（以下是 2026-12-30a 第一次的登記）逐句對程式（先後規則那一句除外，見 D-20261230-14）。窗口與順序：STEPS 是 p110 flexion 24300、p036 LB_left 7560（lane:24），合計 31860 秒，超過 57600 就拒絕（:26-27），BUDGET 57600（:23）。一步一次：有結束紀錄、有時間上限標記、有起跑標記而沒有結束紀錄（標成 INTERRUPTED，不重跑）三種都不再啟動（:65-67）；放不下預算就不啟動（:68）；h47 在起跑前拒絕時最多重試 12 次、相隔 600 秒（:75-77）。不建構：沒有發射前檢查紀錄就不跑（:64）；lane 與 arvar_lane.sh 的九個工具函式逐字相同，win() 只差建構那一支（本次用 diff 核過）。卡：上一步的卡、再 3 5 4 1 6（:33），引數只收 1、3、4、5、6（:25）。啟動程式：兩條跑道都有完成行才往下（start:48）；沒有完成行而工作階段不在就寫警示停下（:50）；置入結束紀錄、窗口案例的發射前檢查紀錄、跑道從未跑過而已有起跑標記，三項各自寫警示（:57-59）；跑道與讀數都經 run_after_hold.sh（:65、:78，6 與 2 執行緒）。讀數：跑道紀錄有 ARVAR2 ALL DONE 才讀（read:98）；結果檔、讀數標記、任一窗口讀數檔已在就拒絕（:99-101）；標記在讀任何東西之前寫（:105）；不認得的引數拒絕（:144）。判定規則 study_verdict（:37-42）與註冊三句相同：有 not_computable 即不通過；兩個都是 slip_reading 才通過；其餘無法判定（少一個窗口也是無法判定）。性質測試 test_x27 在複製樹 7 項通過；arvar2_read.py --test 通過。test_x27 對兩支 shell 程式只做文字檢查（它的說明自己寫了），行為靠那條線在替身上的演練，本次沒有重做（不可以執行啟動程式與跑道）。真實檔名與程式的假設相符：兩條 24 圈跑道的完成行是「CYC24 LANE DONE <設計>: …」（cyc24_lane.sh:46），工作階段名稱是 biocage_cyc24_p094／p110。跑道本身不檢查 24 圈研究是否跑完（那是啟動程式的檢查），有人直接叫跑道就繞過；註冊把這一項寫在啟動程式名下，所以不算不符，列出來備查。",
    "check": "llm",
    "source": "qa-auditor 2026-12-30a",
-   "checked": "2026-12-30 01:24"
+   "checked": "2026-12-30 02:07"
   },
   {
    "id": "D-20261230-14",
-   "decisions_line": "../biocage-evo/results/method/fric/ARVAR2_PREREGISTRATION.md:34",
-   "quote": "先後…：ARVAR 的先後規則 order_vs_flexion()，不改…旋轉帶整條在參考帶之上 → 旋轉先滑；整條在之下（沒有起滑讀值的旋轉窗口：看到的最高點在參考帶之下）→ 參考動作先滑；其餘 → 分不出；參考窗口沒有起滑讀值 → 不能比。",
+   "decisions_line": "../biocage-evo/results/method/fric/ARVAR2_PREREGISTRATION.md:100（更正）；原句 :34",
+   "quote": "修訂 1 (2)：上面「先後」那一行寫「其餘 → 分不出」。程式（ops/arvar_read.py 的 order_vs_flexion()，不改）對「沒有起滑讀值的旋轉窗口」是這樣做的：看到的最高點在參考帶下緣之下 → 參考動作先滑；否則（最高點不在下緣之下，或參考帶沒有下緣）→ 不能比，不是「分不出」。",
    "code": [
     "../biocage-evo/results/method/fric/ARVAR2_PREREGISTRATION.md:34",
-    "../biocage-evo/ops/arvar_read.py:131-134",
-    "../biocage-evo/ops/arvar2_read.py:47",
-    "../biocage-evo/ops/arvar2_read.py:126",
-    "tests/property/test_x27_arvar2_rules.py:72",
-    "../biocage-evo/results/method/fric/arvar.json"
+    "../biocage-evo/results/method/fric/ARVAR2_PREREGISTRATION.md:100",
+    "../biocage-evo/ops/arvar_read.py:121-135",
+    "tests/property/test_x27_arvar2_rules.py:72"
    ],
-   "status": "不符",
-   "evidence": "這一句的白話改寫比程式少一種情形。程式（不改的 order_vs_flexion，arvar_read.py:131-134）：旋轉窗口沒有起滑讀值（no_slip_down_to）時，看到的最高點在參考帶下緣之下 → 參考動作先滑；否則 → 不能比（no_comparison），不是「分不出」。註冊寫「其餘 → 分不出」，而「不能比」只留給「參考窗口沒有起滑讀值」。唯讀呼叫實測（arvar2_read.order_vs_reference）：旋轉窗口沒有起滑、最高點 0.0775，對參考帶下緣 0.178 → reference_first；對下緣 0.05 → no_comparison；參考帶沒有下緣 → no_comparison。性質測試 test_x27:72 釘住的是程式的行為（沒有起滑讀值的旋轉窗口永遠不會是 not_separable）。會碰到的只有一格：四個已存的旋轉窗口裡只有 p110/AR_right 沒有起滑讀值（arvar.json：no_slip_down_to，最高點 0.0775）。p110 的前屈在變體的讀值帶下緣如果不存在（位移還沒到 0.131 毫米運算就結束）或不高於 0.0775，程式會記「不能比」，照註冊這一句應該是「分不出」。註冊的預測是下緣約 0.178，所以這一格出現的機會不大。後果：沒有數字改變（還沒有任何運算）；不影響研究判定（先後值不進判定）。要改的（在跑道起跑之前，只改文字）：補一條有日期的修訂，寫明「沒有起滑讀值的旋轉窗口：最高點不在參考帶之下 → 不能比」；程式不用改（註冊同一句也寫了規則是 order_vs_flexion()、不改）。",
+   "status": "符合",
+   "evidence": "2026-12-30a 重讀（2026-12-30 02:07；平台 50853a9a、evo c8a1e5a）：由不符改為符合。註冊修訂 1 第 (2) 點（:100）把那一句改成：沒有起滑讀值的旋轉窗口，最高點在參考帶下緣之下 → 參考動作先滑；否則（或參考帶沒有下緣）→ 不能比；「分不出」只在旋轉窗口有起滑讀值、兩條帶重疊時。把更正後的整句寫成規則，和不改的 order_vs_flexion（arvar_read.py:121-135，檔案沒有變）在 7290 格上逐格比（兩種旋轉結果、三種參考結果、讀值帶有無下緣）：0 格不同。預測重算：p110 兩個旋轉窗口都是 flexion_first，p036 兩個都是 not_separable，與註冊 :21 相同。更正後的句子只涵蓋「起滑讀值」與「降到 x 還沒有起滑」兩種旋轉結果；已存的四個旋轉窗口只有這兩種。 ｜（以下是 2026-12-30a 第一次的登記）這一句的白話改寫比程式少一種情形。程式（不改的 order_vs_flexion，arvar_read.py:131-134）：旋轉窗口沒有起滑讀值（no_slip_down_to）時，看到的最高點在參考帶下緣之下 → 參考動作先滑；否則 → 不能比（no_comparison），不是「分不出」。註冊寫「其餘 → 分不出」，而「不能比」只留給「參考窗口沒有起滑讀值」。唯讀呼叫實測（arvar2_read.order_vs_reference）：旋轉窗口沒有起滑、最高點 0.0775，對參考帶下緣 0.178 → reference_first；對下緣 0.05 → no_comparison；參考帶沒有下緣 → no_comparison。性質測試 test_x27:72 釘住的是程式的行為（沒有起滑讀值的旋轉窗口永遠不會是 not_separable）。會碰到的只有一格：四個已存的旋轉窗口裡只有 p110/AR_right 沒有起滑讀值（arvar.json：no_slip_down_to，最高點 0.0775）。p110 的前屈在變體的讀值帶下緣如果不存在（位移還沒到 0.131 毫米運算就結束）或不高於 0.0775，程式會記「不能比」，照註冊這一句應該是「分不出」。註冊的預測是下緣約 0.178，所以這一格出現的機會不大。後果：沒有數字改變（還沒有任何運算）；不影響研究判定（先後值不進判定）。要改的（在跑道起跑之前，只改文字）：補一條有日期的修訂，寫明「沒有起滑讀值的旋轉窗口：最高點不在參考帶之下 → 不能比」；程式不用改（註冊同一句也寫了規則是 order_vs_flexion()、不改）。",
    "check": "llm",
    "source": "qa-auditor 2026-12-30a",
-   "checked": "2026-12-30 01:24"
+   "checked": "2026-12-30 02:07"
   },
   {
    "id": "D-20261230-15",
@@ -17663,10 +17665,10 @@
     "scripts/5_compute/run_after_hold.sh:26-27"
    ],
    "status": "符合",
-   "evidence": "讀程式判定，沒有執行。這一段（沒有 commit；領班角色 2026-12-30 00:3x 的紀錄在 work/ops/foreman_actions.log；檔案時間 00:28:02）只會再叫一次啟動程式，指令與第一次相同，不直接叫跑道，也不叫讀數。條件：資料夾在、每條 24 圈跑道有完成行或工作階段、沒有 all.done、沒有 alert、沒有啟動程式的工作階段與程序。它打開的路徑都被下游擋住：(1) 第二個啟動程式：start.lock 的 flock（start:38）；(2) 跑道還活著：不再啟動，只等它結束（:46、:69-70），而且 run_after_hold.sh 對已存在的工作階段名稱拒絕（:26）；(3) 重新啟動跑道：跑道對每一步看結束紀錄、時間上限標記、起跑標記（lane:65-67），起跑過的步驟只會被標成 INTERRUPTED，不會再跑；研究已結束時跑道拒絕（:28）；(4) 讀數：read_run.log 已在就不再叫讀數，沒有完成記號就寫警示（start:77-82）；讀數程式自己在讀之前寫標記，標記或任何輸出檔在就拒絕（read:99-105）。所以沒有「同一步第二次起跑」或「第二次讀數」的路徑。警示檔在時這一段不啟動，與註冊「寫警示後停下，由人決定」一致。帳本：被中斷的一步沒有 END 列，照上限記（lane:31），第二步 24300 + 7560 仍放得下。沒有核對的：替身上的演練 G 到 J（本次不可以執行啟動程式）；跑道的工作階段被外力停掉而求解器還活著的情形沒有人走過。resume_all.sh 相對於 HEAD 還有另外 58 行沒有 commit 的改動（2026-12-24 到 12-26 的領班段落），本次沒有稽核那些行。",
+   "evidence": "2026-12-30a 重讀（2026-12-30 02:07；平台 50853a9a、evo c8a1e5a）：狀態不變。resume_all.sh 第 688 到 698 行沒有變（檔案時間仍是 00:28:02）；它叫回來的啟動程式現在還要等放行檔（arvar2_start.sh:58-60），所以重啟不會在沒有那個檔的情況下起跑。啟動程式裡被引用的行號往後移（鎖 :41、拒絕 :39-40、區塊開頭 :49、讀數的保護 :81-88）。 ｜（以下是 2026-12-30a 第一次的登記）讀程式判定，沒有執行。這一段（沒有 commit；領班角色 2026-12-30 00:3x 的紀錄在 work/ops/foreman_actions.log；檔案時間 00:28:02）只會再叫一次啟動程式，指令與第一次相同，不直接叫跑道，也不叫讀數。條件：資料夾在、每條 24 圈跑道有完成行或工作階段、沒有 all.done、沒有 alert、沒有啟動程式的工作階段與程序。它打開的路徑都被下游擋住：(1) 第二個啟動程式：start.lock 的 flock（start:38）；(2) 跑道還活著：不再啟動，只等它結束（:46、:69-70），而且 run_after_hold.sh 對已存在的工作階段名稱拒絕（:26）；(3) 重新啟動跑道：跑道對每一步看結束紀錄、時間上限標記、起跑標記（lane:65-67），起跑過的步驟只會被標成 INTERRUPTED，不會再跑；研究已結束時跑道拒絕（:28）；(4) 讀數：read_run.log 已在就不再叫讀數，沒有完成記號就寫警示（start:77-82）；讀數程式自己在讀之前寫標記，標記或任何輸出檔在就拒絕（read:99-105）。所以沒有「同一步第二次起跑」或「第二次讀數」的路徑。警示檔在時這一段不啟動，與註冊「寫警示後停下，由人決定」一致。帳本：被中斷的一步沒有 END 列，照上限記（lane:31），第二步 24300 + 7560 仍放得下。沒有核對的：替身上的演練 G 到 J（本次不可以執行啟動程式）；跑道的工作階段被外力停掉而求解器還活著的情形沒有人走過。resume_all.sh 相對於 HEAD 還有另外 58 行沒有 commit 的改動（2026-12-24 到 12-26 的領班段落），本次沒有稽核那些行。",
    "check": "llm",
    "source": "qa-auditor 2026-12-30a",
-   "checked": "2026-12-30 01:24"
+   "checked": "2026-12-30 02:07"
   },
   {
    "id": "D-20261230-17",
@@ -17733,21 +17735,42 @@
   },
   {
    "id": "D-20261230-21",
-   "decisions_line": "5174；human_study/PI_PENDING_DECISIONS.md:1604",
-   "quote": "To stop it for good, two things are needed: stop the tmux session biocage_arvar2_start AND put a file `human_study/al_v2/gap_1208/arvar2/alert` with the reason in its first line.",
+   "decisions_line": "5229（更正後的規則）；原句 5174、human_study/PI_PENDING_DECISIONS.md:1604（第一次稽核時的行號）",
+   "quote": "The whole rule (amendment 1 point (4)): write the alert file; stop the sessions biocage_arvar2_start and biocage_arvar2; end the solver of the window folder with `scripts/5_compute/kill_febio.sh`; confirm that no febio4 process has that window folder as its folder.",
    "code": [
-    "../biocage-evo/ops/arvar2_start.sh:37",
-    "../biocage-evo/ops/arvar2_start.sh:65",
-    "../biocage-evo/ops/arvar2_lane.sh:28-29",
-    "../biocage-evo/ops/resume_all.sh:696",
-    "human_study/PI_PENDING_DECISIONS.md:1604",
+    "human_study/DECISIONS.md:5229",
+    "../biocage-evo/results/method/fric/ARVAR2_PREREGISTRATION.md:102",
+    "human_study/PI_PENDING_DECISIONS.md:1606",
+    "../biocage-evo/ops/arvar2_start.sh:29",
+    "../biocage-evo/ops/arvar2_start.sh:84",
+    "../biocage-evo/ops/arvar2_start.sh:87-89",
+    "../biocage-evo/ops/arvar2_lane.sh:72",
+    "scripts/5_compute/kill_febio.sh:10-14",
+    "scripts/5_compute/gpusched_hold.sh:10",
     "human_study/DECISIONS.md:5174"
    ],
    "status": "不符",
-   "evidence": "這兩件事只在啟動程式還在等的時候夠用（今天是這個狀態）。跑道一旦起跑，它在自己的工作階段 biocage_arvar2 裡（arvar2_start.sh:65，經 run_after_hold.sh），跑道程式沒有任何一行讀 alert 檔（arvar2_lane.sh 裡 alert 這個字 0 次）。那時停掉 biocage_arvar2_start 並放 alert 檔，停掉的只有之後的讀數與領班的重啟（arvar2_start.sh:37、resume_all.sh:696）；兩個窗口照樣算完，GPU 小時照樣用掉。待決第 107 題的紀錄（:1604）同一句話就接在「它會自己花掉這 8.85 個 GPU 小時」後面，負責人會讀成「這樣就不會花」。讀程式判定，沒有執行。後果：沒有數字改變（還沒有任何運算）。要改的：兩處補一句「跑道起跑之後還要停掉工作階段 biocage_arvar2，並確認求解器程序已經結束」；或讓跑道在每一步起跑前看 alert 檔（那是改程式，要補修訂）。",
+   "evidence": "2026-12-30a 重讀（2026-12-30 02:07；平台 50853a9a、evo c8a1e5a）：仍是不符，範圍縮小到一個階段。已更正的部分（等待階段、窗口階段）對程式成立：註冊修訂 1 第 (4) 點（:102）、DECISIONS:5229、第 107 題 01:55 的紀錄（:1606）現在寫：寫 alert 檔；停 biocage_arvar2_start 與 biocage_arvar2；用 scripts/5_compute/kill_febio.sh 結束該窗口資料夾的求解器；確認沒有 febio4 的工作資料夾是那個窗口資料夾。kill_febio.sh 只殺工作資料夾等於指定資料夾的 febio4（:10-14），不會碰別的運算；佔位每 60 秒看一次工作階段（gpusched_hold.sh:10），條目標明這一點是讀程式得知、沒有走過。還不符的一句：DECISIONS:5229 稱它是「The whole rule」，但讀數階段不在裡面。跑道結束後，啟動程式在第三個工作階段 biocage_arvar2_read 裡叫那唯一一次讀數（arvar2_start.sh:29、:84）；規則點名的兩個工作階段都停不到它，讀數這條路沒有任何一行讀 alert 檔（arvar2_read.py、它借用的 arvar_read.py、包裝程式 scripts/5_compute/run_after_hold.sh 裡 alert 這個字都是 0 次）。在讀數階段照規則「停止」之後，讀數照樣做完、寫出研究檔，唯一一次讀數用掉；之後重啟被 alert 擋住（:40），拿掉 alert 再啟動時啟動程式把那次讀數記為完成（:87-89）。後果：沒有已報告的數字會變；會變的是「停了」這句話在讀數階段不成立。另外兩點條目沒有說明是走過的還是讀來的：(1) 停掉 biocage_arvar2 之後跑道程式自己也結束、不會接著起第二個窗口（讀程式：窗口用 timeout 起跑，arvar2_lane.sh:72，所以求解器與發射程式留下，跑道的 bash 隨工作階段結束；這次稽核不可以走這一步）；規則最後一步只確認「那個窗口資料夾」沒有求解器。(2) 替身演練裡結束求解器用的是不是 kill_febio.sh 本身（它只認名稱是 febio4 的程序）。舊句子（DECISIONS:5174）沒有就地標記。建議補：讀數階段怎麼停（停 biocage_arvar2_read，或寫明讓它做完並算作已讀），並確認沒有 arvar2_lane.sh 的程序、另一個窗口沒有新的起跑標記。 ｜（以下是 2026-12-30a 第一次的登記）這兩件事只在啟動程式還在等的時候夠用（今天是這個狀態）。跑道一旦起跑，它在自己的工作階段 biocage_arvar2 裡（arvar2_start.sh:65，經 run_after_hold.sh），跑道程式沒有任何一行讀 alert 檔（arvar2_lane.sh 裡 alert 這個字 0 次）。那時停掉 biocage_arvar2_start 並放 alert 檔，停掉的只有之後的讀數與領班的重啟（arvar2_start.sh:37、resume_all.sh:696）；兩個窗口照樣算完，GPU 小時照樣用掉。待決第 107 題的紀錄（:1604）同一句話就接在「它會自己花掉這 8.85 個 GPU 小時」後面，負責人會讀成「這樣就不會花」。讀程式判定，沒有執行。後果：沒有數字改變（還沒有任何運算）。要改的：兩處補一句「跑道起跑之後還要停掉工作階段 biocage_arvar2，並確認求解器程序已經結束」；或讓跑道在每一步起跑前看 alert 檔（那是改程式，要補修訂）。",
    "check": "llm",
    "source": "qa-auditor 2026-12-30a",
-   "checked": "2026-12-30 01:32"
+   "checked": "2026-12-30 02:07"
+  },
+  {
+   "id": "D-20261230-22",
+   "decisions_line": 5231,
+   "quote": "The wide sentence (\"a computed peak over the limit keeps its fail\", without its condition) stood in tracked files: `human_study/al_v2/gap_1208/item109_prepared/apply_item109.py` (three places: the notes, the docstring and the comment line it puts into the read program) and `cyc24_read_item109.diff`. All are now scoped to the three cells of the table",
+   "code": [
+    "human_study/al_v2/gap_1208/item109_prepared/apply_item109.py:105",
+    "human_study/al_v2/gap_1208/item109_prepared/apply_item109.py:111",
+    "human_study/al_v2/gap_1208/item109_prepared/apply_item109.py:112-115",
+    "human_study/al_v2/gap_1208/item109_prepared/amendment4_draft.md:9-19",
+    "human_study/DECISIONS.md:5231"
+   ],
+   "status": "不符",
+   "evidence": "2026-12-30a 重讀（2026-12-30 02:07）另立一條；這一處不是新發現：第一次稽核已在 D-20261230-9 的證據裡點名（當時是 apply_item109.py:101），50853a9a 沒有改它，現在在 :105。條目的「three places」沒有算到它：apply_item109.py:105（套用時寫進 tests/property/test_x22_cyc24_rules.py 的註解）「a leg WITH an end record takes its mechanism checks from the record: its computed peak over the limit keeps the fail, the absent file only blocks a pass」。對照表 (1c)（草稿 :9-19）：有結束紀錄的腿七格裡只有三格保留超限（錯誤輸出紀錄、FEBio 紀錄、起跑用的檔）；另外四格是「沒有答案」。:111 的註解補了其中兩格（發射紀錄、C3 轉角紀錄檔）；籠子與終板節點紀錄檔兩格（:114-115 的測試，期望值是沒有答案）沒有任何註解排除。測試本身的期望值是對的（複製樹 223 通過），這一句只是註解。後果：沒有任何判定或已報告的數字會變；套用之後這一句會進已追蹤的測試檔。.diff 不含這一句（它只記讀數程式的差異）。修法：在 :105 加上「只在 (1c) 的三格」，或把條目的「three places」改成四處。",
+   "check": "llm",
+   "source": "qa-auditor 2026-12-30a 重讀（第一次稽核 D-20261230-9 的證據已點名）",
+   "checked": "2026-12-30 02:07"
   }
  ]
 }

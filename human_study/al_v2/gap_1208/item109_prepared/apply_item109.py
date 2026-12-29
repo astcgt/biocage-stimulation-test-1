@@ -102,7 +102,8 @@ def largest_any_state(wd, src, t_from):'''),
     'amendment 4: cut leg over the limit, FEBio log gone':         (dict(S1=leg(1), S2=leg(2, seg_peaks(2, upto=3, c10e=2.10), mech=False, gone=('case.log',), **CUT), S2b=leg(2), S3=leg(3)), R.NOANS, [], ['S2']),
     'amendment 4: cut leg over the limit, start file gone':        (dict(S1=leg(1), S2=leg(2, seg_peaks(2, upto=3, c10e=2.10), mech=False, gone=('archive',), **CUT), S2b=leg(2), S3=leg(3)), R.NOANS, [], ['S2']),
     'amendment 4: cut leg over the limit, one node log gone':      (dict(S1=leg(1), S2=leg(2, seg_peaks(2, upto=3, c10e=2.10), gone=(R.LOGS[1],), **CUT), S2b=leg(2), S3=leg(3)), R.NOANS, [], ['S2']),
-    # a leg WITH an end record takes its mechanism checks from the record: its computed peak over the limit keeps the fail, the absent file only blocks a pass
+    # a leg WITH an end record takes its mechanism checks from the record: with the stderr log, the FEBio log or the start file gone its computed peak over
+    # the limit keeps the fail (three cells); with the launch record or a node log gone the design is no answer (routes below)
     'amendment 4: ended leg over the limit, stderr log gone':      (dict(S1=leg(1), S2=leg(2, seg_peaks(2, upto=4, c10e=1.2), record='killed', gate=False, gone=('stderr',))), R.FAIL_LB, [1.2], []),
     'amendment 4: cut leg over the limit, cage node log gone':     (dict(S1=leg(1), S2=leg(2, seg_peaks(2, upto=3, c10e=2.10), gone=(R.LOGS[0],), **CUT), S2b=leg(2), S3=leg(3)), R.NOANS, [], ['S2']),
     'amendment 4: cut leg over the limit, C3 rotation log gone':   (dict(S1=leg(1), S2=leg(2, seg_peaks(2, upto=3, c10e=2.10), mech=False, gone=(R.LOGS[2],), **CUT), S2b=leg(2), S3=leg(3)), R.NOANS, [], ['S2']),
