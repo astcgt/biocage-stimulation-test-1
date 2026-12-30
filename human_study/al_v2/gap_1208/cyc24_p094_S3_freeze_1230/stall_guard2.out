@@ -1,1 +1,5 @@
 2026-12-30 15:15:24 guard (CPU-time form) for pid 1845088, folder /raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/pilot_cyc24G/p094/w_S3 (guard pid 1940719); low 0.2 cores, high 1.0 cores, window 300 s
+2026-12-30 15:16:24 0.000 cores over 60 s (CPU time 4418 s): stall clock of this folder set from 15:06:20 to now (t 35.6945 unchanged)
+2026-12-30 15:26:25 0.000 cores over 300 s (CPU time 4418 s): stall clock of this folder set from 15:16:24 to now (t 35.6945 unchanged)
+2026-12-30 15:36:25 0.000 cores over 300 s (CPU time 4418 s): stall clock of this folder set from 15:26:25 to now (t 35.6945 unchanged)
+2026-12-30 15:45:22 ended by the main line after the same program was started with low = high = 2.0 cores (tmux biocage_stall_guard3)

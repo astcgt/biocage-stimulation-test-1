@@ -32,3 +32,12 @@ The project watchdog (`scripts/5_compute/h23_watchdog.py`, function stop_stalled
 - Walked before the start (`walk2_ABC.out`): stand-in CPU time constant (clock set, another entry of the record unchanged), 0.5 cores (guard stays, no end), 10 cores (ended); no process (ended); the real process with a copy of the record (clock set in the copy).
 - Not walked: the end of the slowdown with the real solver; a server restart.
 - To take the guard away: `tmux kill-session -t biocage_stall_guard2`. The watchdog then stops the solver 45 minutes after the last time the clock was set, if the log shows no progress.
+
+## Threshold changed, 15:45 (same program, tmux biocage_stall_guard3; biocage_stall_guard2 is ended)
+
+- Facts at 15:43: the driver lets processes through again, slowly. The solver used about 0.3 to 0.75 cores (three looks of the main line, one of another session), its log was written at 15:43:20, and the model time went from 35.6943 (14:53) to 35.6946. The watchdog wants 0.005 of model time in 45 minutes; its clock stood at 15:36:25, so it would have sent its signal at about 16:21 to a solver that is alive and now takes signals in its moments of release.
+- With low 0.2 and high 1.0 this state lay between the two thresholds: the guard only looked and the clock ran.
+- Now: `stall_guard2.py ... --low 2.0 --high 2.0`, started 15:45:19, log `stall_guard3.out`. The clock of that one folder is set while the solver used less than 2.0 cores on average over 300 s; the guard ends when it used 2.0 cores or more over a full 300 s. Reason for 2.0: the lane gives the solver 6 threads and it uses 4 to 6 cores when the machine is sound; at 2 cores or more the slowest phase seen today (0.032 of model time per hour at full speed) still gives more than 0.005 in 45 minutes.
+- Still NOT covered: a solver that uses its cores and makes no progress.
+- Walked (`walk3_D.out`): stand-in CPU time 0.5 core (clock set, guard stays), 3 cores (ended).
+- To take the guard away: `tmux kill-session -t biocage_stall_guard3`.

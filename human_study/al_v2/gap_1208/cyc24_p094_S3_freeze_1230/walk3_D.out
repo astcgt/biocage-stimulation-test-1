@@ -1,0 +1,7 @@
+# walk D (low = high = 2.0 cores; stand-in CPU time 0.5 core, then 3 cores)
+2026-12-30 15:44:47 guard (CPU-time form) for pid 999999, folder /raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/pilot_cyc24G/p094/w_S3 (guard pid 1984709); low 2.0 cores, high 2.0 cores, window 6 s
+2026-12-30 15:44:53 0.500 cores over 6 s (CPU time 103 s): stall clock of this folder set from 14:13:05 to now (t 35.6945 unchanged)
+2026-12-30 15:45:00 0.333 cores over 6 s (CPU time 105 s): stall clock of this folder set from 15:44:53 to now (t 35.6945 unchanged)
+2026-12-30 15:45:04 0.137 cores over 7 s (CPU time 106 s): stall clock of this folder set from 15:44:59 to now (t 35.6945 unchanged)
+2026-12-30 15:45:10 1.997 cores over 6 s (CPU time 118 s): stall clock of this folder set from 15:45:04 to now (t 35.6945 unchanged)
+2026-12-30 15:45:12 3.00 cores on average over 6 s: the solver computes again; guard ended, the watchdog rule applies again
