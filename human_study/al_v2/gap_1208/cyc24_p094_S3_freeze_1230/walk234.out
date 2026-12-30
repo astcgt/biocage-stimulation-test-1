@@ -1,0 +1,6 @@
+2026-12-30 15:05:45 guard for pid 999999, folder /raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/pilot_cyc24G/p094/w_S3 (guard pid 1908088)
+2026-12-30 15:05:45 the process is gone (or its folder is another one): guard ended
+2026-12-30 15:05:45 guard for pid 1845088, folder /raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/pilot_cyc24G/p094/w_S3 (guard pid 1908092)
+2026-12-30 15:05:51 state D: stall clock of this folder set from 14:53:19 to now (t 35.6945 unchanged)
+2026-12-30 15:05:57 guard for pid 1845088, folder /raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/pilot_cyc24G/p094/w_S3/x (guard pid 1908281)
+2026-12-30 15:05:57 the process is gone (or its folder is another one): guard ended

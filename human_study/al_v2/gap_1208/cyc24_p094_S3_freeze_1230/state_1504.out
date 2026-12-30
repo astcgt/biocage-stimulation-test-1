@@ -1,0 +1,14 @@
+# saved 2026-12-30 15:05:12; no GPU query was made for this file
+    PID STAT                  STARTED     ELAPSED     TIME COMMAND
+1845088 Dl   Wed Dec 30 14:37:53 2026       27:19 01:13:34 febio4
+1894923 R+   Wed Dec 30 14:53:21 2026 nvidia-smi
+1895492 D+   Wed Dec 30 14:53:59 2026 nvidia-smi
+1902896 D    Wed Dec 30 15:00:54 2026 nvidia-smi
+1903648 D    Wed Dec 30 15:01:35 2026 nvidia-smi
+1905641 D    Wed Dec 30 15:03:35 2026 nvidia-smi
+1907038 D+   Wed Dec 30 15:04:50 2026 nvidia-smi
+other account: 4178177 I    Wed Dec 30 02:17:17 2026 kworker/59:1-events
+ <acct> 1363968 2026-12-30 14:53:20.547037258 +0800 human_study/al_v2/pilot_cyc24G/p094/w_S3/case.log
+------- converged at time : 35.6943
+{"/raid/<acct>/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/pilot_cyc24G/p094/w_S3": {"t": 35.6945, "since": 1798613599.5409634}}
+1798613580,6,0,2184,40960
