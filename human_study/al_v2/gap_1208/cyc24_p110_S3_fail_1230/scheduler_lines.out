@@ -1,0 +1,10 @@
+# scheduler log lines (shared account scheduler), copied 2026-12-30 14:39:19
+[gpusched] 12-30 14:03:56 gpu_pool worker 2 ← med_dd_MeMo/e2e2_0（gpu/gpu3）
+[gpusched] 12-30 14:03:57 gpu_pool worker 8 ← med_dd_MeMo/e2e2_1（gpu/gpu4）
+[gpusched] 12-30 14:27:57 gpu_pool worker 2 ✗ med_dd_MeMo/e2e2_0 rc=0 status=ok（24.0 分）
+[gpusched] 12-30 14:27:58 gpu_pool worker 8 ✗ med_dd_MeMo/e2e2_1 rc=0 status=ok（24.0 分）
+[gpusched] 12-30 14:33:07 gpu_pool worker 2 ← biocage/hold_vram_biocage_cyc24_p094（gpu/gpu1）
+[gpusched] 12-30 14:33:07 gpu_pool worker 2 ✗ biocage/hold_vram_biocage_cyc24_p094 rc=0 status=ok（0.0 分）
+[gpusched] 12-30 14:35:14 gpu_pool worker 7 待命（已等 1800 秒）—— #763df4a8 hold_vram_biocage_cyc24_p094：要顯存 38500 MiB，白名單裡最空的卡只有 24010（使用率超標的卡已算 0）；#6db450ac room_test3_1：要 RAM 16000 MiB，餘裕只有 5898
+[gpusched] 12-30 14:35:52 gpu_pool worker 3 ← biocage/hold_vram_biocage_cyc24_p094（gpu/gpu1）
+[gpusched] 12-30 14:35:52 gpu_pool worker 3 ✗ biocage/hold_vram_biocage_cyc24_p094 rc=0 status=ok（0.0 分）

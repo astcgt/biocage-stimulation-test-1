@@ -1,0 +1,28 @@
+{
+ "_note": "gpusched 的設定，每次取工作都重讀（不用重啟）。底線開頭的鍵是註解。",
+ "gpus": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "_gpus": "GPU 白名單。負責人 2026-11-30：GPU 0–2 也可以用（推翻 11-21 的「避開 0–2」）。禮貌規則照舊：使用率 > gpu_max_util 視為別人在用、顯存不夠不排。要排除某張卡就從這裡拿掉。",
+ "gpu_max_util": 25,
+ "cpu_cap": "auto",
+ "_cpu_cap": "auto = 讀 cgroup 的 cpu.max（本帳號 32 核，是 JupyterHub 的系統設定）。GPU 工作宣告的執行緒也算進去。",
+ "cpu_overcommit": 1.0,
+ "ram_margin_mib": 8192,
+ "disk_free_pause_gb": 50,
+ "gpu_workers": 12,
+ "cpu_workers": 16,
+ "gpus_preferred": [
+  3,
+  4,
+  5
+ ],
+ "_gpus_preferred": "優先層（負責人 2026-11-30：0–6 都可以用，但 3–6 優先）。同樣滿足條件時先用這一層，層內挑最空的；不夠才用其他卡。",
+ "_gpu_workers_note": "2026-12-07 predict_electric_price: raised 8->12 while many tiny GPU jobs (2 threads each) are queued; CPU accounting unchanged (12x2=24<=32).",
+ "_foreman_20261230_1435": "biocage foreman 2026-12-30 14:35: GPU 6 removed from gpus and gpus_preferred because biocage FEBio lane p094 (pid 3565903, ~56 h without checkpoint) runs on GPU 6 outside gpusched; at 14:03 med_dd e2e2_0 (vLLM 38 GB) was placed on GPU 3 next to biocage lane p110 and its cuDSS factorization failed with ALLOC_FAILED at 14:06 (15.2 h lost). Revert: put 6 back into both lists (backup config.json.bak_foreman_20261230_1435) when p094 ends (tmux biocage_cyc24_p094 gone). Pending PI confirmation."
+}

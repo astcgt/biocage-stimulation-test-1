@@ -1,0 +1,6 @@
+2026-12-30 14:34:00 GPU 6: used 1078 MiB, utilisation 15 %
+已排入 biocage/hold_vram_biocage_cyc24_p094（gpu，id 763df4a8，日誌 /raid/jupyter-alz.ee09/.local/state/gpusched/logs/biocage/hold_vram_biocage_cyc24_p094_763df4a8.log）
+reserve file: none
+  biocage        hold_vram_biocage_cyc24_p094 gpu thr=1   vram=38500  ram=64     [ {GPU} = 6 ] || { echo "card {GPU} is not 6: no h
+  GPU 白名單 [0, 1, 2, 3, 4, 5]，可用顯存（已扣保留額）：{0: 20667, 1: 8752, 2: 24010, 3: -31940, 4: 10224, 5: -24336}
+NOT ON GPU 6 (id 763df4a8)
