@@ -1,0 +1,9 @@
+START 2026-12-30 08:04:16
+staged 12399 paths, outside the 21 sets: 0
+ 12399 files changed, 600308 insertions(+), 21 deletions(-)
+WARN R10-llm-audit-due: LLM audit required: last 2026-12-30 05:42; gate files changed since: ['../biocage-evo/ops/arvar2_stop.sh']; decision entries since: []
+commit rc 0
+79b335a3 Main line: 21 archived sets are real folders on /raid again (small file
+0
+END 2026-12-30 08:04:30
+COMMIT_SWAP_END rc 0
