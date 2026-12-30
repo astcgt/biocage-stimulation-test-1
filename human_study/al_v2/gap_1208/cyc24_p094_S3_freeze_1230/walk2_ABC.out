@@ -1,0 +1,10 @@
+# walk A (stand-in CPU time: constant, then 0.5 core, then 10 cores)
+2026-12-30 15:14:27 guard (CPU-time form) for pid 999999, folder /raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/pilot_cyc24G/p094/w_S3 (guard pid 1939717); low 0.2 cores, high 1.0 cores, window 6 s
+2026-12-30 15:14:33 0.000 cores over 6 s (CPU time 100 s): stall clock of this folder set from 13:43:00 to now (t 35.6945 unchanged)
+2026-12-30 15:14:45 3.00 cores on average over 6 s: the solver computes again; guard ended, the watchdog rule applies again
+# walk B (no process)
+2026-12-30 15:14:59 guard (CPU-time form) for pid 999999, folder /raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/pilot_cyc24G/p094/w_S3 (guard pid 1940212); low 0.2 cores, high 1.0 cores, window 300 s
+2026-12-30 15:14:59 the process is gone (or its folder is another one): guard ended
+# walk C (the real process, a copy of the record)
+2026-12-30 15:14:59 guard (CPU-time form) for pid 1845088, folder /raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/pilot_cyc24G/p094/w_S3 (guard pid 1940218); low 0.2 cores, high 1.0 cores, window 6 s
+2026-12-30 15:15:05 0.000 cores over 6 s (CPU time 4418 s): stall clock of this folder set from 13:43:00 to now (t 35.6945 unchanged)

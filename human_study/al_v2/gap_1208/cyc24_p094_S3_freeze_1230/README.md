@@ -21,4 +21,14 @@ The project watchdog (`scripts/5_compute/h23_watchdog.py`, function stop_stalled
 - Walked before the start (`walk1.out`, `walk234.out`): stand-in state D (clock set), stand-in state R on two looks (ended), no process (ended), the real process with a copy of the record (clock set in the copy, the real record unchanged), the real process with another folder (ended).
 - Seen on the real record: set at 15:06:20; the watchdog cycle of 15:09:40 kept the value.
 - Not walked: the end of the freeze with the real solver; a server restart.
-- To take the guard away: `tmux kill-session -t biocage_stall_guard`. The watchdog then stops the solver 45 minutes after the last time the clock was set.
+- To take the guard away: see the second form below.
+
+## Second form of the guard, 15:15 (the first form is ended)
+
+- What changed in the facts: the freeze is not complete. Between about 15:08 and 15:13 the solver's CPU time went from 01:13:34 to 01:13:37 and its state was R on one look (15:12:51); some stuck GPU queries went through and new ones got stuck. The log of the leg did not grow (last write 14:53:20). So "state D" alone is not a safe sign: on two looks in a moment of release the first form would have ended, and a waiting or later signal of the watchdog could end the solver in such a moment.
+- `stall_guard2.py`, started 15:15:24 in tmux biocage_stall_guard2, log `stall_guard2.out`. The first form was ended at 15:15 after the second was up.
+- Rule: while the solver used less than 0.2 cores on average over the last 300 s (a computing solver of this lane uses about 4 to 6), the stall clock of that one folder is set to "now" about every 10 minutes, shortly after a watchdog cycle. The guard ends when the process is gone, when its folder is another one, or when the solver used 1.0 cores or more on average over a full 300 s: it computes again and the watchdog's 45-minute rule applies as written. Between 0.2 and 1.0 the guard only looks.
+- What it does NOT cover, on purpose: a solver that uses its cores and makes no progress (retry loops). That is the case the watchdog rule was written for.
+- Walked before the start (`walk2_ABC.out`): stand-in CPU time constant (clock set, another entry of the record unchanged), 0.5 cores (guard stays, no end), 10 cores (ended); no process (ended); the real process with a copy of the record (clock set in the copy).
+- Not walked: the end of the slowdown with the real solver; a server restart.
+- To take the guard away: `tmux kill-session -t biocage_stall_guard2`. The watchdog then stops the solver 45 minutes after the last time the clock was set, if the log shows no progress.
