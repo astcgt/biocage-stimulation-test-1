@@ -1,1 +1,2 @@
 2026-12-30 15:45:19 guard (CPU-time form) for pid 1845088, folder /raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/pilot_cyc24G/p094/w_S3 (guard pid 1985296); low 2.0 cores, high 2.0 cores, window 300 s
+2026-12-30 15:46:49 0.398 cores over 90 s (CPU time 4685 s): stall clock of this folder set from 15:36:25 to now (t 35.6945 unchanged)
