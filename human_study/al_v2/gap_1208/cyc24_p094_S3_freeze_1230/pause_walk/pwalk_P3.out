@@ -1,0 +1,41 @@
+before: lane 2999721, timeout 3000651, launcher 3000653, solver stand-in 3000657
+solver process 3000657 in w_S3 (state S)
+t 35.7242 of 51.5; the leg needs 30.350 h at 0.5198 units per hour; 10.000 h left to the cap; rule: the leg cannot reach its end before its cap: STOP
+resources_S1.json resources_S2.json 
+12-31 07:23 leg S3 start on GPU 9 (idle at the choice; compute processes on the card now: 0)
+12-31 07:23 leg S3: card lock released after 1 s (own process seen on the card: yes)
+2026-12-31 07:23:57 pause watch of p094 leg S3 started (process 3000957, one look every 2 s, speed of the rule 0.5198 units per hour)
+2026-12-31 07:23:57 STOP RULE MET: t 35.7242, the leg needs 30.350 h at the rule's speed, only 10.000 h left to the cap
+2026-12-31 07:23:57 1. session walk_cyc24_starter_P3 (ARVAR2 starter) ended; to be started again by hand after the lane
+2026-12-31 07:23:57 2. lane (process 2999721, session walk_cyc24_stop_P3) ended
+2026-12-31 07:23:57 3. launcher (process 3000653) and timeout (process 3000651) ended with signal 9; no end record
+2026-12-31 07:24:01 4. solver (process 3000657) ended after signal 9 (signal 15 had no effect within 4 s)
+2026-12-31 07:24:01 CYC24 PAUSE DONE p094 S3: record <scratch>/cyc24_stopwalk/tP3/human_study/al_v2/gap_1208/cyc24_p094_S3_freeze_1230/operator_stop_S3.json ; nothing was started; next: a person starts the lane with ops/cyc24_start.sh after the cards answer again
+exit 0
+after: 2999721 gone  3000651 gone  3000653 gone  3000657 gone  
+starter stand-in session gone
+resume_all rule on this log: would not start the lane
+{ "what": "deliberate stop of leg S3 of p094 under amendment 5 of the CYC24 pre-registration", "decided_at": "2026-12-31 07:23:57", "t_now": 35.7242, "hours_needed_at_rule_speed": 30.35, "hours_left_to_cap": 10.0, "rule_speed_units_per_h": 0.5198, "solver_pid": 3000657, "solver_cpu_s": 0, "launcher_pid": 3000653, "timeout_pid": 3000651, "lane_pid": 2999721, "lane_alive": true, "steps": [  "2026-12-31 07:23:57 1. session walk_cyc24_starter_P3 (ARVAR2 starter) ended; to be started again by hand after the lane",  "2026-12-31 07:23:57 2. lane (process 2999721, session walk_cyc24_stop_P3) ended",  "2026-12-31 07:23:57 3. launcher (process 3000653) and timeout (process 3000651) ended with signal 9; no end record",  "2026-12-31 07:24:01 4. solver (process 3000657) ended after signal 9 (signal 15 had no effect within 4 s)" ]}
+
+--- P3 lane started again by hand
+lane start (process 2999721)
+leg S3 start on GPU 9 (idle at the choice; compute processes on the card now: 0)
+leg S3: card lock released after 1 s (own process seen on the card: yes)
+CYC24 LANE STOPPED p094: leg S3 stopped by the operator under amendment 5 of the pre-registration (GPU driver of the machine faulty, the leg could not reach its end before its cap); start the lane again with ops/cyc24_start.sh onl
+lane start (process 3001095)
+leg S3 was started and has no end record, no time-cap marker and no process: stopped from outside, NOT started again
+leg S3b start on GPU 9 (idle at the choice; compute processes on the card now: 0)
+leg S3b: card lock released after 1 s (own process seen on the card: yes)
+leg S3b ended (exit 0): {"exit":0,"normal":true,"valid":true,"dump_ok":true,"archive_unchanged":true,"stick_memory_logged":true,"t_last":51.5,"gpu":9,"cores":6}
+segment 3 (leg S3b): gated end
+leg S3b: plot file moved to the archive (1 GB, sha256 b887f92477da8cd4), link left
+CYC24 LANE DONE p094: three segments computed, each with a gated end
+gate_S1.json gate_S2.json gate_S3b.json INTERRUPTED_S3 resources_S1.json resources_S2.json resources_S3b.json started_at_S1 started_at_S2 started_at_S3 started_at_S3b 
+--- pause log
+pause watch of p094 leg S3 started (process 3000957, one look every 2 s, speed of the rule 0.5198 units per hour)
+STOP RULE MET: t 35.7242, the leg needs 30.350 h at the rule's speed, only 10.000 h left to the cap
+1. session walk_cyc24_starter_P3 (ARVAR2 starter) ended; to be started again by hand after the lane
+2. lane (process 2999721, session walk_cyc24_stop_P3) ended
+3. launcher (process 3000653) and timeout (process 3000651) ended with signal 9; no end record
+4. solver (process 3000657) ended after signal 9 (signal 15 had no effect within 4 s)
+CYC24 PAUSE DONE p094 S3: record <scratch>/cyc24_stopwalk/tP3/human_study/al_v2/gap_1208/cyc24_p094_S3_freeze_1230/operator_stop_S3.json ; nothing was started; next: a person starts the lane with ops/cyc24_start.sh after the ca

@@ -1,0 +1,8 @@
+before: lane 3002472, timeout 3003071, launcher 3003073, solver stand-in 3003074
+2026-12-31 07:24:18 pause watch of p094 leg S3 started (process 3003127, one look every 2 s, speed of the rule 0.5198 units per hour)
+2026-12-31 07:24:18 CYC24 PAUSE ENDED p094 S3, nothing stopped: no solver process runs in w_S3 (a machine restart or an end came first: the lane's own rule covers it)
+exit 0
+12-31 07:24 leg S3: card lock released after 1 s (own process seen on the card: 
+--- pause log
+pause watch of p094 leg S3 started (process 3003127, one look every 2 s, speed of the rule 0.5198 units per hour)
+CYC24 PAUSE ENDED p094 S3, nothing stopped: no solver process runs in w_S3 (a machine restart or an end came first: the lane's own rule covers it)

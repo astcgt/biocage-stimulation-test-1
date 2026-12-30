@@ -1,0 +1,14 @@
+before: lane 2997122, timeout 2997751, launcher 2997753, solver stand-in 2997754
+solver process 2997754 in w_S3 (state S)
+t 35.7242 of 51.5; the leg needs 30.350 h at 0.5198 units per hour; 100.000 h left to the cap; rule: the leg can still reach its end: no stop
+resources_S1.json resources_S2.json 
+12-31 07:23 leg S3 start on GPU 9 (idle at the choice; compute processes on the card now: 0)
+12-31 07:23 leg S3: card lock released after 1 s (own process seen on the card: yes)
+2026-12-31 07:23:21 pause watch of p094 leg S3 started (process 2997806, one look every 2 s, speed of the rule 0.5198 units per hour)
+2026-12-31 07:23:21 no stop: t 35.7242, the leg needs 30.350 h at the rule's speed, 100.000 h left to the cap
+pause program ended by the walk after 7 s (exit 124)
+after: 2997122(bash) alive  2997751(timeout) alive  2997753(python3) alive  2997754(febio4) alive  
+starter stand-in session alive
+--- pause log
+pause watch of p094 leg S3 started (process 2997806, one look every 2 s, speed of the rule 0.5198 units per hour)
+no stop: t 35.7242, the leg needs 30.350 h at the rule's speed, 100.000 h left to the cap

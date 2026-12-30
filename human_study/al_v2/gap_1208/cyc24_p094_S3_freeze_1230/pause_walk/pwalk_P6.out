@@ -1,0 +1,8 @@
+before: lane 3018058, timeout 3018803, launcher 3018805, solver stand-in 3018806
+launcher gone, solver stand-in is now a child of process 1: 3018805 gone  3018806(febio4) alive  
+2026-12-31 07:31:07 ALERT CYC24 PAUSE p094 S3: at the start of the watch: the parent (1) of the solver (3018806) is not the launcher of leg S3: nothing stopped, the watch does not run
+exit 1
+after: 3018806(febio4) alive  
+resume_all rule on this log: WOULD START THE LANE
+--- pause log
+ALERT CYC24 PAUSE p094 S3: at the start of the watch: the parent (1) of the solver (3018806) is not the launcher of leg S3: nothing stopped, the watch does not run

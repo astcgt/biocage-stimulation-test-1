@@ -1,0 +1,34 @@
+before the stop: lane 2983910, timeout 2984531, launcher 2984533, solver stand-in 2984534 (cwd human_study/al_v2/pilot_cyc24G/p094/w_S3)
+2 s after the end of the lane's tmux session: 2983910 gone  2984531(timeout) alive  2984533(python3) alive  2984534(febio4) alive  
+after kill -9 of the launcher and a stop of timeout: 2984531 gone  2984533 gone  2984534 gone  
+end record of S3 present: no
+<scratch>/cyc24_stopwalk/walk.sh: line 20: kill: (2984534) - No such process
+after the stop of the solver stand-in: 2984534 gone  
+end record of S3 present: no
+--- A lane started again (order: lane, launcher, solver)
+lane start (process 2983910)
+leg S1 start on GPU 9 (idle at the choice; compute processes on the card now: 0)
+leg S1: card lock released after 1 s (own process seen on the card: yes)
+leg S1 ended (exit 0): {"exit":0,"normal":true,"valid":true,"dump_ok":true,"archive_unchanged":true,"stick_memory_logged":true,"t_last":19.5,"gpu":9,"cores":6}
+segment 1 (leg S1): gated end
+hand-over 1: checkpoint of leg S1 copied to handover_S1.dmp (sha256 19e34133b013448c)
+leg S1: plot file moved to the archive (1 GB, sha256 c272b76efb5b27cd), link left
+leg S2 start on GPU 9 (idle at the choice; compute processes on the card now: 0)
+leg S2: card lock released after 1 s (own process seen on the card: yes)
+leg S2 ended (exit 0): {"exit":0,"normal":true,"valid":true,"dump_ok":true,"archive_unchanged":true,"stick_memory_logged":true,"t_last":35.5,"gpu":9,"cores":6}
+segment 2 (leg S2): gated end
+hand-over 2: checkpoint of leg S2 copied to handover_S2.dmp (sha256 d27caed4ef1af945)
+leg S2: plot file moved to the archive (1 GB, sha256 cb5531f4ac72ec6a), link left
+leg S3 start on GPU 9 (idle at the choice; compute processes on the card now: 0)
+leg S3: card lock released after 1 s (own process seen on the card: yes)
+lane start (process 2984724)
+segment 1 (leg S1): gated end
+segment 2 (leg S2): gated end
+leg S3 was started and has no end record, no time-cap marker and no process: stopped from outside, NOT started again
+leg S3b start on GPU 9 (idle at the choice; compute processes on the card now: 0)
+leg S3b: card lock released after 1 s (own process seen on the card: yes)
+leg S3b ended (exit 0): {"exit":0,"normal":true,"valid":true,"dump_ok":true,"archive_unchanged":true,"stick_memory_logged":true,"t_last":51.5,"gpu":9,"cores":6}
+segment 3 (leg S3b): gated end
+leg S3b: plot file moved to the archive (1 GB, sha256 b887f92477da8cd4), link left
+CYC24 LANE DONE p094: three segments computed, each with a gated end
+gate_S1.json gate_S2.json gate_S3b.json INTERRUPTED_S3 resources_S1.json resources_S2.json resources_S3b.json started_at_S1 started_at_S2 started_at_S3 started_at_S3b 
