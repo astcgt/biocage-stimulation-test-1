@@ -1,0 +1,60 @@
+{
+ "what": "stop from outside (amendment 6)",
+ "case": "p094",
+ "leg": "S3",
+ "kind": "gpu",
+ "time": "2027-01-02 05:49:24",
+ "why": "GPU driver of the machine faulty since 2026-12-30 14:53: every card query hung in state D and the solver with it; stopped 2027-01-01 08:34 by the registered rule of amendment 5 because the leg could no longer end before its cap",
+ "known_reads": "cage_nodes, C4_endplate_nodes, push_reaction, case.xplt: none known. drive.txt (connector forces, not the cage translation): last two lines read three times on 2026-12-30 by the foreman pass (all values 0) and the header lines once on 2026-12-31 07:55; recorded in DECISIONS.md 2026-12-31 07:55",
+ "next_leg": "S3b",
+ "measured": {
+  "t_reached": 35.8668,
+  "iterations": 34291,
+  "seconds_to_cap": null,
+  "seconds_per_iteration": null
+ },
+ "result_file_times": {
+  "cage_nodes.txt": {
+   "read": "2026-12-30 14:37:54",
+   "written": "2027-01-01 08:29:09"
+  },
+  "C4_endplate_nodes.txt": {
+   "read": "2026-12-30 14:37:54",
+   "written": "2027-01-01 08:29:09"
+  },
+  "push_reaction.txt": {
+   "read": "2026-12-30 14:37:54",
+   "written": "2027-01-01 08:29:09"
+  },
+  "drive.txt": {
+   "read": "2026-12-31 07:55:12",
+   "written": "2027-01-01 08:29:09"
+  },
+  "case.xplt": {
+   "read": "2026-12-30 14:37:54",
+   "written": "2027-01-01 08:29:09"
+  }
+ },
+ "evidence": [
+  {
+   "source": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/gap_1208/cyc24_p094_S3_freeze_1230/state_1504.out",
+   "copy": "outside_S3/1_state_1504.out",
+   "sha256": "46e3c8ddd562eaa7feaaffd6869b4d0753fd397e436d680d1e24ca1983ceef17"
+  },
+  {
+   "source": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/gap_1208/cyc24_p094_S3_freeze_1230/operator_stop_S3.json",
+   "copy": "outside_S3/2_operator_stop_S3.json",
+   "sha256": "bc26b26910385833a1803c18ca5248f504a3b84427015957450a9587c73e4808"
+  },
+  {
+   "source": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/gap_1208/cyc24_p094_S3_freeze_1230/README.md",
+   "copy": "outside_S3/3_README.md",
+   "sha256": "1c0e38f27d0e4b34a32452c01caa3144e9575755016ecb0d6a4293ae7c64906e"
+  },
+  {
+   "source": "/raid/jupyter-alz.ee09/projects/claude-work/biocage_simulation_test_oct2026/human_study/al_v2/gap_1208/cyc24_p094_S3_freeze_1230/stall_guard3.out",
+   "copy": "outside_S3/4_stall_guard3.out",
+   "sha256": "9b9862edae5e4230a0cfd920a9cbd5bd75dd379132b29e9cf05f1c0db59b2a17"
+  }
+ ]
+}

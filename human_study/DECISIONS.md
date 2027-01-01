@@ -5592,3 +5592,7 @@ No PI word in this entry. Evidence folder: `human_study/al_v2/gap_1208/cyc24_p09
 - **Consequence.** A machine restart no longer lets a lane go on by itself: a record and the PI's release come first.
 - **Checks.** test_x22, x26, x28, x29, x30 pass (two old-rule tests in x22 and two in x29 rewritten to the new rule); the read programs' stand-in reads run; the prepared change of item 109 still applies. Stand-ins only.
 - **For the next layer-B pass, before the one read:** amendment 6, CYC24R amendment 1, the changed programs, test_x30.
+
+## 2027-01-02 05:50 Main line: the stop of p094 segment 3 has its record under amendment 6; nothing started
+- `pilot_cyc24G/p094/OUTSIDE_S3.json` (kind gpu, next leg S3b; tracked copy in `al_v2/gap_1208/cyc24_p094_S3_freeze_1230/`), written by `cyc24_outside.py` and checked valid. Evidence: process states of 2026-12-30 15:05, the stop record, the freeze README, the guard log. No displacement or force was read.
+- The hold file stays. S3b waits for: card queries back to normal, the card-memory guard (item 112 B), the PI's release. S3b is no longer the last start: a further recorded stop from outside would allow S3c.
