@@ -6,7 +6,7 @@ Rules behind these properties (registered 2026-12-31, before any read of CYC24)
   verdict      read gate -> 作廢; any counted peak over 1.05 -> 超過位移限值 (complete) / （下界） (not complete), the aborted leg and a stopped start included;
                not complete or not readable -> 沒有答案; cycles 17 and 18 not comparable -> 沒有答案, over U = 0.031 mm apart -> 不重現; every counted peak under
                0.95 -> pass with the words "second computation"; otherwise 未定.
-  one start    S3, and S3b only after S3 was stopped from outside. An end by itself (error, cap, kill while the lane lived) is never started again.
+  one start    S3, and S3b, S3c ... only after every start before it has a valid record of a stop from outside (amendment of 2027-01-02). An end by itself (error, cap, kill while the lane lived) is never started again.
   folder p110  never written.
 
 How the production code is reached
@@ -224,15 +224,22 @@ def test_an_end_by_itself_is_never_started_again(mode, word, env, tree):
         g = json.load(open(os.path.join(tree, A, 'pilot_cyc24G/p110r/gate_S3.json'))); assert [k for k, v in g['checks'].items() if not v] == ['C3 rotation follows the curve of the segment at every logged state (1e-6 rad)'], g
 
 
-def test_a_stop_from_outside_gives_one_further_start(tree):
+def note(tree, leg, kind='gpu'):
+    ev = os.path.join(tree, 'driver.txt'); open(ev, 'w').write('card query failed'); cd = os.path.join(tree, A, 'pilot_cyc24G/p110r'); r = sh(sys.executable, os.path.join(E, 'ops/cyc24_outside.py'), 'record', cd, leg, kind, '--why', 'x', '--reads', 'none known', '--evidence', ev)
+    assert r.returncode == 0, r.stdout + r.stderr
+
+
+def test_a_stop_from_outside_gives_a_further_start_only_with_its_record(tree):
     cd = ready(tree); open(os.path.join(cd, 'started_at_S3'), 'w').write('0'); shutil.copy(os.path.join(tree, 'run_a_launch.json'), os.path.join(cd, 'launch_S3.json'))
-    t = lane(tree); assert 'stopped from outside' in t and '(leg S3b) with a gated end' in t and starts(tree) == ['S3b'], t
+    assert 'NO_OUTSIDE_RECORD_S3' in lane(tree) and not starts(tree)
+    note(tree, 'S3'); n = lane(tree); assert 'hold file' in n and not starts(tree)                          # the record puts the hold file back
+    os.remove(os.path.join(tree, A, 'gap_1208/cyc24r_hold_p110')); t = lane(tree); assert '(leg S3b) with a gated end' in t and starts(tree) == ['S3b'], t
 
 
-def test_two_stops_from_outside_end_it(tree):
+def test_two_stops_from_outside_do_not_end_it(tree):
     cd = ready(tree)
-    for l in ('S3', 'S3b'): open(os.path.join(cd, 'started_at_' + l), 'w').write('0')
-    assert 'both starts (S3, S3b) were stopped from outside' in lane(tree) and not starts(tree)
+    for l in ('S3', 'S3b'): open(os.path.join(cd, 'started_at_' + l), 'w').write('0'); note(tree, l) if l == 'S3' else None
+    note(tree, 'S3b'); os.remove(os.path.join(tree, A, 'gap_1208/cyc24r_hold_p110')); t = lane(tree); assert '(leg S3c) with a gated end' in t and starts(tree) == ['S3c'], t
 
 
 def test_a_changed_start_file_stops_the_lane_before_the_start(tree):

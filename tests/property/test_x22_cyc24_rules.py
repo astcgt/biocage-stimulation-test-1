@@ -175,7 +175,7 @@ def test_leg_inputs_hold_only_the_declared_edits(p):
 
 
 def test_legs_and_their_second_starts():
-    assert sorted(B.LEGS) == ['S1', 'S1b', 'S2', 'S2b', 'S3', 'S3b'] == sorted(R.LEGS)
+    assert sorted(B.LEGS) == ['S1', 'S1b', 'S2', 'S2b', 'S3', 'S3b'] and set(B.LEGS) < set(R.LEGS)      # amendment 6 (2027-01-02): the read knows S3c, S3d ... too (test_x30)
     assert all(B.LEGS[l] == B.LEGS[l + 'b'] == int(l[1]) for l in ('S1', 'S2', 'S3'))     # a second start has the input of the first
     assert B.ARCHIVE == {1: '../case.dmp', 2: '../handover_S1.dmp', 3: '../handover_S2.dmp'}
     assert B.DESIGNS.keys() == R.DESIGNS.keys() == {'p094', 'p110'} and all(B.DESIGNS[p]['A'] == R.DESIGNS[p]['A'] for p in B.DESIGNS)
@@ -488,7 +488,9 @@ def test_the_gate_names_the_end_only_checks_and_the_lane_calls_are_unchanged():
     before = git_source(E, '4a77e59', 'ops/cyc24_read.py')
     if before is None: pytest.skip('the registration commit is not in this clone')
     cut = lambda t, a, b: t[t.index(a):t.index(b)]
-    assert cut(src, 'def prestart', 'def gate_leg') == cut(before, 'def prestart', 'def gate_leg')                    # what the lane runs before a leg
+    line = lambda t: [x for x in t.splitlines() if 'start only after' not in x]                                      # amendment 6 changes this one line of the pre-start check (test_x30)
+    a, b = cut(src, 'def prestart', 'def gate_leg'), cut(before, 'def prestart', 'def gate_leg')
+    assert line(a) == line(b) and len(a.splitlines()) == len(b.splitlines()) == len(line(a)) + 1                       # what the lane runs before a leg
     assert cut(src, 'def gate_leg', 'def leg_mechanism') == cut(before, 'def gate_leg', 'def read_design')            # what the lane runs after a leg
 
 

@@ -5585,3 +5585,10 @@ No PI word in this entry. Evidence folder: `human_study/al_v2/gap_1208/cyc24_p09
 - **Draft.** `human_study/al_v2/gap_1208/cyc24_amendment6_draft.md`. No registration text, no program and no hold file was changed; nothing was started. The present rule (one further start) holds until the PI agrees.
 - **Two points left to the PI:** a 72 h cap reached because the driver is slow; card memory taken by another job (p110 segment 3).
 - **Measured for point 1** (log counts and elapsed times only): 0.42 to 0.43 s per iteration in the five legs with a healthy driver (p094 S1, S2; p110 S1, S2, S3); 4.4 s in p094 S3 (34,291 iterations in 41.9 h). The factor two in the draft is an own choice.
+
+## 2027-01-02 05:47 Main line: amendment 6 of the 24-cycle registration is in force (a stop from outside uses up no start); programs and tests changed; nothing started
+- **The PI's words.** 2027-01-02 05:41, whole text: 「照建議」, after the draft of pending item 113. Reading: both points by option 甲. It is not read as a yes to the timing test on GPU 6 (that question had no recommended answer) nor as a release of p094 S3b.
+- **In force.** Registration amendment 6 and CYC24R amendment 1. New `../biocage-evo/ops/cyc24_outside.py` (record per stopped leg, evidence copies, hold file put back, next leg folder); the lanes, the pre-start checks and the read programs take a leg as stopped from outside only with a valid record. p110 segment 3 stays with CYC24R.
+- **Consequence.** A machine restart no longer lets a lane go on by itself: a record and the PI's release come first.
+- **Checks.** test_x22, x26, x28, x29, x30 pass (two old-rule tests in x22 and two in x29 rewritten to the new rule); the read programs' stand-in reads run; the prepared change of item 109 still applies. Stand-ins only.
+- **For the next layer-B pass, before the one read:** amendment 6, CYC24R amendment 1, the changed programs, test_x30.
