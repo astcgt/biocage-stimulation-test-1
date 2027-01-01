@@ -1,0 +1,20 @@
+{
+ "what": "deliberate stop of leg S3 of p094 under amendment 5 of the CYC24 pre-registration",
+ "decided_at": "2027-01-01 08:33:31",
+ "t_now": 35.8668,
+ "hours_needed_at_rule_speed": 30.075,
+ "hours_left_to_cap": 30.073,
+ "rule_speed_units_per_h": 0.5198,
+ "solver_pid": 1845088,
+ "solver_cpu_s": 84974,
+ "launcher_pid": 1844620,
+ "timeout_pid": 1844617,
+ "lane_pid": 1257275,
+ "lane_alive": true,
+ "steps": [
+  "2027-01-01 08:33:31 1. session biocage_arvar2_start (ARVAR2 starter) ended; to be started again by hand after the lane",
+  "2027-01-01 08:33:31 2. lane (process 1257275, session biocage_cyc24_p094) ended",
+  "2027-01-01 08:33:32 3. launcher (process 1844620) and timeout (process 1844617) ended with signal 9; no end record",
+  "2027-01-01 08:34:19 4. solver (process 1845088) ended after signal 15"
+ ]
+}

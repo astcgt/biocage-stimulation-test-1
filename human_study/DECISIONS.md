@@ -5596,3 +5596,8 @@ No PI word in this entry. Evidence folder: `human_study/al_v2/gap_1208/cyc24_p09
 ## 2027-01-02 05:50 Main line: the stop of p094 segment 3 has its record under amendment 6; nothing started
 - `pilot_cyc24G/p094/OUTSIDE_S3.json` (kind gpu, next leg S3b; tracked copy in `al_v2/gap_1208/cyc24_p094_S3_freeze_1230/`), written by `cyc24_outside.py` and checked valid. Evidence: process states of 2026-12-30 15:05, the stop record, the freeze README, the guard log. No displacement or force was read.
 - The hold file stays. S3b waits for: card queries back to normal, the card-memory guard (item 112 B), the PI's release. S3b is no longer the last start: a further recorded stop from outside would allow S3c.
+
+## 2027-01-02 05:54 Main line: correction, amendment 6 as registered was looser than the approved draft on "somebody read the leg"; p094 S3 needs the PI's own word
+- Draft point 5: a leg somebody read cannot be started again under the rule; the PI decides. The registered point 6 named only files opened after their last write. Addition 1 of amendment 6 restores the draft's meaning.
+- It applies to p094 S3: `drive.txt` (connector forces, not the displacement) was read four times, all before the last write (entry of 2026-12-31 07:55). The record and the hold file stay; S3b waits for the PI's answer on this point as well. Own recommendation: allow, the values seen were all 0 and the stop rule used time only.
+- The stop record `operator_stop_S3.json` and the last part of `stall_guard3.out`, evidence of the record, were not in the repository; committed with this entry.
