@@ -5579,3 +5579,9 @@ No PI word in this entry. Evidence folder: `human_study/al_v2/gap_1208/cyc24_p09
 - The limit of 66 h is an extra condition, never a replacement. S3b also waits for the PI's own word in this project.
 - The timing test was NOT started: the permission check of the session refused it; the PI was asked. Its use is only to know whether FEBio runs at normal speed before the machine restart.
 - Found by reading, not changed: with the driver as it is, `cyc24_lane.sh` would wait without end (its card query gives up after 60 s, a full query takes longer), and `relay_run.py` does not hide GPU 3 from the solver. `febio_pin.sh` would read device 0 of the workaround as physical card 0. After a restart with a healthy GPU 3 none of this matters.
+
+## 2027-01-02 05:27 Main line: draft of amendment 6 of the 24-cycle registration (a stop from outside does not use up a start); a draft only, pending item 113
+- **The PI's words** (written in another project, relayed word for word): 「為什麼跑失敗就不能重跑 現在是因為gpu壞掉的特殊狀況不是嗎 不是程式本身的問題」 and 「重修 是要避免因為本身程式或結果一直重跑 外力干擾不算」. The relay asks for a draft that the PI sees first.
+- **Draft.** `human_study/al_v2/gap_1208/cyc24_amendment6_draft.md`. No registration text, no program and no hold file was changed; nothing was started. The present rule (one further start) holds until the PI agrees.
+- **Two points left to the PI:** a 72 h cap reached because the driver is slow; card memory taken by another job (p110 segment 3).
+- **Measured for point 1** (log counts and elapsed times only): 0.42 to 0.43 s per iteration in the five legs with a healthy driver (p094 S1, S2; p110 S1, S2, S3); 4.4 s in p094 S3 (34,291 iterations in 41.9 h). The factor two in the draft is an own choice.
